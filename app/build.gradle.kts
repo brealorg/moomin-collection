@@ -22,8 +22,8 @@ android {
         minSdk = 26
         targetSdk = 36
         // Overridable for release builds: ./gradlew assembleRelease -PappVersionCode=5 -PappVersionName=0.5-test
-        versionCode = (project.findProperty("appVersionCode") as String?)?.toInt() ?: 4
-        versionName = (project.findProperty("appVersionName") as String?) ?: "0.4-test"
+        versionCode = (project.findProperty("appVersionCode") as String?)?.toInt() ?: 6
+        versionName = (project.findProperty("appVersionName") as String?) ?: "0.5-test"
     }
 
     signingConfigs {
