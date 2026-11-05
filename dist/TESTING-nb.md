@@ -4,7 +4,7 @@ En app for å holde oversikt over Mummi-koppene dine. Dette er en testversjon, o
 
 ## 1. Installere (én gang)
 1. Få filen `moomin-collection-0.5-test.apk` over på telefonen din (e-post, Drive, Messenger eller kabel).
-2. Åpne filen på telefonen. Android spør om du vil tillate installasjon fra denne kilden (f.eks. Chrome eller Filer): svar **Tillat** og gå tilbake, så starter installasjonen. Hvis Play Protect advarer om en ukjent app, velg **Installer likevel**. Appen er laget privat til deg, så den er ikke i Play Store.
+2. Åpne filen på telefonen. Android spør om du vil tillate installasjon fra denne kilden (f.eks. Chrome eller Filer): svar **Tillat** og gå tilbake, så starter installasjonen. Play Protect kan skanne appen og advare om en ukjent app: vent til skanningen er ferdig, og velg **Installer likevel**. Appen er laget privat til deg, så den er ikke i Play Store.
 3. Krever Android 8 eller nyere. Appen heter **Moomin Collection** og har et blått ikon med en kopp og et hjerte.
 4. Du trenger ingen konto, verken Google eller GitHub.
 5. Sjekksum (hvis du vil verifisere filen): `888d1ff907e1f266bf73762deb1526a0c5c7914a8546369f923f320bbff01b8b`
@@ -13,7 +13,10 @@ En app for å holde oversikt over Mummi-koppene dine. Dette er en testversjon, o
 Etter første installasjon oppdaterer appen seg selv:
 - Når det finnes en ny versjon, dukker det opp en melding med **Oppdater** når du åpner appen. Trykk på den, vent til nedlastingen er ferdig, og trykk **Installer** og så **Installer** igjen i Android-dialogen. Samlingen din beholdes.
 - Du kan også sjekke selv: **Innstillinger → App updates / Appoppdateringer → Check for updates**. Der står det også hvilken versjon du har.
-- Første gang må Android kanskje få lov til å installere apper fra Moomin Collection. Svar **Tillat**.
+- Første gang må Android få lov til å installere apper fra Moomin Collection: du sendes til en innstilling, slår på **Allow from this source / Tillat fra denne kilden** og går tilbake med pilen. Trykk så **Installer** igjen.
+- Android spør «Update this app?»: trykk **Update / Oppdater**.
+- **Google Play Protect** skanner så appen («Scanning…»). Det tar rundt ett minutt, og er normalt for apper utenfor Play Store. **Vent**, og ikke trykk «Cancel and don't install». Hvis Play Protect til slutt spør om du vil installere likevel, velg **Installer likevel**.
+- Så vises «Updating…», og appen starter på nytt. Samlingen din er der som før.
 
 ## 2. Oppsett (jeg gjør dette med deg første gang)
 - **Innstillinger (tannhjulet øverst til høyre) → API-nøkkel:** nøkkelen limer jeg inn for deg. Den bestemmer at appen kan kjenne igjen kopper fra bilde og slå opp priser. Uten nøkkel fungerer resten (legge til for hånd, katalog, oversikt).
