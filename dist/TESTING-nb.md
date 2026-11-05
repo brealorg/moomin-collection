@@ -1,12 +1,19 @@
-# Testguide – Moomin Collection (versjon 0.3-test)
+# Testguide – Moomin Collection (versjon 0.5-test)
 
 En app for å holde oversikt over Mummi-koppene dine. Dette er en testversjon, og jeg trenger at du bruker den litt og forteller meg hva som er rart, vanskelig eller mangler.
 
 ## 1. Installere (én gang)
-1. Få filen `moomin-collection-0.3-test.apk` over på telefonen din (e-post, Drive eller kabel).
-2. Åpne filen på telefonen. Android spør om du vil tillate installasjon fra denne kilden: svar **Tillat**. Hvis Play Protect advarer om en ukjent app, velg **Installer likevel**. Appen er laget privat til deg, så den er ikke i Play Store.
-3. Krever Android 8 eller nyere.
-4. Sjekksum (hvis du vil verifisere filen): `17455cf8fc8075961e103b2b043a3b59b843e61f31ed92abee6e202aa1e6e378`
+1. Få filen `moomin-collection-0.5-test.apk` over på telefonen din (e-post, Drive, Messenger eller kabel).
+2. Åpne filen på telefonen. Android spør om du vil tillate installasjon fra denne kilden (f.eks. Chrome eller Filer): svar **Tillat** og gå tilbake, så starter installasjonen. Hvis Play Protect advarer om en ukjent app, velg **Installer likevel**. Appen er laget privat til deg, så den er ikke i Play Store.
+3. Krever Android 8 eller nyere. Appen heter **Moomin Collection** og har et blått ikon med en kopp og et hjerte.
+4. Du trenger ingen konto, verken Google eller GitHub.
+5. Sjekksum (hvis du vil verifisere filen): `888d1ff907e1f266bf73762deb1526a0c5c7914a8546369f923f320bbff01b8b`
+
+## 1b. Oppdateringer
+Etter første installasjon oppdaterer appen seg selv:
+- Når det finnes en ny versjon, dukker det opp en melding med **Oppdater** når du åpner appen. Trykk på den, vent til nedlastingen er ferdig, og trykk **Installer** og så **Installer** igjen i Android-dialogen. Samlingen din beholdes.
+- Du kan også sjekke selv: **Innstillinger → App updates / Appoppdateringer → Check for updates**. Der står det også hvilken versjon du har.
+- Første gang må Android kanskje få lov til å installere apper fra Moomin Collection. Svar **Tillat**.
 
 ## 2. Oppsett (jeg gjør dette med deg første gang)
 - **Innstillinger (tannhjulet øverst til høyre) → API-nøkkel:** nøkkelen limer jeg inn for deg. Den bestemmer at appen kan kjenne igjen kopper fra bilde og slå opp priser. Uten nøkkel fungerer resten (legge til for hånd, katalog, oversikt).
@@ -28,7 +35,8 @@ Appen kan holde samlingen din og hans i synk, med bilder og ønskeliste, så der
 5. **Pris:** åpne en av koppene dine og trykk «Estimer pris», og prøv knappene Finn.no, Tori.fi og eBay. Er prisanslaget til å stole på, eller bare til å lage tanker?
 6. **Visning:** ikonet øverst på forsiden bytter mellom rutenett, liste og galleri. Hva liker du best?
 7. **Deling:** legg til en kopp på din telefon og se at den dukker opp på hans (og omvendt), med bilde.
-8. **Backup:** Innstillinger → «Save backup (ZIP)». Lagre filen et trygt sted.
+8. **Oppdatering:** sjekk at Innstillinger viser riktig versjon og at «Check for updates» svarer med at du er à jour.
+9. **Backup:** Innstillinger → «Save backup (ZIP)». Lagre filen et trygt sted.
 
 ## 4. Hva jeg gjerne vil vite
 - Var det noe du ikke skjønte uten at jeg forklarte det?
