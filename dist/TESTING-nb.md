@@ -1,13 +1,13 @@
-# Testguide – Moomin Collection (versjon 0.6-test)
+# Testguide – Moomin Collection (versjon 0.7-test)
 
 En app for å holde oversikt over Mummi-koppene dine. Dette er en testversjon, og jeg trenger at du bruker den litt og forteller meg hva som er rart, vanskelig eller mangler.
 
 ## 1. Installere (én gang)
-1. Få filen `moomin-collection-0.6-test.apk` over på telefonen din (e-post, Drive, Messenger eller kabel).
+1. Få filen `moomin-collection-0.7-test.apk` over på telefonen din (e-post, Drive, Messenger eller kabel).
 2. Åpne filen på telefonen. Android spør om du vil tillate installasjon fra denne kilden (f.eks. Chrome eller Filer): svar **Tillat** og gå tilbake, så starter installasjonen. Play Protect kan skanne appen og advare om en ukjent app: vent til skanningen er ferdig, og velg **Installer likevel**. Appen er laget privat til deg, så den er ikke i Play Store.
 3. Krever Android 8 eller nyere. Appen heter **Moomin Collection** og har et blått ikon med en kopp og et hjerte.
 4. Du trenger ingen konto, verken Google eller GitHub.
-5. Sjekksum (hvis du vil verifisere filen): `ae06697bd1b26e49765934b273b2f7f27ffd373a494034f44f471d0657a3ee14`
+5. Sjekksum (hvis du vil verifisere filen): `52a90a35a5253ff22209ecafe623c5f86a22a0d6d96aa89fd9f3ec87256c81ef`
 
 ## 1b. Oppdateringer
 Etter første installasjon oppdaterer appen seg selv:
@@ -24,11 +24,13 @@ Etter første installasjon oppdaterer appen seg selv:
 - Du kan også velge farger og lys/mørk utseende der.
 
 ## 2b. Dele samlingen med hverandre
-Appen kan holde samlingen din og hans i synk, med bilder og ønskeliste, så dere ser det samme.
-- Den ene åpner **Innstillinger → Share with family / Del med familien → Start sharing** og får en kode på 26 tegn. **Del koden** (knappen under) med den andre.
-- Den andre åpner Innstillinger, skriver koden i **Join with code / Bli med med kode** og trykker knappen. Listene slås sammen: ingenting forsvinner, og endringer dukker opp hos begge.
+Appen kan holde samlingen din og hans i synk, med bilder og ønskeliste, så dere ser det samme. Dere trenger ingen konto.
+- Den ene åpner **Innstillinger → Share with family / Del med familien → Start sharing**. Appen viser en **QR-kode** og en kode på 26 tegn.
+- **Enklest, når dere er sammen:** den andre åpner Innstillinger og trykker **Scan QR code / Skann QR-kode**, og skanner koden på den første telefonen. Første gang kan skanneren bruke noen sekunder på å gjøre seg klar.
+- **Hver for dere:** trykk **Share invite / Del invitasjon** og send meldingen til den andre. Meldingen har en lenke og koden. Åpner lenken appen, trykker man **Join / Bli med**. Hvis lenken ikke åpner appen, bruker man koden: Innstillinger → **Join with code / Bli med med kode**.
+- Listene slås sammen: ingenting forsvinner, og endringer dukker opp hos begge.
 - Det virker også uten nett: endringer sendes når telefonen er på nett igjen. Hvis dere endrer samme kopp, vinner den nyeste endringen.
-- Koden er selve nøkkelen. Del den bare med folk dere stoler på. Dere trenger ingen konto.
+- QR-koden, lenken og koden er selve nøkkelen. Del dem bare med folk dere stoler på.
 
 ## 3. Ting å prøve (ca. 15 minutter)
 1. **Ta bilde av en kopp:** trykk «Ta bilde» (knappen nede til høyre). Appen guider deg gjennom side 1, side 2 og bunnen. Se om forslaget stemmer, og trykk «Ja, legg til».
@@ -36,6 +38,8 @@ Appen kan holde samlingen din og hans i synk, med bilder og ønskeliste, så der
 3. **Katalogen** (fanen Katalog): søk etter en kopp du kjenner. Trykk på den og les beskrivelsen. Legg en til i samlingen og en på ønskelisten (hjertet).
 4. **Oversikt:** se hvor mange du har og hvilke serier som mangler. Åpne «vis hva som mangler».
 5. **Pris:** åpne en av koppene dine og trykk «Estimer pris», og prøv knappene Finn.no, Tori.fi og eBay. Er prisanslaget til å stole på, eller bare til å lage tanker?
+   - **Søkeord:** knappene åpner et ferdig søk. Gir det få treff, trykk **Endre søkeord** under knappene og rett ordene (for eksempel færre ord, eller en annen stavemåte som «Snusmumriken»). Appen husker rettelsen for den koppen på denne telefonen. **Nullstill** henter tilbake forslaget.
+   - Finn søker på det norske navnet på figuren (Mummipappa osv.), Tori på finsk navn. Si fra hvilke kopper som gir dårlige treff.
 6. **Ønskelisten:** gå til fanen Ønskeliste. Skriv inn noe du ønsker deg i feltet øverst (for eksempel en minikopp som ikke finnes i katalogen) og trykk **+** eller Ferdig-tasten. Når du har kjøpt den, trykker du haken «Jeg har den nå», og så kan du åpne den og sette riktig type og legge til bilde.
 7. **Minikopper og andre typer:** når du legger til eller endrer en ting, velger du **Type**: Kopp, **Minikopp**, Bolle, Tallerken eller Annet. Minikopper har sitt eget filter på forsiden, og telles ikke sammen med de vanlige koppene. Katalogen har foreløpig ikke minikopper eller boller, så de legger du inn selv med bilde.
 8. **Visning:** ikonet øverst på forsiden bytter mellom rutenett, liste og galleri. Hva liker du best?
