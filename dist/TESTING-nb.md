@@ -1,13 +1,13 @@
-# Testguide – Moomin Collection (versjon 0.5-test)
+# Testguide – Moomin Collection (versjon 0.6-test)
 
 En app for å holde oversikt over Mummi-koppene dine. Dette er en testversjon, og jeg trenger at du bruker den litt og forteller meg hva som er rart, vanskelig eller mangler.
 
 ## 1. Installere (én gang)
-1. Få filen `moomin-collection-0.5-test.apk` over på telefonen din (e-post, Drive, Messenger eller kabel).
+1. Få filen `moomin-collection-0.6-test.apk` over på telefonen din (e-post, Drive, Messenger eller kabel).
 2. Åpne filen på telefonen. Android spør om du vil tillate installasjon fra denne kilden (f.eks. Chrome eller Filer): svar **Tillat** og gå tilbake, så starter installasjonen. Play Protect kan skanne appen og advare om en ukjent app: vent til skanningen er ferdig, og velg **Installer likevel**. Appen er laget privat til deg, så den er ikke i Play Store.
 3. Krever Android 8 eller nyere. Appen heter **Moomin Collection** og har et blått ikon med en kopp og et hjerte.
 4. Du trenger ingen konto, verken Google eller GitHub.
-5. Sjekksum (hvis du vil verifisere filen): `888d1ff907e1f266bf73762deb1526a0c5c7914a8546369f923f320bbff01b8b`
+5. Sjekksum (hvis du vil verifisere filen): `ae06697bd1b26e49765934b273b2f7f27ffd373a494034f44f471d0657a3ee14`
 
 ## 1b. Oppdateringer
 Etter første installasjon oppdaterer appen seg selv:
@@ -36,10 +36,12 @@ Appen kan holde samlingen din og hans i synk, med bilder og ønskeliste, så der
 3. **Katalogen** (fanen Katalog): søk etter en kopp du kjenner. Trykk på den og les beskrivelsen. Legg en til i samlingen og en på ønskelisten (hjertet).
 4. **Oversikt:** se hvor mange du har og hvilke serier som mangler. Åpne «vis hva som mangler».
 5. **Pris:** åpne en av koppene dine og trykk «Estimer pris», og prøv knappene Finn.no, Tori.fi og eBay. Er prisanslaget til å stole på, eller bare til å lage tanker?
-6. **Visning:** ikonet øverst på forsiden bytter mellom rutenett, liste og galleri. Hva liker du best?
-7. **Deling:** legg til en kopp på din telefon og se at den dukker opp på hans (og omvendt), med bilde.
-8. **Oppdatering:** sjekk at Innstillinger viser riktig versjon og at «Check for updates» svarer med at du er à jour.
-9. **Backup:** Innstillinger → «Save backup (ZIP)». Lagre filen et trygt sted.
+6. **Ønskelisten:** gå til fanen Ønskeliste. Skriv inn noe du ønsker deg i feltet øverst (for eksempel en minikopp som ikke finnes i katalogen) og trykk **+** eller Ferdig-tasten. Når du har kjøpt den, trykker du haken «Jeg har den nå», og så kan du åpne den og sette riktig type og legge til bilde.
+7. **Minikopper og andre typer:** når du legger til eller endrer en ting, velger du **Type**: Kopp, **Minikopp**, Bolle, Tallerken eller Annet. Minikopper har sitt eget filter på forsiden, og telles ikke sammen med de vanlige koppene. Katalogen har foreløpig ikke minikopper eller boller, så de legger du inn selv med bilde.
+8. **Visning:** ikonet øverst på forsiden bytter mellom rutenett, liste og galleri. Hva liker du best?
+9. **Deling:** legg til en kopp på din telefon og se at den dukker opp på hans (og omvendt), med bilde.
+10. **Oppdatering:** sjekk at Innstillinger viser riktig versjon og at «Check for updates» svarer med at du er à jour.
+11. **Backup:** Innstillinger → «Save backup (ZIP)». Lagre filen et trygt sted.
 
 ## 4. Hva jeg gjerne vil vite
 - Var det noe du ikke skjønte uten at jeg forklarte det?
