@@ -22,6 +22,7 @@ class MummiApplication : Application() {
         CollectionRepository(db.collectionDao(), db.pricePointDao(), catalog)
     }
     val photoStore: PhotoStore by lazy { PhotoStore(this) }
+    val searchWords: no.mummi.samling.data.SearchWords by lazy { no.mummi.samling.data.SearchWords(this) }
     val settings: Settings by lazy { Settings(this, SecretStore(this)) }
     val backup: Backup by lazy { Backup(RoomBackupStore(db.collectionDao(), db.pricePointDao()), photoStore.directory) }
     private val appScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Default)

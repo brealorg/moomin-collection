@@ -179,6 +179,10 @@
     <string name="section_market">Prisanslag</string>
     <string name="price_links_title">Sjekk priser selv</string>
     <string name="price_links_hint">Åpner et ferdig søk i nettleseren eller i markedsplassens app, så du ser de ekte annonsene og solgte prisene.</string>
+    <string name="search_words_edit">Endre søkeord</string>
+    <string name="search_words_title">Søkeord</string>
+    <string name="search_words_hint">Markedsplassene krever at alle ordene treffer, så færre ord gir flere treff. Selgere staver navn ulikt, for eksempel «Snusmumrikken» og «Snusmumriken». Endringene huskes for denne koppen på denne telefonen.</string>
+    <string name="search_words_reset">Nullstill</string>
     <string name="price_link_finn">Finn.no</string>
     <string name="price_link_tori">Tori.fi</string>
     <string name="price_link_ebay">eBay (solgte)</string>
@@ -254,8 +258,14 @@
     <string name="sharing_connecting">Kobler til …</string>
     <string name="sharing_active">Deling er på</string>
     <string name="sharing_code_help">Gi denne koden til den du vil dele med. Alle som har den kan se og endre samlingen, så del den bare med folk du stoler på.</string>
-    <string name="sharing_share_code">Del koden</string>
-    <string name="sharing_invite_text">Bli med i Mummisamlingen min: åpne Innstillinger i appen, velg «Bli med med kode» og skriv inn %1$s</string>
+    <string name="sharing_share_code">Del invitasjon</string>
+    <string name="sharing_invite_text">Bli med i Mummisamlingen min: trykk på denne lenken på telefonen din (appen må være installert)\n%1$s\n\nHvis lenken ikke åpner appen: Innstillinger → Del med familien → «Bli med med kode» og skriv %2$s</string>
+    <string name="sharing_scan">Skann QR-kode</string>
+    <string name="sharing_scan_invalid">Den QR-koden er ikke en invitasjon til Moomin Collection.</string>
+    <string name="sharing_qr_help">Vis denne QR-koden til den andre telefonen og velg «Skann QR-kode» i Innstillinger, eller send lenken med knappen under.</string>
+    <string name="invite_join_title">Bli med i delt samling?</string>
+    <string name="invite_join_text">Koppene og ønskene dine slås sammen med den delte samlingen, og endringer vises på begge telefonene. Ingenting slettes.</string>
+    <string name="invite_join_confirm">Bli med</string>
     <string name="sharing_stop">Stopp deling</string>
     <string name="sharing_stop_title">Stoppe deling?</string>
     <string name="sharing_stop_text">Alt blir liggende på denne telefonen, og de andre telefonene beholder sin kopi også. Endringer du gjør etterpå deles ikke lenger.</string>

@@ -22,6 +22,8 @@ data class CatalogEntry(
     val description: String? = null,
     /** moomin.com article about the mug, opened in the browser. */
     val moreUrl: String? = null,
+    /** Finnish name from the Finnish version of the guide; sellers on Tori use it. */
+    val nameFi: String? = null,
 )
 
 /**
@@ -90,6 +92,7 @@ class Catalog(val entries: List<CatalogEntry>, private val imageIds: Set<String>
                     stamp = str("stamp"),
                     description = str("description"),
                     moreUrl = str("moreUrl"),
+                    nameFi = str("nameFi"),
                 )
             }, images)
         }.getOrDefault(Catalog(emptyList()))

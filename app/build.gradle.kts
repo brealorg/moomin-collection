@@ -22,8 +22,8 @@ android {
         minSdk = 26
         targetSdk = 36
         // Overridable for release builds: ./gradlew assembleRelease -PappVersionCode=5 -PappVersionName=0.5-test
-        versionCode = (project.findProperty("appVersionCode") as String?)?.toInt() ?: 8
-        versionName = (project.findProperty("appVersionName") as String?) ?: "0.6-test"
+        versionCode = (project.findProperty("appVersionCode") as String?)?.toInt() ?: 9
+        versionName = (project.findProperty("appVersionName") as String?) ?: "0.7-test"
     }
 
     signingConfigs {
@@ -74,6 +74,8 @@ dependencies {
     implementation(libs.firebase.firestore)
     implementation(libs.firebase.auth)
     implementation(libs.coroutines.play.services)
+    implementation(libs.zxing.core)
+    implementation(libs.code.scanner)
     implementation(libs.androidx.core.ktx)
     debugImplementation(libs.androidx.compose.ui.tooling)
     testImplementation(libs.junit)

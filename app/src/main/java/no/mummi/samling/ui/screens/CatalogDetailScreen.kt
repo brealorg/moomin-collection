@@ -104,7 +104,7 @@ fun CatalogDetailScreen(onBack: () -> Unit, onOpenOwned: (String) -> Unit) {
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                 )
-                PriceLinksSection(entry.name, entry.year)
+                PriceLinksSection(entry.name, entry.nameFi, key = entry.id)
             }
 
             entry.description?.let {

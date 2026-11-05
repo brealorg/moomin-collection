@@ -1,6 +1,9 @@
 """Build app/src/main/assets/catalog.json from locally saved source pages.
 
-  python3 -I tools/build_catalog.py "<moomin.com guide>.html" "<finmug list>.html"
+  python3 -I tools/build_catalog.py "<moomin.com guide>.html" "<finmug list>.html" [--fi "<Finnish guide>.html"]
+
+--fi adds the Finnish mug names (field nameFi) from the Finnish version of the same guide; entries are
+matched by their guide number, which is the same in both languages. It is used for the Tori search.
 
 Facts (number, name, other names, years, season when stated explicitly) plus the short description
 and article link from the moomin.com guide (private use, see CLAUDE.md). No prices. Run `-I` so nothing from the current dir is imported.
@@ -43,7 +46,11 @@ def find_series(text):
     return None
 
 # ---------- moomin.com (primary) ----------
-src = open(sys.argv[1], errors="ignore").read()
+args = sys.argv[1:]
+FI_PATH = None
+if "--fi" in args:
+    i = args.index("--fi"); FI_PATH = args[i + 1]; del args[i:i + 2]
+src = open(args[0], errors="ignore").read()
 blocks = re.findall(r'<h4>(.*?)</h4>\s*(.*?)(?=<h4>|<h2 class="accordion-header"|</section>|$)', src, flags=re.S)
 RAW_BODIES = {}
 seen, rows = set(), []
@@ -54,7 +61,7 @@ for head, body in blocks:
         continue
     seen.add(int(m.group(1)))
     num, rest = int(m.group(1)), m.group(2)
-    y = re.search(r"\(?((?:19|20)\d\d)(?:\s*([–-])\s*((?:19|20)\d\d)?)?\)?\s*$", rest)
+    y = re.search(r"\(?((?:19|20)\d\d)(?:\s*([–-])\s*((?:19|20)\d\d)?)?(?:,\s*(?:19|20)\d\d)*\)?\s*$", rest)
     start = end = None; ongoing = False; name = rest
     if y:
         start = int(y.group(1))
@@ -82,7 +89,7 @@ for head, body in blocks:
 # ---------- finmug (cross-check + fills years the moomin.com headings lack) ----------
 # usage: build_catalog.py <moomin.html> <finmug page> [<finmug page> ...]
 fin = []
-for path in sys.argv[2:]:
+for path in args[1:]:
     ft = re.sub(r"<script.*?</script>|<style.*?</style>|<svg.*?</svg>", "", open(path, errors="ignore").read(), flags=re.S)
     for l in [l.strip() for l in html.unescape(re.sub(r"<[^>]+>", "\n", ft)).split("\n") if l.strip()]:
         m = re.match(r"Moomin [Mm]ug: (.+?) \(((?:19|20)\d\d)(?:\s*-\s*((?:19|20)\d\d)?)?\)$", l)
@@ -103,9 +110,25 @@ for r in rows:
         if r["start"] == a and norm(r["name"]) in norm(name) and not r["ongoing"] and r["end"] != (a if single else b):
             mism.append((r["num"], r["name"], r["start"], r["end"], name, a, b))
 
+# ---------- Finnish names (same guide numbers) ----------
+fi_names = {}
+if FI_PATH:
+    ft = re.sub(r"<script.*?</script>|<style.*?</style>|<svg.*?</svg>", "", open(FI_PATH, errors="ignore").read(), flags=re.S)
+    for l in [l.strip() for l in html.unescape(re.sub(r"<[^>]+>", "\n", ft)).split("\n") if l.strip()]:
+        m = re.match(r"^#(\d+)\s+(.+)$", l)
+        if not m or int(m.group(1)) in fi_names:
+            continue
+        rest = m.group(2)
+        rest = re.sub(r"\s*\(?(?:19|20)\d\d(?:\s*[–-]\s*(?:(?:19|20)\d\d)?)?(?:,\s*(?:19|20)\d\d)*\)?\s*$", "", rest).strip(" ,(")
+        rest = re.sub(r"\s+(?:19|20)[\do]{2}(?:\s*[–-]\s*(?:(?:19|20|2o)[\do]{2})?)?$", "", rest).strip(" ,(")   # the source has typos like "2o23"
+        rest = re.sub(r"^Muki\s+", "", rest)       # "Muki Vihreä" -> "Vihreä" (like "Mug Green" -> "Green")
+        if rest:
+            fi_names[int(m.group(1))] = rest
+
 items = []
 for r in rows:
     e = {"id": f"m{r['num']:03d}", "name": r["name"], "category": "Kopp"}
+    if r["num"] in fi_names: e["nameFi"] = fi_names[r["num"]]
     if r["also"]: e["otherNames"] = r["also"]
     if r["start"]: e["year"] = r["start"]
     if r["end"] and r["end"] != r["start"]: e["yearEnd"] = r["end"]
@@ -122,6 +145,7 @@ for r in rows:
 out = {"version": 1, "note": "Facts only (name, other names, years). Source: moomin.com mug guide; numbering is not official.", "items": items}
 json.dump(out, open("app/src/main/assets/catalog.json", "w"), ensure_ascii=False, indent=1)
 print(f"{len(items)} items; with year {sum('year' in i for i in items)}; season {sum('season' in i for i in items)}; otherNames {sum('otherNames' in i for i in items)}; ongoing {sum('ongoing' in i for i in items)}")
+print(f"nameFi {sum('nameFi' in i for i in items)}")
 print(f"description {sum('description' in i for i in items)}; moreUrl {sum('moreUrl' in i for i in items)}")
 print(f"motifSource {sum('motifSource' in i for i in items)}; designer {sum('designer' in i for i in items)}; series {sum('series' in i for i in items)}")
 print("no year:", [i['name'] for i in items if 'year' not in i])

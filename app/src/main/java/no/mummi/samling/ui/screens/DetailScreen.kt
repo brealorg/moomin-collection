@@ -126,7 +126,7 @@ private fun Content(item: CollectionItem, vm: DetailViewModel, modifier: Modifie
         }
         Section(R.string.section_market) { MarketEstimateSection(item, vm) }
         Section(R.string.price_links_title) {
-            PriceLinksSection(item.name, vm.catalog.find(item.catalogId)?.year ?: item.year)
+            PriceLinksSection(item.name, vm.catalog.find(item.catalogId)?.nameFi, key = item.catalogId ?: item.id)
         }
         StampReading.fromJson(item.stampInfo)?.let { reading ->
             Section(R.string.section_stamp) { StampReadingView(reading) }

@@ -179,6 +179,10 @@
     <string name="section_market">Market estimate</string>
     <string name="price_links_title">Check prices yourself</string>
     <string name="price_links_hint">Opens a ready search in your browser or the marketplace app, so you see the real listings and sold prices.</string>
+    <string name="search_words_edit">Edit search words</string>
+    <string name="search_words_title">Search words</string>
+    <string name="search_words_hint">Marketplaces match every word, so fewer words give more hits. Sellers spell names differently, for example “Snusmumrikken” and “Snusmumriken”. Your changes are kept for this mug on this phone.</string>
+    <string name="search_words_reset">Reset</string>
     <string name="price_link_finn">Finn.no</string>
     <string name="price_link_tori">Tori.fi</string>
     <string name="price_link_ebay">eBay (sold)</string>
@@ -254,8 +258,14 @@
     <string name="sharing_connecting">Connecting …</string>
     <string name="sharing_active">Sharing is on</string>
     <string name="sharing_code_help">Give this code to the person you want to share with. Anyone who has it can see and change the collection, so only share it with people you trust.</string>
-    <string name="sharing_share_code">Share code</string>
-    <string name="sharing_invite_text">Join my Moomin collection: open Settings in the app, choose “Join with code” and enter %1$s</string>
+    <string name="sharing_share_code">Share invite</string>
+    <string name="sharing_invite_text">Join my Moomin collection: tap this link on your phone (the app must be installed)\n%1$s\n\nIf the link does not open the app: Settings → Share with family → “Join with code” and enter %2$s</string>
+    <string name="sharing_scan">Scan QR code</string>
+    <string name="sharing_scan_invalid">That QR code is not a Moomin Collection invite.</string>
+    <string name="sharing_qr_help">Show this QR code to the other phone and choose “Scan QR code” in Settings, or send the link with the button below.</string>
+    <string name="invite_join_title">Join shared collection?</string>
+    <string name="invite_join_text">Your mugs and wishes will be merged with the shared collection, and changes will show up on both phones. Nothing is deleted.</string>
+    <string name="invite_join_confirm">Join</string>
     <string name="sharing_stop">Stop sharing</string>
     <string name="sharing_stop_title">Stop sharing?</string>
     <string name="sharing_stop_text">Everything stays on this phone, and the other phones keep their copy too. Changes you make afterwards will no longer be shared.</string>
