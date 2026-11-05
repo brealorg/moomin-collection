@@ -1,0 +1,197 @@
+package no.mummi.samling.ai
+
+import android.util.Base64
+import com.anthropic.client.AnthropicClient
+import com.anthropic.client.okhttp.AnthropicOkHttpClient
+import com.anthropic.core.JsonValue
+import com.anthropic.models.messages.Base64ImageSource
+import com.anthropic.models.messages.ContentBlockParam
+import com.anthropic.models.messages.ImageBlockParam
+import com.anthropic.models.messages.JsonOutputFormat
+import com.anthropic.models.messages.MessageCreateParams
+import com.anthropic.models.messages.OutputConfig
+import com.anthropic.models.messages.StopReason
+import com.anthropic.models.messages.TextBlockParam
+import com.anthropic.models.messages.CacheControlEphemeral
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import no.mummi.samling.data.Catalog
+import no.mummi.samling.data.PhotoStore
+import no.mummi.samling.data.Settings
+import org.json.JSONObject
+
+data class Candidate(
+    val catalogId: String?,
+    val name: String,
+    val confidence: Double,
+    val reason: String?,
+)
+
+data class MotifResult(val candidates: List<Candidate>, val isMoomin: Boolean, val notes: String?)
+
+class RecognitionException(val kind: Kind, message: String) : Exception(message) {
+    enum class Kind { NoKey, Refused, Network, Auth, Limit, Other }
+}
+
+/**
+ * Sends the user's photo to a Claude vision model and asks for strict JSON back.
+ * The catalog list goes in a cacheable system block so repeated calls are cheap.
+ */
+class Recognizer(
+    private val photos: PhotoStore,
+    private val settings: Settings,
+    private val catalog: Catalog,
+) {
+    /** The model writes its short remarks in the app's language. */
+    private val replyLanguage: String
+        get() = if (settings.language.value == no.mummi.samling.data.AppLanguage.Norwegian) "Norwegian (bokmål)" else "English"
+
+    suspend fun recognizeMotif(photoNames: List<String>): MotifResult {
+        val system = buildString {
+            append("You identify Moomin (Mummi) collectibles from photo(s) of the item's motif. If there are several photos they show different sides of the same item; the sides often have different motifs, so use all of them. ")
+            append("Answer only with the requested JSON. Return up to 3 candidates, best first. Write reason and notes in $replyLanguage, one short sentence each. ")
+            append("confidence is between 0 and 1 and must reflect real uncertainty; use a low value when the item is hard to tell apart from similar ones. ")
+            if (catalog.entries.isEmpty()) {
+                append("No catalog is available: set catalogId to null and give your best name for the item.")
+            } else {
+                append("Prefer items from this catalog (format: id | name | other names | year | season | series). ")
+                append("Use the catalog id when the item matches; use null if it is not in the catalog.\n\nCATALOG:\n")
+                append(catalog.asPromptList())
+            }
+        }
+        val json = call(system, photoNames, "Which item is this?", MOTIF_SCHEMA)
+        val arr = json.optJSONArray("candidates")
+        val candidates = (0 until (arr?.length() ?: 0)).map { i ->
+            val c = arr!!.getJSONObject(i)
+            Candidate(
+                catalogId = c.optString("catalogId").takeIf { it.isNotBlank() && it != "null" && catalog.find(it) != null },
+                name = c.optString("name"),
+                confidence = c.optDouble("confidence", 0.0).coerceIn(0.0, 1.0),
+                reason = c.optString("reason").takeIf { it.isNotBlank() },
+            )
+        }.sortedByDescending { it.confidence }
+        return MotifResult(candidates, json.optBoolean("isMoomin", true), json.optString("notes").takeIf { it.isNotBlank() })
+    }
+
+    suspend fun readStamp(photoName: String): StampReading {
+        val system = "You read backstamps and labels on the bottom of Arabia Moomin mugs from a photo. " +
+            "Report only what is actually visible; never guess. If the bottom is blurry or cut off, set legible to false. " +
+            "crownStamp is true for the crown logo with 'Arabia Finland'. yearStamp is a 4-digit year printed under the crown, or null. " +
+            "ghostStamp is a code of two letters followed by four digits (for example CR1013), or null. " +
+            "label is the printed origin label. In notes, only quote the printed text you can read and say what is missing; do not name or identify characters or illustrations. Write notes in $replyLanguage, at most two short sentences. Answer only with the requested JSON."
+        val json = call(system, listOf(photoName), "Read the stamp and label on the bottom of this item.", STAMP_SCHEMA)
+        return StampReading(
+            legible = json.optBoolean("legible", true),
+            crownStamp = json.optBoolean("crownStamp"),
+            yearStamp = if (json.isNull("yearStamp")) null else json.optInt("yearStamp").takeIf { it in 1900..2100 },
+            label = when (json.optString("label")) {
+                "made_in_finland" -> StampLabel.MadeInFinland
+                "made_in_thailand" -> StampLabel.MadeInThailand
+                "designed_in_finland" -> StampLabel.DesignedInFinland
+                "other" -> StampLabel.Other
+                else -> StampLabel.None
+            },
+            ghostStamp = json.optString("ghostStamp").takeIf { it.isNotBlank() && it != "null" },
+            notes = json.optString("notes").takeIf { it.isNotBlank() },
+        )
+    }
+
+    private suspend fun call(system: String, photoNames: List<String>, question: String, schema: Map<String, Any>): JSONObject =
+        withContext(Dispatchers.IO) {
+            val key = settings.apiKey() ?: throw RecognitionException(RecognitionException.Kind.NoKey, "No API key")
+            if (!settings.budget.tryUse()) throw RecognitionException(RecognitionException.Kind.Limit, "Monthly limit reached")
+            val client: AnthropicClient = AnthropicOkHttpClient.builder().apiKey(key).build()
+            try {
+                val params = MessageCreateParams.builder()
+                    .model(settings.model.value.id)
+                    .maxTokens(2048L)
+                    .systemOfTextBlockParams(
+                        listOf(
+                            TextBlockParam.builder().text(system)
+                                .cacheControl(CacheControlEphemeral.builder().build()).build()
+                        )
+                    )
+                    .outputConfig(
+                        OutputConfig.builder()
+                            .effort(OutputConfig.Effort.LOW)
+                            .format(
+                                JsonOutputFormat.builder().schema(
+                                    JsonOutputFormat.Schema.builder().apply {
+                                        schema.forEach { (k, v) -> putAdditionalProperty(k, JsonValue.from(v)) }
+                                    }.build()
+                                ).build()
+                            )
+                            .build()
+                    )
+                    .addUserMessageOfContentBlockParams(
+                        photoNames.map { name ->
+                            ContentBlockParam.ofImage(
+                                ImageBlockParam.builder().source(
+                                    Base64ImageSource.builder()
+                                        .mediaType(Base64ImageSource.MediaType.IMAGE_JPEG)
+                                        .data(Base64.encodeToString(photos.file(name).readBytes(), Base64.NO_WRAP))
+                                        .build()
+                                ).build()
+                            )
+                        } + ContentBlockParam.ofText(TextBlockParam.builder().text(question).build())
+                    )
+                    .build()
+                val response = client.messages().create(params)
+                if (response.stopReason().orElse(null) == StopReason.REFUSAL) {
+                    throw RecognitionException(RecognitionException.Kind.Refused, "Refused")
+                }
+                val text = response.content().flatMap { it.text().map { t -> t.text() }.stream().toList() }.joinToString("")
+                JSONObject(text)
+            } catch (e: RecognitionException) {
+                throw e
+            } catch (e: com.anthropic.errors.UnauthorizedException) {
+                android.util.Log.w("Recognizer", "Unauthorized", e)
+                throw RecognitionException(RecognitionException.Kind.Auth, e.message ?: "auth")
+            } catch (e: com.anthropic.errors.AnthropicIoException) {
+                throw RecognitionException(RecognitionException.Kind.Network, e.message ?: "network")
+            } catch (e: Exception) {
+                android.util.Log.w("Recognizer", "Recognition failed", e)
+                throw RecognitionException(RecognitionException.Kind.Other, e.message ?: "error")
+            } finally {
+                client.close()
+            }
+        }
+
+    private companion object {
+        fun obj(props: Map<String, Any>): Map<String, Any> = mapOf(
+            "type" to "object", "properties" to props, "required" to props.keys.toList(), "additionalProperties" to false,
+        )
+
+        val MOTIF_SCHEMA: Map<String, Any> = obj(
+            mapOf(
+                "isMoomin" to mapOf("type" to "boolean"),
+                "candidates" to mapOf(
+                    "type" to "array",
+                    "items" to obj(
+                        mapOf(
+                            "catalogId" to mapOf("type" to listOf("string", "null")),
+                            "name" to mapOf("type" to "string"),
+                            "confidence" to mapOf("type" to "number"),
+                            "reason" to mapOf("type" to "string"),
+                        )
+                    ),
+                ),
+                "notes" to mapOf("type" to "string"),
+            )
+        )
+
+        val STAMP_SCHEMA: Map<String, Any> = obj(
+            mapOf(
+                "legible" to mapOf("type" to "boolean"),
+                "crownStamp" to mapOf("type" to "boolean"),
+                "yearStamp" to mapOf("type" to listOf("integer", "null")),
+                "ghostStamp" to mapOf("type" to listOf("string", "null")),
+                "label" to mapOf(
+                    "type" to "string",
+                    "enum" to listOf("made_in_finland", "made_in_thailand", "designed_in_finland", "other", "none"),
+                ),
+                "notes" to mapOf("type" to "string"),
+            )
+        )
+    }
+}

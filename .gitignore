@@ -1,0 +1,15 @@
+.gradle/
+build/
+local.properties
+*.zip
+.idea/
+/*.html
+/*_files/
+/catalog-src-images/
+/app/src/main/assets/google-services.json
+/app/src/main/assets/firebase-dev.json
+/firebase/.firebase/
+/firebase/*-debug.log
+/app/src/debug/assets/
+/app/src/main/assets/update-token.txt
+/dist/*.apk

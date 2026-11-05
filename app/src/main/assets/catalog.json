@@ -1,0 +1,1919 @@
+{
+ "version": 1,
+ "note": "Facts only (name, other names, years). Source: moomin.com mug guide; numbering is not official.",
+ "items": [
+  {
+   "id": "m001",
+   "name": "Green",
+   "category": "Kopp",
+   "otherNames": [
+    "Green Comic Strip"
+   ],
+   "year": 1990,
+   "yearEnd": 1993,
+   "description": "Mug Green is also known as “Green Comic Strip”. It is one of the first four Teema-shaped Moomin mugs that came for sale in 1990.",
+   "moreUrl": "https://www.moomin.com/en/blog/never-seen-prototypes-first-moomin-mug-history-behind-moomin-mugs-arabia-part-1/",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m002",
+   "name": "Blue",
+   "category": "Kopp",
+   "otherNames": [
+    "Painting Moomins"
+   ],
+   "year": 1990,
+   "yearEnd": 1996,
+   "description": "Mug Blue is also known as “Painting Moomins”. The original artwork includes a logo Tove Jansson drew for the cover of the comic books as well as illustrations from Tove Jansson’s comic and novel and a comic by Tove Jansson’s brother Lars Jansson.",
+   "moreUrl": "https://www.moomin.com/en/blog/never-seen-prototypes-first-moomin-mug-history-behind-moomin-mugs-arabia-part-1/",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m003",
+   "name": "Rose",
+   "category": "Kopp",
+   "otherNames": [
+    "Rose Comic Strip"
+   ],
+   "year": 1990,
+   "yearEnd": 1993,
+   "description": "The mug is also known as “Rose Comic Strip”. The original artwork for the mug is from Tove Jansson’s comic. The Green and Rose are the only Moomin mugs to date where a whole comic strip has been used, albeit without speech bubbles.",
+   "moreUrl": "https://www.moomin.com/en/blog/never-seen-prototypes-first-moomin-mug-history-behind-moomin-mugs-arabia-part-1/",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m004",
+   "name": "Yellow",
+   "category": "Kopp",
+   "year": 1990,
+   "yearEnd": 1993,
+   "motifSource": "#18 Moomin and the Golden Tail (1958)",
+   "description": "The fourth Moomin mug is also known by the name “Mug Yellow, Moominmamma”. The original artwork for the mug is from the comic strip #18 Moomin and the Golden Tail (1958) and the novels Moominsummer Madness (1954) and Moominpappa at Sea (1965).",
+   "moreUrl": "https://www.moomin.com/en/blog/never-seen-prototypes-first-moomin-mug-history-behind-moomin-mugs-arabia-part-1/",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m005",
+   "name": "Dark Blue",
+   "category": "Kopp",
+   "otherNames": [
+    "Mug Dark blue, Moominpappa"
+   ],
+   "year": 1991,
+   "yearEnd": 1999,
+   "motifSource": "#12 Moomin and the Sea (1957)",
+   "description": "The fifth Moomin mug, Mug Dark Blue , appeared in stores in 1991. The mug is also known as Mug Dark blue, Moominpappa. Camilla Moberg chose illustrations for the mug from Tove Jansson’s comic #12 Moomin and the Sea (1957).",
+   "moreUrl": "https://www.moomin.com/en/blog/seeking-inspiration-from-stones-and-sea-deputy-designer-camilla-moberg-shows-rare-prototypes-the-history-behind-the-moomin-mugs-by-arabia-part-2/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m006",
+   "name": "Dark Green",
+   "category": "Kopp",
+   "otherNames": [
+    "Mug Dark Green, Moomintroll"
+   ],
+   "year": 1991,
+   "yearEnd": 1996,
+   "designer": "Camilla Moberg",
+   "description": "The mug is also known as “Mug Dark Green, Moomintroll”. The mug designer Camilla Moberg has stayed completely loyal to the original illustrations in the Moomin mug designs: every detail of the mug is from the original illustrations from the Moomin comics or books.",
+   "moreUrl": "https://www.moomin.com/en/blog/seeking-inspiration-from-stones-and-sea-deputy-designer-camilla-moberg-shows-rare-prototypes-the-history-behind-the-moomin-mugs-by-arabia-part-2/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m007",
+   "name": "Dark Yellow",
+   "category": "Kopp",
+   "year": 1991,
+   "yearEnd": 1999,
+   "description": "The mug is also called “Mug dark yellow, Little My”. The original illustrations in this yellow mug can be found in the novels Moominland Midwinter (1957) and Moominsummer Madness (1954) as well as Tove and Lars Jansson’s comic # 17 Moomin and the Comet (1958).",
+   "moreUrl": "https://www.moomin.com/en/blog/seeking-inspiration-from-stones-and-sea-deputy-designer-camilla-moberg-shows-rare-prototypes-the-history-behind-the-moomin-mugs-by-arabia-part-2/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m008",
+   "name": "Dark Rose",
+   "category": "Kopp",
+   "otherNames": [
+    "Mug Dark Rose, Moominmamma"
+   ],
+   "year": 1991,
+   "yearEnd": 1999,
+   "motifSource": "#12 Moomin and the Sea (1957)",
+   "description": "Mug Dark Rose is also known as “Mug Dark Rose, Moominmamma”. The mug design is based on original illustrations by Tove Jansson from the novels Moominland Midwinter (1957) and Moominpappa at Sea (1965) as well as Tove Jansson’s comic #12 Moomin and the Sea (1957).",
+   "moreUrl": "https://www.moomin.com/en/blog/seeking-inspiration-from-stones-and-sea-deputy-designer-camilla-moberg-shows-rare-prototypes-the-history-behind-the-moomin-mugs-by-arabia-part-2/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m009",
+   "name": "Drawing",
+   "category": "Kopp",
+   "year": 1996,
+   "yearEnd": 2002,
+   "designer": "Tove Slotte",
+   "description": "The ninth Moomin mug, Drawing, was launched five years after the previous ones. Mug designer Tove Slotte chose the illustrations from two of Tove Jansson’s comics and one which she had created together with her brother, Lars Jansson.",
+   "moreUrl": "https://www.moomin.com/en/blog/the-most-popular-moomin-mug-ever-the-history-behind-the-moomin-mugs-by-arabia-part-3/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m010",
+   "name": "Peace",
+   "category": "Kopp",
+   "year": 1996,
+   "yearEnd": 2002,
+   "motifSource": "#04 Moomin’s Desert Island (1955)",
+   "description": "One of the most sought-after Moomin mugs is the light blue Peace mug from 1996. Tove Slotte chose the illustrations for the mug from Tove Jansson’s comic #04 Moomin’s Desert Island (1955) and from a postcard Tove Jansson designed for Amnesty International’s Finnish section in 1982.",
+   "moreUrl": "https://www.moomin.com/en/blog/the-most-popular-moomin-mug-ever-the-history-behind-the-moomin-mugs-by-arabia-part-3/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m011",
+   "name": "Office",
+   "category": "Kopp",
+   "year": 1996,
+   "yearEnd": 2002,
+   "description": "Moomin mug Office is one of the most eventful Moomin mugs ever designed. Tove Slotte has chosen the illustrations from several of Tove and Lars Jansson’s comics.",
+   "moreUrl": "https://www.moomin.com/en/blog/the-most-popular-moomin-mug-ever-the-history-behind-the-moomin-mugs-by-arabia-part-3/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m012",
+   "name": "Love",
+   "category": "Kopp",
+   "year": 1996,
+   "ongoing": true,
+   "motifSource": "#11 Moomin and the Martians (1957)",
+   "description": "The popular Love mug is the only Moomin mug from the 1990s that is still in production. It features one of the most beloved Moomin illustrations of all time, the hugging Moomintroll and Snorkmaiden from Tove Jansson’s comic #11 Moomin and the Martians (1957).",
+   "moreUrl": "https://www.moomin.com/en/blog/the-most-popular-moomin-mug-ever-the-history-behind-the-moomin-mugs-by-arabia-part-3/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m013",
+   "name": "Christmas Greeting",
+   "category": "Kopp",
+   "year": 1997,
+   "yearEnd": 2002,
+   "description": "The Christmas Greeting Moomin mug started a so-called “series of special Moomin mugs” with its new colouring style. The previous Moomin mugs were designed with the characters taken out standing freely and only put on a colourful background, but in this mug, the selected drawings merge with the background.",
+   "moreUrl": "https://www.moomin.com/en/blog/the-most-popular-moomin-mug-ever-the-history-behind-the-moomin-mugs-by-arabia-part-3/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m014",
+   "name": "Moominpappa Thinking",
+   "category": "Kopp",
+   "year": 1999,
+   "yearEnd": 2013,
+   "designer": "Tove Slotte",
+   "description": "The character mug series started naturally with the Moomin family; Moominpappa, Moominmamma, Moomintroll and the adopted Little My. The mug designer Tove Slotte chose the black background for Moominpappa as it matched his black top hat perfectly.",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-mug-history-by-arabia-part-4-the-first-character-mug-designs-werent-approved-for-production/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m015",
+   "name": "Moominmamma and Berries",
+   "category": "Kopp",
+   "year": 1999,
+   "yearEnd": 2013,
+   "motifSource": "Moominland Midwinter (1957)",
+   "description": "Together with the Moominpappa mug, the red mug Moominmamma and Berries was launched too. The artwork on the back of the mug is from Tove Jansson’s book Moominland Midwinter (1957) and the illustration presenting Moominmamma with berries is from Tove Jansson’s uncut scrap sheet from the 1970s.",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-mug-history-by-arabia-part-4-the-first-character-mug-designs-werent-approved-for-production/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m016",
+   "name": "Moomintroll on Ice",
+   "category": "Kopp",
+   "year": 1999,
+   "yearEnd": 2012,
+   "motifSource": "#5 Moomin’s Winter Follies (1955)",
+   "description": "During 1999, Arabia also launched a mug called Moomintroll on Ice, which was taken out of production one year before Moominmamma and Moominpappa mugs. Tove Slotte chose Moomintroll seen from the front from Tove Jansson’s comic #5 Moomin’s Winter Follies (1955), whereas the back is an adapted version of an image from Jansson’s first comic #1 Moomin and the Brigands (1954-1955).",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-mug-history-by-arabia-part-4-the-first-character-mug-designs-werent-approved-for-production/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m017",
+   "name": "Little My Sliding 1999–2007",
+   "category": "Kopp",
+   "year": 2011,
+   "motifSource": "#17 Moomin and the Comet (1958); Moominland Midwinter (1957)",
+   "description": "The illustration of Little My’s back in the dark green mug Little My sliding is from Tove and Lars Jansson’s comic #17 Moomin and the Comet (1958). The lovely picture of Little My sliding is from Tove Jansson’s novel Moominland Midwinter (1957).",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-mug-history-by-arabia-part-4-the-first-character-mug-designs-werent-approved-for-production/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m018",
+   "name": "Millenium",
+   "category": "Kopp",
+   "year": 1999,
+   "yearEnd": 2000,
+   "description": "The Millenium mug is a limited edition mug that was released to celebrate the new millennium. This Moomin mug was the first mug with a special text accompanying the normal bottom stamp (in this case, “Millenium 2000”).",
+   "moreUrl": "https://www.moomin.com/en/blog/the-special-moomin-mug-millennium-one-of-the-most-popular-collectors-items-the-history-of-moomin-mugs-by-arabia-part-5/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m019",
+   "name": "Snorkmaiden",
+   "category": "Kopp",
+   "year": 2001,
+   "yearEnd": 2012,
+   "description": "A natural addition to the character mug series was the mug of Moomintroll’s playmate Snorkmaiden. The original artwork can be found from Tove and Lars Jansson’s comics #15 Snorkmaiden goes Rococo (1958) and #20 Moomin under Sail (1959).",
+   "moreUrl": "https://www.moomin.com/en/blog/the-special-moomin-mug-millennium-one-of-the-most-popular-collectors-items-the-history-of-moomin-mugs-by-arabia-part-5/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m020",
+   "name": "Stinky",
+   "category": "Kopp",
+   "year": 2001,
+   "yearEnd": 2021,
+   "motifSource": "#17 Moomin and the Comet (1958)",
+   "designer": "Tove Slotte",
+   "description": "The only character mug from the early 2000s that is still in production is the grey Stinky mug. Illustrations for the mug were selected by Tove Slotte from Tove and Lars Jansson’s comic #17 Moomin and the Comet (1958). Stinky, alongside with the Inspector, are the only characters in Arabia’s character mug series that appear only in comics and not in Tove Jansson’s novels.",
+   "moreUrl": "https://www.moomin.com/en/blog/the-special-moomin-mug-millennium-one-of-the-most-popular-collectors-items-the-history-of-moomin-mugs-by-arabia-part-5/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m021",
+   "name": "Sniff",
+   "category": "Kopp",
+   "year": 2002,
+   "yearEnd": 2008,
+   "description": "The brown Sniff mug clearly reflects his personality; Sniff loves all valuable things and gets excited whenever he encounters some. The mug is one of the most prestigious character mugs of all time as it was in production for only six years before the new version of the mug was released.",
+   "moreUrl": "https://www.moomin.com/en/blog/the-special-moomin-mug-millennium-one-of-the-most-popular-collectors-items-the-history-of-moomin-mugs-by-arabia-part-5/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m022",
+   "name": "Snufkin",
+   "category": "Kopp",
+   "year": 2002,
+   "yearEnd": 2014,
+   "motifSource": "Who will comfort Toffle? (1960)",
+   "description": "One of the most beloved Moomin characters, Snufkin, got his own Arabia’s Moomin mug in 2002. Snufkin playing the flute on a meadow is one of the most well-known pictures of him, originally drawn for Tove Jansson’s second picture book Who will comfort Toffle? (1960).",
+   "moreUrl": "https://www.moomin.com/en/blog/stunning-moomin-mugs-by-combining-tove-janssons-original-illustrations-the-history-of-moomin-mugs-by-arabia-part-6/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m023",
+   "name": "Family 2002–2009",
+   "category": "Kopp",
+   "year": 2011,
+   "description": "Arabia’s Moomin mug Family was released in 2002, presenting a number of inhabitants from the Moominvalley: Snorkmaiden, Little My, Moomintroll, Moominmamma and Moominpappa. Family Moomin mug was in Arabia’s selection during the years 2002-2009 and a new batch hit the market again in 2011.",
+   "moreUrl": "https://www.moomin.com/en/blog/stunning-moomin-mugs-by-combining-tove-janssons-original-illustrations-the-history-of-moomin-mugs-by-arabia-part-6/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m024",
+   "name": "Fillyjonk",
+   "category": "Kopp",
+   "year": 2004,
+   "yearEnd": 2013,
+   "motifSource": "The Fillyjonk Who Believed in Disasters (1962); #6 Moominmamma’s Maid (1956)",
+   "description": "Fillyjonk Moomin mug was sold between 2004-2013. The illustrations of the Fillyjonk mug are based on Tove Jansson’s book Tales from Moominvalley, a short story The Fillyjonk Who Believed in Disasters (1962), and Tove Jansson’s comic #6 Moominmamma’s Maid (1956). The new Fillyjonk mug was released in 2021 with a light blue background.",
+   "moreUrl": "https://www.moomin.com/en/blog/stunning-moomin-mugs-by-combining-tove-janssons-original-illustrations-the-history-of-moomin-mugs-by-arabia-part-6/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m025",
+   "name": "Hemulen",
+   "category": "Kopp",
+   "year": 2004,
+   "yearEnd": 2013,
+   "motifSource": "#16 Conscientous Moomin (1958); Comet in Moominland (1946)",
+   "description": "Hemulen got its own Moomin mug in 2004. The production of the mug ended in 2013 and in contrast to many other characters, Hemulen has not yet received a new mug to the character mug series by Arabia. The illustrations of the mug are inspired by Tove and Lars Jansson’s comic #16 Conscientous Moomin (1958), and Tove Jansson’s first novel Comet in Moominland (1946).",
+   "moreUrl": "https://www.moomin.com/en/blog/stunning-moomin-mugs-by-combining-tove-janssons-original-illustrations-the-history-of-moomin-mugs-by-arabia-part-6/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m026",
+   "name": "Christmas Mug 2004",
+   "category": "Kopp",
+   "year": 2005,
+   "description": "By the time Moominvalley is carpeted in snow after Autumn, the Moomins are already in a deep sleep. This is the reason why the Moomins (usually) don’t celebrate Christmas either. The illustrations of the mug are inspired by a variety of Moomin stories, and the Christmas tree is from UNICEF’s postcard from 1971, Wonder of Christmas.",
+   "moreUrl": "https://www.moomin.com/en/blog/rare-illustrations-from-the-moomin-songbook-history-of-moomin-mugs-by-arabia-part-7/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m027",
+   "name": "Fazer",
+   "category": "Kopp",
+   "year": 2004,
+   "description": "The rarest and the most coveted Moomin mug of all times is a mug called Fazer . The Christmas-themed mug is custom made for Fazer Café, with only 400 pieces produced. The numbered mugs were decided to be sold around Christmas 2004 after Fazer’s Moomin-themed ad drawn by Tove Jansson had been found in Fazer’s archives.",
+   "moreUrl": "https://www.moomin.com/en/blog/rare-illustrations-from-the-moomin-songbook-history-of-moomin-mugs-by-arabia-part-7/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m028",
+   "name": "Groke",
+   "category": "Kopp",
+   "year": 2005,
+   "ongoing": true,
+   "motifSource": "Moominpappa at Sea (1965); Moominland Midwinter (1957)",
+   "description": "A very popular Moomin mug still in production, the Groke , came to market already in 2005. The back side illustration is chosen from Tove Jansson’s novel Moominpappa at Sea (1965) and the recognizable image of the Groke from the front is from Tove Jansson’s novel Moominland Midwinter (1957).",
+   "moreUrl": "https://www.moomin.com/en/blog/rare-illustrations-from-the-moomin-songbook-history-of-moomin-mugs-by-arabia-part-7/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m029",
+   "name": "Moomintroll Daydreaming",
+   "category": "Kopp",
+   "year": 2005,
+   "motifSource": "Moominsummer Madness (1954)",
+   "description": "The second rarest Moomin mug so far, Moomintroll Daydreaming , was launched in 2005. The mug was made for Arabia Museum’s exhibition and was sold in a box with Arabia’s label. The mug’s graphic black and white illustration is from Tove Jansson’s novel Moominsummer Madness (1954).",
+   "moreUrl": "https://www.moomin.com/en/blog/rare-illustrations-from-the-moomin-songbook-history-of-moomin-mugs-by-arabia-part-7/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m030",
+   "name": "Thingumy and Bob",
+   "category": "Kopp",
+   "year": 2005,
+   "yearEnd": 2017,
+   "description": "Thingumy and Bob are inseparable and almost always walk around hand-in-hand. The artwork in the back of the green Moomin mug is Tove Slotte’s own interpretation of the two from behind, modelling Jansson’s original illustration. Thingumy and Bob mug was sold between 2005-2017 until it was replaced with the new design in 2018.",
+   "moreUrl": "https://www.moomin.com/en/blog/the-seasonal-moomin-mugs-started-a-new-era-the-history-of-moomin-mugs-by-arabia-part-8/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m031",
+   "name": "Too-Ticky",
+   "category": "Kopp",
+   "year": 2006,
+   "yearEnd": 2015,
+   "motifSource": "Moominland Midwinter (1957); #20 Moomin Under Sail (1959)",
+   "description": "Too-Ticky stands out from the rest of the Moominvalley crowd, as she doesn’t hibernate. She spends the winter in the Moomin family’s bathhouse making herself as comfortable as possible. The illustrations are based on Tove Jansson’s novel Moominland Midwinter (1957), and Tove and Lars Jansson comic #20 Moomin Under Sail (1959).",
+   "moreUrl": "https://www.moomin.com/en/blog/the-seasonal-moomin-mugs-started-a-new-era-the-history-of-moomin-mugs-by-arabia-part-8/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m032",
+   "name": "Dive",
+   "category": "Kopp",
+   "year": 2006,
+   "season": "Sommer",
+   "motifSource": "#5 Moomin’s Winter Follies (1955)",
+   "description": "The first Moomin seasonal summer mug, Dive , was launched in the summer of 2006. The illustration on both sides of the mug is from the comic #5 Moomin’s Winter Follies (1955) illustrated by Tove Jansson.",
+   "moreUrl": "https://www.moomin.com/en/blog/the-seasonal-moomin-mugs-started-a-new-era-the-history-of-moomin-mugs-by-arabia-part-8/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m033",
+   "name": "Winternight",
+   "category": "Kopp",
+   "year": 2006,
+   "season": "Vinter",
+   "description": "The very first Moomin seasonal winter mug, Winternight , is a collection of different Tove Jansson’s original illustrations. Both the summer and winter Moomin mugs from 2006 are very coveted among Moomin mug collectors. The mugs also started a new era with seasonal product stickers, which have since 2006 been included in all summer and winter mugs.",
+   "moreUrl": "https://www.moomin.com/en/blog/the-seasonal-moomin-mugs-started-a-new-era-the-history-of-moomin-mugs-by-arabia-part-8/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m034",
+   "name": "Hattifatteners",
+   "category": "Kopp",
+   "year": 2007,
+   "ongoing": true,
+   "motifSource": "The book about Moomin, Mymble and Little My (1952)",
+   "designer": "Tove Slotte",
+   "description": "Arabia’s orange Moomin mug, which is still in production, showcases the mysterious Hattifatteners. The illustrations are from Tove Jansson’s first picture book The book about Moomin, Mymble and Little My (1952). For Arabia’s Moomin mug designer Tove Slotte, the mug is one of her favourites due to the colour and the layout.",
+   "moreUrl": "https://www.moomin.com/en/blog/seasonal-moomin-mugs-also-feature-rarer-characters-history-of-moomin-mugs-by-arabia-part-9/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m035",
+   "name": "Dolphin Dive",
+   "category": "Kopp",
+   "year": 2007,
+   "motifSource": "#4 Moomin’s Desert Island (1955)",
+   "designer": "Tove Slotte",
+   "description": "For the second seasonal summer Moomin mug, Dolphin Dive , the mug designer Tove Slotte chose an illustration from Tove Jansson’s comic #4 Moomin’s Desert Island (1955). Just as in the summer of 2006, also in 2007, Arabia launched a summer bowl with the same design together with the mug.",
+   "moreUrl": "https://www.moomin.com/en/blog/seasonal-moomin-mugs-also-feature-rarer-characters-history-of-moomin-mugs-by-arabia-part-9/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m036",
+   "name": "Snow Lantern",
+   "category": "Kopp",
+   "year": 2007,
+   "season": "Vinter",
+   "motifSource": "Moominland Midwinter (1957)",
+   "designer": "Tove Slotte",
+   "description": "Almost all the characters presented on the seasonal winter mug Snow Lantern are from Tove Jansson’s novel Moominland Midwinter (1957). Only Little My in the foreground is mug designer Tove Slotte’s own version of the beloved character.",
+   "moreUrl": "https://www.moomin.com/en/blog/seasonal-moomin-mugs-also-feature-rarer-characters-history-of-moomin-mugs-by-arabia-part-9/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m037",
+   "name": "Little My",
+   "category": "Kopp",
+   "year": 2008,
+   "yearEnd": 2014,
+   "motifSource": "#7 Moomin Begins a New House (1956); The book about Moomin, Mymble and Little My (1952)",
+   "description": "The design of the second character mug with the small Little My is chosen both from Tove Jansson’s comic #7 Moomin Begins a New House (1956) and from Jansson’s first picture book The book about Moomin, Mymble and Little My (1952). In 2014, the yellow mug was replaced with a new Little My mug.",
+   "moreUrl": "https://www.moomin.com/en/blog/seasonal-moomin-mugs-also-feature-rarer-characters-history-of-moomin-mugs-by-arabia-part-9/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m038",
+   "name": "Mymble",
+   "category": "Kopp",
+   "year": 2008,
+   "ongoing": true,
+   "motifSource": "#8 Moomin begins a new life (1956); Moominsummer Madness (1954)",
+   "description": "The loveable Mymble mug was launched already in 2008 and added to Arabia’s Moomin mug collection. Tove Slotte, the mug designer of Arabia, chose the illustrations for the mug from Tove Jansson’s comic #8 Moomin begins a new life (1956) and novel Moominsummer Madness (1954).",
+   "moreUrl": "https://www.moomin.com/en/blog/looking-for-the-right-tone-for-the-mymble-mug-history-of-moomin-mugs-by-arabia-part-10/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m039",
+   "name": "On the Beach",
+   "category": "Kopp",
+   "year": 2008,
+   "season": "Sommer",
+   "motifSource": "#3 Moomin on the Riviera (1955)",
+   "description": "The seasonal summer mug in 2008 continued the same style with background stripes as seen in the summer mugs in 2006 and 2007. The summery illustration of Snorkmaiden in bikinis is from Tove Jansson’s comic #3 Moomin on the Riviera (1955).",
+   "moreUrl": "https://www.moomin.com/en/blog/looking-for-the-right-tone-for-the-mymble-mug-history-of-moomin-mugs-by-arabia-part-10/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m040",
+   "name": "Sniff",
+   "category": "Kopp",
+   "year": 2008,
+   "yearEnd": 2023,
+   "description": "The brown Sniff mug was discontinued in 2008 and in the same year Arabia launched a new version of the character mug for Sniff. The Sniff on the backside of the mug is from the very first Moomin comic that was published in the Evening News -newspaper, #1 Moomin and the Brigands (1954–55).",
+   "moreUrl": "https://www.moomin.com/en/blog/looking-for-the-right-tone-for-the-mymble-mug-history-of-moomin-mugs-by-arabia-part-10/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m041",
+   "name": "Bonfire",
+   "category": "Kopp",
+   "year": 2008,
+   "motifSource": "#5 Moomin’s Winter Follies (1955)",
+   "designer": "Tove Slotte",
+   "description": "In the winter of 2008, Arabia presented the seasonal mug Bonfire that was sold only for a limited time, just like the other seasonal products. All of the illustrations on the mug are from Tove Jansson’s comic #5 Moomin’s Winter Follies (1955), carefully chosen by the mug designer Tove Slotte.",
+   "moreUrl": "https://www.moomin.com/en/blog/looking-for-the-right-tone-for-the-mymble-mug-history-of-moomin-mugs-by-arabia-part-10/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m042",
+   "name": "Inspector",
+   "category": "Kopp",
+   "year": 2009,
+   "yearEnd": 2020,
+   "description": "One of the Hemulens, Inspector, was chosen for the character Moomin mug by Arabia in 2009. Based on the original drawings of Tove Jansson, Tove Slotte created a green mug with the illustrations chosen from the comics #21 Fuddler’s Courtship (1959) and #16 Conscientous Moomin (1958).",
+   "moreUrl": "https://www.moomin.com/en/blog/how-does-the-inspector-differ-from-the-other-character-mugs-the-history-of-moomin-mugs-by-arabia-part-11/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m043",
+   "name": "Siesta",
+   "category": "Kopp",
+   "year": 2009,
+   "motifSource": "#16 Conscientous Moomin (1958)",
+   "description": "The original inspiration for the Moomin mug for summer 2009, Siesta , is from Tove and Lars Jansson’s comic #16 Conscientous Moomin (1958). In the selected comic strip, it is in fact Moomintroll, not Moominpappa, who sits under the tree. Tove Slotte has just added a hat to the original drawing to change the character to Moominpappa while otherwise remaining loyal to the original illustration.",
+   "moreUrl": "https://www.moomin.com/en/blog/how-does-the-inspector-differ-from-the-other-character-mugs-the-history-of-moomin-mugs-by-arabia-part-11/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m044",
+   "name": "Adventure",
+   "category": "Kopp",
+   "year": 2009,
+   "yearEnd": 2013,
+   "motifSource": "Finn Family Moomintroll (1948)",
+   "designer": "Tove Slotte",
+   "description": "Arabia’s Adventure Moomin mug was launched in 2009 as a part of the Adventure product series. Mug designer Tove Slotte chose the beautiful black and white graphic artwork from Tove Jansson’s novel Finn Family Moomintroll (1948).",
+   "moreUrl": "https://www.moomin.com/en/blog/how-does-the-inspector-differ-from-the-other-character-mugs-the-history-of-moomin-mugs-by-arabia-part-11/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m045",
+   "name": "Christmas Surprise",
+   "category": "Kopp",
+   "year": 2009,
+   "description": "The fourth, and at the same time the last, dark blue winter mug, Christmas Surprise , was launched in the late autumn of 2009. Similar to the older winter mugs, Tove Slotte chose a wide selection of illustrations for this mug as well.",
+   "moreUrl": "https://www.moomin.com/en/blog/how-does-the-inspector-differ-from-the-other-character-mugs-the-history-of-moomin-mugs-by-arabia-part-11/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m046",
+   "name": "Night Sailing",
+   "category": "Kopp",
+   "year": 2010,
+   "description": "The 46th Moomin mug is called Night Sailing . The mug was launched in 2010 to celebrate the 65th Moomin anniversary. The mug was sold in 2010, and after that, it has only been available from independent resellers on flea markets.",
+   "moreUrl": "https://www.moomin.com/en/blog/sniffs-father-has-his-own-moomin-mug-history-of-moomin-mugs-by-arabia-part-12/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m047",
+   "name": "Muddler",
+   "category": "Kopp",
+   "year": 2010,
+   "yearEnd": 2019,
+   "motifSource": "#21 Fuddler’s Courtship (1959)",
+   "description": "Muddler got its own Moomin mug in 2010. The production of the mug ended in 2019 and similarly to Hemulen, Muddler has not yet received a new mug to the character mug series by Arabia. The illustration of Muddler from the back is originally from Tove and Lars Jansson’s comic #21 Fuddler’s Courtship (1959).",
+   "moreUrl": "https://www.moomin.com/en/blog/sniffs-father-has-his-own-moomin-mug-history-of-moomin-mugs-by-arabia-part-12/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m048",
+   "name": "Rose Garden",
+   "category": "Kopp",
+   "year": 2010,
+   "motifSource": "#18 Moomin and the Golden Tail (1958)",
+   "description": "The fifth Moomin summer mug with the striped background was launched in the spring of 2010. An illustration of Moominmamma in her rose garden is drawn by Tove Jansson and published first in her comic #18 Moomin and the Golden Tail (1958).",
+   "moreUrl": "https://www.moomin.com/en/blog/sniffs-father-has-his-own-moomin-mug-history-of-moomin-mugs-by-arabia-part-12/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m049",
+   "name": "Skiing Competition",
+   "category": "Kopp",
+   "year": 2010,
+   "motifSource": "#5 Moomin’s Winter Follies (1955)",
+   "description": "The Moomin mug for winter 2010 was named after its illustrations: Skiing Competition . Tove Jansson’s original drawings are from her comic #5 Moomin’s Winter Follies (1955). This Moomin winter mug with a white background started a new winter mug era after the four dark blue winter mugs.",
+   "moreUrl": "https://www.moomin.com/en/blog/sniffs-father-has-his-own-moomin-mug-history-of-moomin-mugs-by-arabia-part-12/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m050",
+   "name": "Fuzzy",
+   "category": "Kopp",
+   "year": 2011,
+   "yearEnd": 2019,
+   "description": "Both illustrations of Sniff’s mother, Fuzzy, are from the novel Moominpappa’s Memoirs. Fuzzy is Muddler’s wife and is, like her husband, a little careless and absent-minded. Fuzze and Muddler were so keen to get married that they were actually wed before their wedding ceremony even started. The Fuzzy mug was sold between 2011-2019.",
+   "moreUrl": "https://www.moomin.com/en/blog/sought-after-jubilee-mug-the-history-of-moomin-mugs-by-arabia-part-13/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m051",
+   "name": "Soap Bubbles",
+   "category": "Kopp",
+   "year": 2011,
+   "motifSource": "#10 Moominvalley Turns Jungle (1956)",
+   "description": "The lovely striped Moomin summer mug featuring Little My was launched in spring 2011. The original illustration of the mug and the bowl is from Tove Jansson comic #10 Moominvalley Turns Jungle (1956) which Tove Slotte has interpreted in the playful dishes.",
+   "moreUrl": "https://www.moomin.com/en/blog/sought-after-jubilee-mug-the-history-of-moomin-mugs-by-arabia-part-13/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m052",
+   "name": "Winter Games",
+   "category": "Kopp",
+   "year": 2011,
+   "motifSource": "#5 Moomin’s Winter Follies (1955)",
+   "description": "Moomin winter mug 2011, Winter Games , presents the wintry activities of the Moomins. The original artworks by Tove Jansson can be found in her comic #5 Moomin’s Winter Follies (1955). The mug Winter Games continued the same style as the winter mug year before with its pure white background.",
+   "moreUrl": "https://www.moomin.com/en/blog/sought-after-jubilee-mug-the-history-of-moomin-mugs-by-arabia-part-13/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m053",
+   "name": "Hurray!",
+   "category": "Kopp",
+   "year": 2012,
+   "motifSource": "Who Will Comfort Toffle? (1960)",
+   "designer": "Tove Slotte",
+   "description": "The capital of Finland, Helsinki, was chosen as the World Design Capital (WDC) 2012. In honour of this, Arabia launched a special Moomin mug called Hurray! . The illustration Arabia’s designer Tove Slotte chose for the mug is found in Tove Jansson’s picture book Who Will Comfort Toffle ? (1960).",
+   "moreUrl": "https://www.moomin.com/en/blog/sought-after-jubilee-mug-the-history-of-moomin-mugs-by-arabia-part-13/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m054",
+   "name": "Mymble’s Mother",
+   "category": "Kopp",
+   "otherNames": [
+    "Mymble’s mother"
+   ],
+   "year": 2012,
+   "ongoing": true,
+   "description": "Little My’s, Mymble’s and Snufkin’s mother, Mymble older is also known as Mymble’s mother. She is roundish and very happy and besides the three children mentioned, she has 34 other children we meet in the book Moominpappa’s Memoirs. Mymble’s Mother Moomin mug was introduced to us in 2012 and has so far maintained its place in continuous production.",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-mug-illustration-from-rarely-seen-christmas-letter-by-tove-jansson-history-of-moomin-mugs-by-arabia-part-14/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m055",
+   "name": "Primadonna’s Horse",
+   "category": "Kopp",
+   "year": 2012,
+   "description": "The first summer mug with a yellow-blue background was launched in spring 2012. Illustrations of the mug are based on Tove Jansson’s comics #9 Moomin Falls in Love (1956) and #4 Moomin’s Desert Island (1955).",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-mug-illustration-from-rarely-seen-christmas-letter-by-tove-jansson-history-of-moomin-mugs-by-arabia-part-14/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m056",
+   "name": "Stockmann",
+   "category": "Kopp",
+   "year": 2012,
+   "description": "In August 2012, the traditional Finnish department store Stockmann accidentally released a special item on its webshop. This special product designed to honour the 150th anniversary of Stockmann was Arabia’s Moomin mug featuring Moomin characters as Tove Jansson had designed them for Stockmann’s wrapping paper in the late 1950s. A bigger batch of the mugs came for sale in September 2012.",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-mug-illustration-from-rarely-seen-christmas-letter-by-tove-jansson-history-of-moomin-mugs-by-arabia-part-14/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m057",
+   "name": "Winter Forest",
+   "category": "Kopp",
+   "year": 2012,
+   "description": "The winter mug for 2012 is called Winter Forest . As for the other seasonal products, this mug was also on sale for a limited time during the winter of 2012-2013. At the same time together with the mug, Arabia also launched mini mugs with the same illustration, as they did the year before.",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-mug-illustration-from-rarely-seen-christmas-letter-by-tove-jansson-history-of-moomin-mugs-by-arabia-part-14/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m058",
+   "name": "Snorkmaiden",
+   "category": "Kopp",
+   "year": 2013,
+   "yearEnd": 2019,
+   "description": "A new pink Snorkmaiden mug was released in 2013 to replace the yellow mug discontinued in 2012. Together with the mug, also a bowl and a one-sided plate were released. In 2014, also a spoon by Hackman with Snorkmaiden’s image was added to the series. The pink mug was replaced by a purple Snorkmaiden mug in 2020.",
+   "moreUrl": "https://www.moomin.com/en/blog/even-the-smallest-details-of-the-moomin-mugs-can-be-found-in-janssons-original-artworks-the-history-of-moomin-mugs-by-arabia-part-15/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m059",
+   "name": "Moomintroll",
+   "category": "Kopp",
+   "year": 2013,
+   "yearEnd": 2018,
+   "motifSource": "#7 Moomin Builds a New House (1956)",
+   "description": "A turquoise Moomintroll mug was released in 2013 to replace the older design. The illustration of the mug is inspired by Tove Jansson’s comic #7 Moomin Builds a New House (1956), where Mymble (the older) and her children have taken over the Moominhouse. The turquoise mug was replaced by a green Moomintroll mug in 2019.",
+   "moreUrl": "https://www.moomin.com/en/blog/even-the-smallest-details-of-the-moomin-mugs-can-be-found-in-janssons-original-artworks-the-history-of-moomin-mugs-by-arabia-part-15/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m060",
+   "name": "Snorkmaiden and Poet",
+   "category": "Kopp",
+   "year": 2013,
+   "motifSource": "#20 Moomin under Sail (1959)",
+   "description": "The Moomin summer mug and bowl for 2013 had the same look on the background as the summer mug in 2012. From the fruit basket to the parasol, Tove Slotte chose the illustrations for the mug Snorkmaiden and Poet from Tove and Lars Jansson’s comic #20 Moomin under Sail (1959).",
+   "moreUrl": "https://www.moomin.com/en/blog/even-the-smallest-details-of-the-moomin-mugs-can-be-found-in-janssons-original-artworks-the-history-of-moomin-mugs-by-arabia-part-15/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m061",
+   "name": "Adventure Move",
+   "category": "Kopp",
+   "year": 2013,
+   "ongoing": true,
+   "description": "In 2013, Arabia’s Adventure series continued with a new product line called Adventure Move . The illustrations in the Moomin mug number 61 are originally from a comic co-written by Tove and Lars Jansson, #17 Moomin and the Comet (1958).",
+   "moreUrl": "https://www.moomin.com/en/blog/even-the-smallest-details-of-the-moomin-mugs-can-be-found-in-janssons-original-artworks-the-history-of-moomin-mugs-by-arabia-part-15/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m062",
+   "name": "Under the Tree",
+   "category": "Kopp",
+   "year": 2013,
+   "motifSource": "#41 Moomin and Aunt Jane (1964)",
+   "description": "The Moomin winter mug for 2013 was the first winter mug in history which was released together with a bowl. The winter series were completed with a set of mini mugs. The mug’s artwork is mainly selected from Lars Jansson’s comic #41 Moomin and Aunt Jane (1964).",
+   "moreUrl": "https://www.moomin.com/en/blog/the-first-and-only-moomin-mug-with-an-illustration-also-on-the-inside-the-history-of-moomin-mugs-by-arabia-part-16/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m063",
+   "name": "Tove’s Jubilee",
+   "category": "Kopp",
+   "year": 2014,
+   "description": "The year 2014 marked the 100th anniversary of the birth of Tove Jansson (1914–2001). The year was named the beloved artist’s jubilee year, and it was celebrated in different ways all around the world. To celebrate Tove Jansson, Arabia launched the jubilee series, which included a special Moomin mug and three different-sized jars.",
+   "moreUrl": "https://www.moomin.com/en/blog/the-first-and-only-moomin-mug-with-an-illustration-also-on-the-inside-the-history-of-moomin-mugs-by-arabia-part-16/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m064",
+   "name": "Moomimamma",
+   "category": "Kopp",
+   "year": 2014,
+   "yearEnd": 2020,
+   "motifSource": "Comet in Moominland (1946); #17 Moomin and the comet (1958)",
+   "description": "In 2014, the apricot-coloured Moomimamma mug replaced the red one that had been discontinued in 2013. The illustrations of the mug are based on Tove Jansson’s first official Moomin novel Comet in Moominland (1946) and the comic #17 Moomin and the comet (1958). The apricot-coloured Moominmamma mug was replaced in 2021.",
+   "moreUrl": "https://www.moomin.com/en/blog/the-first-and-only-moomin-mug-with-an-illustration-also-on-the-inside-the-history-of-moomin-mugs-by-arabia-part-16/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m065",
+   "name": "Moominpappa",
+   "category": "Kopp",
+   "year": 2014,
+   "yearEnd": 2022,
+   "motifSource": "#2 Moomin and Family Life (1955)",
+   "description": "At the same time as Moominmamma, the new dark blue Moominpappa mug was also released. The illustrations are based on Tove Jansson’s comic #2 Moomin and Family Life (1955) and #3 Moomin on the Riviera (1955).",
+   "moreUrl": "https://www.moomin.com/en/blog/the-first-and-only-moomin-mug-with-an-illustration-also-on-the-inside-the-history-of-moomin-mugs-by-arabia-part-16/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m066",
+   "name": "Sailing with Nibling and Tooticky",
+   "category": "Kopp",
+   "year": 2014,
+   "motifSource": "#20 Moomin under Sail (1959)",
+   "designer": "Tove Slotte",
+   "description": "The third Moomin summer mug with a yellow and light blue background is called Sailing with Nibling and Tooticky. Ceramic designer Tove Slotte picked the original illustration from Tove and Lars Jansson’s comic #20 Moomin under Sail (1959).",
+   "moreUrl": "https://www.moomin.com/en/blog/how-does-the-sketches-and-moominhouse-moomin-mug-in-production-differ-from-each-other-the-history-of-moomin-mugs-by-arabia-part-17/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m067",
+   "name": "Skiing with Mr. Brisk",
+   "category": "Kopp",
+   "year": 2014,
+   "motifSource": "#5 Moomin’s Winter Follies (1955)",
+   "designer": "Tove Slotte",
+   "description": "Moomin mug Skiing with Mr. Brisk is designed by Tove Slotte based on the original illustrations by Tove Jansson. Even the smallest details on this wintry mug are from Jansson’s comic #5 Moomin’s Winter Follies (1955). The mug was launched at the same time with mini mugs and a bowl.",
+   "moreUrl": "https://www.moomin.com/en/blog/how-does-the-sketches-and-moominhouse-moomin-mug-in-production-differ-from-each-other-the-history-of-moomin-mugs-by-arabia-part-17/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m068",
+   "name": "Moominhouse",
+   "category": "Kopp",
+   "year": 2015,
+   "ongoing": true,
+   "description": "In honour of the 70th anniversary of the Moomins in the year 2015, Arabia launched a Moomin mug with a much-wanted decoration of a Moominhouse. Although the mug is an anniversary mug, it is part of the permanent Moomin mug collection by Arabia.",
+   "moreUrl": "https://www.moomin.com/en/blog/inspiration-moominhouse-mug/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m069",
+   "name": "Keep Waters Clean",
+   "category": "Kopp",
+   "year": 2015,
+   "description": "Keep Waters Clean Moomin mug was one of the exclusive products for the Swedish Keep Sweden Tidy / Håll Sverige Rent Foundation and their campaign to save the Baltic Sea. The foundation works to spread the knowledge about the environmental effects of littering to school children and their parents.",
+   "moreUrl": "https://www.moomin.com/en/blog/how-does-the-sketches-and-moominhouse-moomin-mug-in-production-differ-from-each-other-the-history-of-moomin-mugs-by-arabia-part-17/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m070",
+   "name": "Snufkin",
+   "category": "Kopp",
+   "year": 2015,
+   "ongoing": true,
+   "description": "The previous Snufkin and Little My mugs were discontinued in December 2014 and the new versions were released already at the beginning of the next year. The green Snufkin mug is still in production, and the original artwork can be found in comic #1 Moomin and the Brigands (1954–55).",
+   "moreUrl": "https://www.moomin.com/en/blog/which-version-of-the-hibernation-mug-do-you-like-the-most-the-history-of-moomin-mugs-by-arabia-part-18/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m071",
+   "name": "Little My",
+   "category": "Kopp",
+   "year": 2015,
+   "yearEnd": 2021,
+   "motifSource": "#16 Conscientous Moomin (1958)",
+   "description": "Together with the Snufkin mug, Arabia also launched a mug representing Snufkin’s half-sister, Little My. The Moomin mug Little My was already the third Little My character mug in the Moomin mug series. The illustrations of the mug are from Tove and Lars Jansson’s comic #16 Conscientous Moomin (1958).",
+   "moreUrl": "https://www.moomin.com/en/blog/which-version-of-the-hibernation-mug-do-you-like-the-most-the-history-of-moomin-mugs-by-arabia-part-18/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m072",
+   "name": "Moment on the Shore",
+   "category": "Kopp",
+   "year": 2015,
+   "motifSource": "#9 Moomin Falls in Love (1956)",
+   "description": "Moomin mug for summer 2015 was called Moment on the Shore . The original illustration for the mug is from Tove Jansson’s comic #9 Moomin Falls in Love (1956). The mug presented Moomintroll and a bit lesser known character, the strongman and acrobat of the circus, Emeraldo.",
+   "moreUrl": "https://www.moomin.com/en/blog/which-version-of-the-hibernation-mug-do-you-like-the-most-the-history-of-moomin-mugs-by-arabia-part-18/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m073",
+   "name": "Hibernation",
+   "category": "Kopp",
+   "year": 2015,
+   "motifSource": "Moominland Midwinter (1957)",
+   "description": "The Moomin mug for winter 2014 started the new series of grey mugs that continued in 2015 with the limited edition winter mug called Hibernation . The original artwork on the mug can be found in the book Moominland Midwinter (1957) by Tove Jansson.",
+   "moreUrl": "https://www.moomin.com/en/blog/which-version-of-the-hibernation-mug-do-you-like-the-most-the-history-of-moomin-mugs-by-arabia-part-18/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m074",
+   "name": "Our Coast",
+   "category": "Kopp",
+   "year": 2016,
+   "description": "The mug Our Coast was the second Moomin mug produced exclusively for the Keep Sweden Tidy Foundation / Håll Sverige Rent Foundation, as a continuation to the campaign launched in 2015. The blue Our Coast mug was sold for a limited time only in Sweden, the Moomin Shops in Helsinki and Moomin.com.",
+   "moreUrl": "https://www.moomin.com/en/blog/this-detail-distinguishes-the-new-character-mugs-from-the-old-ones-the-history-of-moomin-mugs-by-arabia-part-19/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m075",
+   "name": "Too-ticky",
+   "category": "Kopp",
+   "year": 2016,
+   "ongoing": true,
+   "motifSource": "Moominland Midwinter (1957)",
+   "designer": "Tove Slotte",
+   "description": "After the blue Too-ticky mug was taken out of production, Arabia launched a violet Too-ticky mug. For this mug, designer Tove Slotte used illustrations from the book Moominland Midwinter (1957). Too-ticky and the Ancestor were the first characters whose names were imprinted on the bottom of their character mugs before the renewal in 2016.",
+   "moreUrl": "https://www.moomin.com/en/blog/this-detail-distinguishes-the-new-character-mugs-from-the-old-ones-the-history-of-moomin-mugs-by-arabia-part-19/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m076",
+   "name": "Ancestor",
+   "category": "Kopp",
+   "year": 2016,
+   "ongoing": true,
+   "description": "For many years, collectors wished for a character mug with the Moomin family’s Ancestor. Ancestor was already introduced in The Moomins and the Great Flood (1945), but Tove Slotte chose the illustrations for the mug from Moominland Midwinter (1957). The black Ancestor mug also has its name imprinted on it.",
+   "moreUrl": "https://www.moomin.com/en/blog/this-detail-distinguishes-the-new-character-mugs-from-the-old-ones-the-history-of-moomin-mugs-by-arabia-part-19/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m077",
+   "name": "Midsummer",
+   "category": "Kopp",
+   "year": 2016,
+   "motifSource": "Moominsummer Madness (1954); #5 Moomin’s Winter Follies (1955)",
+   "description": "The summer mug’s original drawings are from Tove Jansson’s novel Moominsummer Madness (1954) and comic strip #5 Moomin’s Winter Follies (1955). The Midsummer mug is the last Moomin mug produced in Finland, which is part of the reason why the resale value for the mug is higher than for many older seasonal mugs.",
+   "moreUrl": "https://www.moomin.com/en/blog/this-detail-distinguishes-the-new-character-mugs-from-the-old-ones-the-history-of-moomin-mugs-by-arabia-part-19/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m078",
+   "name": "Snow Horse",
+   "category": "Kopp",
+   "year": 2016,
+   "motifSource": "Moominland Midwinter (1957)",
+   "description": "The winter seasonal series 2016 features Moomintroll, Hemulen, Sorry-oo and the Snow Horse from the book Moominland Midwinter (1957). The colour scheme is subtle and relaxed, just like the previous two series for the winter season.",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-winter-mug-2016-arabia-snowhorse/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m079",
+   "name": "Summer Theatre",
+   "category": "Kopp",
+   "year": 2017,
+   "motifSource": "Moominsummer Madness (1954)",
+   "description": "The illustrations on the Summer Theatre summer mug were selected from Tove Jansson’s delightful novel Moominsummer Madness (1954). Until 2015 the summer mugs were accompanied by a bowl, but in 2016 the bowl was replaced by a plate.",
+   "moreUrl": "https://www.moomin.com/en/blog/the-first-moomin-art-mug-displays-tove-janssons-art-in-a-new-form-the-history-of-moomin-mugs-by-arabia-part-20/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m080",
+   "name": "Moominvalley",
+   "category": "Kopp",
+   "year": 2017,
+   "description": "To celebrate the opening of the world’s first and only Moomin Museum in Tampere, Arabia released its first Moomin art mug in the spring of 2017. The colourful aquarelle displayed on the mug was originally created by Tove Jansson for the French edition of Finn Family Moomintroll, Moumime le Troll , in 1968.",
+   "moreUrl": "https://www.moomin.com/en/blog/the-first-moomin-art-mug-displays-tove-janssons-art-in-a-new-form-the-history-of-moomin-mugs-by-arabia-part-20/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m081",
+   "name": "True to its Origins",
+   "category": "Kopp",
+   "year": 2017,
+   "ongoing": true,
+   "motifSource": "Moominpappa at Sea (1965)",
+   "description": "In the autumn of 2017 Arabia launched a set of Moomin dishes called True to its Origins . The illustration on the mug is from Tove Jansson’s beloved novel Moominpappa at Sea (1965). The mug is almost completely black and white, creating an intense and timeless feeling.",
+   "moreUrl": "https://www.moomin.com/en/blog/the-first-moomin-art-mug-displays-tove-janssons-art-in-a-new-form-the-history-of-moomin-mugs-by-arabia-part-20/#75d7bc99",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m082",
+   "name": "Spring Winter",
+   "category": "Kopp",
+   "year": 2017,
+   "season": "Vinter",
+   "motifSource": "Moominland Midwinter (1957)",
+   "description": "The seasonal winter mug 2017 came with a promise of spring with Snufkin returning from his long journey. The illustrations on the mug are from Tove Jansson’s novel Moominland Midwinter (1957) and have been adapted by Tove Slotte to fit the mug.",
+   "moreUrl": "https://www.moomin.com/en/blog/the-character-mugs-new-style-the-history-of-moomin-mugs-by-arabia-part-21/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m083",
+   "name": "Thingumy and Bob",
+   "category": "Kopp",
+   "year": 2018,
+   "ongoing": true,
+   "description": "The second mug featuring the inseparable pair, Thingumy and Bob, has a new style compared to the older character mugs. Traditionally, the character mugs have displayed Moominvalley’s well-known characters on a monochrome background, but this mug has a livelier background, resembling the backgrounds of the seasonal mugs.",
+   "moreUrl": "https://www.moomin.com/en/blog/the-character-mugs-new-style-the-history-of-moomin-mugs-by-arabia-part-21/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m084",
+   "name": "Hobgoblin",
+   "category": "Kopp",
+   "year": 2018,
+   "ongoing": true,
+   "description": "Even though the Hobgoblin is a figure mentioned in only one of Tove Jansson’s books, Finn Family Moomintroll (1948), many Moomin mug collectors wished for a mug with the character. The Hobgoblin mug came for sale finally in February 2018.",
+   "moreUrl": "https://www.moomin.com/en/blog/the-character-mugs-new-style-the-history-of-moomin-mugs-by-arabia-part-21/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m085",
+   "name": "Going on Vacation",
+   "category": "Kopp",
+   "year": 2018,
+   "description": "As with many other seasonal mugs, Tove Slotte has chosen to present some more unusual characters from Tove Jansson’s original stories in the 2018 summer mug. On the mug, a variety of scientist are studying the Moomin family’s departure. They are thinking about the weather and wondering how the conditions will change.",
+   "moreUrl": "https://www.moomin.com/en/blog/the-character-mugs-new-style-the-history-of-moomin-mugs-by-arabia-part-21/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m086",
+   "name": "Friendship",
+   "category": "Kopp",
+   "year": 2018,
+   "yearEnd": 2019,
+   "description": "The illustration on the beautiful Moomin mug Friendship captures the moment when two lonely and careful creatures, Toffle and Miffle, meet in a meadow under the moonlight. The mug was only sold in Finland until May 2019. The series also includes a serving bowl, a jar, a pitcher, a platter and a serving plate.",
+   "moreUrl": "https://www.moomin.com/en/blog/the-exclusive-moomin-mug-that-everyone-wanted-the-history-of-moomin-mugs-by-arabia-part-22/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m087",
+   "name": "Moomin’s Day",
+   "category": "Kopp",
+   "year": 2018,
+   "description": "The Moomin’s Day mug was sold only for one day in Finland and on Moomin.com. The landscape on the exquisitely beautiful Moomin mug was originally from the Associates Newspapers’ 1955 sales brochure. The newspaper published Tove Jansson’s series, and the motif represents the island that Tove bought together with her brother Lars in Pellinki, Finland.",
+   "moreUrl": "https://www.moomin.com/en/blog/the-exclusive-moomin-mug-that-everyone-wanted-the-history-of-moomin-mugs-by-arabia-part-22/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m088",
+   "name": "Light Snowfall",
+   "category": "Kopp",
+   "year": 2018,
+   "description": "The product family Light Snowfall was released and sold during the winter of 2018-2019 and consists of a mug, a bowl, mini mugs and two small spoons. Light Snowfall portrays the moment when Moomintroll experiences his first snowfall and acquaints himself with the snow-covered Moominvalley.",
+   "moreUrl": "https://www.moomin.com/en/blog/the-exclusive-moomin-mug-that-everyone-wanted-the-history-of-moomin-mugs-by-arabia-part-22/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m089",
+   "name": "Moomintroll",
+   "category": "Kopp",
+   "year": 2019,
+   "ongoing": true,
+   "description": "The green Moomintroll mug replaced the turquoise mug that had been in production 2013-2018. The UN Convention on the Rights of the Child turned 30 years old in 2019 and therefore one euro from each Moomintroll mug sold that year was donated to local activities for Save the Children in all countries where the mugs were sold.",
+   "moreUrl": "https://www.moomin.com/en/blog/the-exclusive-moomin-mug-for-a-japanese-theme-park-the-history-of-moomin-mugs-by-arabia-part-23/",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m090",
+   "name": "Ninny",
+   "category": "Kopp",
+   "year": 2019,
+   "ongoing": true,
+   "description": "Ninny is a character from the short story The Invisible Child, part of the collection Tales from Moominvalley by Tove Jansson, first published in 1962. She got her own character mug in 2019. Similarly to the Moomintroll mug, one euro from each sold Ninny mug was donated to Save the Children in 2019.",
+   "moreUrl": "https://www.moomin.com/en/blog/the-exclusive-moomin-mug-for-a-japanese-theme-park-the-history-of-moomin-mugs-by-arabia-part-23/",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m091",
+   "name": "Moominvalley Park Japan",
+   "category": "Kopp",
+   "year": 2019,
+   "yearEnd": 2022,
+   "description": "The first Moomin theme park outside of Finland, Moominvalley Park, opened in March 2019 and got an exclusive Moomin mug to be sold in the theme park. The mug has a special stamp on the bottom of the mug – the logo of the park.",
+   "moreUrl": "https://www.moomin.com/en/blog/the-exclusive-moomin-mug-for-a-japanese-theme-park-the-history-of-moomin-mugs-by-arabia-part-23/",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m092",
+   "name": "Evening Swim",
+   "category": "Kopp",
+   "year": 2019,
+   "description": "Tove and Lars Jansson’s comics have been a source of inspiration for Arabia since the 1990s. At that time, the actual comics were displayed on the mugs , but later, the comics have provided ideas for the illustration, and the story has been built using a collage technique that allows more freedom in the layout. Designs of the summer seasonals 2019 are based on Tove Jansson’s comic strip Desert Island .",
+   "moreUrl": "https://www.moomin.com/en/blog/the-exclusive-moomin-mug-for-a-japanese-theme-park-the-history-of-moomin-mugs-by-arabia-part-23/",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m093",
+   "name": "Last Dragon",
+   "category": "Kopp",
+   "year": 2019,
+   "description": "Tove and Lars Jansson’s original Moomin stories were reintroduced in Gutsy Animations’ animation series Moominvalley in 2019. Four mugs with concept illustrations from the first season came for sale in the same year, Last Dragon being one of them.",
+   "moreUrl": "https://www.moomin.com/en/blog/the-moominvalley-mugs-the-history-of-moomin-mugs-by-arabia-part-24/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m094",
+   "name": "Night of the Groke",
+   "category": "Kopp",
+   "year": 2019,
+   "description": "The first set of Moominvalley mugs, including Night of the Groke , was in production until the end of 2019. The concept illustrations were not directly suitable for the ceramic surface of the mug. The process required a lot of expertise, considering both colour and material, and preparation. After rasterizing the animation images, a high fire technique was used, guaranteeing high quality.",
+   "moreUrl": "https://www.moomin.com/en/blog/the-moominvalley-mugs-the-history-of-moomin-mugs-by-arabia-part-24/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m095",
+   "name": "Golden Tale",
+   "category": "Kopp",
+   "year": 2019,
+   "description": "Golden Tale is one of the four first mugs with concept illustrations from the Moominvalley TV series. The mugs have a special stamp on the bottom: the logo of the series.",
+   "moreUrl": "https://www.moomin.com/en/blog/the-moominvalley-mugs-the-history-of-moomin-mugs-by-arabia-part-24/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m096",
+   "name": "Midwinter",
+   "category": "Kopp",
+   "year": 2019,
+   "description": "The illustration for the Midwinter mug is from the TV series Moominvalley. The Moominvalley mugs are named after the episode from which the concept illustration is. For example, the Midwinter mug’s illustration is from the episode Midwinter Ancestor.",
+   "moreUrl": "https://www.moomin.com/en/blog/the-moominvalley-mugs-the-history-of-moomin-mugs-by-arabia-part-24/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m097",
+   "name": "Sleep Well",
+   "category": "Kopp",
+   "year": 2019,
+   "ongoing": true,
+   "description": "Arabia’s True to its Origins tableware was launched in 2017 and expanded in 2019 with the new mug Sleep Well . The mug is decorated withTove Jansson’s original illustration from Moominpappa at Sea (1965).",
+   "moreUrl": "https://www.moomin.com/en/blog/the-new-misabel-character-mug-the-history-of-moomin-mugs-by-arabia-part-25/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m098",
+   "name": "Crown Snow-load",
+   "category": "Kopp",
+   "year": 2019,
+   "description": "Arabia has been manufacturing seasonal products since 2006, and many of the winter mugs are decorated with illustrations from Moominland Midwinter (1957). That is the case also for the winter mug from 2019, Crown Snow-load.",
+   "moreUrl": "https://www.moomin.com/en/blog/the-new-misabel-character-mug-the-history-of-moomin-mugs-by-arabia-part-25/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m099",
+   "name": "Snorkmaiden",
+   "category": "Kopp",
+   "year": 2020,
+   "ongoing": true,
+   "description": "The lilac Snorkmaiden mug is the third character mug featuring Snorkmaiden. The illustration is from Tove Jansson’s comic strip #3 Moomin on the Riviera from 1955.",
+   "moreUrl": "https://www.moomin.com/en/blog/the-new-misabel-character-mug-the-history-of-moomin-mugs-by-arabia-part-25/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m100",
+   "name": "Misabel",
+   "category": "Kopp",
+   "year": 2020,
+   "ongoing": true,
+   "description": "Misabel, Moominmamma’s maid, got her own mug in 2020. The mug also features Misabel’s dog Pimple. The illustrations are from Tove Jansson’s series #6 Moominmamma’s Maid (1956)",
+   "moreUrl": "https://www.moomin.com/en/blog/the-new-misabel-character-mug-the-history-of-moomin-mugs-by-arabia-part-25/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m101",
+   "name": "Relaxing",
+   "category": "Kopp",
+   "year": 2020,
+   "description": "The summer mug from 2020, Relaxing , is the 15th summer mug by Moomin by Arabia. From each sold mug, one euro was donated to Moomin Characters’ and the John Nurminen Foundation’s #OURSEA campaign, to protect the Baltic Sea and its unique cultural heritage.",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-mug-summer-winter-2020/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m102",
+   "name": "The Fire Spirit",
+   "category": "Kopp",
+   "year": 2020,
+   "description": "The first Moomin mugs with concept illustrations from the animation series Moominvalley were published in 2019, and the series continued with two new mugs in 2020. The illustrations for the new mugs were from the second season of the series.",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-mug-summer-winter-2020/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m103",
+   "name": "Moominmamma’s Mural",
+   "category": "Kopp",
+   "year": 2020,
+   "description": "The illustrations of the mug Moominmamma’s Mural are concept illustrations from the animation series Moominvalley. The mug was produced until the end of 2020.",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-mug-summer-winter-2020/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m104",
+   "name": "Snow Blizzard",
+   "category": "Kopp",
+   "year": 2020,
+   "description": "Snow Blizzard is the winter mug from 2020. The illustration is based on an image from Moominland Midwinter (1957), created with the scratchboard technique. By scratching, Tove Jansson could create the feeling of an icy, cutting wind and snow blizzard – the mysterious forces of the winter.",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-mug-summer-winter-2020/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m105",
+   "name": "Moominmamma",
+   "category": "Kopp",
+   "year": 2021,
+   "ongoing": true,
+   "description": "The marmalade-coloured Moominmamma mug is the third Moomin by Arabia mug featuring the beloved Moominmamma. In the illustration of the mug, Moominmamma is tending to her vegetable patch with her maid Misabel and enjoying a nice cup of coffee.",
+   "moreUrl": "https://www.moomin.com/en/blog/new-moomin-mugs-by-arabia/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m106",
+   "name": "Fillyjonk",
+   "category": "Kopp",
+   "year": 2021,
+   "ongoing": true,
+   "description": "The production of the first Fillyjonk Moomin mug ended in 2013 and in contrast to many other characters, Fillyjonk did not immediately receive a new mug in the character mug series. However, in 2021, the new light blue mug was finally released.",
+   "moreUrl": "https://www.moomin.com/en/blog/new-moomin-mugs-by-arabia/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m107",
+   "name": "Together",
+   "category": "Kopp",
+   "year": 2021,
+   "motifSource": "Moomin on the Riviera by Tove Jansson (1955)",
+   "description": "The mug for summer 2021, titled Together , is based on the comic book Moomin on the Riviera by Tove Jansson (1955). The illustrations depict Moominpappa spending his days playing solitaire, Moominmamma making crepes and Snorkmaiden immersed in her book.",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-mug-summer-2021/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m108",
+   "name": "Moomin’s Day",
+   "category": "Kopp",
+   "year": 2021,
+   "description": "The limited-edition mug was released on August 9th, 2021 to celebrate Moomin’s Day. The illustrations on the mug originate from Tove Jansson’s book Moominland Midwinter from 1957 and the book of songs, Visor från Mumindalen from 1993.",
+   "moreUrl": "https://www.moomin.com/en/blog/moomins-day-mug-2021/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m109",
+   "name": "In the Mountains",
+   "category": "Kopp",
+   "year": 2021,
+   "description": "The limited-edition mug In the Mountains was created for the Norwegian market and was sold internationally only on moomin.com. In the illustration of the mug, elements resembling Norwegian landscapes, such as mountains and fjords, have been consciously sought. Such landscapes can also be found in Moominvalley.",
+   "moreUrl": "https://www.moomin.com/en/blog/norway-moomin-mug/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m110",
+   "name": "Yellow 0.4l",
+   "category": "Kopp",
+   "year": 2021,
+   "ongoing": true,
+   "description": "The popular Moomin mugs are known throughout the world in the 0.3-litre size. People have requested a bigger size for the mugs, and in autumn 2021, Arabia introduced two of the oldest Moomin mugs, Yellow and Blue, in a new size of 0.4 litres.",
+   "moreUrl": "https://www.moomin.com/en/blog/big-moomin-mugs/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m111",
+   "name": "Blue 0.4l",
+   "category": "Kopp",
+   "year": 2021,
+   "ongoing": true,
+   "designer": "Tove Slotte",
+   "description": "Mugs Blue and Yellow in the size of 0.4l were first only sold in K-Citymarkets in Finland. When designing the original Yellow and Blue mugs, mug designer Tove Slotte removed speech bubbles from comic strips and arranged the black-and-white illustrations on a coloured background. For the new mugs, she has rearranged the original design to fit the bigger mug size.",
+   "moreUrl": "https://www.moomin.com/en/blog/big-moomin-mugs/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m112",
+   "name": "Snow Moonlight",
+   "category": "Kopp",
+   "year": 2021,
+   "motifSource": "Moominland Midwinter (1957)",
+   "description": "The winter mug from 2021, Snow Moonlight , continues Tove Jansson’s story Moominland Midwinter (1957), describing the wonderful winter that Moomintroll experiences for the first time in his life. The mug features the first illustration in the book Moominland Midwinter, the moonlit night.",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-mug-winter-2021/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m113",
+   "name": "Stinky in Action",
+   "category": "Kopp",
+   "year": 2022,
+   "ongoing": true,
+   "motifSource": "Moomin Begins a New Life (1956); Club Life in Moominvalley (1957)",
+   "description": "Stinky in Action is the second Stinky character mug in Moomin by Arabia’s collection. The illustrations of the mug are based on two different comic strip stories: Moomin Begins a New Life and Club Life in Moominvalley, originally published in 1956 and 1957",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-mug-little-my-stinky/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m114",
+   "name": "Little My and Meadow",
+   "category": "Kopp",
+   "year": 2022,
+   "ongoing": true,
+   "description": "Little My remains one of the most popular Moominvalley characters of all time and Little My and Meadow is her fourth time starring in the main role of Arabia’s character sets. The illustrations of the mug are based on Tove and Lars Jansson’s comic strip story Moomin and the Comet, which was published in English in 1958.",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-mug-little-my-stinky/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m115",
+   "name": "Fishing",
+   "category": "Kopp",
+   "year": 2022,
+   "description": "The Moomin by Arabia seasonal mug for summer 2022, Fishing , continues the story of the Moomins’ summer adventure by depicting one of their favourite hobbies, fishing. The style of the illustrations in the Fishing mug is similar to those in the five previous summer mugs, especially Evening Swim (2019) and Together (2021).",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-mug-fishing/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m116",
+   "name": "Green 0.4l",
+   "category": "Kopp",
+   "year": 2022,
+   "ongoing": true,
+   "description": "The second set of 0.4 litre Moomin mugs was published in spring 2022. The mugs Green and Rose are only sold in S Group’s stores in Finland until September 2022.",
+   "moreUrl": "https://www.moomin.com/en/blog/big-moomin-mugs-green-rose/",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m117",
+   "name": "Rose 0.4l",
+   "category": "Kopp",
+   "year": 2022,
+   "ongoing": true,
+   "description": "Mug Rose is one of the few mugs that have been published in the size of 0.4 litres. The illustrations on the mug are based on the comic Moomin Falls in Love from 1956.",
+   "moreUrl": "https://www.moomin.com/en/blog/big-moomin-mugs-green-rose/",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m118",
+   "name": "ABC Snufkin",
+   "category": "Kopp",
+   "year": 2022,
+   "description": "ABC Snufkin is part of a charity collection illustrated with Tove Jansson’s original drawings for the Red Cross. For each sold mug, 1 € is donated to national compassion campaigns of the corresponding Red Cross offices globally.",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-mugs-red-cross/",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m119",
+   "name": "ABC Moomintroll",
+   "category": "Kopp",
+   "year": 2022,
+   "description": "ABC Moomintroll is the second mug in the collection illustrated with Tove Jansson’s original drawings for the Red Cross. In addition to the two mugs, the collection includes a saucer, a bowl and a plate.",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-mugs-red-cross/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m120",
+   "name": "Winter Wonders",
+   "category": "Kopp",
+   "year": 2022,
+   "description": "The illustrations of the Winter Wonders mug are based on the story from Tove Jansson’s Moomin’s Winter Follies comic from 1955 where the Moomin family skips their annual hibernation tradition. Mr Brisk is rarely seen in the Moomin by Arabia collections: the character last appeared in the ’Skiing competition’ mug launched in 2010.",
+   "moreUrl": "https://www.moomin.com/en/blog/winter-moomin-mug-2022/",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m121",
+   "name": "ABC L 0.4l",
+   "category": "Kopp",
+   "year": 2022,
+   "ongoing": true,
+   "description": "In September 2022, Arabia announced a new mug collection consisting of alphabet mugs. The collection is a part of the Reading, Writing and the Moomins initiative, spreading the joy of reading and writing in the lives of children, youth, and adults.",
+   "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m122",
+   "name": "ABC O 0.4l",
+   "category": "Kopp",
+   "year": 2022,
+   "ongoing": true,
+   "description": "With new alphabets planned to be launched every year, the L, O, V, and E were the first alphabet mugs to come for sale. For the first two months, the mugs were only sold at Iittala stores and Iittala.com.",
+   "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m123",
+   "name": "ABC V 0.4l",
+   "category": "Kopp",
+   "year": 2022,
+   "ongoing": true,
+   "description": "The candy-coloured alphabet mugs brought Tove Jansson’s wonderful alphabet illustrations to the Moomin by Arabia collections for the first time. The alphabet is based on the initials and lettering that Jansson hand-drew for the book “The Memoirs of Moominpappa” and the maps of Moominvalley. Jansson combined each letter with a character, and the V mug features The Fuddler.",
+   "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m124",
+   "name": "ABC E 0.4l",
+   "category": "Kopp",
+   "year": 2022,
+   "ongoing": true,
+   "description": "On the other side of the alphabet mugs, there are character illustrations with origins in Jansson’s Moomin stories. The characters on the E mug’s other side, Mr Brisk and Moomintroll, are based on the comic Moomin’s Winter Follies.",
+   "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m125",
+   "name": "ABC H 0.4l",
+   "category": "Kopp",
+   "year": 2023,
+   "ongoing": true,
+   "description": "The ABC mugs H and M came for sale in January 2023. On the back side, the H mug with a turquoise background shows a scene that is based on Jansson’s comic “Moomin and Family Life” where bad language with tiny legs crawl out of a box that the Moomins discover floating in the sea.",
+   "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m126",
+   "name": "ABC M 0.4l",
+   "category": "Kopp",
+   "year": 2023,
+   "ongoing": true,
+   "description": "The alphabet on the ABC collection’s mugs is based on the initials and lettering that Jansson hand-drew for the book “The Memoirs of Moominpappa” and the maps of Moominvalley. Jansson combined each letter with a character or two – M with Thingumy and Bob. Why exactly these combinations is not known.",
+   "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#bc75435d",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m127",
+   "name": "Moominvalley Park Japan 2023",
+   "category": "Kopp",
+   "year": 2023,
+   "ongoing": true,
+   "description": "The second Moominvalley Park mug came for sale in February 2023. The mugs have the same illustration with running characters, but the background is different: the newer mug has an illustration from Memoirs of Moominpappa, whereas the background of the first mug is from Tove Jansson’s comic. The mug, which is currently only available in the theme park in Japan and the Japanese Moomin online shop, has a special stamp on the bottom of the mug – the logo of the park.",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m128",
+   "name": "Moominpappa",
+   "category": "Kopp",
+   "year": 2023,
+   "ongoing": true,
+   "description": "The third Moominpappa character mug was released in 2023. The illustrations are based on Tove Jansson’s comic Moomin winter from 1959 and are arranged on a charmingly subtle grey background colour with muted yellow in the details.",
+   "moreUrl": "https://www.moomin.com/en/blog/new-moomin-mugs-2023/",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m129",
+   "name": "Hemulen",
+   "category": "Kopp",
+   "year": 2023,
+   "ongoing": true,
+   "description": "Hemulen returned to Moomin by Arabia’s Classics Collection after 10 years in 2023. The illustrations are based on Jansson’s novel ‘Finn Family Moomintroll’, originally published in 1948.",
+   "moreUrl": "https://www.moomin.com/en/blog/new-moomin-mugs-2023/",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m130",
+   "name": "Garden Party",
+   "category": "Kopp",
+   "year": 2023,
+   "description": "The summer seasonal set 2023, Garden Party, is full of unexpected encounters and the magic of friendship. The illustrations are based on Jansson’s comic Moomin Valley Turns Jungle from 1956.",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-mug-summer-2023/#1aded35a",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m131",
+   "name": "Love 0.4l",
+   "category": "Kopp",
+   "year": 2023,
+   "ongoing": true,
+   "description": "The classic Love illustration on a pink background has been delighting Moomin mug fans since it was released in the smaller 0.3-liter size in 1996. This longest-running Moomin mug was launched in a larger size in the summer of 2023.",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m132",
+   "name": "Peace 0.4l",
+   "category": "Kopp",
+   "year": 2023,
+   "ongoing": true,
+   "description": "The illustration on the Peace mug is very meaningful. Moominmamma, the children, and the birds are from a postcard that Tove Jansson drew as a commissioned work for the human rights organisation Amnesty International in 1982. The larger size of the mug was launched in the summer of 2023, along with another classic, Love .",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m133",
+   "name": "Sea Breeze",
+   "category": "Kopp",
+   "year": 2023,
+   "description": "Moomin’s Day 2023 mug celebrates both Moomin’s Day and Arabia’s 150th anniversary. The illustration is based on Tove Jansson’s novel Moominpappa at Sea from 1965. The limited edition mug was only available for a short period after 9th August. Arabia alro released a platinum version of the mug. The 5,000 special pieces could only be purchased through a raffle.",
+   "moreUrl": "https://www.moomin.com/en/blog/2023-moomins-day-mug/#0e8d36e1",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m134",
+   "name": "Journey",
+   "category": "Kopp",
+   "year": 2023,
+   "motifSource": "Exploits of Moominpappa (1960)",
+   "description": "This mug celebrates the 100th anniversary of the Finnish airline, Finnair. The adventurous mug Journey shows an enchanting scene of young Moominpappa and his entourage’s journey to the King’s 100th birthday celebration from the novel Exploits of Moominpappa (1960).",
+   "moreUrl": "https://www.moomin.com/en/blog/journey-mug-finnair/#0e8d36e1",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m135",
+   "name": "Sliding",
+   "category": "Kopp",
+   "year": 2023,
+   "motifSource": "Moomin’s Winter Follies (1955)",
+   "description": "The new winter collection, Sliding , continues the story of the last winter collection, from Tove Jansson’s comic Moomin’s Winter Follies (1955), and includes a mug and a bowl. The illustration features a lesser-known little character and a newcomer.",
+   "moreUrl": "https://www.moomin.com/en/blog/2023-winter-moomin-mug/#0e8d36e1",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m136",
+   "name": "ABC A 0.4l",
+   "category": "Kopp",
+   "year": 2023,
+   "ongoing": true,
+   "series": "Alphabet",
+   "description": "The Moomin Alphabet collection encourages people to come up with various letter combinations to create new and meaningful words. The illustrations are based on Tove Jansson’s hand-drawn initials and lettering from Moomin stories and maps. The collection is supplemented with new alphabet mugs every year",
+   "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m137",
+   "name": "ABC F 0.4l",
+   "category": "Kopp",
+   "year": 2023,
+   "ongoing": true,
+   "series": "Alphabet",
+   "description": "The Moomin Alphabet collection encourages people to come up with various letter combinations to create new and meaningful words. The illustrations are based on Tove Jansson’s hand-drawn initials and lettering from Moomin stories and maps. The collection is supplemented with new alphabet mugs every year",
+   "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m138",
+   "name": "ABC Y 0.4l",
+   "category": "Kopp",
+   "year": 2023,
+   "ongoing": true,
+   "series": "Alphabet",
+   "description": "The Moomin Alphabet collection encourages people to come up with various letter combinations to create new and meaningful words. The illustrations are based on Tove Jansson’s hand-drawn initials and lettering from Moomin stories and maps. The collection is supplemented with new alphabet mugs every year",
+   "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m139",
+   "name": "ABC I 0.4l",
+   "category": "Kopp",
+   "year": 2023,
+   "ongoing": true,
+   "series": "Alphabet",
+   "description": "The Moomin Alphabet collection encourages people to come up with various letter combinations to create new and meaningful words. The illustrations are based on Tove Jansson’s hand-drawn initials and lettering from Moomin stories and maps. The collection is supplemented with new alphabet mugs every year",
+   "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m140",
+   "name": "ABC R 0.4l",
+   "category": "Kopp",
+   "year": 2023,
+   "ongoing": true,
+   "series": "Alphabet",
+   "description": "The Moomin Alphabet collection encourages people to come up with various letter combinations to create new and meaningful words. The illustrations are based on Tove Jansson’s hand-drawn initials and lettering from Moomin stories and maps. The collection is supplemented with new alphabet mugs every year",
+   "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m141",
+   "name": "ABC N 0.4l",
+   "category": "Kopp",
+   "year": 2023,
+   "ongoing": true,
+   "series": "Alphabet",
+   "description": "The Moomin Alphabet collection encourages people to come up with various letter combinations to create new and meaningful words. The illustrations are based on Tove Jansson’s hand-drawn initials and lettering from Moomin stories and maps. The collection is supplemented with new alphabet mugs every year",
+   "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m142",
+   "name": "ABC D 0.4l",
+   "category": "Kopp",
+   "year": 2023,
+   "ongoing": true,
+   "series": "Alphabet",
+   "description": "The Moomin Alphabet collection encourages people to come up with various letter combinations to create new and meaningful words. The illustrations are based on Tove Jansson’s hand-drawn initials and lettering from Moomin stories and maps. The collection is supplemented with new alphabet mugs every year",
+   "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m143",
+   "name": "ABC S 0.4l",
+   "category": "Kopp",
+   "year": 2023,
+   "ongoing": true,
+   "series": "Alphabet",
+   "description": "The Moomin Alphabet collection encourages people to come up with various letter combinations to create new and meaningful words. The illustrations are based on Tove Jansson’s hand-drawn initials and lettering from Moomin stories and maps. The collection is supplemented with new alphabet mugs every year",
+   "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m144",
+   "name": "Blue Love",
+   "category": "Kopp",
+   "year": 2024,
+   "yearEnd": 2025,
+   "description": "The Blue Love mug was released in Japan on Valentine’s day 2024 and became globally available in October 2024. The mug is a blue edition of the all-time-favourite Moomin Arabia product, the Love Moomin mug. The illustrations are originally from several of Tove Jansson’s and Tove and Lars Jansson’s comics.",
+   "moreUrl": "https://www.moomin.com/en/blog/blue-love-moomin-mug/#deaebe45",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m145",
+   "name": "Sniff",
+   "category": "Kopp",
+   "year": 2024,
+   "ongoing": true,
+   "series": "Classics",
+   "description": "Sniff is a familiar face in the Classics collection, and this year’s dish set is the third one. The illustration is based on Tove Jansson’s all-time first comic, Moomin and the Brigands (1954–55) in which Sniff invents an elixir of youth that he starts selling in Moominvalley.",
+   "moreUrl": "https://www.moomin.com/en/blog/sniff-muskrat-classics/#85b199b0",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m146",
+   "name": "The Muskrat",
+   "category": "Kopp",
+   "year": 2024,
+   "ongoing": true,
+   "series": "Classics",
+   "description": "The solemn philosopher Muskrat is a brand-new character in the Classics collection and all Moomin Arabia tableware. The Muskrat appears only in Tove Jansson’s novels Finn Family Moomintroll (1948) and Comet in Moominland (1946), never later, and in none of the comics.",
+   "moreUrl": "https://www.moomin.com/en/blog/sniff-muskrat-classics/#85b199b0",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m147",
+   "name": "Berry Season",
+   "category": "Kopp",
+   "year": 2024,
+   "description": "The 2024 Moomin Summer Seasonals collection, ‘Berry Season’, preserves the summer’s harvest and memories. The illustration is adapted by Moomin Arabia’s in-house design team from two of Tove Jansson’s comic strips, Moominmamma’s Maid (1956) and The Conscientious Moomin (1958).",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-arabia-summer-2024/#85b199b0",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m148",
+   "name": "Moomin’s Day",
+   "category": "Kopp",
+   "year": 2024,
+   "description": "Snufkin’s spring letter is a promise of his return to Moominvalley after his wintry wanderings. The 2024 Moomin’s Day mug depicts this eagerly anticipated moment in fresh colours. It’s the third Moomin’s Day mug that features an illustration of a particular season in Moominvalley.",
+   "moreUrl": "https://www.moomin.com/en/blog/2024-moomins-day-mug/#85b199b0",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m149",
+   "name": "Moomintroll on ice 0.4l",
+   "category": "Kopp",
+   "year": 2024,
+   "ongoing": true,
+   "description": "Based on Tove Slotte’s designs inspired by Tove Jansson’s comics and novels, the Moomin Arabia Design Team has reworked this classic mug from 1999 into a new bigger size. The collection also includes bowls and plates, as well as bedlinen with the same design.",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m150",
+   "name": "Little My sliding 0.4l",
+   "category": "Kopp",
+   "year": 2024,
+   "ongoing": true,
+   "description": "Based on Tove Slotte’s designs inspired by Tove Jansson’s comics and novels, the Moomin Arabia Design Team has reworked this classic mug from 1999 into a new bigger size. The collection also includes bowls and plates, as well as bedlinen with the same design.",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m151",
+   "name": "Snorkmaiden 0.4l",
+   "category": "Kopp",
+   "year": 2024,
+   "ongoing": true,
+   "description": "Based on Tove Slotte’s designs inspired by Tove Jansson’s comics and novels, the Moomin Arabia Design Team has reworked this classic mug from 2001 into a new bigger size.",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m152",
+   "name": "Family 0.4l",
+   "category": "Kopp",
+   "year": 2024,
+   "ongoing": true,
+   "description": "Based on Tove Slotte’s designs inspired by Tove Jansson’s comics and novels, the Moomin Arabia Design Team has reworked this classic mug from 2002 into a new bigger size. The collection also includes bowls and plates, as well as bedlinen with the same design.",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m153",
+   "name": "Ski jumping",
+   "category": "Kopp",
+   "year": 2024,
+   "description": "The 2024 winter seasonal mug continues the familiar winter sports theme from the two previous years. The illustration is inspired by Tove Jansson’s 1955 comic story Moomin’s Winter Follies , in which the Moominvalley residents open epic Winter Games.",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-2024-winter/#deaebe45",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m154",
+   "name": "ABC C 0.4l",
+   "category": "Kopp",
+   "year": 2024,
+   "ongoing": true,
+   "series": "Alphabet",
+   "description": "The Moomin Alphabet collection encourages people to come up with various letter combinations to create new and meaningful words. The illustrations are based on Tove Jansson’s hand-drawn initials and lettering from Moomin stories and maps. The C mug came for sale in November 2024.",
+   "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m155",
+   "name": "ABC J 0.4l",
+   "category": "Kopp",
+   "year": 2024,
+   "ongoing": true,
+   "series": "Alphabet",
+   "description": "The Moomin Alphabet collection encourages people to come up with various letter combinations to create new and meaningful words. The illustrations are based on Tove Jansson’s hand-drawn initials and lettering from Moomin stories and maps. The J mug came for sale in November 2024.",
+   "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m156",
+   "name": "ABC K 0.4l",
+   "category": "Kopp",
+   "year": 2024,
+   "ongoing": true,
+   "series": "Alphabet",
+   "description": "The Moomin Alphabet collection encourages people to come up with various letter combinations to create new and meaningful words. The illustrations are based on Tove Jansson’s hand-drawn initials and lettering from Moomin stories and maps. The K mug came for sale in November 2024.",
+   "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m157",
+   "name": "ABC P 0.4l",
+   "category": "Kopp",
+   "year": 2024,
+   "ongoing": true,
+   "series": "Alphabet",
+   "description": "The Moomin Alphabet collection encourages people to come up with various letter combinations to create new and meaningful words. The illustrations are based on Tove Jansson’s hand-drawn initials and lettering from Moomin stories and maps. The P mug came for sale in November 2024.",
+   "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m158",
+   "name": "ABC T 0.4l",
+   "category": "Kopp",
+   "year": 2024,
+   "ongoing": true,
+   "series": "Alphabet",
+   "description": "The Moomin Alphabet collection encourages people to come up with various letter combinations to create new and meaningful words. The illustrations are based on Tove Jansson’s hand-drawn initials and lettering from Moomin stories and maps. The T mug came for sale in November 2024.",
+   "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m159",
+   "name": "ABC W 0.4l",
+   "category": "Kopp",
+   "year": 2024,
+   "ongoing": true,
+   "series": "Alphabet",
+   "description": "The Moomin Alphabet collection encourages people to come up with various letter combinations to create new and meaningful words. The illustrations are based on Tove Jansson’s hand-drawn initials and lettering from Moomin stories and maps. The W mug came for sale in November 2024.",
+   "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m160",
+   "name": "Home",
+   "category": "Kopp",
+   "year": 2025,
+   "description": "Moomin Arabia celebrates the 80th anniversary of the Moomin stories with the limited-edition, hand-painted Home mug, inspired by The Moomins and the Great Flood . The Home mug will become available through online raffle sales during the anniversary year.",
+   "moreUrl": "https://www.moomin.com/en/blog/home-moomin-mug/#deaebe45",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m161",
+   "name": "Friends Forever",
+   "category": "Kopp",
+   "year": 2025,
+   "ongoing": true,
+   "motifSource": "The Conscientious Moomin (1958)",
+   "description": "The Friends Forever mug depicts the special bond between Moomintroll, Snufkin, and Little My. The illustrations are inspired by the comic The Conscientious Moomin (1958), in which the Moomins try to live thoughtfully but ultimately discover that the true joy in life comes from doing what makes you happy and enjoying precious moments with friends and family.",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-arabia-classics-2025/#deaebe45",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m162",
+   "name": "Family Time",
+   "category": "Kopp",
+   "year": 2025,
+   "ongoing": true,
+   "motifSource": "Moomin and Family Life (1955)",
+   "description": "The Family Time & Friends Forever collection was released in January 2025. The illustration of the Moomin family’s happy reunion in front of the Moominhouse is based on the comic Moomin and Family Life (1955).",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-arabia-classics-2025/#deaebe45",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m163",
+   "name": "Opera",
+   "category": "Kopp",
+   "year": 2025,
+   "description": "The expressive illustrations on the special Moomin Opera mug and plates, released in spring 2025, are based on the poster and hand-drawn programme designed by Tove Jansson for the Moomin opera performed at the Finnish National Opera and Ballet in 1974. The special edition Opera mug and two plates are only available in Japan from Scope.",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m164",
+   "name": "ABC B 0.4l",
+   "category": "Kopp",
+   "year": 2025,
+   "ongoing": true,
+   "series": "Alphabet",
+   "description": "The Moomin Alphabet collection encourages people to come up with various letter combinations to create new and meaningful words. The illustrations are based on Tove Jansson’s hand-drawn initials and lettering from Moomin stories and maps. On the B mug, Moomintroll chases away the Hattifatteners who are bothering the gathering of Snorkmaiden, Primadonna and Mymble’s Ladies Only club.",
+   "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m165",
+   "name": "ABC G 0.4l",
+   "category": "Kopp",
+   "year": 2025,
+   "ongoing": true,
+   "description": "The B, G, Q, U, X, and Z mugs came for sale in March 2025. The G mug features the Hobgoblin, who has granted Thingumy and Bob a wish in hopes that they’d give him the King’s Ruby. The duo is clever to wish for an identical ruby for Hobgoblin.",
+   "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m166",
+   "name": "ABC Q 0.4l",
+   "category": "Kopp",
+   "year": 2025,
+   "ongoing": true,
+   "motifSource": "Moomin Valley Turns Jungle (1956)",
+   "description": "The scenes illustrated on the turn side of the alphabet mugs originate in various Moomin stories. The Q mug is based on the comic Moomin Valley Turns Jungle (1956).",
+   "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m167",
+   "name": "ABC U 0.4l",
+   "category": "Kopp",
+   "year": 2025,
+   "ongoing": true,
+   "description": "On the U mug, Moomintroll has rescued Primadonna and her horse from a flood. He develops a crush on the leading lady of the circus, but soon realises his true feelings for Snorkmaiden.",
+   "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m168",
+   "name": "ABC X 0.4l",
+   "category": "Kopp",
+   "year": 2025,
+   "ongoing": true,
+   "motifSource": "Moominmamma’s Maid (1956)",
+   "description": "The X mug features Misable, who has become frustrated by a small mistake she made while picking apples for the Moomin family. As usual, Moominmamma is there to help. The illustration is from the comic Moominmamma’s Maid (1956).",
+   "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m169",
+   "name": "ABC Z 0.4l",
+   "category": "Kopp",
+   "year": 2025,
+   "ongoing": true,
+   "series": "Alphabet",
+   "description": "The Moomin Alphabet collection encourages people to come up with various letter combinations to create new and meaningful words. On the light blue Z mug, a little Martian with a strange machine has crashed in Moominvalley, which causes all kinds of unlikely events.",
+   "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m170",
+   "name": "ABC Ä 0.4l",
+   "category": "Kopp",
+   "year": 2025,
+   "ongoing": true,
+   "series": "Alphabet",
+   "description": "The Moomin Alphabet collection encourages people to come up with various letter combinations to create new and meaningful words. The Ä mug is inspired by Tove Jansson’s comic Moomin Builds a House, where Mymble’s mother visits the Moomin family along with Mymble, Little My, and her other 34 children.",
+   "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m171",
+   "name": "Home at Last",
+   "category": "Kopp",
+   "year": 2025,
+   "description": "The 0.3 litre Home at Last mug is sold exclusively in Japan. The main illustration shows the Moomin family in a hug. The family’s home, the blue round Moominhouse, is standing in the background with welcoming smoke rising from the chimney.",
+   "moreUrl": "https://www.moomin.com/en/blog/home-at-last-moomin-mug/#deaebe45",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m172",
+   "name": "Beach Day",
+   "category": "Kopp",
+   "year": 2025,
+   "designer": "Parvati Pillai",
+   "description": "The illustrations for the summer seasonal mug 2025 are designed by Parvati Pillai , who based them on Tove Jansson and her brother Lars Jansson’s comic Fuddler’s Courtship from 1959.",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-mug-beach-day/#deaebe45",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m173",
+   "name": "Home at Last 0.4l",
+   "category": "Kopp",
+   "year": 2025,
+   "description": "During the Moomin 80 anniversary year, Moomin Arabia partnered with the Red Cross to collect funds for those in need with the Home at Last collection in the Nordics. In each country, one euro is donated to the local Red Cross Society for each mug sold.",
+   "moreUrl": "https://www.moomin.com/en/blog/home-at-last-moomin-mug/#deaebe45",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m174",
+   "name": "Moomin’s Day",
+   "category": "Kopp",
+   "year": 2025,
+   "description": "The Moomin’s Day mug 2025 celebrated the first Moomin story, The Moomins and the Great Flood , with an adorable scene featuring Moomintroll and Moominmamma resting among ferns. The limited-edition mug came for sale on Moomin’s Day, August 9th.",
+   "moreUrl": "https://www.moomin.com/en/blog/moomins-day-mug-2025/#deaebe45",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m175",
+   "name": "Ice Swimming",
+   "category": "Kopp",
+   "year": 2025,
+   "description": "The 2025 winter seasonal mug is the fourth and final one featuring the Moomins’ winter sports theme. The mug’s pastel tones with pink, red, and yellow accents match the previous years’ winter ceramics. The seasonals are exclusively available from the Moomin Arabia and Moomin channels for the first time.",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-mugs-winter-2025/#deaebe45",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m176",
+   "name": "Festive Moments",
+   "category": "Kopp",
+   "year": 2025,
+   "yearEnd": 2026,
+   "description": "Parvati Pillai from Moomin Arabia’s in-house team adapted Tove Jansson’s original illustration from Finn Family Moomintroll to the Festive Moments mug. The mug is available from October 2025 until March 2026.",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-mugs-winter-2025/#deaebe45",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m177",
+   "name": "Beams Japan",
+   "category": "Kopp",
+   "year": 2025,
+   "description": "The Beams Japan x Moomin Arabia mug is inspired by the all-time first ceramic dishes featuring Tove Jansson’s Moomin illustrations from the 1950s. The dishes were a children’s dining set with hand-painted Moomin characters. The mug is hand-painted, and, on the bottom, there’s a text signifying the collaboration. The mug is only available at the Beams store in Shinjuku, Tokyo and the Beams webstore.",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-arabia-beams/#1aded35a",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m178",
+   "name": "Love 30th anniversary",
+   "category": "Kopp",
+   "description": "Love is an all-time favourite mug that’s been in production since the 1990s. In 2026, Moomin Arabia dedicated the mug’s anniversary year to love with a vast collection of Love items, including the iconic mug with new exclusive details.",
+   "moreUrl": "https://www.moomin.com/en/blog/love-moomin-mug/#1aded35a",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m179",
+   "name": "The Sweethearts",
+   "category": "Kopp",
+   "series": "Classics",
+   "description": "One of two novelty designs in the Classics collection, depicting the many ways love manifests itself. The mug is part of the iconic Love mug’s 30th anniversary celebration. The illustration depicts a lovers’ quarrel and reconciliation between Moomintroll and Snorkmaiden.",
+   "moreUrl": "https://www.moomin.com/en/blog/new-moomin-mugs-2026/#1aded35a",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m180",
+   "name": "Loving Care",
+   "category": "Kopp",
+   "year": 2026,
+   "ongoing": true,
+   "series": "Classics",
+   "description": "One of two novelty designs in the Classics collection, depicting the many ways love manifests itself. The mug is part of the iconic Love mug’s 30th anniversary celebration. The illustration highlights Moominmamma’s gentle nature.",
+   "moreUrl": "https://www.moomin.com/en/blog/new-moomin-mugs-2026/#1aded35a",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m181",
+   "name": "Moominvalley Park Japan",
+   "category": "Kopp",
+   "year": 2026,
+   "description": "A new mug from the theme park based in Hanno, Japan, went on sale in February. It is the third mug to be available exclusively from Moominvalley Park (following the 2019 and 2024 mugs). The mug is called ‘Simple joy’ and it captures the small joys of everyday life.",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m182",
+   "name": "Holiday Rush",
+   "category": "Kopp",
+   "description": "Holiday Rush opens the first chapter of a new five-part Riviera summer mug series. The collection comes with an exciting selection of summer travel essentials. For the first time, the plate features a special decorative detail.",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-2026-summer-collection/#1aded35a",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m183",
+   "name": "Summer Dance",
+   "category": "Kopp",
+   "description": "The Summer Dance collection was launched exclusively in Sweden, starting a new “Destination series” that will introduce country-specific collections. The items vary from tableware and serveware to tablecloths and festive accessories with Moomintroll, Snorkmaiden, and other characters dancing under the sun.",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-arabia-sweden-exclusive/#1aded35a",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m184",
+   "name": "Rebel Club",
+   "category": "Kopp",
+   "motifSource": "Club Life in Moomin Valley (1957)",
+   "series": "Rebel Club",
+   "description": "The mug is part of a new Rebel Club series that offers new perspectives on the familiar characters with humorous and cheeky storytelling strongly based on Moomin comics. This mug depicts Moominpappa starting his own club in the comic Club Life in Moomin Valley (1957).",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-arabia-sweden-exclusive/#1aded35a",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m185",
+   "name": "Talk it all out",
+   "category": "Kopp",
+   "series": "Rebel Club",
+   "description": "The mug is part of a new Rebel Club series that offers new perspectives on the familiar characters with humorous and cheeky storytelling strongly based on Moomin comics. This mug dives into confusion and chaos between Moomintroll and Snorkmaiden in the comic Moomin Falls in Love ( 1956).",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-arabia-sweden-exclusive/#1aded35a",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m186",
+   "name": "The Party Queue",
+   "category": "Kopp",
+   "series": "Rebel Club",
+   "description": "The mug is part of a new Rebel Club series that offers new perspectives on the familiar characters with humorous and cheeky storytelling strongly based on Moomin comics. This mug shows a bunch of Hattifatteners climbing in through Moominhouse windows, demanding cocktails, in the comic Moomin and the Brigands (1954–55).",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-arabia-sweden-exclusive/#1aded35a",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m187",
+   "name": "Boss Lady",
+   "category": "Kopp",
+   "motifSource": "The Conscientious Moomins (1958)",
+   "series": "Rebel Club",
+   "description": "The mug is part of a new Rebel Club series that offers new perspectives on the familiar characters with humorous and cheeky storytelling strongly based on Moomin comics. This mug depicts Snorkmaiden’s new ambitious lifestyle, working as a secretary, in the comic The Conscientious Moomins (1958).",
+   "moreUrl": "https://www.moomin.com/en/blog/moomin-arabia-sweden-exclusive/#1aded35a",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m188",
+   "name": "Moomin’s Day mug",
+   "category": "Kopp",
+   "year": 2026,
+   "description": "Glowing in autumn colours, this mug completes the Moomin’s Day mug series showcasing different seasons in Moominvalley. The collection is a tribute to Tove Slotte, who made a distinguished career as a Moomin mug illustrator. This will be remembered as her last design.",
+   "moreUrl": "https://www.moomin.com/en/blog/2026-moomins-day-mug/#1aded35a",
+   "source": "moomin.com mug guide"
+  },
+  {
+   "id": "m189",
+   "name": "Gift of Love",
+   "category": "Kopp",
+   "description": "A joyful grand finale for Moomin Arabia’s Love 30 anniversary year, the Gift of Love collection is meant for magical shared moments and activities around the home. It marks the 2026 seasonal collection and replaces the traditional winter seasonal collection to celebrate love.",
+   "moreUrl": "https://www.moomin.com/en/blog/gift-of-love-moomin-mug/#1aded35a",
+   "source": "moomin.com mug guide"
+  }
+ ]
+}

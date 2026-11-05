@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>Samlingen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&amp;display=block">
+<style>
+body{margin:0}
+a{color:#36618E}a:hover{color:#001D36}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;font-variation-settings:'FILL' 0}
+.ms.fill{font-variation-settings:'FILL' 1}
+button{font:inherit;border:0;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #F8F9FF; color: #191C20; font-family: 'Roboto Flex', Roboto, system-ui, sans-serif; display: flex; flex-direction: column">
+
+  <div style="padding: 16px 16px 8px; display: flex; flex-direction: column; gap: 12px">
+    <label for="sok" style="height: 56px; border-radius: 28px; background: #E6E8EE; display: flex; align-items: center; gap: 12px; padding: 0 8px 0 16px">
+      <span class="ms" aria-hidden="true" style="color: #43474E">search</span>
+      <input id="sok" type="search" placeholder="Søk i samlingen" style="flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 16px; color: #191C20; outline: none">
+      <button aria-label="Filtrer" style="width: 48px; height: 48px; border-radius: 24px; background: transparent; color: #43474E; display: flex; align-items: center; justify-content: center"><span class="ms" aria-hidden="true">tune</span></button>
+    </label>
+
+    <div style="display: flex; align-items: baseline; justify-content: space-between">
+      <h1 style="margin: 0; font-size: 28px; line-height: 36px; font-weight: 400">Samlingen</h1>
+      <span style="font-size: 14px; line-height: 20px; color: #43474E; font-variant-numeric: tabular-nums">48 ting</span>
+    </div>
+
+    <div style="display: flex; gap: 8px; overflow: hidden">
+      <button style="height: 32px; padding: 0 16px 0 8px; border-radius: 8px; background: #D7E3F7; color: #101C2B; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px; flex: none"><span class="ms" aria-hidden="true" style="font-size: 18px">check</span>Alle</button>
+      <button style="height: 32px; padding: 0 16px; border-radius: 8px; background: transparent; border: 1px solid #73777F; color: #43474E; font-size: 14px; font-weight: 500; flex: none">Kopper</button>
+      <button style="height: 32px; padding: 0 16px; border-radius: 8px; background: transparent; border: 1px solid #73777F; color: #43474E; font-size: 14px; font-weight: 500; flex: none">Boller</button>
+      <button style="height: 32px; padding: 0 16px; border-radius: 8px; background: transparent; border: 1px solid #73777F; color: #43474E; font-size: 14px; font-weight: 500; flex: none">Sesong</button>
+      <button style="height: 32px; padding: 0 16px; border-radius: 8px; background: transparent; border: 1px solid #73777F; color: #43474E; font-size: 14px; font-weight: 500; flex: none">Annet</button>
+    </div>
+  </div>
+
+  <div style="flex: 1; min-height: 0; overflow: hidden; padding: 8px 16px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-content: start">
+    <sc-for list="{{items}}" as="item" hint-placeholder-count="6">
+      <a href="Detalj.dc.html" style="display: flex; flex-direction: column; border-radius: 16px; background: #ECEEF4; overflow: hidden; text-decoration: none; color: #191C20">
+        <div style="{{item.imgStyle}}">
+          <span class="ms" aria-hidden="true" style="font-size: 40px; color: #43474E; opacity: .55">coffee</span>
+        </div>
+        <div style="padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 14px; line-height: 20px; font-weight: 500">{{item.name}}</span>
+          <span style="font-size: 12px; line-height: 16px; color: #43474E">{{item.sub}}</span>
+        </div>
+      </a>
+    </sc-for>
+  </div>
+
+  <a href="Kamera.dc.html" style="position: absolute; right: 16px; bottom: 80px; height: 56px; padding: 0 20px 0 16px; border-radius: 16px; background: #D1E4FF; color: #001D36; display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 500; text-decoration: none; box-shadow: 0 3px 6px rgba(0,0,0,.16), 0 1px 2px rgba(0,0,0,.12)">
+    <span class="ms" aria-hidden="true">photo_camera</span>Ta bilde
+  </a>
+
+  <nav aria-label="Hovedmeny" style="height: 64px; background: #ECEEF4; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; flex: none">
+    <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #191C20">
+      <span style="width: 56px; height: 32px; border-radius: 16px; background: #D7E3F7; display: flex; align-items: center; justify-content: center"><span class="ms fill" aria-hidden="true" style="color: #101C2B">collections_bookmark</span></span>
+      <span style="font-size: 12px; line-height: 16px; font-weight: 600">Samling</span>
+    </a>
+    <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #43474E">
+      <span style="width: 56px; height: 32px; display: flex; align-items: center; justify-content: center"><span class="ms" aria-hidden="true">menu_book</span></span>
+      <span style="font-size: 12px; line-height: 16px; font-weight: 500">Katalog</span>
+    </a>
+    <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #43474E">
+      <span style="width: 56px; height: 32px; display: flex; align-items: center; justify-content: center"><span class="ms" aria-hidden="true">favorite</span></span>
+      <span style="font-size: 12px; line-height: 16px; font-weight: 500">Ønsker</span>
+    </a>
+    <a href="Oversikt.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #43474E">
+      <span style="width: 56px; height: 32px; display: flex; align-items: center; justify-content: center"><span class="ms" aria-hidden="true">insights</span></span>
+      <span style="font-size: 12px; line-height: 16px; font-weight: 500">Oversikt</span>
+    </a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var base = 'aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; background: ';
+    var items = [
+      { name: 'Mummitrollet', sub: 'Kopp 0,3 l', bg: '#D1E4FF' },
+      { name: 'Lille My', sub: 'Kopp 0,3 l', bg: '#FFDAD6' },
+      { name: 'Snusmumrikken', sub: 'Kopp 0,3 l', bg: '#D4E8D0' },
+      { name: 'Mummimamma', sub: 'Kopp 0,3 l', bg: '#FFE0C2' },
+      { name: 'Hemulen', sub: 'Kopp 0,3 l', bg: '#F2DAFF' },
+      { name: 'Sommerkopp', sub: 'Sesongkopp', bg: '#FFF1B8' }
+    ];
+    return { items: items.map(function (i) { return { name: i.name, sub: i.sub, imgStyle: base + i.bg }; }) };
+  }
+}
+</script>
+</body>
+</html>

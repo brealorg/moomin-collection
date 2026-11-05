@@ -1,0 +1,47 @@
+package no.mummi.samling.data
+
+import android.content.Context
+import androidx.room.Database
+import androidx.room.Room
+import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
+
+@Database(entities = [CollectionItem::class, PricePoint::class], version = 4, exportSchema = true)
+abstract class MummiDatabase : RoomDatabase() {
+    abstract fun collectionDao(): CollectionDao
+    abstract fun pricePointDao(): PricePointDao
+
+    companion object {
+        /** v2: stamp reading from the bottom photo. */
+        private val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE items ADD COLUMN stampInfo TEXT")
+            }
+        }
+
+        /** v3: photo of the second side. */
+        private val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE items ADD COLUMN motifBackPhotoPath TEXT")
+            }
+        }
+
+        /** v4: dated market price estimates (price development over time). */
+        private val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `price_points` (`id` TEXT NOT NULL, `itemId` TEXT NOT NULL, " +
+                        "`checkedAt` INTEGER NOT NULL, `lowNok` INTEGER, `highNok` INTEGER, `basis` TEXT NOT NULL, " +
+                        "`confidence` TEXT NOT NULL, `note` TEXT, `sourcesJson` TEXT NOT NULL, PRIMARY KEY(`id`))"
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_price_points_itemId` ON `price_points` (`itemId`)")
+            }
+        }
+
+        fun create(context: Context): MummiDatabase =
+            Room.databaseBuilder(context, MummiDatabase::class.java, "mummi.db")
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
+                .build()
+    }
+}

@@ -1,0 +1,411 @@
+package no.mummi.samling.ui.screens
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import android.app.Activity
+import android.widget.Toast
+import no.mummi.samling.data.AppColors
+import no.mummi.samling.data.AppLanguage
+import no.mummi.samling.data.Appearance
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import no.mummi.samling.sync.InviteCode
+import no.mummi.samling.sync.SharingState
+import no.mummi.samling.ui.BackupResult
+import no.mummi.samling.ui.label
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import no.mummi.samling.R
+import no.mummi.samling.data.AiModel
+import no.mummi.samling.ui.MummiViewModelFactory
+import no.mummi.samling.ui.SettingsViewModel
+
+@Composable
+fun SettingsScreen() {
+    val vm: SettingsViewModel = viewModel(factory = MummiViewModelFactory)
+    val hasKey by vm.settings.hasKey.collectAsState()
+    val model by vm.settings.model.collectAsState()
+    val keyHint by vm.settings.keyHint.collectAsState()
+    val language by vm.settings.language.collectAsState()
+    val colors by vm.settings.colors.collectAsState()
+    val appearance by vm.settings.appearance.collectAsState()
+    var key by remember { mutableStateOf("") }
+    var editing by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Text(stringResource(R.string.settings_key_title), style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.settings_key_help), style = MaterialTheme.typography.bodyMedium)
+
+        if (hasKey && !editing) {
+            // Clear confirmation that a key is stored.
+            Card(
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Row(
+                    Modifier.padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
+                    Column {
+                        Text(stringResource(R.string.settings_key_saved), style = MaterialTheme.typography.titleMedium)
+                        keyHint?.let {
+                            Text(stringResource(R.string.settings_key_hint, it), style = MaterialTheme.typography.bodyMedium)
+                        }
+                    }
+                }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                OutlinedButton(onClick = { editing = true }) { Text(stringResource(R.string.settings_key_change)) }
+                OutlinedButton(onClick = { vm.settings.setApiKey(null) }) { Text(stringResource(R.string.settings_key_remove)) }
+            }
+        } else {
+            if (!hasKey) {
+                Text(
+                    stringResource(R.string.settings_key_missing),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.error,
+                )
+            }
+            val looksOff = key.isNotBlank() && !key.trim().startsWith("sk-ant-")
+            OutlinedTextField(
+                value = key,
+                onValueChange = { key = it },
+                label = { Text(stringResource(R.string.settings_key_field)) },
+                singleLine = true,
+                isError = looksOff,
+                supportingText = if (looksOff) ({ Text(stringResource(R.string.settings_key_format)) }) else null,
+                visualTransformation = PasswordVisualTransformation(),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Button(
+                    onClick = {
+                        vm.settings.setApiKey(key)
+                        key = ""
+                        editing = false
+                        Toast.makeText(context, R.string.settings_key_saved_toast, Toast.LENGTH_SHORT).show()
+                    },
+                    enabled = key.isNotBlank(),
+                ) { Text(stringResource(R.string.action_save)) }
+                if (hasKey) {
+                    OutlinedButton(onClick = { key = ""; editing = false }) { Text(stringResource(R.string.action_cancel)) }
+                }
+            }
+        }
+
+        SharingSection(vm)
+
+        BackupSection(vm)
+
+        Text(stringResource(R.string.settings_colors_title), style = MaterialTheme.typography.titleMedium)
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            AppColors.entries.forEach { c ->
+                FilterChip(
+                    selected = colors == c,
+                    onClick = { vm.settings.setColors(c) },
+                    label = { Text(stringResource(c.label())) },
+                    leadingIcon = c.swatch()?.let { color ->
+                        { Box(Modifier.size(16.dp).background(color, CircleShape)) }
+                    },
+                )
+            }
+        }
+        Text(stringResource(R.string.settings_appearance_title), style = MaterialTheme.typography.titleMedium)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Appearance.entries.forEach { a ->
+                FilterChip(selected = appearance == a, onClick = { vm.settings.setAppearance(a) }, label = { Text(stringResource(a.label())) })
+            }
+        }
+
+        Text(stringResource(R.string.settings_language_title), style = MaterialTheme.typography.titleMedium)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            AppLanguage.entries.forEach { lang ->
+                FilterChip(
+                    selected = language == lang,
+                    onClick = {
+                        if (language != lang) {
+                            vm.settings.setLanguage(lang)
+                            (context as? Activity)?.recreate()   // reload strings in the new language
+                        }
+                    },
+                    label = { Text(stringResource(lang.label())) },
+                )
+            }
+        }
+
+        LimitSection(vm)
+
+        Text(stringResource(R.string.settings_model_title), style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.settings_model_help), style = MaterialTheme.typography.bodyMedium)
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            AiModel.entries.forEach { m ->
+                FilterChip(
+                    selected = model == m,
+                    onClick = { vm.settings.setModel(m) },
+                    label = { Text(stringResource(m.label())) },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        }
+        UpdateSection(vm.updates)
+        VersionLine()
+    }
+}
+
+private fun AppColors.label(): Int = when (this) {
+    AppColors.Dynamic -> R.string.colors_dynamic
+    AppColors.MoominBlue -> R.string.colors_blue
+    AppColors.MoominGreen -> R.string.colors_green
+    AppColors.MoominRose -> R.string.colors_rose
+}
+
+/** The primary colour of a fixed palette, shown as a dot on its chip. */
+private fun AppColors.swatch(): androidx.compose.ui.graphics.Color? = when (this) {
+    AppColors.Dynamic -> null
+    AppColors.MoominBlue -> no.mummi.samling.ui.theme.Palettes.MoominBlueLight.primary
+    AppColors.MoominGreen -> no.mummi.samling.ui.theme.Palettes.MoominGreenLight.primary
+    AppColors.MoominRose -> no.mummi.samling.ui.theme.Palettes.MoominRoseLight.primary
+}
+
+private fun Appearance.label(): Int = when (this) {
+    Appearance.System -> R.string.appearance_system
+    Appearance.Light -> R.string.appearance_light
+    Appearance.Dark -> R.string.appearance_dark
+}
+
+private fun AppLanguage.label(): Int = when (this) {
+    AppLanguage.English -> R.string.language_english
+    AppLanguage.Norwegian -> R.string.language_norwegian
+}
+
+private fun AiModel.label(): Int = when (this) {
+    AiModel.Haiku -> R.string.model_haiku
+    AiModel.Sonnet -> R.string.model_sonnet
+    AiModel.Opus -> R.string.model_opus
+}
+
+@Composable
+private fun BackupSection(vm: SettingsViewModel) {
+    val context = LocalContext.current
+    val busy by vm.busy.collectAsState()
+    val result by vm.result.collectAsState()
+    val resolver = context.contentResolver
+    val stamp = remember { java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date()) }
+    val headers = listOf(
+        R.string.field_name, R.string.csv_status, R.string.field_category, R.string.field_year, R.string.field_series,
+        R.string.field_season, R.string.field_designer, R.string.field_motif_source, R.string.field_condition,
+        R.string.field_original_box, R.string.field_purchase_price, R.string.field_own_value, R.string.csv_estimate_low,
+        R.string.csv_estimate_high, R.string.csv_estimate_date, R.string.field_note, R.string.csv_catalog_id,
+    ).map { context.getString(it) }
+
+    val exportZip = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
+        if (uri != null) vm.exportZip(resolver, uri)
+    }
+    val exportCsv = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri ->
+        if (uri != null) vm.exportCsv(
+            resolver, uri, headers,
+            no.mummi.samling.data.CsvText(
+                status = { context.getString(if (it == no.mummi.samling.data.Status.Samling) R.string.csv_status_collection else R.string.csv_status_wishlist) },
+                category = { context.getString(it.label) },
+                season = { context.getString(it.label) },
+                condition = { context.getString(it.label) },
+                yes = context.getString(R.string.stamp_yes),
+            ),
+        )
+    }
+    val restore = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) vm.restore(resolver, uri)
+    }
+
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(R.string.backup_title), style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.backup_help), style = MaterialTheme.typography.bodyMedium)
+        Button(onClick = { exportZip.launch("moomin-collection-$stamp.zip") }, enabled = !busy) {
+            Text(stringResource(R.string.backup_export))
+        }
+        OutlinedButton(onClick = { restore.launch(arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream")) }, enabled = !busy) {
+            Text(stringResource(R.string.backup_restore))
+        }
+        OutlinedButton(onClick = { exportCsv.launch("moomin-collection-$stamp.csv") }, enabled = !busy) {
+            Text(stringResource(R.string.backup_csv))
+        }
+        if (busy) androidx.compose.material3.LinearProgressIndicator(Modifier.fillMaxWidth())
+    }
+
+    result?.let { r ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { vm.dismissResult() },
+            title = { Text(stringResource(if (r is BackupResult.Failed) R.string.backup_failed_title else R.string.backup_done_title)) },
+            text = {
+                Text(
+                    when (r) {
+                        is BackupResult.Exported -> stringResource(R.string.backup_exported, r.items, r.photos)
+                        BackupResult.CsvExported -> stringResource(R.string.backup_csv_done)
+                        is BackupResult.Restored -> stringResource(R.string.backup_restored, r.added, r.updated, r.unchanged, r.photos)
+                        is BackupResult.Failed -> stringResource(R.string.backup_failed_text)
+                    }
+                )
+            },
+            confirmButton = { androidx.compose.material3.TextButton(onClick = { vm.dismissResult() }) { Text(stringResource(R.string.action_ok)) } },
+        )
+    }
+}
+
+@Composable
+private fun LimitSection(vm: SettingsViewModel) {
+    val tick by vm.settings.budgetTick.collectAsState()
+    val budget = vm.settings.budget
+    // Re-read whenever the stored numbers change.
+    val limit = remember(tick) { budget.limit }
+    val used = remember(tick) { budget.used }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(R.string.settings_limit_title), style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.settings_limit_help), style = MaterialTheme.typography.bodyMedium)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf(25, 100, 250, 0).forEach { v ->
+                FilterChip(
+                    selected = limit == v,
+                    onClick = { budget.limit = v },
+                    label = { Text(if (v == 0) stringResource(R.string.limit_none) else v.toString()) },
+                )
+            }
+        }
+        Text(stringResource(R.string.settings_limit_used, used), style = MaterialTheme.typography.labelLarge)
+    }
+}
+
+@Composable
+private fun VersionLine() {
+    val context = LocalContext.current
+    val text = remember {
+        runCatching {
+            val info = context.packageManager.getPackageInfo(context.packageName, 0)
+            val code = if (android.os.Build.VERSION.SDK_INT >= 28) info.longVersionCode else @Suppress("DEPRECATION") info.versionCode.toLong()
+            "${info.versionName} ($code)"
+        }.getOrDefault("?")
+    }
+    Text(stringResource(R.string.settings_version, text), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+@Composable
+private fun SharingSection(vm: SettingsViewModel) {
+    val context = LocalContext.current
+    val state by vm.sharing.state.collectAsState()
+    val lastActivity by vm.sharing.lastActivity.collectAsState()
+    var code by remember { mutableStateOf("") }
+    var codeError by remember { mutableStateOf(false) }
+    var confirmStop by remember { mutableStateOf(false) }
+
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(R.string.sharing_title), style = MaterialTheme.typography.titleMedium)
+        when (val st = state) {
+            SharingState.NotAvailable ->
+                Text(stringResource(R.string.sharing_not_available), style = MaterialTheme.typography.bodyMedium)
+            SharingState.Off -> {
+                Text(stringResource(R.string.sharing_help), style = MaterialTheme.typography.bodyMedium)
+                Button(onClick = { vm.sharing.create() }) { Text(stringResource(R.string.sharing_start)) }
+                OutlinedTextField(
+                    value = code,
+                    onValueChange = { code = it; codeError = false },
+                    label = { Text(stringResource(R.string.sharing_code_field)) },
+                    isError = codeError,
+                    supportingText = if (codeError) ({ Text(stringResource(R.string.sharing_code_invalid)) }) else null,
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                OutlinedButton(onClick = { codeError = !vm.sharing.join(code) }, enabled = code.isNotBlank()) {
+                    Text(stringResource(R.string.sharing_join))
+                }
+            }
+            is SharingState.Connecting -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                androidx.compose.material3.CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+                Text(stringResource(R.string.sharing_connecting))
+            }
+            is SharingState.Active -> {
+                Text(stringResource(R.string.sharing_active), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                Text(stringResource(R.string.sharing_code_help), style = MaterialTheme.typography.bodyMedium)
+                androidx.compose.foundation.text.selection.SelectionContainer {
+                    Text(InviteCode.format(st.code), style = MaterialTheme.typography.titleMedium, fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace)
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(onClick = {
+                        val send = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                            type = "text/plain"
+                            putExtra(android.content.Intent.EXTRA_TEXT, context.getString(R.string.sharing_invite_text, InviteCode.format(st.code)))
+                        }
+                        context.startActivity(android.content.Intent.createChooser(send, context.getString(R.string.sharing_title)))
+                    }) { Text(stringResource(R.string.sharing_share_code)) }
+                    OutlinedButton(onClick = { confirmStop = true }) { Text(stringResource(R.string.sharing_stop)) }
+                }
+                Text(
+                    if (lastActivity > 0) stringResource(
+                        R.string.sharing_last_update,
+                        java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT).format(java.util.Date(lastActivity)),
+                    ) else stringResource(R.string.sharing_waiting),
+                    style = MaterialTheme.typography.labelSmall,
+                )
+            }
+            is SharingState.Failed -> {
+                Text(stringResource(R.string.sharing_failed), color = MaterialTheme.colorScheme.error)
+                Text(st.message, style = MaterialTheme.typography.labelSmall)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    st.code?.let { c -> Button(onClick = { vm.sharing.join(c) }) { Text(stringResource(R.string.action_try_again)) } }
+                    OutlinedButton(onClick = { vm.sharing.leave() }) { Text(stringResource(R.string.sharing_stop)) }
+                }
+            }
+        }
+    }
+
+    if (confirmStop) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { confirmStop = false },
+            title = { Text(stringResource(R.string.sharing_stop_title)) },
+            text = { Text(stringResource(R.string.sharing_stop_text)) },
+            confirmButton = { androidx.compose.material3.TextButton(onClick = { confirmStop = false; vm.sharing.leave() }) { Text(stringResource(R.string.sharing_stop)) } },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { confirmStop = false }) { Text(stringResource(R.string.action_cancel)) } },
+        )
+    }
+}

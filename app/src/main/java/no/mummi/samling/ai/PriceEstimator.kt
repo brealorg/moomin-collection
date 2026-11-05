@@ -1,0 +1,153 @@
+package no.mummi.samling.ai
+
+import com.anthropic.client.okhttp.AnthropicOkHttpClient
+import com.anthropic.models.messages.Message
+import com.anthropic.models.messages.MessageCreateParams
+import com.anthropic.models.messages.OutputConfig
+import com.anthropic.models.messages.StopReason
+import com.anthropic.models.messages.WebSearchTool20250305
+import com.anthropic.models.messages.WebSearchTool20260209
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import no.mummi.samling.data.AiModel
+import no.mummi.samling.data.Catalog
+import no.mummi.samling.data.CollectionItem
+import no.mummi.samling.data.Condition
+import no.mummi.samling.data.Settings
+import no.mummi.samling.data.yearsText
+
+/**
+ * Asks Claude (with its server-side web search) what an item typically sells for second-hand.
+ * The app itself never scrapes any marketplace. Sources shown to the user are the pages the search
+ * really returned, not URLs the model wrote.
+ */
+class PriceEstimator(private val settings: Settings, private val catalog: Catalog) {
+
+    suspend fun estimate(item: CollectionItem): PriceEstimate = withContext(Dispatchers.IO) {
+        val key = settings.apiKey() ?: throw RecognitionException(RecognitionException.Kind.NoKey, "No API key")
+        if (!settings.budget.tryUse()) throw RecognitionException(RecognitionException.Kind.Limit, "Monthly limit reached")
+        val client = AnthropicOkHttpClient.builder().apiKey(key).build()
+        try {
+            val model = settings.model.value
+            var params = MessageCreateParams.builder()
+                .model(model.id)
+                .maxTokens(16000L)
+                .system(SYSTEM)
+                .outputConfig(OutputConfig.builder().effort(OutputConfig.Effort.MEDIUM).build())
+                .addUserMessage(describe(item))
+                .apply {
+                    // Haiku only takes the basic web search tool; the others get dynamic filtering.
+                    if (model == AiModel.Haiku) addTool(WebSearchTool20250305.builder().maxUses(MAX_SEARCHES).build())
+                    else addTool(WebSearchTool20260209.builder().maxUses(MAX_SEARCHES).build())
+                }
+                .build()
+
+            val sources = LinkedHashMap<String, PriceSource>()
+            var response: Message = client.messages().create(params)
+            collectSources(response, sources)
+            var continuations = 0
+            // A long search can pause the turn; hand the partial answer back to let it continue.
+            while (response.stopReason().orElse(null) == StopReason.PAUSE_TURN && continuations < 3) {
+                params = params.toBuilder().addMessage(response).build()
+                response = client.messages().create(params)
+                collectSources(response, sources)
+                continuations++
+            }
+            if (response.stopReason().orElse(null) == StopReason.REFUSAL) {
+                throw RecognitionException(RecognitionException.Kind.Refused, "The model declined to answer")
+            }
+            fun textOf(r: Message) = r.content().flatMap { it.text().map { t -> t.text() }.stream().toList() }.joinToString("")
+            if (response.stopReason().orElse(null) == StopReason.MAX_TOKENS && textOf(response).isBlank()) {
+                throw RecognitionException(RecognitionException.Kind.Other, "Ran out of output space before an answer (stop reason: max_tokens)")
+            }
+            val now = System.currentTimeMillis()
+            var text = textOf(response)
+            PriceEstimate.fromModelReply(text, sources.values.take(6), now)?.let { return@withContext it }
+
+            // The model wrote prose instead of the JSON: ask once, without searching again, for just the JSON.
+            val followUp = params.toBuilder().addMessage(response)
+                .addUserMessage("Do not search again. Reply with ONLY the JSON object described in the instructions, based on what you found.")
+                .build()
+            val second = client.messages().create(followUp)
+            collectSources(second, sources)
+            text = textOf(second)
+            PriceEstimate.fromModelReply(text, sources.values.take(6), now)
+                ?: throw RecognitionException(
+                    RecognitionException.Kind.Other,
+                    "The answer was not in the expected format (stop reason: ${second.stopReason().orElse(null)}): " + text.take(160).replace('\n', ' '),
+                )
+        } catch (e: RecognitionException) {
+            throw e
+        } catch (e: com.anthropic.errors.UnauthorizedException) {
+            throw RecognitionException(RecognitionException.Kind.Auth, e.message ?: "auth")
+        } catch (e: com.anthropic.errors.BadRequestException) {
+            // e.g. web search is not enabled for the organization (Console -> Privacy settings)
+            android.util.Log.w("PriceEstimator", "Bad request", e)
+            throw RecognitionException(RecognitionException.Kind.Other, "Rejected by the service: " + (e.message ?: "bad request").take(300))
+        } catch (e: com.anthropic.errors.AnthropicIoException) {
+            throw RecognitionException(RecognitionException.Kind.Network, e.message ?: "network")
+        } catch (e: Exception) {
+            android.util.Log.w("PriceEstimator", "Estimate failed", e)
+            throw RecognitionException(RecognitionException.Kind.Other, e.message ?: "error")
+        } finally {
+            client.close()
+        }
+    }
+
+    private fun collectSources(response: Message, into: MutableMap<String, PriceSource>) {
+        response.content().forEach { block ->
+            block.webSearchToolResult().ifPresent { result ->
+                if (result.content().isResultBlocks()) {
+                    result.content().asResultBlocks().forEach { r ->
+                        if (r.url().startsWith("http")) into.putIfAbsent(r.url(), PriceSource(r.title(), r.url()))
+                    }
+                }
+            }
+        }
+    }
+
+    private fun describe(item: CollectionItem): String {
+        val entry = catalog.find(item.catalogId)
+        val stamp = StampReading.fromJson(item.stampInfo)
+        return buildString {
+            appendLine("Item: Arabia Moomin ${item.category.name.lowercase()} \"${item.name}\"")
+            (entry?.yearsText() ?: item.year?.toString())?.let { appendLine("Produced: $it") }
+            (item.series ?: entry?.series)?.let { appendLine("Series: $it") }
+            entry?.otherNames?.takeIf { it.isNotEmpty() }?.let { appendLine("Also known as: ${it.joinToString(", ")}") }
+            item.condition?.let { appendLine("Condition: ${it.english()}") }
+            if (item.originalBox) appendLine("Comes with the original box.")
+            if (stamp != null && stamp.legible) {
+                if (stamp.crownStamp) appendLine("Bottom has the Arabia crown stamp.")
+                stamp.yearStamp?.let { appendLine("Bottom has a year stamp: $it.") }
+                stamp.ghostStamp?.let { appendLine("Ghost stamp: $it.") }
+                appendLine("Origin label: ${stamp.label.name}.")
+            }
+            append("What does this typically sell for second-hand right now?")
+        }
+    }
+
+    private fun Condition.english() = when (this) {
+        Condition.SomNy -> "like new"
+        Condition.MegetGod -> "very good"
+        Condition.God -> "good"
+        Condition.Slitt -> "worn"
+    }
+
+    private companion object {
+        /**
+         * The dynamic-filtering search tool runs searches in a loop; 4 was hit before any analysis
+         * (the model then answered "limit ran out"). 10 leaves room, and the prompt asks it to stop early.
+         */
+        const val MAX_SEARCHES = 10L
+
+        const val SYSTEM = "You estimate the current second-hand market value of a collectible Arabia Moomin (Mummi, Muumi) item. " +
+            "Use web search on marketplaces and sold listings (eBay sold listings, Finn.no, Tori.fi, Huuto.net and similar). " +
+            "Be economical: use at most 6 searches, start with eBay sold listings, and stop searching as soon as you have three or more real prices. " +
+            "Prefer SOLD prices. If you only find asking prices, say so, because asking prices are usually higher than sale prices. " +
+            "Give a realistic low-to-high range in Norwegian kroner (NOK), converting from EUR or USD at a rough current rate; mention the rate in the note. " +
+            "If you cannot find enough data, say so with low confidence and null prices rather than guessing. Never invent sources or prices. " +
+            "Answer with ONLY one JSON object and nothing else, with these keys: " +
+            "lowNok (number or null), highNok (number or null), basis (\"sold\", \"asking\", \"mixed\" or \"unknown\"), " +
+            "confidence (\"low\", \"medium\" or \"high\"), note (one or two short sentences in English about what the numbers are based on)."
+    }
+}

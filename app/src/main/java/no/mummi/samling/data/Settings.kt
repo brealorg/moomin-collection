@@ -1,0 +1,102 @@
+package no.mummi.samling.data
+
+import android.content.Context
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+
+/** Models offered for recognition. Ids are the exact API model strings. */
+enum class AiModel(val id: String) {
+    Haiku("claude-haiku-5-5"),
+    Sonnet("claude-sonnet-5-5"),
+    Opus("claude-opus-5-5"),
+}
+
+/** UI language. English is the default; the Norwegian strings live in values-nb. */
+enum class AppLanguage(val tag: String) {
+    English("en"),
+    Norwegian("nb");
+
+    companion object {
+        fun from(name: String?): AppLanguage = entries.firstOrNull { it.name == name } ?: English
+    }
+}
+
+/** Colour source. Dynamic follows the phone's wallpaper (Material You); the others are fixed palettes. */
+enum class AppColors { Dynamic, MoominBlue, MoominGreen, MoominRose }
+
+/** Light/dark: follow the phone or force one. */
+enum class Appearance { System, Light, Dark }
+
+/** How the collection is laid out on the front page. */
+enum class ViewMode { Grid, List, Gallery }
+
+class Settings(context: Context, private val secrets: SecretStore) {
+    private val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
+
+    private val _hasKey = MutableStateFlow(secrets.get() != null)
+    val hasKey: StateFlow<Boolean> = _hasKey
+
+    private val _model = MutableStateFlow(
+        runCatching { AiModel.valueOf(prefs.getString("model", null) ?: "") }.getOrDefault(AiModel.Opus)
+    )
+    val model: StateFlow<AiModel> = _model
+
+    private fun hintOf(key: String?): String? = key?.takeIf { it.length > 8 }?.let { "…" + it.takeLast(4) }
+
+    /** Last four characters of the stored key, for showing which key is saved (never the key itself). */
+    private val _keyHint = MutableStateFlow(hintOf(secrets.get()))
+    val keyHint: StateFlow<String?> = _keyHint
+
+    /** Monthly cap on AI lookups; protects the key owner's bill. */
+    val budget = LookupBudget(object : BudgetStorage {
+        override fun getInt(key: String, default: Int) = prefs.getInt(key, default)
+        override fun putInt(key: String, value: Int) { prefs.edit().putInt(key, value).apply(); _budgetTick.value++ }
+    })
+    private val _budgetTick = MutableStateFlow(0)
+    /** Changes whenever the limit or the count changes, so the UI can re-read [budget]. */
+    val budgetTick: StateFlow<Int> = _budgetTick
+
+    private val _language = MutableStateFlow(AppLanguage.from(prefs.getString("language", null)))
+    val language: StateFlow<AppLanguage> = _language
+
+    /** Saves the language; the caller recreates the activity so the new strings are loaded. */
+    fun setLanguage(language: AppLanguage) {
+        prefs.edit().putString("language", language.name).apply()
+        _language.value = language
+    }
+
+    private val _colors = MutableStateFlow(
+        runCatching { AppColors.valueOf(prefs.getString("colors", null) ?: "") }.getOrDefault(AppColors.Dynamic)
+    )
+    val colors: StateFlow<AppColors> = _colors
+    fun setColors(c: AppColors) { prefs.edit().putString("colors", c.name).apply(); _colors.value = c }
+
+    private val _appearance = MutableStateFlow(
+        runCatching { Appearance.valueOf(prefs.getString("appearance", null) ?: "") }.getOrDefault(Appearance.System)
+    )
+    val appearance: StateFlow<Appearance> = _appearance
+    fun setAppearance(a: Appearance) { prefs.edit().putString("appearance", a.name).apply(); _appearance.value = a }
+
+    private val _viewMode = MutableStateFlow(
+        runCatching { ViewMode.valueOf(prefs.getString("view_mode", null) ?: "") }.getOrDefault(ViewMode.List)
+    )
+    val viewMode: StateFlow<ViewMode> = _viewMode
+
+    fun setViewMode(mode: ViewMode) {
+        prefs.edit().putString("view_mode", mode.name).apply()
+        _viewMode.value = mode
+    }
+
+    fun apiKey(): String? = secrets.get()
+
+    fun setApiKey(key: String?) {
+        secrets.put(key?.trim())
+        _hasKey.value = secrets.get() != null
+        _keyHint.value = hintOf(secrets.get())
+    }
+
+    fun setModel(model: AiModel) {
+        prefs.edit().putString("model", model.name).apply()
+        _model.value = model
+    }
+}

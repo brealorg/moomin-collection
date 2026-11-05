@@ -1,0 +1,288 @@
+package no.mummi.samling.ui.screens
+
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.PhotoCamera
+import androidx.compose.material.icons.rounded.PhotoLibrary
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.lifecycle.SavedStateHandle
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.launch
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import coil3.compose.AsyncImage
+import no.mummi.samling.R
+import no.mummi.samling.ai.StampReading
+import no.mummi.samling.data.Category
+import no.mummi.samling.data.Condition
+import no.mummi.samling.data.PhotoKind
+import no.mummi.samling.data.Season
+import no.mummi.samling.ui.EditViewModel
+import no.mummi.samling.ui.FormState
+import no.mummi.samling.ui.MummiViewModelFactory
+import no.mummi.samling.ui.label
+import no.mummi.samling.ui.message
+import no.mummi.samling.ui.rememberPhotoFile
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun EditItemScreen(
+    onBack: () -> Unit,
+    onCamera: (PhotoKind) -> Unit,
+    onOpenSettings: () -> Unit,
+    results: SavedStateHandle,
+) {
+    val vm: EditViewModel = viewModel(factory = MummiViewModelFactory)
+    val form by vm.draft.collectAsState()
+
+    // The camera screen hands photos back through this back stack entry's saved state.
+    LaunchedEffect(results) {
+        launch {
+            results.getStateFlow<String?>(EditViewModel.KEY_MOTIF_RESULT, null).filterNotNull().collect {
+                vm.setPhoto(PhotoKind.Motif, it)
+                results[EditViewModel.KEY_MOTIF_RESULT] = null
+            }
+        }
+        launch {
+            results.getStateFlow<String?>(EditViewModel.KEY_MOTIF_BACK_RESULT, null).filterNotNull().collect {
+                vm.setPhoto(PhotoKind.MotifBack, it)
+                results[EditViewModel.KEY_MOTIF_BACK_RESULT] = null
+            }
+        }
+        launch {
+            results.getStateFlow<String?>(EditViewModel.KEY_BOTTOM_RESULT, null).filterNotNull().collect {
+                vm.setPhotoAndRead(PhotoKind.Bottom, it)
+                results[EditViewModel.KEY_BOTTOM_RESULT] = null
+            }
+        }
+    }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(if (vm.isNew) R.string.title_new_item else R.string.title_edit_item)) },
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back))
+                    }
+                },
+            )
+        },
+    ) { padding ->
+        form?.let { f ->
+            Form(f, vm, onCamera, onOpenSettings, onSave = { vm.save(onBack) }, modifier = Modifier.padding(padding))
+        }
+    }
+}
+
+@Composable
+private fun Form(
+    f: FormState,
+    vm: EditViewModel,
+    onCamera: (PhotoKind) -> Unit,
+    onOpenSettings: () -> Unit,
+    onSave: () -> Unit,
+    modifier: Modifier,
+) {
+    val digits = KeyboardOptions(keyboardType = KeyboardType.Number)
+    Column(
+        modifier.verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            PhotoSlot(R.string.photo_motif, f.motifPhoto, Modifier.weight(1f),
+                onCamera = { onCamera(PhotoKind.Motif) },
+                onPicked = { vm.importPhoto(PhotoKind.Motif, it) },
+                onRemove = { vm.setPhoto(PhotoKind.Motif, null) })
+            PhotoSlot(R.string.photo_motif_back, f.motifBackPhoto, Modifier.weight(1f),
+                onCamera = { onCamera(PhotoKind.MotifBack) },
+                onPicked = { vm.importPhoto(PhotoKind.MotifBack, it) },
+                onRemove = { vm.setPhoto(PhotoKind.MotifBack, null) })
+            PhotoSlot(R.string.photo_bottom, f.bottomPhoto, Modifier.weight(1f),
+                onCamera = { onCamera(PhotoKind.Bottom) },
+                onPicked = { vm.importPhoto(PhotoKind.Bottom, it) },
+                onRemove = { vm.setPhoto(PhotoKind.Bottom, null) })
+        }
+
+        if (f.bottomPhoto != null) StampSection(f, vm, onOpenSettings)
+
+        OutlinedTextField(f.name, { v -> vm.update { it.copy(name = v) } }, Modifier.fillMaxWidth(),
+            label = { Text(stringResource(R.string.field_name)) }, singleLine = true, isError = f.name.isBlank())
+
+        ChipRow(R.string.field_category) {
+            Category.entries.forEach { c ->
+                FilterChip(f.category == c, { vm.update { it.copy(category = c) } }, { Text(stringResource(c.label)) })
+            }
+        }
+        OutlinedTextField(f.series, { v -> vm.update { it.copy(series = v) } }, Modifier.fillMaxWidth(),
+            label = { Text(stringResource(R.string.field_series)) }, singleLine = true)
+        OutlinedTextField(f.year, { v -> vm.update { it.copy(year = v.filter(Char::isDigit).take(4)) } }, Modifier.fillMaxWidth(),
+            label = { Text(stringResource(R.string.field_year)) }, singleLine = true, keyboardOptions = digits)
+        ChipRow(R.string.field_season) {
+            Season.entries.forEach { s ->
+                FilterChip(f.season == s, { vm.update { it.copy(season = if (it.season == s) null else s) } },
+                    { Text(stringResource(s.label)) })
+            }
+        }
+        OutlinedTextField(f.designer, { v -> vm.update { it.copy(designer = v) } }, Modifier.fillMaxWidth(),
+            label = { Text(stringResource(R.string.field_designer)) }, singleLine = true)
+        OutlinedTextField(f.motifSource, { v -> vm.update { it.copy(motifSource = v) } }, Modifier.fillMaxWidth(),
+            label = { Text(stringResource(R.string.field_motif_source)) }, singleLine = true)
+
+        ChipRow(R.string.field_condition) {
+            Condition.entries.forEach { c ->
+                FilterChip(f.condition == c, { vm.update { it.copy(condition = if (it.condition == c) null else c) } },
+                    { Text(stringResource(c.label)) })
+            }
+        }
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.field_original_box), Modifier.weight(1f))
+            Switch(f.originalBox, { v -> vm.update { it.copy(originalBox = v) } })
+        }
+        OutlinedTextField(f.price, { v -> vm.update { it.copy(price = v.filter(Char::isDigit).take(7)) } }, Modifier.fillMaxWidth(),
+            label = { Text(stringResource(R.string.field_purchase_price)) }, singleLine = true, keyboardOptions = digits)
+        OutlinedTextField(f.value, { v -> vm.update { it.copy(value = v.filter(Char::isDigit).take(7)) } }, Modifier.fillMaxWidth(),
+            label = { Text(stringResource(R.string.field_own_value)) }, singleLine = true, keyboardOptions = digits)
+        OutlinedTextField(f.note, { v -> vm.update { it.copy(note = v) } }, Modifier.fillMaxWidth(),
+            label = { Text(stringResource(R.string.field_note)) }, minLines = 3)
+
+        Button(
+            onClick = onSave,
+            enabled = f.name.isNotBlank(),
+            modifier = Modifier.fillMaxWidth(),
+        ) { Text(stringResource(if (vm.isNew) R.string.action_add else R.string.action_save)) }
+    }
+}
+
+@Composable
+private fun StampSection(f: FormState, vm: EditViewModel, onOpenSettings: () -> Unit) {
+    val hasKey by vm.settings.hasKey.collectAsState()
+    val busy by vm.stampBusy.collectAsState()
+    val error by vm.stampError.collectAsState()
+    val reading = remember(f.stampInfo) { StampReading.fromJson(f.stampInfo) }
+
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(R.string.section_stamp), style = MaterialTheme.typography.titleMedium)
+        when {
+            busy -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+                Text(stringResource(R.string.stamp_reading))
+            }
+            !hasKey && reading == null -> {
+                Text(stringResource(R.string.error_no_key), style = MaterialTheme.typography.bodyMedium)
+                OutlinedButton(onClick = onOpenSettings) { Text(stringResource(R.string.action_open_settings)) }
+            }
+            error != null -> {
+                Text(stringResource(error!!.message), color = MaterialTheme.colorScheme.error)
+                Button(onClick = { vm.readStamp() }) { Text(stringResource(R.string.action_try_again)) }
+            }
+        }
+        reading?.let {
+            StampReadingView(it)
+            if (!busy && hasKey) {
+                TextButton(onClick = { vm.readStamp() }) { Text(stringResource(R.string.action_read_stamp_again)) }
+            }
+        }
+        if (reading == null && !busy && hasKey && error == null) {
+            // Only reached if the automatic reading did not start (e.g. a key was added afterwards).
+            Button(onClick = { vm.readStamp() }) { Text(stringResource(R.string.action_read_stamp)) }
+        }
+    }
+}
+
+@Composable
+private fun PhotoSlot(
+    label: Int,
+    photo: String?,
+    modifier: Modifier,
+    onCamera: () -> Unit,
+    onPicked: (Uri) -> Unit,
+    onRemove: () -> Unit,
+) {
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) onPicked(uri)
+    }
+    val file = rememberPhotoFile(photo)
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(label), style = MaterialTheme.typography.labelLarge)
+        Box(
+            Modifier.fillMaxWidth().aspectRatio(1f).clip(MaterialTheme.shapes.large)
+                .background(MaterialTheme.colorScheme.surfaceContainerHigh),
+        ) {
+            if (file != null) {
+                AsyncImage(file, contentDescription = stringResource(label),
+                    modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                FilledTonalIconButton(onClick = onRemove, modifier = Modifier.align(Alignment.TopEnd).padding(4.dp).size(36.dp)) {
+                    Icon(Icons.Rounded.Close, stringResource(R.string.photo_remove))
+                }
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilledTonalIconButton(onClick = onCamera) {
+                Icon(Icons.Rounded.PhotoCamera, stringResource(R.string.photo_take))
+            }
+            FilledTonalIconButton(onClick = {
+                picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+            }) {
+                Icon(Icons.Rounded.PhotoLibrary, stringResource(R.string.photo_pick))
+            }
+        }
+    }
+}
+
+@Composable
+private fun ChipRow(label: Int, content: @Composable RowScope.() -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(stringResource(label), style = MaterialTheme.typography.labelLarge)
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            content()
+        }
+    }
+}

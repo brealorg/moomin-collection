@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android's own automatic backup (Android 11 and older). The encrypted API key is tied to this
+     device's keystore, so it is left out. Note: automatic backup stops working past 25 MB, which a
+     collection with many photos can reach; the ZIP backup in Settings is the dependable one. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="secrets.xml" />
+</full-backup-content>

@@ -1,0 +1,46 @@
+# Testguide – Moomin Collection (versjon 0.3-test)
+
+En app for å holde oversikt over Mummi-koppene dine. Dette er en testversjon, og jeg trenger at du bruker den litt og forteller meg hva som er rart, vanskelig eller mangler.
+
+## 1. Installere (én gang)
+1. Få filen `moomin-collection-0.3-test.apk` over på telefonen din (e-post, Drive eller kabel).
+2. Åpne filen på telefonen. Android spør om du vil tillate installasjon fra denne kilden: svar **Tillat**. Hvis Play Protect advarer om en ukjent app, velg **Installer likevel**. Appen er laget privat til deg, så den er ikke i Play Store.
+3. Krever Android 8 eller nyere.
+4. Sjekksum (hvis du vil verifisere filen): `17455cf8fc8075961e103b2b043a3b59b843e61f31ed92abee6e202aa1e6e378`
+
+## 2. Oppsett (jeg gjør dette med deg første gang)
+- **Innstillinger (tannhjulet øverst til høyre) → API-nøkkel:** nøkkelen limer jeg inn for deg. Den bestemmer at appen kan kjenne igjen kopper fra bilde og slå opp priser. Uten nøkkel fungerer resten (legge til for hånd, katalog, oversikt).
+- **Innstillinger → Language → Norsk** hvis du vil ha appen på norsk (den starter på engelsk).
+- Du kan også velge farger og lys/mørk utseende der.
+
+## 2b. Dele samlingen med hverandre
+Appen kan holde samlingen din og hans i synk, med bilder og ønskeliste, så dere ser det samme.
+- Den ene åpner **Innstillinger → Share with family / Del med familien → Start sharing** og får en kode på 26 tegn. **Del koden** (knappen under) med den andre.
+- Den andre åpner Innstillinger, skriver koden i **Join with code / Bli med med kode** og trykker knappen. Listene slås sammen: ingenting forsvinner, og endringer dukker opp hos begge.
+- Det virker også uten nett: endringer sendes når telefonen er på nett igjen. Hvis dere endrer samme kopp, vinner den nyeste endringen.
+- Koden er selve nøkkelen. Del den bare med folk dere stoler på. Dere trenger ingen konto.
+
+## 3. Ting å prøve (ca. 15 minutter)
+1. **Ta bilde av en kopp:** trykk «Ta bilde» (knappen nede til høyre). Appen guider deg gjennom side 1, side 2 og bunnen. Se om forslaget stemmer, og trykk «Ja, legg til».
+2. **Bunnstempel:** se at appen leser stempelet og gir samlertips. Prøv gjerne en gammel kopp med kronestempel.
+3. **Katalogen** (fanen Katalog): søk etter en kopp du kjenner. Trykk på den og les beskrivelsen. Legg en til i samlingen og en på ønskelisten (hjertet).
+4. **Oversikt:** se hvor mange du har og hvilke serier som mangler. Åpne «vis hva som mangler».
+5. **Pris:** åpne en av koppene dine og trykk «Estimer pris», og prøv knappene Finn.no, Tori.fi og eBay. Er prisanslaget til å stole på, eller bare til å lage tanker?
+6. **Visning:** ikonet øverst på forsiden bytter mellom rutenett, liste og galleri. Hva liker du best?
+7. **Deling:** legg til en kopp på din telefon og se at den dukker opp på hans (og omvendt), med bilde.
+8. **Backup:** Innstillinger → «Save backup (ZIP)». Lagre filen et trygt sted.
+
+## 4. Hva jeg gjerne vil vite
+- Var det noe du ikke skjønte uten at jeg forklarte det?
+- Ble du fornøyd med forslagene fra bildegjenkjenningen? Hvilke kopper bomma den på?
+- Mangler du noe, f.eks. et felt, en visning eller en funksjon?
+- Var noe tregt, rotete eller lite pent?
+- Tok appen feil på fakta (år, navn, beskrivelser)?
+
+Skriv gjerne opp koppens navn og hva du gjorde når noe gikk galt. Et skjermbilde hjelper mye.
+
+## 5. Bra å vite
+- Bildene dine sendes til en AI-tjeneste (Claude) når appen kjenner igjen en kopp eller leser et stempel. De lagres ellers bare på telefonen din.
+- Beskrivelsene og katalogbildene er fra moomin.com og brukes bare i denne private appen.
+- Prisanslagene er grove og bygger ofte på utropspriser, ikke på hva koppene faktisk selges for.
+- Det finnes en månedlig grense for hvor mange AI-oppslag appen gjør (Innstillinger). Hvis du når den, får du beskjed.

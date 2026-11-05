@@ -1,0 +1,77 @@
+package no.mummi.samling.data
+
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+import no.mummi.samling.sync.NoSync
+import no.mummi.samling.sync.SyncHooks
+
+/** Items are returned with catalog facts filled in for anything the user has not set themselves. */
+object NoSyncHooksHolder { val none: SyncHooks = NoSync }
+
+class CollectionRepository(
+    private val dao: CollectionDao,
+    private val priceDao: PricePointDao,
+    private val catalog: Catalog,
+) {
+    /** Set when the collection is shared; every local write is then pushed to the shared copy. */
+    @Volatile var sync: SyncHooks = NoSync
+
+    fun collection(): Flow<List<CollectionItem>> =
+        dao.observeByStatus(Status.Samling).map { list -> list.map { it.withCatalog(catalog) } }
+
+    fun item(id: String): Flow<CollectionItem?> = dao.observe(id).map { it?.withCatalog(catalog) }
+
+    suspend fun get(id: String): CollectionItem? = dao.get(id)?.withCatalog(catalog)
+
+    suspend fun save(item: CollectionItem) {
+        // Link to the catalog when the name matches exactly, so facts fill in automatically.
+        val linked = if (item.catalogId == null) {
+            catalog.matchByName(item.name)?.let { item.copy(catalogId = it.id) } ?: item
+        } else item
+        val stamped = linked.copy(updatedAt = System.currentTimeMillis())
+        dao.upsert(stamped)
+        sync.itemChanged(stamped.id)
+    }
+
+    fun wishlist(): Flow<List<CollectionItem>> =
+        dao.observeByStatus(Status.Onske).map { list -> list.map { it.withCatalog(catalog) } }
+
+    /** Adds a catalog entry to the collection or the wishlist, without photos. */
+    suspend fun addFromCatalog(entry: CatalogEntry, status: Status) {
+        val item = CollectionItem(catalogId = entry.id, name = entry.name, category = entry.category, status = status)
+        dao.upsert(item)
+        sync.itemChanged(item.id)
+    }
+
+    /** Wishlist heart: adds the entry to the wishlist, or removes it if it is already there. */
+    suspend fun toggleWish(entry: CatalogEntry) {
+        val existing = dao.getByCatalog(entry.id, Status.Onske)
+        if (existing.isEmpty()) addFromCatalog(entry, Status.Onske)
+        else existing.forEach { dao.softDelete(it.id, System.currentTimeMillis()); sync.itemChanged(it.id) }
+    }
+
+    /** "I have it now": moves a wishlist item to the collection. */
+    suspend fun markOwned(id: String) {
+        dao.get(id)?.let { dao.upsert(it.copy(status = Status.Samling, updatedAt = System.currentTimeMillis())); sync.itemChanged(id) }
+    }
+
+    /** File names of all photos any item (even soft-deleted) still refers to. */
+    suspend fun referencedPhotos(): Set<String> =
+        dao.getAll().flatMap { listOfNotNull(it.motifPhotoPath, it.motifBackPhotoPath, it.bottomPhotoPath) }.toSet()
+
+    /** All dated price estimates for one item, oldest first. */
+    fun pricePoints(itemId: String): Flow<List<PricePoint>> = priceDao.observeFor(itemId)
+
+    /** Every price estimate, oldest first (for the collection total over time). */
+    fun allPricePoints(): Flow<List<PricePoint>> = priceDao.observeAll()
+
+    suspend fun removeEmptyPricePoints() = priceDao.deleteEmpty()
+
+    /** Each lookup is kept as its own point so the price development builds up over time. */
+    suspend fun addPricePoint(point: PricePoint) { priceDao.insert(point); sync.pointAdded(point) }
+
+    suspend fun delete(id: String) {
+        dao.softDelete(id, System.currentTimeMillis())
+        sync.itemChanged(id)
+    }
+}

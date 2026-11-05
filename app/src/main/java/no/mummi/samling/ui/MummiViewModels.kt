@@ -1,0 +1,541 @@
+package no.mummi.samling.ui
+
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.createSavedStateHandle
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import android.net.Uri
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import no.mummi.samling.MummiApplication
+import no.mummi.samling.ai.MotifResult
+import no.mummi.samling.ai.PriceEstimate
+import no.mummi.samling.ai.PriceEstimator
+import no.mummi.samling.ai.RecognitionException
+import no.mummi.samling.ai.Recognizer
+import no.mummi.samling.data.Catalog
+import no.mummi.samling.data.CatalogEntry
+import no.mummi.samling.data.ProgressGroup
+import no.mummi.samling.data.Status
+import no.mummi.samling.data.buildGroups
+import no.mummi.samling.data.MarketChange
+import no.mummi.samling.data.marketChange
+import no.mummi.samling.data.Settings
+import no.mummi.samling.data.Category
+import no.mummi.samling.data.CollectionItem
+import no.mummi.samling.data.CollectionRepository
+import no.mummi.samling.data.Condition
+import no.mummi.samling.data.PhotoKind
+import no.mummi.samling.data.PhotoStore
+import no.mummi.samling.data.PricePoint
+import no.mummi.samling.data.Season
+import androidx.lifecycle.viewmodel.CreationExtras
+import androidx.lifecycle.viewmodel.CreationExtras.Key
+import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
+
+enum class CollectionFilter { Alle, Kopper, Boller, Sesong, Annet }
+
+class CollectionViewModel(repo: CollectionRepository, val catalog: Catalog, val settings: Settings) : ViewModel() {
+    val query = MutableStateFlow("")
+    val filter = MutableStateFlow(CollectionFilter.Alle)
+
+    val items: StateFlow<List<CollectionItem>?> =
+        combine(repo.collection(), query, filter) { all, q, f ->
+            all.filter { item ->
+                when (f) {
+                    CollectionFilter.Alle -> true
+                    CollectionFilter.Kopper -> item.category == Category.Kopp
+                    CollectionFilter.Boller -> item.category == Category.Bolle
+                    CollectionFilter.Sesong -> item.season != null
+                    CollectionFilter.Annet -> item.category == Category.Annet || item.category == Category.Tallerken
+                } && (q.isBlank() || listOfNotNull(item.name, item.series, item.designer)
+                    .any { it.contains(q.trim(), ignoreCase = true) })
+            }
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+}
+
+class DetailViewModel(
+    private val repo: CollectionRepository,
+    val catalog: Catalog,
+    private val estimator: PriceEstimator,
+    val settings: Settings,
+    handle: SavedStateHandle,
+) : ViewModel() {
+    private val id: String = checkNotNull(handle["id"])
+    val item: StateFlow<CollectionItem?> =
+        repo.item(id).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    /** Every dated estimate for this item, oldest first. */
+    val points: StateFlow<List<PricePoint>> =
+        repo.pricePoints(id).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    val estimating = MutableStateFlow(false)
+    val estimateError = MutableStateFlow<RecognitionException.Kind?>(null)
+    /** The service's or parser's own explanation, shown small under the error so a failure can be understood. */
+    val estimateErrorDetail = MutableStateFlow<String?>(null)
+    /** Set when the lookup worked but found no price; holds the model's explanation. Nothing is saved then. */
+    val estimateNoData = MutableStateFlow<String?>(null)
+
+    /** Looks up a market price estimate and stores it on the item (the user's own value is untouched). */
+    fun estimate() = viewModelScope.launch {
+        val current = item.value ?: return@launch
+        if (estimating.value) return@launch
+        estimating.value = true
+        estimateError.value = null
+        estimateErrorDetail.value = null
+        estimateNoData.value = null
+        try {
+            val result = estimator.estimate(current)
+            if (result.midNok == null) estimateNoData.value = result.note ?: ""
+            else repo.addPricePoint(result.toPoint(current.id))
+        } catch (e: RecognitionException) {
+            estimateError.value = e.kind
+            estimateErrorDetail.value = e.message?.takeIf { e.kind == RecognitionException.Kind.Other || e.kind == RecognitionException.Kind.Refused }
+        } finally {
+            estimating.value = false
+        }
+    }
+
+    fun delete(onDone: () -> Unit) = viewModelScope.launch {
+        repo.delete(id)
+        onDone()
+    }
+}
+
+/** Editable form state. Kept in the ViewModel so it survives a trip to the camera. */
+data class FormState(
+    val base: CollectionItem,
+    val name: String,
+    val category: Category,
+    val series: String,
+    val year: String,
+    val season: Season?,
+    val designer: String,
+    val motifSource: String,
+    val condition: Condition?,
+    val originalBox: Boolean,
+    val price: String,
+    val value: String,
+    val note: String,
+    val motifPhoto: String?,
+    val motifBackPhoto: String? = null,
+    val bottomPhoto: String?,
+    val stampInfo: String? = null,
+) {
+    fun toItem() = base.copy(
+        name = name.trim(),
+        category = category,
+        series = series.trim().ifEmpty { null },
+        year = year.toIntOrNull(),
+        season = season,
+        designer = designer.trim().ifEmpty { null },
+        motifSource = motifSource.trim().ifEmpty { null },
+        condition = condition,
+        originalBox = originalBox,
+        purchasePriceNok = price.toIntOrNull(),
+        ownValueNok = value.toIntOrNull(),
+        note = note.trim().ifEmpty { null },
+        motifPhotoPath = motifPhoto,
+        motifBackPhotoPath = motifBackPhoto,
+        bottomPhotoPath = bottomPhoto,
+        stampInfo = if (bottomPhoto == null) null else stampInfo,
+    )
+
+    companion object {
+        fun from(item: CollectionItem) = FormState(
+            base = item,
+            name = item.name,
+            category = item.category,
+            series = item.series.orEmpty(),
+            year = item.year?.toString().orEmpty(),
+            season = item.season,
+            designer = item.designer.orEmpty(),
+            motifSource = item.motifSource.orEmpty(),
+            condition = item.condition,
+            originalBox = item.originalBox,
+            price = item.purchasePriceNok?.toString().orEmpty(),
+            value = item.ownValueNok?.toString().orEmpty(),
+            note = item.note.orEmpty(),
+            motifPhoto = item.motifPhotoPath,
+            motifBackPhoto = item.motifBackPhotoPath,
+            bottomPhoto = item.bottomPhotoPath,
+            stampInfo = item.stampInfo,
+        )
+    }
+}
+
+class EditViewModel(
+    private val repo: CollectionRepository,
+    private val photos: PhotoStore,
+    private val recognizer: Recognizer,
+    private val catalog: Catalog,
+    val settings: Settings,
+    private val handle: SavedStateHandle,
+) : ViewModel() {
+    private val id: String? = handle["id"]
+    val isNew = id == null
+
+    /** Null until loaded. */
+    val draft = MutableStateFlow<FormState?>(null)
+    private var saved = false
+
+    /** State of the stamp reading in the form. */
+    val stampBusy = MutableStateFlow(false)
+    val stampError = MutableStateFlow<RecognitionException.Kind?>(null)
+
+    init {
+        viewModelScope.launch {
+            val base = id?.let { repo.get(it) } ?: CollectionItem(name = "")
+            // A new item can arrive with a photo already taken (camera -> new item).
+            draft.value = FormState.from(base).let { f ->
+                if (!isNew) return@let f
+                val entry = catalog.find(handle["catalog"])
+                f.copy(
+                    motifPhoto = handle["motif"] ?: f.motifPhoto,
+                    motifBackPhoto = handle["motifBack"] ?: f.motifBackPhoto,
+                    bottomPhoto = handle["bottom"] ?: f.bottomPhoto,
+                    name = entry?.name ?: handle["name"] ?: f.name,
+                    category = entry?.category ?: f.category,
+                    series = entry?.series ?: f.series,
+                    year = entry?.year?.toString() ?: f.year,
+                    season = entry?.season ?: f.season,
+                    designer = entry?.designer ?: f.designer,
+                    motifSource = entry?.motifSource ?: f.motifSource,
+                    base = f.base.copy(catalogId = entry?.id),
+                )
+            }
+            // A bottom photo that came with a new item is read right away.
+            if (isNew && draft.value?.bottomPhoto != null && draft.value?.stampInfo == null) readStamp()
+        }
+    }
+
+    fun update(transform: (FormState) -> FormState) = draft.update { it?.let(transform) }
+
+
+    fun readStamp() = viewModelScope.launch {
+        val photo = draft.value?.bottomPhoto ?: return@launch
+        if (stampBusy.value || !settings.hasKey.value) return@launch
+        stampBusy.value = true
+        stampError.value = null
+        try {
+            val reading = recognizer.readStamp(photo)
+            update { it.copy(stampInfo = reading.toJson()) }
+        } catch (e: RecognitionException) {
+            stampError.value = e.kind
+        } finally {
+            stampBusy.value = false
+        }
+    }
+
+    fun setPhoto(kind: PhotoKind, name: String?) = update {
+        val (old, baseOld) = when (kind) {
+            PhotoKind.Motif -> it.motifPhoto to it.base.motifPhotoPath
+            PhotoKind.MotifBack -> it.motifBackPhoto to it.base.motifBackPhotoPath
+            PhotoKind.Bottom -> it.bottomPhoto to it.base.bottomPhotoPath
+        }
+        // A photo taken during this edit and then replaced is never referenced again.
+        if (old != null && old != name && old != baseOld) photos.delete(old)
+        when (kind) {
+            PhotoKind.Motif -> it.copy(motifPhoto = name)
+            PhotoKind.MotifBack -> it.copy(motifBackPhoto = name)
+            PhotoKind.Bottom -> it.copy(bottomPhoto = name, stampInfo = null) // old reading no longer matches
+        }
+    }
+
+    fun importPhoto(kind: PhotoKind, uri: Uri) = viewModelScope.launch {
+        setPhotoAndRead(kind, photos.import(uri))
+    }
+
+    /** Sets a photo; a new bottom photo is read automatically (when an API key is saved). */
+    fun setPhotoAndRead(kind: PhotoKind, name: String?) {
+        setPhoto(kind, name)
+        if (kind == PhotoKind.Bottom && name != null) readStamp()
+    }
+
+    fun save(onDone: () -> Unit) = viewModelScope.launch {
+        val form = draft.value ?: return@launch
+        repo.save(form.toItem())
+        saved = true
+        // Drop files that were replaced or removed.
+        listOf(form.base.motifPhotoPath, form.base.motifBackPhotoPath, form.base.bottomPhotoPath)
+            .filter { it != null && it != form.motifPhoto && it != form.motifBackPhoto && it != form.bottomPhoto }
+            .forEach(photos::delete)
+        onDone()
+    }
+
+    override fun onCleared() {
+        // Left without saving: remove photos taken during this edit.
+        val form = draft.value ?: return
+        if (!saved) {
+            listOf(form.motifPhoto, form.motifBackPhoto, form.bottomPhoto)
+                .filter {
+                    it != null && it != form.base.motifPhotoPath &&
+                        it != form.base.motifBackPhotoPath && it != form.base.bottomPhotoPath
+                }
+                .forEach(photos::delete)
+        }
+    }
+
+    companion object {
+        const val KEY_MOTIF_RESULT = "photo_motif"
+        const val KEY_MOTIF_BACK_RESULT = "photo_motif_back"
+        const val KEY_BOTTOM_RESULT = "photo_bottom"
+    }
+}
+
+/** Motif recognition for a just-taken photo, optionally with a photo of the other side. */
+class RecognitionViewModel(
+    private val recognizer: Recognizer,
+    private val photos: PhotoStore,
+    val catalog: Catalog,
+    handle: SavedStateHandle,
+) : ViewModel() {
+    val photo: String = checkNotNull(handle["photo"])
+    /** Bottom photo taken in the guided camera run; read after the item is created. */
+    val bottom: String? = handle["bottom"]
+
+    sealed interface State {
+        data object Loading : State
+        data class Done(val result: MotifResult) : State
+        data class Failed(val kind: RecognitionException.Kind) : State
+    }
+
+    val state = MutableStateFlow<State>(State.Loading)
+    /** Index into the candidate list the user picked (0 = best match). */
+    val selected = MutableStateFlow(0)
+    /** Photo of the other side; improves the match because the sides often differ. */
+    val second = MutableStateFlow<String?>(handle["second"])
+    private var handedOver = false
+
+    init { run() }
+
+    fun run() = viewModelScope.launch {
+        state.value = State.Loading
+        selected.value = 0
+        state.value = try {
+            State.Done(recognizer.recognizeMotif(listOfNotNull(photo, second.value)))
+        } catch (e: RecognitionException) {
+            State.Failed(e.kind)
+        }
+    }
+
+    fun addSecondSide(name: String) {
+        photos.delete(second.value)
+        second.value = name
+        run()
+    }
+
+    /** The photos now belong to the new item; do not delete them. */
+    fun handOver() { handedOver = true }
+
+    override fun onCleared() {
+        if (!handedOver) {
+            photos.delete(photo)
+            photos.delete(second.value)
+            photos.delete(bottom)
+        }
+    }
+}
+
+/** Result of a backup action, shown to the user when it finishes. */
+sealed interface BackupResult {
+    data class Exported(val items: Int, val photos: Int) : BackupResult
+    data object CsvExported : BackupResult
+    data class Restored(val added: Int, val updated: Int, val unchanged: Int, val photos: Int) : BackupResult
+    data class Failed(val reason: String?) : BackupResult
+}
+
+class SettingsViewModel(
+    val settings: Settings,
+    private val backup: no.mummi.samling.data.Backup,
+    private val catalog: Catalog,
+    val sharing: no.mummi.samling.sync.SharingManager,
+    val updates: no.mummi.samling.update.UpdateManager,
+) : ViewModel() {
+    val busy = MutableStateFlow(false)
+    val result = MutableStateFlow<BackupResult?>(null)
+
+    private fun run(block: suspend () -> BackupResult) {
+        if (busy.value) return
+        busy.value = true
+        viewModelScope.launch {
+            result.value = try { block() } catch (e: Exception) {
+                BackupResult.Failed((e as? no.mummi.samling.data.BackupException)?.message)
+            } finally { busy.value = false }
+        }
+    }
+
+    fun exportZip(resolver: android.content.ContentResolver, uri: Uri) = run {
+        val out = resolver.openOutputStream(uri) ?: error("Cannot open $uri")
+        val s = out.use { backup.exportZip(it) }
+        BackupResult.Exported(s.items, s.photos)
+    }
+
+    fun exportCsv(resolver: android.content.ContentResolver, uri: Uri, headers: List<String>, text: no.mummi.samling.data.CsvText) = run {
+        val out = resolver.openOutputStream(uri) ?: error("Cannot open $uri")
+        out.use { backup.exportCsv(it, catalog, headers, text) }
+        BackupResult.CsvExported
+    }
+
+    fun restore(resolver: android.content.ContentResolver, uri: Uri) = run {
+        val input = resolver.openInputStream(uri) ?: error("Cannot open $uri")
+        val s = input.use { backup.importZip(it) }
+        sharing.resync() // restored items are sent to the shared collection too
+        BackupResult.Restored(s.added, s.updated, s.unchanged, s.photos)
+    }
+
+    fun dismissResult() { result.value = null }
+}
+
+data class OverviewState(
+    val itemCount: Int,
+    val cupCount: Int,
+    val totalValueNok: Long,
+    val groups: List<ProgressGroup>,
+    val wishIds: Set<String>,
+    /** catalogId -> the user's own Side 1 photo, shown instead of the catalog picture. */
+    val ownPhotos: Map<String, String>,
+    /** Sum of the latest web-search estimate (midpoint) of each item that has one. Separate from the user's own value. */
+    val marketValueNok: Long,
+    val estimatedCount: Int,
+    /** Collection items that still have no estimate. */
+    val missingEstimateIds: List<String>,
+    /** Change since the previous lookup, for items looked up at least twice. */
+    val marketChange: MarketChange?,
+)
+
+/** Progress of "estimate all": how many are done of how many, or null when idle. */
+data class BulkProgress(val done: Int, val total: Int)
+
+class OverviewViewModel(
+    private val repo: CollectionRepository,
+    val catalog: Catalog,
+    private val estimator: PriceEstimator,
+    val settings: Settings,
+) : ViewModel() {
+    val state: StateFlow<OverviewState?> = combine(repo.collection(), repo.wishlist(), repo.allPricePoints()) { owned, wished, points ->
+        val latest = points.groupBy { it.itemId }.mapValues { (_, list) -> list.maxBy { it.checkedAt } }
+        val ownedIds = owned.map { it.id }.toSet()
+        val mids = owned.mapNotNull { i -> latest[i.id]?.let { PriceEstimate.fromPoint(it).midNok }?.let { i.id to it } }.toMap()
+        OverviewState(
+            itemCount = owned.size,
+            cupCount = owned.count { it.category == Category.Kopp },
+            totalValueNok = owned.sumOf { (it.ownValueNok ?: 0).toLong() },
+            groups = buildGroups(catalog, owned.mapNotNull { it.catalogId }.toSet()),
+            wishIds = wished.mapNotNull { it.catalogId }.toSet(),
+            ownPhotos = owned.mapNotNull { i -> i.catalogId?.let { c -> i.motifPhotoPath?.let { c to it } } }.toMap(),
+            marketValueNok = mids.values.sumOf { it.toLong() },
+            estimatedCount = mids.size,
+            missingEstimateIds = owned.filter { it.id !in latest }.map { it.id },
+            marketChange = marketChange(points.filter { it.itemId in ownedIds }),
+        )
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    val bulk = MutableStateFlow<BulkProgress?>(null)
+    val bulkError = MutableStateFlow<RecognitionException.Kind?>(null)
+    val bulkErrorDetail = MutableStateFlow<String?>(null)
+    private var bulkJob: kotlinx.coroutines.Job? = null
+
+    fun toggleWish(entry: CatalogEntry) { viewModelScope.launch { repo.toggleWish(entry) } }
+
+    /** Looks up every item that has no estimate yet, one at a time. Stops at the first error. */
+    fun estimateAll(ids: List<String>) {
+        if (bulkJob?.isActive == true || ids.isEmpty()) return
+        bulkError.value = null
+        bulkErrorDetail.value = null
+        bulkJob = viewModelScope.launch {
+            try {
+                ids.forEachIndexed { index, id ->
+                    bulk.value = BulkProgress(index, ids.size)
+                    val item = repo.get(id) ?: return@forEachIndexed
+                    val result = estimator.estimate(item)
+                    if (result.midNok != null) repo.addPricePoint(result.toPoint(id)) // empty answers are not stored
+                }
+            } catch (e: RecognitionException) {
+                bulkError.value = e.kind
+                bulkErrorDetail.value = e.message?.takeIf { e.kind == RecognitionException.Kind.Other || e.kind == RecognitionException.Kind.Refused }
+            } finally {
+                bulk.value = null
+            }
+        }
+    }
+
+    fun cancelBulk() { bulkJob?.cancel() }
+}
+
+class CatalogViewModel(private val repo: CollectionRepository, val catalog: Catalog) : ViewModel() {
+    val query = MutableStateFlow("")
+    val ownedIds: StateFlow<Set<String>> = repo.collection()
+        .map { list -> list.mapNotNull { it.catalogId }.toSet() }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
+    val wishIds: StateFlow<Set<String>> = repo.wishlist()
+        .map { list -> list.mapNotNull { it.catalogId }.toSet() }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
+    val ownPhotos: StateFlow<Map<String, String>> = repo.collection()
+        .map { list -> list.mapNotNull { i -> i.catalogId?.let { c -> i.motifPhotoPath?.let { c to it } } }.toMap() }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
+
+    val entries: StateFlow<List<CatalogEntry>> = query
+        .map { q ->
+            if (q.isBlank()) catalog.entries
+            else catalog.entries.filter { e ->
+                e.name.contains(q.trim(), ignoreCase = true) || e.otherNames.any { it.contains(q.trim(), ignoreCase = true) }
+            }
+        }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), catalog.entries)
+
+    fun toggleWish(entry: CatalogEntry) { viewModelScope.launch { repo.toggleWish(entry) } }
+    fun addToCollection(entry: CatalogEntry) { viewModelScope.launch { repo.addFromCatalog(entry, Status.Samling) } }
+}
+
+class CatalogDetailViewModel(
+    private val repo: CollectionRepository,
+    val catalog: Catalog,
+    handle: SavedStateHandle,
+) : ViewModel() {
+    val entry: CatalogEntry? = catalog.find(handle["id"])
+
+    /** The user's own item for this catalog entry, if they have one. */
+    val ownedItem: StateFlow<CollectionItem?> = repo.collection()
+        .map { list -> list.firstOrNull { it.catalogId == entry?.id } }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+    val wished: StateFlow<Boolean> = repo.wishlist()
+        .map { list -> list.any { it.catalogId == entry?.id } }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+    fun toggleWish() { entry?.let { e -> viewModelScope.launch { repo.toggleWish(e) } } }
+    fun addToCollection() { entry?.let { e -> viewModelScope.launch { repo.addFromCatalog(e, Status.Samling) } } }
+}
+
+class WishlistViewModel(private val repo: CollectionRepository, val catalog: Catalog) : ViewModel() {
+    val items: StateFlow<List<CollectionItem>?> = repo.wishlist()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    fun markOwned(id: String) { viewModelScope.launch { repo.markOwned(id) } }
+    fun remove(id: String) { viewModelScope.launch { repo.delete(id) } }
+}
+
+val MummiViewModelFactory: ViewModelProvider.Factory = viewModelFactory {
+    fun CreationExtras.app() = this[APPLICATION_KEY] as MummiApplication
+    fun CreationExtras.repo() = app().repository
+    initializer { CollectionViewModel(repo(), app().catalog, app().settings) }
+    initializer { DetailViewModel(repo(), app().catalog, app().priceEstimator, app().settings, createSavedStateHandle()) }
+    initializer {
+        EditViewModel(repo(), app().photoStore, app().recognizer, app().catalog, app().settings, createSavedStateHandle())
+    }
+    initializer { RecognitionViewModel(app().recognizer, app().photoStore, app().catalog, createSavedStateHandle()) }
+    initializer { SettingsViewModel(app().settings, app().backup, app().catalog, app().sharing, app().updates) }
+    initializer { OverviewViewModel(repo(), app().catalog, app().priceEstimator, app().settings) }
+    initializer { CatalogViewModel(repo(), app().catalog) }
+    initializer { WishlistViewModel(repo(), app().catalog) }
+    initializer { CatalogDetailViewModel(repo(), app().catalog, createSavedStateHandle()) }
+}
