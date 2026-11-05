@@ -22,6 +22,7 @@
     <string name="search_hint">Søk i samlingen</string>
     <string name="filter_alle">Alle</string>
     <string name="filter_kopper">Kopper</string>
+    <string name="filter_mini">Minikopper</string>
     <string name="filter_boller">Boller</string>
     <string name="filter_sesong">Sesong</string>
     <string name="filter_annet">Annet</string>
@@ -30,6 +31,7 @@
     <string name="title_new_item">Ny ting</string>
     <string name="title_edit_item">Rediger</string>
     <string name="category_kopp">Kopp</string>
+    <string name="category_mini">Minikopp</string>
     <string name="category_bolle">Bolle</string>
     <string name="category_tallerken">Tallerken</string>
     <string name="category_annet">Annet</string>
@@ -148,10 +150,13 @@
     <string name="overview_hide_missing">Skjul</string>
     <string name="group_decade">%1$d-tallet</string>
     <string name="wish_add">Legg til ønskelisten</string>
+    <string name="wish_add_label">Legg til et ønske</string>
+    <string name="wish_add_hint">For ting som ikke finnes i katalogen, f.eks. en minikopp.</string>
+    <string name="wish_add_button">Legg til i ønskelisten</string>
     <string name="wish_remove">Fjern fra ønskelisten</string>
     <string name="wish_have_it">Jeg har den nå</string>
     <string name="wish_empty">Ønskelisten er tom</string>
-    <string name="wish_empty_hint">Trykk på hjertet i Katalog eller Oversikt for å legge til ting du ønsker deg.</string>
+    <string name="wish_empty_hint">Skriv inn noe du ønsker deg over, eller trykk på hjertet i Katalog eller Oversikt.</string>
     <string name="wish_share">Del ønskelisten</string>
     <string name="wish_share_title">Ønskeliste – Mummisamlingen</string>
     <string name="catalog_search">Søk i katalogen</string>

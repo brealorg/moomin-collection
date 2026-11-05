@@ -22,6 +22,7 @@
     <string name="search_hint">Search your collection</string>
     <string name="filter_alle">All</string>
     <string name="filter_kopper">Mugs</string>
+    <string name="filter_mini">Mini mugs</string>
     <string name="filter_boller">Bowls</string>
     <string name="filter_sesong">Seasonal</string>
     <string name="filter_annet">Other</string>
@@ -30,6 +31,7 @@
     <string name="title_new_item">New item</string>
     <string name="title_edit_item">Edit</string>
     <string name="category_kopp">Mug</string>
+    <string name="category_mini">Mini mug</string>
     <string name="category_bolle">Bowl</string>
     <string name="category_tallerken">Plate</string>
     <string name="category_annet">Other</string>
@@ -148,10 +150,13 @@
     <string name="overview_hide_missing">Hide</string>
     <string name="group_decade">%1$ds</string>
     <string name="wish_add">Add to wishlist</string>
+    <string name="wish_add_label">Add a wish</string>
+    <string name="wish_add_hint">For things that are not in the catalog, e.g. a mini mug.</string>
+    <string name="wish_add_button">Add to wishlist</string>
     <string name="wish_remove">Remove from wishlist</string>
     <string name="wish_have_it">I have it now</string>
     <string name="wish_empty">Your wishlist is empty</string>
-    <string name="wish_empty_hint">Tap the heart in Catalog or Overview to add things you want.</string>
+    <string name="wish_empty_hint">Type something you want above, or tap the heart in Catalog or Overview.</string>
     <string name="wish_share">Share wishlist</string>
     <string name="wish_share_title">Wishlist – Moomin Collection</string>
     <string name="catalog_search">Search the catalog</string>

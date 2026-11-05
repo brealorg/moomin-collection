@@ -50,6 +50,13 @@ class CollectionRepository(
         else existing.forEach { dao.softDelete(it.id, System.currentTimeMillis()); sync.itemChanged(it.id) }
     }
 
+    /** Adds a free-text wish (something not in the catalog); an exact catalog name still links up by itself. */
+    suspend fun addWish(name: String) {
+        val clean = name.trim()
+        if (clean.isEmpty()) return
+        save(CollectionItem(name = clean, status = Status.Onske))
+    }
+
     /** "I have it now": moves a wishlist item to the collection. */
     suspend fun markOwned(id: String) {
         dao.get(id)?.let { dao.upsert(it.copy(status = Status.Samling, updatedAt = System.currentTimeMillis())); sync.itemChanged(id) }

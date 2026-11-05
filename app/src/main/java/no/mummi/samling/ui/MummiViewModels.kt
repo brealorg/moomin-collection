@@ -42,7 +42,7 @@ import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.CreationExtras.Key
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
 
-enum class CollectionFilter { Alle, Kopper, Boller, Sesong, Annet }
+enum class CollectionFilter { Alle, Kopper, Mini, Boller, Sesong, Annet }
 
 class CollectionViewModel(repo: CollectionRepository, val catalog: Catalog, val settings: Settings) : ViewModel() {
     val query = MutableStateFlow("")
@@ -54,6 +54,7 @@ class CollectionViewModel(repo: CollectionRepository, val catalog: Catalog, val 
                 when (f) {
                     CollectionFilter.Alle -> true
                     CollectionFilter.Kopper -> item.category == Category.Kopp
+                    CollectionFilter.Mini -> item.category == Category.MiniKopp
                     CollectionFilter.Boller -> item.category == Category.Bolle
                     CollectionFilter.Sesong -> item.season != null
                     CollectionFilter.Annet -> item.category == Category.Annet || item.category == Category.Tallerken
@@ -520,6 +521,7 @@ class WishlistViewModel(private val repo: CollectionRepository, val catalog: Cat
     val items: StateFlow<List<CollectionItem>?> = repo.wishlist()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
+    fun addWish(name: String) { viewModelScope.launch { repo.addWish(name) } }
     fun markOwned(id: String) { viewModelScope.launch { repo.markOwned(id) } }
     fun remove(id: String) { viewModelScope.launch { repo.delete(id) } }
 }

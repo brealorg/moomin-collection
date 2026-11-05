@@ -10,6 +10,7 @@ import no.mummi.samling.data.Season
 @get:StringRes val Category.label: Int
     get() = when (this) {
         Category.Kopp -> R.string.category_kopp
+        Category.MiniKopp -> R.string.category_mini
         Category.Bolle -> R.string.category_bolle
         Category.Tallerken -> R.string.category_tallerken
         Category.Annet -> R.string.category_annet

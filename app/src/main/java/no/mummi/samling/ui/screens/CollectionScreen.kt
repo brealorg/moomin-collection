@@ -192,6 +192,7 @@ private fun ItemGallery(list: List<CollectionItem>, catalog: Catalog, onOpenItem
 private fun CollectionFilter.label(): Int = when (this) {
     CollectionFilter.Alle -> R.string.filter_alle
     CollectionFilter.Kopper -> R.string.filter_kopper
+    CollectionFilter.Mini -> R.string.filter_mini
     CollectionFilter.Boller -> R.string.filter_boller
     CollectionFilter.Sesong -> R.string.filter_sesong
     CollectionFilter.Annet -> R.string.filter_annet

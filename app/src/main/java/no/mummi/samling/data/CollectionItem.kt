@@ -5,7 +5,7 @@ import androidx.room.Index
 import androidx.room.PrimaryKey
 import java.util.UUID
 
-enum class Category { Kopp, Bolle, Tallerken, Annet }
+enum class Category { Kopp, MiniKopp, Bolle, Tallerken, Annet }
 enum class Season { Sommer, Vinter }
 enum class Condition { SomNy, MegetGod, God, Slitt }
 enum class Status { Samling, Onske }
