@@ -1,5 +1,6 @@
 package no.mummi.samling.ui.screens
 
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.WindowInsets
@@ -373,7 +374,12 @@ private fun MugLinkSection(f: FormState, vm: EditViewModel) {
         }
     }
     if (picking) {
-        ModalBottomSheet(onDismissRequest = { picking = false }) {
+        // Full height from the start and padded for the keyboard, so the results stay visible while typing.
+        ModalBottomSheet(
+            onDismissRequest = { picking = false },
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        ) {
+          Column(Modifier.imePadding()) {
             var q by remember { mutableStateOf("") }
             SearchField(q, { q = it }, stringResource(R.string.catalog_search), Modifier.padding(bottom = 8.dp))
             val list = remember(q) {
@@ -392,6 +398,7 @@ private fun MugLinkSection(f: FormState, vm: EditViewModel) {
                     )
                 }
             }
+          }
         }
     }
 }

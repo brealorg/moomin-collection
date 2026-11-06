@@ -65,7 +65,7 @@ class AutoBackup(private val context: Context, private val backup: Backup) {
         val tree = folder() ?: return false
         val ok = runCatching {
             val parent = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
-            val name = "mummisamling-" + SimpleDateFormat("yyyy-MM-dd-HHmm", Locale.US).format(Date(now)) + ".zip"
+            val name = "mummisamling-" + SimpleDateFormat("yyyy-MM-dd-HHmmss", Locale.US).format(Date(now)) + ".zip"
             val file = DocumentsContract.createDocument(resolver, parent, "application/zip", name) ?: error("no file")
             resolver.openOutputStream(file)?.use { backup.exportZip(it) } ?: error("cannot write")
             prune(tree, parent)
@@ -88,7 +88,7 @@ class AutoBackup(private val context: Context, private val backup: Backup) {
                 if (name.startsWith("mummisamling-") && name.endsWith(".zip")) ours += name to c.getString(0)
             }
         }
-        // The date is in the name, so sorting by name sorts by age.
+        // The date and time (to the second) are in the name, so sorting by name sorts by age.
         ours.sortedByDescending { it.first }.drop(KEEP).forEach { (_, id) ->
             runCatching { DocumentsContract.deleteDocument(resolver, DocumentsContract.buildDocumentUriUsingTree(tree, id)) }
         }
