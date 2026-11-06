@@ -24,6 +24,8 @@ data class CatalogEntry(
     val moreUrl: String? = null,
     /** Finnish name from the Finnish version of the guide; sellers on Tori use it. */
     val nameFi: String? = null,
+    /** Finn search words from what Norwegian shops call this mug (only some mugs have them). */
+    val finnQuery: String? = null,
 )
 
 /**
@@ -93,6 +95,7 @@ class Catalog(val entries: List<CatalogEntry>, private val imageIds: Set<String>
                     description = str("description"),
                     moreUrl = str("moreUrl"),
                     nameFi = str("nameFi"),
+                    finnQuery = str("finnQuery"),
                 )
             }, images)
         }.getOrDefault(Catalog(emptyList()))

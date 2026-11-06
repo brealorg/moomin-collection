@@ -52,13 +52,13 @@ import java.util.Date
  * The search words can be corrected per mug ([key] = catalog id, or the item id for a mug without one).
  */
 @Composable
-fun PriceLinksSection(name: String, nameFi: String? = null, key: String, kind: Category = Category.Kopp) {
+fun PriceLinksSection(name: String, nameFi: String? = null, key: String, kind: Category = Category.Kopp, finnWords: String? = null) {
     val context = LocalContext.current
     val store = (context.applicationContext as MummiApplication).searchWords
     var version by remember { mutableIntStateOf(0) }
     var editing by remember { mutableStateOf(false) }
     val defaults = mapOf(
-        Marketplace.Finn to PriceLinks.finnQuery(name, kind),
+        Marketplace.Finn to PriceLinks.finnQuery(name, kind, finnWords),
         Marketplace.Tori to PriceLinks.toriQuery(name, nameFi, kind),
         Marketplace.Ebay to PriceLinks.ebayQuery(name, kind),
     )

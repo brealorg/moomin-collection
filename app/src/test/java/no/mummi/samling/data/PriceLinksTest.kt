@@ -86,4 +86,12 @@ class PriceLinksTest {
         assertEquals("mummi Dive", PriceLinks.finnQuery("Dive"))
         assertEquals("moomin Dive", PriceLinks.ebayQuery("Dive"))
     }
+
+    @Test fun whatNorwegianShopsCallAMugBeatsTheTranslatedName() {
+        assertEquals("hufsa", PriceLinks.finnQuery("Groke", Category.Kopp, "hufsa"))
+        assertEquals("(mummi OR mummikopp) fred", PriceLinks.finnQuery("Peace", Category.Kopp, "(mummi OR mummikopp) fred"))
+        assertEquals("hufsa asjett", PriceLinks.finnQuery("Groke", Category.Tallerken, "hufsa"))
+        // no curated words: the translated character / "mummi <name>" as before
+        assertEquals("mummi Dive", PriceLinks.finnQuery("Dive", Category.Kopp, null))
+    }
 }

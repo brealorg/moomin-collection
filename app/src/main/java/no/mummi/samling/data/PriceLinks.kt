@@ -35,13 +35,15 @@ object PriceLinks {
         characters.mapNotNull { c -> c.pattern.find(name)?.let { it.range.first to c } }.minByOrNull { it.first }?.second
 
     /** The search words used by default for each marketplace; the user can change them per mug. */
-    fun finnQuery(name: String, kind: Category = Category.Kopp): String {
+    fun finnQuery(name: String, kind: Category = Category.Kopp, curated: String? = null): String {
         val word = when (kind) {
             Category.MiniKopp -> "minikopp"
             Category.Bolle -> "bolle"
             Category.Tallerken -> "asjett"       // what Norwegian sellers and shops call a plate
             else -> null
         }
+        // What Norwegian shops call this mug beats the translated English name.
+        if (curated != null) return if (word == null) curated else "$curated $word"
         val variants = characterIn(name)?.norwegian
         val base = variants?.joinToString(" OR ") { if (' ' in it) "\"$it\"" else it } ?: return "mummi $name" + (word?.let { " $it" } ?: "")
         return if (word == null) base else if (variants.size > 1) "($base) $word" else "$base $word"

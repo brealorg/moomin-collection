@@ -121,6 +121,20 @@ for r in rows:
     if fact and r["start"] is None:
         r["start"], r["end"], r["ongoing"] = fact[0], None, fact[1]
 
+# ---------- what Norwegian shops call the mug (kitchn.no product titles saved by the user, 2026-11) ----------
+# number -> Finn search words. A distinctive word stands alone ("hufsa"); a common word ("fred", "kjærlighet") gets
+# "mummi OR mummikopp" in front, or it would match anything. Only mugs the shop listed are here.
+_G = "(mummi OR mummikopp) "
+FINN_QUERY = {
+    10: _G + "fred", 132: _G + "fred", 12: _G + "kjærlighet", 131: _G + "kjærlighet",
+    28: "hufsa", 30: "tufsla vifsla", 83: "tufsla vifsla", 31: "tooticki", 75: "tooticki", 34: "hattifnattene",
+    38: "mymlen", 54: "mymlens mamma", 61: "mummi flytter", 68: "mummihuset", 76: "stamfaren",
+    81: "tro mot opprinnelsen", 84: "trollmannen", 86: _G + "vennskap", 90: _G + "ninni", 97: _G + "sov godt",
+    100: _G + "misa", 146: "bisamrotta", 161: "venner for alltid", 162: "familietid",
+    178: _G + "kjærlighet 30 år", 179: _G + "kjærester", 180: _G + "omtanke", 182: _G + "ferieklar",
+    184: "rebel club", 185: "talk it all out", 186: "party queue", 187: "boss lady", 189: "kjærlighetsgave",
+}
+
 # ---------- Finnish names (same guide numbers) ----------
 fi_names = {}
 if FI_PATH:
@@ -140,6 +154,7 @@ items = []
 for r in rows:
     e = {"id": f"m{r['num']:03d}", "name": r["name"], "category": "Kopp"}
     if r["num"] in fi_names: e["nameFi"] = fi_names[r["num"]]
+    if r["num"] in FINN_QUERY: e["finnQuery"] = FINN_QUERY[r["num"]]
     if r["also"]: e["otherNames"] = r["also"]
     if r["start"]: e["year"] = r["start"]
     if r["end"] and r["end"] != r["start"]: e["yearEnd"] = r["end"]
@@ -156,6 +171,7 @@ for r in rows:
 out = {"version": 1, "note": "Facts only (name, other names, years). Source: moomin.com mug guide; numbering is not official.", "items": items}
 json.dump(out, open("app/src/main/assets/catalog.json", "w"), ensure_ascii=False, indent=1)
 print(f"{len(items)} items; with year {sum('year' in i for i in items)}; season {sum('season' in i for i in items)}; otherNames {sum('otherNames' in i for i in items)}; ongoing {sum('ongoing' in i for i in items)}")
+print(f"finnQuery {sum('finnQuery' in i for i in items)}")
 print(f"nameFi {sum('nameFi' in i for i in items)}")
 print(f"description {sum('description' in i for i in items)}; moreUrl {sum('moreUrl' in i for i in items)}")
 print(f"motifSource {sum('motifSource' in i for i in items)}; designer {sum('designer' in i for i in items)}; series {sum('series' in i for i in items)}")

@@ -135,7 +135,7 @@ private fun Content(item: CollectionItem, vm: DetailViewModel, modifier: Modifie
         }
         Section(R.string.section_market) { MarketEstimateSection(item, vm) }
         Section(R.string.price_links_title) {
-            PriceLinksSection(item.name, vm.catalog.find(item.catalogId)?.nameFi, key = (item.catalogId ?: item.id) + (if (item.category == Category.Kopp) "" else ":" + item.category.name), kind = item.category)
+            PriceLinksSection(item.name, vm.catalog.find(item.catalogId)?.nameFi, key = (item.catalogId ?: item.id) + (if (item.category == Category.Kopp) "" else ":" + item.category.name), kind = item.category, finnWords = vm.catalog.find(item.catalogId)?.finnQuery)
         }
         StampReading.fromJson(item.stampInfo)?.let { reading ->
             Section(R.string.section_stamp) { StampReadingView(reading) }
