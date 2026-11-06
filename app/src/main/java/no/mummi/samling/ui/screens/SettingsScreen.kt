@@ -1,5 +1,6 @@
 package no.mummi.samling.ui.screens
 
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -154,12 +155,20 @@ fun SettingsScreen(onOpenTrash: () -> Unit) {
 
         BackupSection(vm)
 
-        ListItem(
-            modifier = Modifier.selectable(selected = false, role = Role.Button, onClick = onOpenTrash),
-            headlineContent = { Text(stringResource(R.string.settings_trash)) },
-            supportingContent = { Text(stringResource(R.string.settings_trash_hint)) },
-            trailingContent = { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null) },
-        )
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 56.dp).selectable(selected = false, role = Role.Button, onClick = onOpenTrash),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.settings_trash), style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    stringResource(R.string.settings_trash_hint),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null)
+        }
 
         SectionHeader(stringResource(R.string.settings_colors_title))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

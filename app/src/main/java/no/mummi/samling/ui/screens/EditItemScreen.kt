@@ -1,5 +1,8 @@
 package no.mummi.samling.ui.screens
 
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -378,7 +381,7 @@ private fun MugLinkSection(f: FormState, vm: EditViewModel) {
                     q.isBlank() || e.name.contains(q.trim(), ignoreCase = true) || e.otherNames.any { it.contains(q.trim(), ignoreCase = true) }
                 }
             }
-            LazyColumn {
+            LazyColumn(contentPadding = WindowInsets.navigationBars.asPaddingValues()) {
                 items(list, key = { it.id }) { e ->
                     ListItem(
                         modifier = Modifier.clickable { vm.linkMug(e); picking = false },
