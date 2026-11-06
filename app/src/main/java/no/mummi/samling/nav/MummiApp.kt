@@ -1,5 +1,14 @@
 package no.mummi.samling.nav
 
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
+import no.mummi.samling.ui.LocalUndoDelete
+import no.mummi.samling.ui.screens.TrashScreen
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -66,10 +75,29 @@ fun MummiApp() {
     val extraTitle = when (route) {
         Routes.SUGGEST -> R.string.title_suggest
         Routes.SETTINGS -> R.string.title_settings
+        Routes.TRASH -> R.string.title_trash
         else -> null
     }
 
+    // "Deleted - Undo" is shown here, on whatever screen is open, so screens only report what they deleted.
+    val context = LocalContext.current
+    val snackbar = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    val undoDelete: (String, String) -> Unit = { id, name ->
+        scope.launch {
+            snackbar.currentSnackbarData?.dismiss()
+            val result = snackbar.showSnackbar(
+                message = context.getString(R.string.snackbar_deleted, name),
+                actionLabel = context.getString(R.string.action_undo),
+                duration = SnackbarDuration.Long,
+            )
+            if (result == SnackbarResult.ActionPerformed) (context.applicationContext as MummiApplication).repository.restore(id)
+        }
+    }
+
+    CompositionLocalProvider(LocalUndoDelete provides undoDelete) {
     Scaffold(
+        snackbarHost = { SnackbarHost(snackbar) },
         topBar = {
             if (topLevel != null) {
                 TopAppBar(
@@ -233,7 +261,8 @@ fun MummiApp() {
                     results = entry.savedStateHandle,
                 )
             }
-            composable(Routes.SETTINGS) { SettingsScreen() }
+            composable(Routes.SETTINGS) { SettingsScreen(onOpenTrash = { navController.navigate(Routes.TRASH) }) }
+            composable(Routes.TRASH) { TrashScreen() }
             composable(
                 Routes.DETAIL,
                 arguments = listOf(navArgument("id") { type = NavType.StringType }),
@@ -245,6 +274,7 @@ fun MummiApp() {
             }
         }
     }
+    } // CompositionLocalProvider
 }
 
 /** Top bar action to pick how the collection is shown: grid, list or gallery. */

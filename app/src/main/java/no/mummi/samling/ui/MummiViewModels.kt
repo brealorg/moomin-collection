@@ -23,6 +23,7 @@ import no.mummi.samling.ai.PriceEstimator
 import no.mummi.samling.ai.RecognitionException
 import no.mummi.samling.ai.Recognizer
 import no.mummi.samling.data.Catalog
+import no.mummi.samling.data.matchByName
 import no.mummi.samling.data.CatalogEntry
 import no.mummi.samling.data.ProgressGroup
 import no.mummi.samling.data.Status
@@ -262,9 +263,20 @@ class EditViewModel(
         if (kind == PhotoKind.Bottom && name != null) readStamp()
     }
 
-    fun save(onDone: () -> Unit) = viewModelScope.launch {
+    /** Set when a new item is the same catalog mug as one already in the collection; the screen asks first. */
+    val duplicateOf = MutableStateFlow<String?>(null)
+
+    fun save(onDone: () -> Unit, allowDuplicate: Boolean = false) = viewModelScope.launch {
         val form = draft.value ?: return@launch
-        repo.save(form.toItem())
+        val item = form.toItem()
+        if (isNew && !allowDuplicate && item.status == Status.Samling) {
+            val catalogId = item.catalogId ?: catalog.matchByName(item.name)?.id
+            if (catalogId != null && repo.ownedCopies(catalogId).isNotEmpty()) {
+                duplicateOf.value = item.name
+                return@launch
+            }
+        }
+        repo.save(item)
         saved = true
         // Drop files that were replaced or removed.
         listOf(form.base.motifPhotoPath, form.base.motifBackPhotoPath, form.base.bottomPhotoPath)
@@ -298,6 +310,7 @@ class RecognitionViewModel(
     private val recognizer: Recognizer,
     private val photos: PhotoStore,
     val catalog: Catalog,
+    private val stats: no.mummi.samling.data.RecognitionStats,
     handle: SavedStateHandle,
 ) : ViewModel() {
     val photo: String = checkNotNull(handle["photo"])
@@ -318,6 +331,9 @@ class RecognitionViewModel(
     private var handedOver = false
 
     init { run() }
+
+    /** The user's final answer: one of the suggestions (by index), or null for "add it myself". */
+    fun recordOutcome(picked: Int?) = stats.record(picked)
 
     fun run() = viewModelScope.launch {
         state.value = State.Loading
@@ -361,7 +377,14 @@ class SettingsViewModel(
     private val catalog: Catalog,
     val sharing: no.mummi.samling.sync.SharingManager,
     val updates: no.mummi.samling.update.UpdateManager,
+    private val autoBackup: no.mummi.samling.data.AutoBackup,
+    stats: no.mummi.samling.data.RecognitionStats,
 ) : ViewModel() {
+    val recognition = stats.counts
+    val auto = autoBackup.state
+    fun chooseBackupFolder(tree: Uri) { viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) { autoBackup.setFolder(tree) } }
+    fun backupNow() { viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) { autoBackup.runNow() } }
+    fun turnOffAutoBackup() = autoBackup.turnOff()
     val busy = MutableStateFlow(false)
     val result = MutableStateFlow<BackupResult?>(null)
 
@@ -526,6 +549,13 @@ class WishlistViewModel(private val repo: CollectionRepository, val catalog: Cat
     fun remove(id: String) { viewModelScope.launch { repo.delete(id) } }
 }
 
+class TrashViewModel(private val repo: CollectionRepository, val catalog: Catalog) : ViewModel() {
+    val items: StateFlow<List<CollectionItem>?> = repo.deleted()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    fun restore(id: String) { viewModelScope.launch { repo.restore(id) } }
+}
+
 val MummiViewModelFactory: ViewModelProvider.Factory = viewModelFactory {
     fun CreationExtras.app() = this[APPLICATION_KEY] as MummiApplication
     fun CreationExtras.repo() = app().repository
@@ -534,10 +564,11 @@ val MummiViewModelFactory: ViewModelProvider.Factory = viewModelFactory {
     initializer {
         EditViewModel(repo(), app().photoStore, app().recognizer, app().catalog, app().settings, createSavedStateHandle())
     }
-    initializer { RecognitionViewModel(app().recognizer, app().photoStore, app().catalog, createSavedStateHandle()) }
-    initializer { SettingsViewModel(app().settings, app().backup, app().catalog, app().sharing, app().updates) }
+    initializer { RecognitionViewModel(app().recognizer, app().photoStore, app().catalog, app().recognitionStats, createSavedStateHandle()) }
+    initializer { SettingsViewModel(app().settings, app().backup, app().catalog, app().sharing, app().updates, app().autoBackup, app().recognitionStats) }
     initializer { OverviewViewModel(repo(), app().catalog, app().priceEstimator, app().settings) }
     initializer { CatalogViewModel(repo(), app().catalog) }
     initializer { WishlistViewModel(repo(), app().catalog) }
+    initializer { TrashViewModel(repo(), app().catalog) }
     initializer { CatalogDetailViewModel(repo(), app().catalog, createSavedStateHandle()) }
 }

@@ -81,4 +81,16 @@ class CollectionRepository(
         dao.softDelete(id, System.currentTimeMillis())
         sync.itemChanged(id)
     }
+
+    /** Items in the collection (not the wishlist) that are this catalog mug; used to warn before adding a second. */
+    suspend fun ownedCopies(catalogId: String): List<CollectionItem> = dao.getByCatalog(catalogId, Status.Samling)
+
+    /** Everything that was deleted, newest first, so a mistake can be undone. */
+    fun deleted(): Flow<List<CollectionItem>> =
+        dao.observeDeleted().map { list -> list.map { it.withCatalog(catalog) } }
+
+    suspend fun restore(id: String) {
+        dao.restore(id, System.currentTimeMillis())
+        sync.itemChanged(id)
+    }
 }

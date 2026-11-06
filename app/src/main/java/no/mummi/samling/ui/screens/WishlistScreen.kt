@@ -1,5 +1,6 @@
 package no.mummi.samling.ui.screens
 
+import no.mummi.samling.ui.LocalUndoDelete
 import android.content.Intent
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -50,6 +51,7 @@ fun WishlistScreen(onOpenCatalog: (String) -> Unit) {
     val vm: WishlistViewModel = viewModel(factory = MummiViewModelFactory)
     val items by vm.items.collectAsState()
     val context = LocalContext.current
+    val undo = LocalUndoDelete.current
     val list = items ?: return
 
     fun yearsOf(item: CollectionItem): String? = vm.catalog.find(item.catalogId)?.yearsText() ?: item.year?.toString()
@@ -107,7 +109,7 @@ fun WishlistScreen(onOpenCatalog: (String) -> Unit) {
                             IconButton(onClick = { vm.markOwned(item.id) }) {
                                 Icon(Icons.Rounded.CheckCircle, contentDescription = stringResource(R.string.wish_have_it))
                             }
-                            IconButton(onClick = { vm.remove(item.id) }) {
+                            IconButton(onClick = { undo(item.id, item.name); vm.remove(item.id) }) {
                                 Icon(Icons.Rounded.Delete, contentDescription = stringResource(R.string.action_delete))
                             }
                         }

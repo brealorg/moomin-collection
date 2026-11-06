@@ -1,5 +1,6 @@
 package no.mummi.samling.ui.screens
 
+import androidx.compose.material3.AlertDialog
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -114,6 +115,21 @@ fun EditItemScreen(
                 results[EditViewModel.KEY_BOTTOM_RESULT] = null
             }
         }
+    }
+
+    val duplicate by vm.duplicateOf.collectAsState()
+    duplicate?.let { name ->
+        AlertDialog(
+            onDismissRequest = { vm.duplicateOf.value = null },
+            title = { Text(stringResource(R.string.duplicate_title)) },
+            text = { Text(stringResource(R.string.duplicate_text, name)) },
+            confirmButton = {
+                TextButton(onClick = { vm.duplicateOf.value = null; vm.save(onBack, allowDuplicate = true) }) {
+                    Text(stringResource(R.string.duplicate_add_another))
+                }
+            },
+            dismissButton = { TextButton(onClick = { vm.duplicateOf.value = null }) { Text(stringResource(R.string.action_cancel)) } },
+        )
     }
 
     Scaffold(

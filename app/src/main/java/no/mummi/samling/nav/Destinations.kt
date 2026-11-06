@@ -16,6 +16,7 @@ object Routes {
     const val NEW = "ny?motif={motif}&motifBack={motifBack}&bottom={bottom}&catalog={catalog}&name={name}"
     const val SUGGEST = "forslag/{photo}?second={second}&bottom={bottom}"
     const val SETTINGS = "innstillinger"
+    const val TRASH = "slettet"
     const val CATALOG_DETAIL = "katalog/{id}"
     fun catalogDetail(id: String) = "katalog/$id"
     fun suggest(photo: String, second: String? = null, bottom: String? = null): String {

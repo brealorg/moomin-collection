@@ -45,7 +45,7 @@ class CsvText(
  * soft-deleted rows so a later sync sees the deletes) plus `photos/<file>`. The API key and
  * settings are never included. Restoring merges: the newest `updatedAt` wins per item.
  */
-class Backup(private val store: BackupStore, private val photoDir: File) {
+class Backup(private val store: BackupStore, private val photoDir: File, private val words: SearchWordsStore? = null) {
 
     suspend fun exportZip(out: OutputStream): ExportSummary {
         val items = store.items()
@@ -57,6 +57,7 @@ class Backup(private val store: BackupStore, private val photoDir: File) {
             .put("app", FORMAT).put("version", VERSION).put("exportedAt", System.currentTimeMillis())
             .put("items", JSONArray(items.map { it.toJson() }))
             .put("pricePoints", JSONArray(points.map { it.toJson() }))
+            .put("searchWords", JSONObject(words?.all().orEmpty()))
         ZipOutputStream(out).use { zip ->
             zip.putNextEntry(ZipEntry(JSON_ENTRY))
             zip.write(json.toString(1).toByteArray(Charsets.UTF_8))
@@ -96,6 +97,9 @@ class Backup(private val store: BackupStore, private val photoDir: File) {
                         }
                         val points = root.optJSONArray("pricePoints") ?: JSONArray()
                         for (i in 0 until points.length()) store.save(pointFromJson(points.getJSONObject(i)))
+                        root.optJSONObject("searchWords")?.let { o ->
+                            words?.addMissing(o.keys().asSequence().associateWith { k -> o.getString(k) })
+                        }
                     }
                     entry.name.startsWith("photos/") && !entry.isDirectory -> {
                         val name = entry.name.removePrefix("photos/")

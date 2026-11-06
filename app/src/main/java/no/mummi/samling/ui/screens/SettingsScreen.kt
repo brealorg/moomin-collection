@@ -1,5 +1,6 @@
 package no.mummi.samling.ui.screens
 
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.selection.selectable
@@ -50,6 +51,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -69,7 +71,7 @@ import no.mummi.samling.ui.SettingsViewModel
 
 @OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen() {
+fun SettingsScreen(onOpenTrash: () -> Unit) {
     val vm: SettingsViewModel = viewModel(factory = MummiViewModelFactory)
     val hasKey by vm.settings.hasKey.collectAsState()
     val model by vm.settings.model.collectAsState()
@@ -152,6 +154,13 @@ fun SettingsScreen() {
 
         BackupSection(vm)
 
+        ListItem(
+            modifier = Modifier.selectable(selected = false, role = Role.Button, onClick = onOpenTrash),
+            headlineContent = { Text(stringResource(R.string.settings_trash)) },
+            supportingContent = { Text(stringResource(R.string.settings_trash_hint)) },
+            trailingContent = { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null) },
+        )
+
         SectionHeader(stringResource(R.string.settings_colors_title))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             AppColors.entries.forEach { c ->
@@ -205,6 +214,14 @@ fun SettingsScreen() {
                     supportingContent = { Text(stringResource(m.hint())) },
                 )
             }
+        }
+        val rec by vm.recognition.collectAsState()
+        if (rec.total > 0) {
+            Text(
+                stringResource(R.string.recognition_stats, rec.first, rec.total, rec.other, rec.none),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
         UpdateSection(vm.updates)
         VersionLine()
@@ -295,6 +312,34 @@ private fun BackupSection(vm: SettingsViewModel) {
             Text(stringResource(R.string.backup_csv))
         }
         if (busy) androidx.compose.material3.LinearProgressIndicator(Modifier.fillMaxWidth())
+
+        // A backup that makes itself, to a folder outside the app (so it survives an uninstall).
+        val auto by vm.auto.collectAsState()
+        val pickFolder = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+            if (uri != null) vm.chooseBackupFolder(uri)
+        }
+        Text(stringResource(R.string.auto_backup_title), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 8.dp))
+        Text(stringResource(R.string.auto_backup_help), style = MaterialTheme.typography.bodyMedium)
+        if (auto.folderName == null) {
+            Button(onClick = { pickFolder.launch(null) }) { Text(stringResource(R.string.auto_backup_choose)) }
+        } else {
+            val date = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT)
+            Text(stringResource(R.string.auto_backup_folder, auto.folderName!!), style = MaterialTheme.typography.bodyMedium)
+            Text(
+                when {
+                    auto.failed -> stringResource(R.string.auto_backup_failed)
+                    auto.lastOkAt > 0 -> stringResource(R.string.auto_backup_last, date.format(java.util.Date(auto.lastOkAt)))
+                    else -> stringResource(R.string.auto_backup_none_yet)
+                },
+                style = MaterialTheme.typography.bodyMedium,
+                color = if (auto.failed) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = { vm.backupNow() }) { Text(stringResource(R.string.auto_backup_now)) }
+                OutlinedButton(onClick = { pickFolder.launch(null) }) { Text(stringResource(R.string.auto_backup_change)) }
+                TextButton(onClick = { vm.turnOffAutoBackup() }) { Text(stringResource(R.string.auto_backup_off)) }
+            }
+        }
     }
 
     result?.let { r ->

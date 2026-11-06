@@ -1,5 +1,6 @@
 package no.mummi.samling.ui.screens
 
+import no.mummi.samling.ui.LocalUndoDelete
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -54,6 +55,7 @@ fun DetailScreen(onBack: () -> Unit, onEdit: (String) -> Unit) {
     val vm: DetailViewModel = viewModel(factory = MummiViewModelFactory)
     val item by vm.item.collectAsState()
     var confirmDelete by remember { mutableStateOf(false) }
+    val undo = LocalUndoDelete.current
 
     Scaffold(
         topBar = {
@@ -86,7 +88,11 @@ fun DetailScreen(onBack: () -> Unit, onEdit: (String) -> Unit) {
             title = { Text(stringResource(R.string.delete_title)) },
             text = { Text(stringResource(R.string.delete_text)) },
             confirmButton = {
-                TextButton(onClick = { confirmDelete = false; vm.delete(onBack) }) {
+                TextButton(onClick = {
+                    confirmDelete = false
+                    item?.let { undo(it.id, it.name) }
+                    vm.delete(onBack)
+                }) {
                     Text(stringResource(R.string.action_delete))
                 }
             },

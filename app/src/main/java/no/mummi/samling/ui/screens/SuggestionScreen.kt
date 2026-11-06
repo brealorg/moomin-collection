@@ -74,6 +74,8 @@ fun SuggestionScreen(
         }
     }
     val confirm = { candidate: Candidate? ->
+        val list = (vm.state.value as? RecognitionViewModel.State.Done)?.result?.candidates.orEmpty()
+        vm.recordOutcome(candidate?.let { c -> list.indexOf(c).takeIf { it >= 0 } })
         vm.handOver()
         onConfirm(vm.photo, vm.second.value, vm.bottom, candidate)
     }

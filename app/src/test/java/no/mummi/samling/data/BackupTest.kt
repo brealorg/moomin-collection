@@ -24,6 +24,12 @@ private class FakeStore : BackupStore {
     override suspend fun save(point: PricePoint) { pointsById[point.id] = point }
 }
 
+private class FakeWords(initial: Map<String, String> = emptyMap()) : SearchWordsStore {
+    val map = initial.toMutableMap()
+    override fun all(): Map<String, String> = map
+    override fun addMissing(entries: Map<String, String>) { entries.forEach { (k, v) -> map.putIfAbsent(k, v) } }
+}
+
 class BackupTest {
     @get:Rule val tmp = TemporaryFolder()
 
@@ -74,6 +80,17 @@ class BackupTest {
         val older = FakeStore().apply { save(full.copy(updatedAt = 100, name = "Old")) }
         assertEquals(1, Backup(older, tmp.newFolder("r")).importZip(ByteArrayInputStream(zip)).updated)
         assertEquals("From backup", older.itemsById["item-1"]!!.name)
+    }
+
+    @Test fun searchWordsTravelWithTheBackupAndNeverOverwriteLocalCorrections() = runBlocking {
+        val out = ByteArrayOutputStream()
+        Backup(FakeStore(), tmp.newFolder("a"), FakeWords(mapOf("Finn:m014" to "mummipappa", "Tori:m014" to "muumipappa"))).exportZip(out)
+
+        val local = FakeWords(mapOf("Finn:m014" to "my own words"))     // this phone already corrected Finn for m014
+        Backup(FakeStore(), tmp.newFolder("b"), local).importZip(ByteArrayInputStream(out.toByteArray()))
+
+        assertEquals("my own words", local.map["Finn:m014"])           // not overwritten
+        assertEquals("muumipappa", local.map["Tori:m014"])             // missing one added
     }
 
     @Test fun softDeletedItemsAreCarriedSoADeleteSurvivesRestore() = runBlocking {
