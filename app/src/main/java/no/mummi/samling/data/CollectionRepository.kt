@@ -83,7 +83,8 @@ class CollectionRepository(
     }
 
     /** Items in the collection (not the wishlist) that are this catalog mug; used to warn before adding a second. */
-    suspend fun ownedCopies(catalogId: String): List<CollectionItem> = dao.getByCatalog(catalogId, Status.Samling)
+    suspend fun ownedCopies(catalogId: String, category: Category): List<CollectionItem> =
+        dao.getByCatalog(catalogId, Status.Samling).filter { it.category == category }
 
     /** Everything that was deleted, newest first, so a mistake can be undone. */
     fun deleted(): Flow<List<CollectionItem>> =

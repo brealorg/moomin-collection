@@ -1,5 +1,6 @@
 package no.mummi.samling.ui.screens
 
+import no.mummi.samling.data.Category
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -24,7 +25,8 @@ import no.mummi.samling.ui.rememberPhotoFile
 @Composable
 fun ItemImage(item: CollectionItem, catalog: Catalog, modifier: Modifier = Modifier) {
     val own = rememberPhotoFile(item.motifPhotoPath)
-    val bundled = item.catalogId?.let(catalog::imageUri)
+    // The catalog picture is a mug: a bowl or plate that is linked to one must not show it as its own.
+    val bundled = item.catalogId?.takeIf { item.category == Category.Kopp }?.let(catalog::imageUri)
     when {
         own != null -> AsyncImage(own, item.name, modifier, contentScale = ContentScale.Crop)
         // Catalog pictures are product shots on white: show them whole on white.

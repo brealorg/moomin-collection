@@ -1,5 +1,13 @@
 package no.mummi.samling.ui.screens
 
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.ui.graphics.Color
+import no.mummi.samling.data.yearsText
 import androidx.compose.material3.AlertDialog
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -206,6 +214,7 @@ private fun Form(
                 FilterChip(f.category == c, { vm.update { it.copy(category = c) } }, { Text(stringResource(c.label)) })
             }
         }
+        if (f.category in setOf(Category.MiniKopp, Category.Bolle, Category.Tallerken)) MugLinkSection(f, vm)
         OutlinedTextField(f.series, { v -> vm.update { it.copy(series = v) } }, Modifier.fillMaxWidth(),
             label = { Text(stringResource(R.string.field_series)) }, singleLine = true, keyboardOptions = words)
         OutlinedTextField(f.year, { v -> vm.update { it.copy(year = v.filter(Char::isDigit).take(4)) } }, Modifier.fillMaxWidth(),
@@ -334,5 +343,52 @@ private fun ChipRow(label: Int, content: @Composable () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(stringResource(label), style = MaterialTheme.typography.labelLarge)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { content() }
+    }
+}
+
+/** For a mini mug, bowl or plate: pick the mug whose illustration it carries; the mug's facts fill in. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun MugLinkSection(f: FormState, vm: EditViewModel) {
+    val linked = vm.catalog.find(f.base.catalogId)
+    var picking by remember { mutableStateOf(false) }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(R.string.mug_link_title), style = MaterialTheme.typography.labelLarge)
+        Text(stringResource(R.string.mug_link_help), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (linked != null) {
+            ListItem(
+                leadingContent = { CatalogThumb(vm.catalog, linked.id, null) },
+                headlineContent = { Text(linked.name) },
+                supportingContent = linked.yearsText()?.let { { Text(it) } },
+                trailingContent = {
+                    IconButton(onClick = { vm.linkMug(null) }) { Icon(Icons.Rounded.Close, stringResource(R.string.mug_link_clear)) }
+                },
+            )
+        }
+        OutlinedButton(onClick = { picking = true }) {
+            Text(stringResource(if (linked == null) R.string.mug_link_choose else R.string.mug_link_change))
+        }
+    }
+    if (picking) {
+        ModalBottomSheet(onDismissRequest = { picking = false }) {
+            var q by remember { mutableStateOf("") }
+            SearchField(q, { q = it }, stringResource(R.string.catalog_search), Modifier.padding(bottom = 8.dp))
+            val list = remember(q) {
+                vm.catalog.entries.filter { e ->
+                    q.isBlank() || e.name.contains(q.trim(), ignoreCase = true) || e.otherNames.any { it.contains(q.trim(), ignoreCase = true) }
+                }
+            }
+            LazyColumn {
+                items(list, key = { it.id }) { e ->
+                    ListItem(
+                        modifier = Modifier.clickable { vm.linkMug(e); picking = false },
+                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                        leadingContent = { CatalogThumb(vm.catalog, e.id, null) },
+                        headlineContent = { Text(e.name) },
+                        supportingContent = e.yearsText()?.let { { Text(it) } },
+                    )
+                }
+            }
+        }
     }
 }

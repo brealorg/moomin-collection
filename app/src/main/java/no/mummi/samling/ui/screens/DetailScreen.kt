@@ -1,5 +1,6 @@
 package no.mummi.samling.ui.screens
 
+import no.mummi.samling.data.Category
 import no.mummi.samling.ui.LocalUndoDelete
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -106,7 +107,7 @@ fun DetailScreen(onBack: () -> Unit, onEdit: (String) -> Unit) {
 @Composable
 private fun Content(item: CollectionItem, vm: DetailViewModel, modifier: Modifier) {
     Column(modifier.verticalScroll(rememberScrollState())) {
-        PhotoCarousel(item, vm.catalog.let { c -> item.catalogId?.let(c::imageUri) })
+        PhotoCarousel(item, vm.catalog.let { c -> item.catalogId?.takeIf { item.category == Category.Kopp }?.let(c::imageUri) })
         Column(Modifier.padding(horizontal = 16.dp, vertical = 0.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(item.name, style = MaterialTheme.typography.headlineMedium)
             Text(
@@ -128,13 +129,13 @@ private fun Content(item: CollectionItem, vm: DetailViewModel, modifier: Modifie
             Row2(R.string.field_motif_source, item.motifSource)
         }
         vm.catalog.find(item.catalogId)?.description?.let { text ->
-            Section(R.string.catalog_about) {
+            Section(if (item.category == Category.Kopp) R.string.catalog_about else R.string.catalog_about_motif) {
                 Text(text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
             }
         }
         Section(R.string.section_market) { MarketEstimateSection(item, vm) }
         Section(R.string.price_links_title) {
-            PriceLinksSection(item.name, vm.catalog.find(item.catalogId)?.nameFi, key = item.catalogId ?: item.id)
+            PriceLinksSection(item.name, vm.catalog.find(item.catalogId)?.nameFi, key = (item.catalogId ?: item.id) + (if (item.category == Category.Kopp) "" else ":" + item.category.name), kind = item.category)
         }
         StampReading.fromJson(item.stampInfo)?.let { reading ->
             Section(R.string.section_stamp) { StampReadingView(reading) }

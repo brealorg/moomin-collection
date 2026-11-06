@@ -42,6 +42,12 @@
     <string name="duplicate_text">You already have “%1$s”. Add another copy?</string>
     <string name="duplicate_add_another">Add another</string>
     <string name="recognition_stats">Photo recognition: the first suggestion was right %1$d of %2$d times (another one %3$d, none %4$d).</string>
+    <string name="mug_link_title">Illustration from mug</string>
+    <string name="mug_link_help">Pick the mug whose illustration this item uses. Its details fill in, and it does not count as owning that mug.</string>
+    <string name="mug_link_choose">Choose mug</string>
+    <string name="mug_link_change">Change mug</string>
+    <string name="mug_link_clear">Remove link</string>
+    <string name="catalog_about_motif">About the mug it is based on</string>
     <string name="search_clear">Clear search</string>
     <string name="empty_no_matches">No matches</string>
     <string name="empty_no_matches_hint">Try another search or filter.</string>

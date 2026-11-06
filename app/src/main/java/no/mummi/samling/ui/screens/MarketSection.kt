@@ -1,5 +1,6 @@
 package no.mummi.samling.ui.screens
 
+import no.mummi.samling.data.Category
 import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -51,17 +52,17 @@ import java.util.Date
  * The search words can be corrected per mug ([key] = catalog id, or the item id for a mug without one).
  */
 @Composable
-fun PriceLinksSection(name: String, nameFi: String? = null, key: String) {
+fun PriceLinksSection(name: String, nameFi: String? = null, key: String, kind: Category = Category.Kopp) {
     val context = LocalContext.current
     val store = (context.applicationContext as MummiApplication).searchWords
     var version by remember { mutableIntStateOf(0) }
     var editing by remember { mutableStateOf(false) }
     val defaults = mapOf(
-        Marketplace.Finn to PriceLinks.finnQuery(name),
-        Marketplace.Tori to PriceLinks.toriQuery(name, nameFi),
-        Marketplace.Ebay to PriceLinks.ebayQuery(name),
+        Marketplace.Finn to PriceLinks.finnQuery(name, kind),
+        Marketplace.Tori to PriceLinks.toriQuery(name, nameFi, kind),
+        Marketplace.Ebay to PriceLinks.ebayQuery(name, kind),
     )
-    val words = remember(version, key, name) { Marketplace.entries.associateWith { store.get(it, key) ?: defaults.getValue(it) } }
+    val words = remember(version, key, name, kind) { Marketplace.entries.associateWith { store.get(it, key) ?: defaults.getValue(it) } }
 
     Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(stringResource(R.string.price_links_hint), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

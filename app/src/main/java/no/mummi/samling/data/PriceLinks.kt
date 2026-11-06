@@ -35,26 +35,47 @@ object PriceLinks {
         characters.mapNotNull { c -> c.pattern.find(name)?.let { it.range.first to c } }.minByOrNull { it.first }?.second
 
     /** The search words used by default for each marketplace; the user can change them per mug. */
-    fun finnQuery(name: String): String =
-        characterIn(name)?.norwegian?.joinToString(" OR ") { if (' ' in it) "\"$it\"" else it } ?: "mummi $name"
+    fun finnQuery(name: String, kind: Category = Category.Kopp): String {
+        val word = when (kind) {
+            Category.MiniKopp -> "minikopp"
+            Category.Bolle -> "bolle"
+            Category.Tallerken -> "asjett"       // what Norwegian sellers and shops call a plate
+            else -> null
+        }
+        val variants = characterIn(name)?.norwegian
+        val base = variants?.joinToString(" OR ") { if (' ' in it) "\"$it\"" else it } ?: return "mummi $name" + (word?.let { " $it" } ?: "")
+        return if (word == null) base else if (variants.size > 1) "($base) $word" else "$base $word"
+    }
 
     /**
      * Finnish sellers use the Finnish mug name ("Uimahyppy", not "Dive"), so [nameFi] alone is the query when
      * the name has no known character. No extra "muumi" word: every word must match, and it would miss
      * "muumimuki" and similar compounds.
      */
-    fun toriQuery(name: String, nameFi: String? = null): String {
-        characterIn(name)?.let { return it.finnish }
-        if (nameFi == null) return "muumi $name"
+    fun toriQuery(name: String, nameFi: String? = null, kind: Category = Category.Kopp): String {
+        val word = when (kind) {
+            Category.MiniKopp -> "minimuki"
+            Category.Bolle -> "kulho"
+            Category.Tallerken -> "lautanen"
+            else -> null
+        }
+        characterIn(name)?.let { return it.finnish + (word?.let { w -> " $w" } ?: "") }
+        if (nameFi == null) return "muumi $name" + (word?.let { " $it" } ?: "")
         // "Vihreä" or "ABC O" alone would find anything, so these get the word for a Moomin mug in front
         val base = nameFi.replace(Regex("\\s*0[.,]\\d+\\s*l$", RegexOption.IGNORE_CASE), "").trim()
-        return if (generic.matches(name.trim())) "muumimuki $base" else base
+        val core = if (generic.matches(name.trim())) "muumimuki $base" else base
+        return if (word == null) core else "$core $word"
     }
 
     /** Mugs whose name is only a colour, or an ABC letter: the names say nothing about Moomin. */
     private val generic = Regex("(?:ABC\\b.*|(?:Dark )?(?:Green|Blue|Rose|Yellow)(?: 0[.,]4l)?)", RegexOption.IGNORE_CASE)
 
-    fun ebayQuery(name: String): String = "moomin $name"
+    fun ebayQuery(name: String, kind: Category = Category.Kopp): String = "moomin $name" + when (kind) {
+        Category.MiniKopp -> " mini mug"
+        Category.Bolle -> " bowl"
+        Category.Tallerken -> " plate"
+        else -> ""
+    }
 
     fun finnUrl(query: String) = "https://www.finn.no/recommerce/forsale/search?q=" + enc(query)
     fun toriUrl(query: String) = "https://www.tori.fi/recommerce/forsale/search?q=" + enc(query)
@@ -62,7 +83,7 @@ object PriceLinks {
     /** eBay, restricted to completed and sold listings so the prices are real sales. */
     fun ebaySoldUrl(query: String) = "https://www.ebay.com/sch/i.html?_nkw=" + enc(query) + "&LH_Sold=1&LH_Complete=1"
 
-    fun finn(name: String): String = finnUrl(finnQuery(name))
+    fun finn(name: String): String = finnUrl(finnQuery(name))   // for mugs
     fun tori(name: String, nameFi: String? = null): String = toriUrl(toriQuery(name, nameFi))
     fun ebaySold(name: String): String = ebaySoldUrl(ebayQuery(name))
 }

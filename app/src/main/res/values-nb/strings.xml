@@ -42,6 +42,12 @@
     <string name="duplicate_text">Du har allerede «%1$s». Legge til et eksemplar til?</string>
     <string name="duplicate_add_another">Legg til et til</string>
     <string name="recognition_stats">Bildegjenkjenning: første forslag stemte %1$d av %2$d ganger (et annet %3$d, ingen %4$d).</string>
+    <string name="mug_link_title">Illustrasjon fra kopp</string>
+    <string name="mug_link_help">Velg koppen denne tingen har illustrasjonen fra. Detaljene fylles ut, og den teller ikke som at du eier koppen.</string>
+    <string name="mug_link_choose">Velg kopp</string>
+    <string name="mug_link_change">Bytt kopp</string>
+    <string name="mug_link_clear">Fjern kobling</string>
+    <string name="catalog_about_motif">Om koppen den bygger på</string>
     <string name="search_clear">Tøm søk</string>
     <string name="empty_no_matches">Ingen treff</string>
     <string name="empty_no_matches_hint">Prøv et annet søk eller filter.</string>

@@ -179,7 +179,7 @@ class EditViewModel(
     private val repo: CollectionRepository,
     private val photos: PhotoStore,
     private val recognizer: Recognizer,
-    private val catalog: Catalog,
+    val catalog: Catalog,
     val settings: Settings,
     private val handle: SavedStateHandle,
 ) : ViewModel() {
@@ -221,6 +221,23 @@ class EditViewModel(
     }
 
     fun update(transform: (FormState) -> FormState) = draft.update { it?.let(transform) }
+
+    /**
+     * For a mini mug, bowl or plate: the mug whose illustration it carries. Its facts fill in where the
+     * form is still empty (what the user typed is kept); null removes the link again.
+     */
+    fun linkMug(entry: CatalogEntry?) = update { f ->
+        if (entry == null) return@update f.copy(base = f.base.copy(catalogId = null))
+        f.copy(
+            base = f.base.copy(catalogId = entry.id),
+            name = f.name.ifBlank { entry.name },
+            series = f.series.ifBlank { entry.series.orEmpty() },
+            year = f.year.ifBlank { entry.year?.toString().orEmpty() },
+            season = f.season ?: entry.season,
+            designer = f.designer.ifBlank { entry.designer.orEmpty() },
+            motifSource = f.motifSource.ifBlank { entry.motifSource.orEmpty() },
+        )
+    }
 
 
     fun readStamp() = viewModelScope.launch {
@@ -271,7 +288,7 @@ class EditViewModel(
         val item = form.toItem()
         if (isNew && !allowDuplicate && item.status == Status.Samling) {
             val catalogId = item.catalogId ?: catalog.matchByName(item.name)?.id
-            if (catalogId != null && repo.ownedCopies(catalogId).isNotEmpty()) {
+            if (catalogId != null && repo.ownedCopies(catalogId, item.category).isNotEmpty()) {
                 duplicateOf.value = item.name
                 return@launch
             }
@@ -454,9 +471,11 @@ class OverviewViewModel(
             itemCount = owned.size,
             cupCount = owned.count { it.category == Category.Kopp },
             totalValueNok = owned.sumOf { (it.ownValueNok ?: 0).toLong() },
-            groups = buildGroups(catalog, owned.mapNotNull { it.catalogId }.toSet()),
+            // Only mugs count towards the series and decades: a bowl or plate is not the mug it is based on.
+            groups = buildGroups(catalog, owned.filter { it.category == Category.Kopp }.mapNotNull { it.catalogId }.toSet()),
             wishIds = wished.mapNotNull { it.catalogId }.toSet(),
-            ownPhotos = owned.mapNotNull { i -> i.catalogId?.let { c -> i.motifPhotoPath?.let { c to it } } }.toMap(),
+            ownPhotos = owned.filter { it.category == Category.Kopp }
+                .mapNotNull { i -> i.catalogId?.let { c -> i.motifPhotoPath?.let { c to it } } }.toMap(),
             marketValueNok = mids.values.sumOf { it.toLong() },
             estimatedCount = mids.size,
             missingEstimateIds = owned.filter { it.id !in latest }.map { it.id },
@@ -499,13 +518,13 @@ class OverviewViewModel(
 class CatalogViewModel(private val repo: CollectionRepository, val catalog: Catalog) : ViewModel() {
     val query = MutableStateFlow("")
     val ownedIds: StateFlow<Set<String>> = repo.collection()
-        .map { list -> list.mapNotNull { it.catalogId }.toSet() }
+        .map { list -> list.filter { it.category == Category.Kopp }.mapNotNull { it.catalogId }.toSet() }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
     val wishIds: StateFlow<Set<String>> = repo.wishlist()
         .map { list -> list.mapNotNull { it.catalogId }.toSet() }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
     val ownPhotos: StateFlow<Map<String, String>> = repo.collection()
-        .map { list -> list.mapNotNull { i -> i.catalogId?.let { c -> i.motifPhotoPath?.let { c to it } } }.toMap() }
+        .map { list -> list.filter { it.category == Category.Kopp }.mapNotNull { i -> i.catalogId?.let { c -> i.motifPhotoPath?.let { c to it } } }.toMap() }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
 
     val entries: StateFlow<List<CatalogEntry>> = query
@@ -530,7 +549,7 @@ class CatalogDetailViewModel(
 
     /** The user's own item for this catalog entry, if they have one. */
     val ownedItem: StateFlow<CollectionItem?> = repo.collection()
-        .map { list -> list.firstOrNull { it.catalogId == entry?.id } }
+        .map { list -> list.firstOrNull { it.catalogId == entry?.id && it.category == Category.Kopp } }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
     val wished: StateFlow<Boolean> = repo.wishlist()
         .map { list -> list.any { it.catalogId == entry?.id } }

@@ -110,6 +110,17 @@ for r in rows:
         if r["start"] == a and norm(r["name"]) in norm(name) and not r["ongoing"] and r["end"] != (a if single else b):
             mism.append((r["num"], r["name"], r["start"], r["end"], name, a, b))
 
+# ---------- years the guide headings lack but a saved page states outright ----------
+# number -> (first year, still sold, where it says so). Only facts stated in the text; nothing is inferred.
+YEAR_FACTS = {
+    179: (2026, True, "moomin.com article 'Love in Every Moment' (2.12.2025): Sweethearts and Loving Care from 21 January 2026"),
+    182: (2026, True, "Finnish guide: Lomakuumetta (Holiday Rush) opens the 2026 summer collection"),
+}
+for r in rows:
+    fact = YEAR_FACTS.get(r["num"])
+    if fact and r["start"] is None:
+        r["start"], r["end"], r["ongoing"] = fact[0], None, fact[1]
+
 # ---------- Finnish names (same guide numbers) ----------
 fi_names = {}
 if FI_PATH:

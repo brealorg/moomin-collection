@@ -71,4 +71,19 @@ class PriceLinksTest {
         assertEquals("Uimahyppy", PriceLinks.toriQuery("Dive", "Uimahyppy"))
         assertEquals("moomin Dive", PriceLinks.ebayQuery("Dive"))
     }
+
+    @Test fun plateBowlAndMiniMugGetTheLocalWordForThatKind() {
+        // several spellings joined with OR need parentheses, or the kind word would attach to the last one only
+        assertEquals("(mummipappa OR \"mummi pappa\") asjett", PriceLinks.finnQuery("Moominpappa Thinking", Category.Tallerken))
+        assertEquals("hemulen bolle", PriceLinks.finnQuery("Hemulen", Category.Bolle))
+        assertEquals("mummi Dive minikopp", PriceLinks.finnQuery("Dive", Category.MiniKopp))
+        assertEquals("Uimahyppy kulho", PriceLinks.toriQuery("Dive", "Uimahyppy", Category.Bolle))
+        assertEquals("muumimuki Vihreä lautanen", PriceLinks.toriQuery("Green", "Vihreä", Category.Tallerken))
+        assertEquals("moomin Dive plate", PriceLinks.ebayQuery("Dive", Category.Tallerken))
+    }
+
+    @Test fun mugsKeepTheirOldQueries() {
+        assertEquals("mummi Dive", PriceLinks.finnQuery("Dive"))
+        assertEquals("moomin Dive", PriceLinks.ebayQuery("Dive"))
+    }
 }
