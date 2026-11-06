@@ -14,3 +14,4 @@ local.properties
 /app/src/main/assets/update-token.txt
 /dist/*.apk
 /dist/update.json
+/*.pdf
