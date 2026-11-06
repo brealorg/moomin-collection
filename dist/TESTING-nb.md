@@ -1,9 +1,9 @@
-# Testguide – Moomin Collection (versjon 0.7-test)
+# Testguide – Moomin Collection (versjon 0.7.1-test)
 
 En app for å holde oversikt over Mummi-koppene dine. Dette er en testversjon, og jeg trenger at du bruker den litt og forteller meg hva som er rart, vanskelig eller mangler.
 
 ## 1. Installere (én gang)
-1. Få filen `moomin-collection-0.7-test.apk` over på telefonen din (e-post, Drive, Messenger eller kabel).
+1. Få filen `moomin-collection-0.7.1-test.apk` over på telefonen din (e-post, Drive, Messenger eller kabel).
 2. Åpne filen på telefonen. Android spør om du vil tillate installasjon fra denne kilden (f.eks. Chrome eller Filer): svar **Tillat** og gå tilbake, så starter installasjonen. Play Protect kan skanne appen og advare om en ukjent app: vent til skanningen er ferdig, og velg **Installer likevel**. Appen er laget privat til deg, så den er ikke i Play Store.
 3. Krever Android 8 eller nyere. Appen heter **Moomin Collection** og har et blått ikon med en kopp og et hjerte.
 4. Du trenger ingen konto, verken Google eller GitHub.
@@ -27,10 +27,10 @@ Etter første installasjon oppdaterer appen seg selv:
 Appen kan holde samlingen din og hans i synk, med bilder og ønskeliste, så dere ser det samme. Dere trenger ingen konto.
 - Den ene åpner **Innstillinger → Share with family / Del med familien → Start sharing**. Appen viser en **QR-kode** og en kode på 26 tegn.
 - **Enklest, når dere er sammen:** den andre åpner Innstillinger og trykker **Scan QR code / Skann QR-kode**, og skanner koden på den første telefonen. Første gang kan skanneren bruke noen sekunder på å gjøre seg klar.
-- **Hver for dere:** trykk **Share invite / Del invitasjon** og send meldingen til den andre. Meldingen har en lenke og koden. Åpner lenken appen, trykker man **Join / Bli med**. Hvis lenken ikke åpner appen, bruker man koden: Innstillinger → **Join with code / Bli med med kode**.
+- **Hver for dere:** trykk **Share invite / Del invitasjon** og send meldingen til den andre (Messenger, SMS osv.). Meldingen har koden og forklarer hvor den skrives inn: Innstillinger → **Join with code / Bli med med kode**. Man kan lime koden rett inn.
 - Listene slås sammen: ingenting forsvinner, og endringer dukker opp hos begge.
 - Det virker også uten nett: endringer sendes når telefonen er på nett igjen. Hvis dere endrer samme kopp, vinner den nyeste endringen.
-- QR-koden, lenken og koden er selve nøkkelen. Del dem bare med folk dere stoler på.
+- QR-koden og koden er selve nøkkelen. Del dem bare med folk dere stoler på.
 
 ## 3. Ting å prøve (ca. 15 minutter)
 1. **Ta bilde av en kopp:** trykk «Ta bilde» (knappen nede til høyre). Appen guider deg gjennom side 1, side 2 og bunnen. Se om forslaget stemmer, og trykk «Ja, legg til».

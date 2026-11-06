@@ -33,13 +33,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- Invite links: https://mummisamling-8ade8.web.app/join/<code> (verified app link) and moomin://join/<code> -->
-            <intent-filter android:autoVerify="true">
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" android:host="mummisamling-8ade8.web.app" android:pathPrefix="/join/" />
-            </intent-filter>
+            <!-- Invite as a link: moomin://join/<code> -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />

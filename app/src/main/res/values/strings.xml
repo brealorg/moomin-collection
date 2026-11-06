@@ -259,10 +259,10 @@
     <string name="sharing_active">Sharing is on</string>
     <string name="sharing_code_help">Give this code to the person you want to share with. Anyone who has it can see and change the collection, so only share it with people you trust.</string>
     <string name="sharing_share_code">Share invite</string>
-    <string name="sharing_invite_text">Join my Moomin collection: tap this link on your phone (the app must be installed)\n%1$s\n\nIf the link does not open the app: Settings → Share with family → “Join with code” and enter %2$s</string>
+    <string name="sharing_invite_text">Join my Moomin collection: open Moomin Collection → Settings → Share with family → “Join with code” (or “Scan QR code”) and enter\n%1$s</string>
     <string name="sharing_scan">Scan QR code</string>
     <string name="sharing_scan_invalid">That QR code is not a Moomin Collection invite.</string>
-    <string name="sharing_qr_help">Show this QR code to the other phone and choose “Scan QR code” in Settings, or send the link with the button below.</string>
+    <string name="sharing_qr_help">Show this QR code to the other phone and choose “Scan QR code” in Settings, or send the code with the button below.</string>
     <string name="invite_join_title">Join shared collection?</string>
     <string name="invite_join_text">Your mugs and wishes will be merged with the shared collection, and changes will show up on both phones. Nothing is deleted.</string>
     <string name="invite_join_confirm">Join</string>

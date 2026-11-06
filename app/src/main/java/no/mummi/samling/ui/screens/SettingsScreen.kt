@@ -25,7 +25,6 @@ import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import no.mummi.samling.sync.InviteCode
-import no.mummi.samling.sync.InviteLink
 import no.mummi.samling.sync.SharingState
 import no.mummi.samling.ui.BackupResult
 import no.mummi.samling.ui.label
@@ -378,7 +377,7 @@ private fun SharingSection(vm: SettingsViewModel) {
             is SharingState.Active -> {
                 Text(stringResource(R.string.sharing_active), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                 Text(stringResource(R.string.sharing_code_help), style = MaterialTheme.typography.bodyMedium)
-                QrCode(InviteLink.build(st.code), Modifier.align(Alignment.CenterHorizontally))
+                QrCode(st.code, Modifier.align(Alignment.CenterHorizontally))
                 Text(stringResource(R.string.sharing_qr_help), style = MaterialTheme.typography.bodySmall)
                 androidx.compose.foundation.text.selection.SelectionContainer {
                     Text(InviteCode.format(st.code), style = MaterialTheme.typography.titleMedium, fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace)
@@ -387,7 +386,7 @@ private fun SharingSection(vm: SettingsViewModel) {
                     Button(onClick = {
                         val send = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
                             type = "text/plain"
-                            putExtra(android.content.Intent.EXTRA_TEXT, context.getString(R.string.sharing_invite_text, InviteLink.build(st.code), InviteCode.format(st.code)))
+                            putExtra(android.content.Intent.EXTRA_TEXT, context.getString(R.string.sharing_invite_text, InviteCode.format(st.code)))
                         }
                         context.startActivity(android.content.Intent.createChooser(send, context.getString(R.string.sharing_title)))
                     }) { Text(stringResource(R.string.sharing_share_code)) }

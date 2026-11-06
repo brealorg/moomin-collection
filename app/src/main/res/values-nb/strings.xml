@@ -259,10 +259,10 @@
     <string name="sharing_active">Deling er på</string>
     <string name="sharing_code_help">Gi denne koden til den du vil dele med. Alle som har den kan se og endre samlingen, så del den bare med folk du stoler på.</string>
     <string name="sharing_share_code">Del invitasjon</string>
-    <string name="sharing_invite_text">Bli med i Mummisamlingen min: trykk på denne lenken på telefonen din (appen må være installert)\n%1$s\n\nHvis lenken ikke åpner appen: Innstillinger → Del med familien → «Bli med med kode» og skriv %2$s</string>
+    <string name="sharing_invite_text">Bli med i Mummisamlingen min: åpne Moomin Collection → Innstillinger → Del med familien → «Bli med med kode» (eller «Skann QR-kode») og skriv\n%1$s</string>
     <string name="sharing_scan">Skann QR-kode</string>
     <string name="sharing_scan_invalid">Den QR-koden er ikke en invitasjon til Moomin Collection.</string>
-    <string name="sharing_qr_help">Vis denne QR-koden til den andre telefonen og velg «Skann QR-kode» i Innstillinger, eller send lenken med knappen under.</string>
+    <string name="sharing_qr_help">Vis denne QR-koden til den andre telefonen og velg «Skann QR-kode» i Innstillinger, eller send koden med knappen under.</string>
     <string name="invite_join_title">Bli med i delt samling?</string>
     <string name="invite_join_text">Koppene og ønskene dine slås sammen med den delte samlingen, og endringer vises på begge telefonene. Ingenting slettes.</string>
     <string name="invite_join_confirm">Bli med</string>
