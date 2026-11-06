@@ -19,6 +19,9 @@
     <string name="action_edit">Edit</string>
     <string name="action_delete">Delete</string>
     <string name="action_cancel">Cancel</string>
+    <string name="search_clear">Clear search</string>
+    <string name="empty_no_matches">No matches</string>
+    <string name="empty_no_matches_hint">Try another search or filter.</string>
     <string name="search_hint">Search your collection</string>
     <string name="filter_alle">All</string>
     <string name="filter_kopper">Mugs</string>
@@ -41,6 +44,10 @@
     <string name="condition_meget_god">Very good</string>
     <string name="condition_god">Good</string>
     <string name="condition_slitt">Worn</string>
+    <string name="field_name_required">Name is required</string>
+    <string name="photo_take_slot">Take photo: %1$s</string>
+    <string name="photo_pick_slot">Choose photo: %1$s</string>
+    <string name="photo_remove_slot">Remove photo: %1$s</string>
     <string name="field_name">Name</string>
     <string name="field_category">Type</string>
     <string name="field_series">Series</string>
@@ -61,7 +68,7 @@
     <string name="delete_text">It will be removed from your collection.</string>
     <string name="kind_motif">Side 1</string>
     <string name="kind_motif_back">Side 2</string>
-    <string name="kind_bottom">Bottom stamp</string>
+    <string name="kind_bottom">Bottom</string>
     <string name="camera_hint_motif">Hold the mug in the middle of the frame, motif facing you</string>
     <string name="camera_hint_motif_back">Turn the mug and photograph the other side</string>
     <string name="camera_hint_bottom">Hold the bottom in the middle of the frame so the stamp and label are clear</string>
@@ -113,9 +120,12 @@
     <string name="settings_key_remove">Remove key</string>
     <string name="settings_model_title">Model</string>
     <string name="settings_model_help">A more advanced model often matches better but costs more per photo. Amounts are rough estimates per photo.</string>
-    <string name="model_haiku">Haiku 5.5 – cheapest (about NOK 0.01)</string>
-    <string name="model_sonnet">Sonnet 5.5 – balanced (about NOK 0.15)</string>
-    <string name="model_opus">Opus 5.5 – best (about NOK 0.30)</string>
+    <string name="model_haiku">Haiku 5.5</string>
+    <string name="model_haiku_hint">Cheapest · about NOK 0.01 per photo</string>
+    <string name="model_sonnet">Sonnet 5.5</string>
+    <string name="model_sonnet_hint">Balanced · about NOK 0.15 per photo</string>
+    <string name="model_opus">Opus 5.5</string>
+    <string name="model_opus_hint">Best · about NOK 0.30 per photo</string>
     <string name="section_stamp">Bottom stamp and label</string>
     <string name="stamp_reading">Reading stamp …</string>
     <string name="stamp_unreadable">The bottom was hard to read. Try a sharper photo with better light.</string>
@@ -245,7 +255,7 @@
     <string name="error_limit">The monthly lookup limit is reached. It can be changed in Settings.</string>
     <string name="settings_limit_title">Monthly lookup limit</string>
     <string name="settings_limit_help">Photo recognition, stamp reading and price lookups use the API key. This caps how many are made each month so the bill cannot run away.</string>
-    <string name="limit_none">No limit</string>
+    <string name="limit_none">None</string>
     <string name="settings_limit_used">Used this month: %1$d</string>
     <string name="settings_version">Version %1$s</string>
     <string name="sharing_title">Share with family</string>

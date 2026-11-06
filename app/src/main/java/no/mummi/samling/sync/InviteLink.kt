@@ -1,15 +1,11 @@
 package no.mummi.samling.sync
 
 /**
- * An invite as a link: https://<host>/join/<code>. The same text is what the QR code holds, and the app
- * also understands the plain code and the moomin://join/<code> form.
+ * Reads an invite from what was scanned or pasted: the plain code, or a link of the form
+ * moomin://join/<code> (the app registers that scheme). Nothing hosts a web page for invites,
+ * so the share message carries just the code.
  */
 object InviteLink {
-    const val HOST = "mummisamling-8ade8.web.app"
-    const val PATH = "/join/"
-
-    fun build(id: String): String = "https://$HOST$PATH$id"
-
     /** The id inside a link, a plain code, or anything pasted with a code in it; null if there is none. */
     fun parse(text: String): String? {
         val trimmed = text.trim()

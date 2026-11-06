@@ -1,5 +1,16 @@
 package no.mummi.samling.ui.screens
 
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -56,6 +67,7 @@ import no.mummi.samling.data.AiModel
 import no.mummi.samling.ui.MummiViewModelFactory
 import no.mummi.samling.ui.SettingsViewModel
 
+@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen() {
     val vm: SettingsViewModel = viewModel(factory = MummiViewModelFactory)
@@ -73,7 +85,7 @@ fun SettingsScreen() {
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text(stringResource(R.string.settings_key_title), style = MaterialTheme.typography.titleMedium)
+        SectionHeader(stringResource(R.string.settings_key_title), divider = false)
         Text(stringResource(R.string.settings_key_help), style = MaterialTheme.typography.bodyMedium)
 
         if (hasKey && !editing) {
@@ -105,7 +117,7 @@ fun SettingsScreen() {
                 Text(
                     stringResource(R.string.settings_key_missing),
                     style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.error,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             val looksOff = key.isNotBlank() && !key.trim().startsWith("sk-ant-")
@@ -140,8 +152,8 @@ fun SettingsScreen() {
 
         BackupSection(vm)
 
-        Text(stringResource(R.string.settings_colors_title), style = MaterialTheme.typography.titleMedium)
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        SectionHeader(stringResource(R.string.settings_colors_title))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             AppColors.entries.forEach { c ->
                 FilterChip(
                     selected = colors == c,
@@ -153,17 +165,21 @@ fun SettingsScreen() {
                 )
             }
         }
-        Text(stringResource(R.string.settings_appearance_title), style = MaterialTheme.typography.titleMedium)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Appearance.entries.forEach { a ->
-                FilterChip(selected = appearance == a, onClick = { vm.settings.setAppearance(a) }, label = { Text(stringResource(a.label())) })
+        SectionHeader(stringResource(R.string.settings_appearance_title))
+        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+            Appearance.entries.forEachIndexed { i, a ->
+                SegmentedButton(
+                    selected = appearance == a,
+                    onClick = { vm.settings.setAppearance(a) },
+                    shape = SegmentedButtonDefaults.itemShape(i, Appearance.entries.size),
+                ) { Text(stringResource(a.label())) }
             }
         }
 
-        Text(stringResource(R.string.settings_language_title), style = MaterialTheme.typography.titleMedium)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            AppLanguage.entries.forEach { lang ->
-                FilterChip(
+        SectionHeader(stringResource(R.string.settings_language_title))
+        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+            AppLanguage.entries.forEachIndexed { i, lang ->
+                SegmentedButton(
                     selected = language == lang,
                     onClick = {
                         if (language != lang) {
@@ -171,22 +187,22 @@ fun SettingsScreen() {
                             (context as? Activity)?.recreate()   // reload strings in the new language
                         }
                     },
-                    label = { Text(stringResource(lang.label())) },
-                )
+                    shape = SegmentedButtonDefaults.itemShape(i, AppLanguage.entries.size),
+                ) { Text(stringResource(lang.label())) }
             }
         }
 
         LimitSection(vm)
 
-        Text(stringResource(R.string.settings_model_title), style = MaterialTheme.typography.titleMedium)
+        SectionHeader(stringResource(R.string.settings_model_title))
         Text(stringResource(R.string.settings_model_help), style = MaterialTheme.typography.bodyMedium)
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.selectableGroup()) {
             AiModel.entries.forEach { m ->
-                FilterChip(
-                    selected = model == m,
-                    onClick = { vm.settings.setModel(m) },
-                    label = { Text(stringResource(m.label())) },
-                    modifier = Modifier.fillMaxWidth(),
+                ListItem(
+                    modifier = Modifier.selectable(selected = model == m, role = Role.RadioButton) { vm.settings.setModel(m) },
+                    leadingContent = { RadioButton(selected = model == m, onClick = null) },
+                    headlineContent = { Text(stringResource(m.label())) },
+                    supportingContent = { Text(stringResource(m.hint())) },
                 )
             }
         }
@@ -219,6 +235,12 @@ private fun Appearance.label(): Int = when (this) {
 private fun AppLanguage.label(): Int = when (this) {
     AppLanguage.English -> R.string.language_english
     AppLanguage.Norwegian -> R.string.language_norwegian
+}
+
+private fun AiModel.hint(): Int = when (this) {
+    AiModel.Haiku -> R.string.model_haiku_hint
+    AiModel.Sonnet -> R.string.model_sonnet_hint
+    AiModel.Opus -> R.string.model_opus_hint
 }
 
 private fun AiModel.label(): Int = when (this) {
@@ -261,7 +283,7 @@ private fun BackupSection(vm: SettingsViewModel) {
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(stringResource(R.string.backup_title), style = MaterialTheme.typography.titleMedium)
+        SectionHeader(stringResource(R.string.backup_title))
         Text(stringResource(R.string.backup_help), style = MaterialTheme.typography.bodyMedium)
         Button(onClick = { exportZip.launch("moomin-collection-$stamp.zip") }, enabled = !busy) {
             Text(stringResource(R.string.backup_export))
@@ -294,6 +316,7 @@ private fun BackupSection(vm: SettingsViewModel) {
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun LimitSection(vm: SettingsViewModel) {
     val tick by vm.settings.budgetTick.collectAsState()
@@ -302,18 +325,19 @@ private fun LimitSection(vm: SettingsViewModel) {
     val limit = remember(tick) { budget.limit }
     val used = remember(tick) { budget.used }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(stringResource(R.string.settings_limit_title), style = MaterialTheme.typography.titleMedium)
+        SectionHeader(stringResource(R.string.settings_limit_title))
         Text(stringResource(R.string.settings_limit_help), style = MaterialTheme.typography.bodyMedium)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf(25, 100, 250, 0).forEach { v ->
-                FilterChip(
+        val limits = listOf(25, 100, 250, 0)
+        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+            limits.forEachIndexed { i, v ->
+                SegmentedButton(
                     selected = limit == v,
                     onClick = { budget.limit = v },
-                    label = { Text(if (v == 0) stringResource(R.string.limit_none) else v.toString()) },
-                )
+                    shape = SegmentedButtonDefaults.itemShape(i, limits.size),
+                ) { Text(if (v == 0) stringResource(R.string.limit_none) else v.toString()) }
             }
         }
-        Text(stringResource(R.string.settings_limit_used, used), style = MaterialTheme.typography.labelLarge)
+        Text(stringResource(R.string.settings_limit_used, used), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -341,7 +365,7 @@ private fun SharingSection(vm: SettingsViewModel) {
     var confirmStop by remember { mutableStateOf(false) }
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(stringResource(R.string.sharing_title), style = MaterialTheme.typography.titleMedium)
+        SectionHeader(stringResource(R.string.sharing_title))
         when (val st = state) {
             SharingState.NotAvailable ->
                 Text(stringResource(R.string.sharing_not_available), style = MaterialTheme.typography.bodyMedium)
@@ -375,7 +399,10 @@ private fun SharingSection(vm: SettingsViewModel) {
                 Text(stringResource(R.string.sharing_connecting))
             }
             is SharingState.Active -> {
-                Text(stringResource(R.string.sharing_active), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                    Text(stringResource(R.string.sharing_active), style = MaterialTheme.typography.titleMedium)
+                }
                 Text(stringResource(R.string.sharing_code_help), style = MaterialTheme.typography.bodyMedium)
                 QrCode(st.code, Modifier.align(Alignment.CenterHorizontally))
                 Text(stringResource(R.string.sharing_qr_help), style = MaterialTheme.typography.bodySmall)

@@ -1,5 +1,9 @@
 package no.mummi.samling.ui.screens
 
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.ui.semantics.Role
 import android.Manifest
 import android.content.pm.PackageManager
 import android.widget.Toast
@@ -196,7 +200,7 @@ private fun CameraContent(
             contentAlignment = Alignment.Center,
         ) {
             surfaceRequest?.let { CameraXViewfinder(it, Modifier.fillMaxSize()) }
-            FrameGuide()
+            FrameGuide(Modifier.padding(top = 24.dp, bottom = 104.dp))
             Surface(
                 shape = MaterialTheme.shapes.small,
                 color = MaterialTheme.colorScheme.surfaceContainerHighest,
@@ -230,7 +234,9 @@ private fun CameraContent(
                                 PhotoKind.MotifBack -> R.string.kind_motif_back
                                 PhotoKind.Bottom -> R.string.kind_bottom
                             }
-                        ) + if (guided && k in taken) " ✓" else ""
+                        ) + if (guided && k in taken) " ✓" else "",
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 }
             }
@@ -262,7 +268,7 @@ private fun CameraContent(
                 Modifier.size(80.dp).border(4.dp, MaterialTheme.colorScheme.onSurface, CircleShape)
                     .padding(8.dp).clip(CircleShape)
                     .background(MaterialTheme.colorScheme.onSurface)
-                    .clickable(enabled = !busy, onClickLabel = stringResource(R.string.action_take_photo)) { capture() },
+                    .clickable(enabled = !busy, role = Role.Button, onClickLabel = stringResource(R.string.action_take_photo)) { capture() },
             )
 
             FilledTonalIconButton(
@@ -278,9 +284,9 @@ private fun CameraContent(
 
 /** Dashed rounded frame to aim at. */
 @Composable
-private fun FrameGuide() {
+private fun FrameGuide(modifier: Modifier = Modifier) {
     val color = MaterialTheme.colorScheme.primary
-    Canvas(Modifier.size(width = 240.dp, height = 300.dp)) {
+    Canvas(modifier.fillMaxHeight().aspectRatio(0.8f)) {
         drawRoundRect(
             color = color,
             size = Size(size.width, size.height),

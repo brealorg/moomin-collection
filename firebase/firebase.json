@@ -15,28 +15,5 @@
       "enabled": false
     },
     "singleProjectMode": true
-  },
-  "hosting": {
-    "public": "hosting",
-    "ignore": [
-      "firebase.json"
-    ],
-    "rewrites": [
-      {
-        "source": "/join/**",
-        "destination": "/index.html"
-      }
-    ],
-    "headers": [
-      {
-        "source": "/.well-known/assetlinks.json",
-        "headers": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ]
-      }
-    ]
   }
 }

@@ -55,7 +55,7 @@ fun UpdateSection(updates: UpdateManager) {
     val state by updates.state.collectAsState()
     val context = LocalContext.current
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(stringResource(R.string.update_title), style = MaterialTheme.typography.titleMedium)
+        SectionHeader(stringResource(R.string.update_title))
         when (val s = state) {
             UpdateState.NotConfigured -> Text(stringResource(R.string.update_not_configured), style = MaterialTheme.typography.bodyMedium)
             UpdateState.Idle -> OutlinedButton(onClick = { updates.check() }) { Text(stringResource(R.string.update_check)) }
@@ -82,7 +82,7 @@ fun UpdateSection(updates: UpdateManager) {
             }
             is UpdateState.Failed -> {
                 Text(stringResource(s.reason.message()), color = MaterialTheme.colorScheme.error)
-                s.detail?.let { Text(it, style = MaterialTheme.typography.labelSmall) }
+                s.detail?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 OutlinedButton(onClick = { updates.reset(); updates.check() }) { Text(stringResource(R.string.action_try_again)) }
             }
         }

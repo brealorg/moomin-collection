@@ -19,6 +19,9 @@
     <string name="action_edit">Rediger</string>
     <string name="action_delete">Slett</string>
     <string name="action_cancel">Avbryt</string>
+    <string name="search_clear">Tøm søk</string>
+    <string name="empty_no_matches">Ingen treff</string>
+    <string name="empty_no_matches_hint">Prøv et annet søk eller filter.</string>
     <string name="search_hint">Søk i samlingen</string>
     <string name="filter_alle">Alle</string>
     <string name="filter_kopper">Kopper</string>
@@ -41,6 +44,10 @@
     <string name="condition_meget_god">Meget god</string>
     <string name="condition_god">God</string>
     <string name="condition_slitt">Slitt</string>
+    <string name="field_name_required">Navn må fylles ut</string>
+    <string name="photo_take_slot">Ta bilde: %1$s</string>
+    <string name="photo_pick_slot">Velg bilde: %1$s</string>
+    <string name="photo_remove_slot">Fjern bilde: %1$s</string>
     <string name="field_name">Navn</string>
     <string name="field_category">Type</string>
     <string name="field_series">Serie</string>
@@ -61,7 +68,7 @@
     <string name="delete_text">Den fjernes fra samlingen din.</string>
     <string name="kind_motif">Side 1</string>
     <string name="kind_motif_back">Side 2</string>
-    <string name="kind_bottom">Bunnstempel</string>
+    <string name="kind_bottom">Bunn</string>
     <string name="camera_hint_motif">Hold koppen midt i rammen, med motivet mot deg</string>
     <string name="camera_hint_motif_back">Snu koppen og ta bilde av den andre siden</string>
     <string name="camera_hint_bottom">Hold bunnen midt i rammen, så stempel og etikett er tydelige</string>
@@ -113,9 +120,12 @@
     <string name="settings_key_remove">Fjern nøkkel</string>
     <string name="settings_model_title">Modell</string>
     <string name="settings_model_help">Mer avansert modell gir ofte bedre treff, men koster mer per bilde. Beløpene er grove anslag per bilde.</string>
-    <string name="model_haiku">Haiku 5.5 – billigst (ca. 1 øre)</string>
-    <string name="model_sonnet">Sonnet 5.5 – balansert (ca. 15 øre)</string>
-    <string name="model_opus">Opus 5.5 – best (ca. 30 øre)</string>
+    <string name="model_haiku">Haiku 5.5</string>
+    <string name="model_haiku_hint">Billigst · ca. 1 øre per bilde</string>
+    <string name="model_sonnet">Sonnet 5.5</string>
+    <string name="model_sonnet_hint">Balansert · ca. 15 øre per bilde</string>
+    <string name="model_opus">Opus 5.5</string>
+    <string name="model_opus_hint">Best · ca. 30 øre per bilde</string>
     <string name="section_stamp">Bunnstempel og etikett</string>
     <string name="stamp_reading">Leser stempel …</string>
     <string name="stamp_unreadable">Bunnen var vanskelig å lese. Prøv et skarpere bilde med bedre lys.</string>
@@ -245,7 +255,7 @@
     <string name="error_limit">Den månedlige grensen for oppslag er nådd. Den kan endres i Innstillinger.</string>
     <string name="settings_limit_title">Månedlig grense for oppslag</string>
     <string name="settings_limit_help">Bildegjenkjenning, stempelavlesning og prisoppslag bruker API-nøkkelen. Dette setter en grense for hvor mange som gjøres hver måned, så regningen ikke kan løpe løpsk.</string>
-    <string name="limit_none">Ingen grense</string>
+    <string name="limit_none">Ingen</string>
     <string name="settings_limit_used">Brukt denne måneden: %1$d</string>
     <string name="settings_version">Versjon %1$s</string>
     <string name="sharing_title">Del med familien</string>

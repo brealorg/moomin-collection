@@ -17,6 +17,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AddCircle
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.SearchOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
@@ -56,20 +57,10 @@ fun CatalogScreen(onOpen: (String) -> Unit) {
     LaunchedEffect(Unit) { screenFocus.requestFocus() }
 
     Column(Modifier.fillMaxSize().focusRequester(screenFocus).focusable()) {
-        OutlinedTextField(
-            value = query,
-            onValueChange = { vm.query.value = it },
-            leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
-            placeholder = { Text(stringResource(R.string.catalog_search)) },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-        )
+        SearchField(query, { vm.query.value = it }, stringResource(R.string.catalog_search), Modifier.align(Alignment.CenterHorizontally))
         if (entries.isEmpty()) {
-            Text(
-                stringResource(R.string.catalog_empty),
-                style = MaterialTheme.typography.bodyLarge,
-                modifier = Modifier.padding(16.dp),
-            )
+            EmptyState(Icons.Rounded.SearchOff, stringResource(R.string.catalog_empty), stringResource(R.string.empty_no_matches_hint))
+            return@Column
         }
         LazyColumn(Modifier.fillMaxSize()) {
             items(entries, key = { it.id }) { entry ->

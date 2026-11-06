@@ -1,5 +1,6 @@
 package no.mummi.samling.ui.screens
 
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -14,6 +15,8 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.LocalCafe
+import androidx.compose.material.icons.rounded.SearchOff
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Coffee
 import androidx.compose.material3.Card
@@ -75,22 +78,7 @@ fun CollectionScreen(onOpenItem: (String) -> Unit, onAdd: () -> Unit) {
     LaunchedEffect(Unit) { screenFocus.requestFocus() }
 
     Column(Modifier.fillMaxSize().focusRequester(screenFocus).focusable()) {
-        SearchBar(
-            inputField = {
-                SearchBarDefaults.InputField(
-                    query = query,
-                    onQueryChange = { vm.query.value = it },
-                    onSearch = {},
-                    expanded = false,
-                    onExpandedChange = {},
-                    placeholder = { Text(stringResource(R.string.search_hint)) },
-                    leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
-                )
-            },
-            expanded = false,
-            onExpandedChange = {},
-            modifier = Modifier.align(Alignment.CenterHorizontally).padding(horizontal = 16.dp),
-        ) {}
+        SearchField(query, { vm.query.value = it }, stringResource(R.string.search_hint), Modifier.align(Alignment.CenterHorizontally))
 
         Row(
             Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
@@ -108,7 +96,15 @@ fun CollectionScreen(onOpenItem: (String) -> Unit, onAdd: () -> Unit) {
         val list = items
         when {
             list == null -> Unit
-            list.isEmpty() -> EmptyState(onAdd)
+            list.isEmpty() && (query.isNotBlank() || filter != CollectionFilter.Alle) ->
+                EmptyState(Icons.Rounded.SearchOff, stringResource(R.string.empty_no_matches), stringResource(R.string.empty_no_matches_hint))
+            list.isEmpty() -> EmptyState(
+                Icons.Rounded.LocalCafe, stringResource(R.string.empty_collection), stringResource(R.string.empty_collection_hint),
+            ) {
+                androidx.compose.material3.FilledTonalButton(onClick = onAdd, modifier = Modifier.padding(top = 8.dp)) {
+                    Text(stringResource(R.string.action_add_manually))
+                }
+            }
             else -> when (viewMode) {
                 ViewMode.Grid -> ItemGrid(list, vm.catalog, onOpenItem)
                 ViewMode.List -> ItemList(list, vm.catalog, onOpenItem)
@@ -135,10 +131,14 @@ private fun ItemGrid(list: List<CollectionItem>, catalog: Catalog, onOpenItem: (
             Card(onClick = { onOpenItem(item.id) }, modifier = Modifier.fillMaxWidth()) {
                 ItemImage(item, catalog, Modifier.fillMaxWidth().aspectRatio(1f))
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(item.name, style = MaterialTheme.typography.titleSmall, maxLines = 2)
-                    yearsLabel(item, catalog)?.let {
-                        Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
+                    // Two title lines and a years line are always reserved, so every card in a row is equally tall.
+                    Text(item.name, style = MaterialTheme.typography.titleSmall, minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        yearsLabel(item, catalog) ?: " ",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                    )
                 }
             }
         }
@@ -176,13 +176,15 @@ private fun ItemGallery(list: List<CollectionItem>, catalog: Catalog, onOpenItem
             Modifier.fillMaxSize().maskClip(MaterialTheme.shapes.extraLarge).clickable { onOpenItem(item.id) },
         ) {
             ItemImage(item, catalog, Modifier.fillMaxSize())
-            Column(
-                Modifier.align(Alignment.BottomStart).fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.85f)).padding(12.dp),
-            ) {
-                Text(item.name, style = MaterialTheme.typography.titleMedium, maxLines = 1)
-                yearsLabel(item, catalog)?.let {
-                    Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (carouselItemDrawInfo.size >= carouselItemDrawInfo.maxSize * 0.9f) {
+                Column(
+                    Modifier.align(Alignment.BottomStart).fillMaxWidth()
+                        .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.85f)).padding(12.dp),
+                ) {
+                    Text(item.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    yearsLabel(item, catalog)?.let {
+                        Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                 }
             }
         }
@@ -196,23 +198,4 @@ private fun CollectionFilter.label(): Int = when (this) {
     CollectionFilter.Boller -> R.string.filter_boller
     CollectionFilter.Sesong -> R.string.filter_sesong
     CollectionFilter.Annet -> R.string.filter_annet
-}
-
-@Composable
-private fun EmptyState(onAdd: () -> Unit) {
-    Column(
-        Modifier.fillMaxSize().padding(32.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(stringResource(R.string.empty_collection), style = MaterialTheme.typography.titleMedium)
-        Text(
-            stringResource(R.string.empty_collection_hint),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        androidx.compose.material3.FilledTonalButton(onClick = onAdd, modifier = Modifier.padding(top = 16.dp)) {
-            Text(stringResource(R.string.action_add_manually))
-        }
-    }
 }

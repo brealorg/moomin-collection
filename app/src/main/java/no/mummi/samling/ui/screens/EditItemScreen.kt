@@ -1,5 +1,17 @@
 package no.mummi.samling.ui.screens
 
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material.icons.rounded.AddAPhoto
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -113,11 +125,16 @@ fun EditItemScreen(
                         Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back))
                     }
                 },
+                actions = {
+                    TextButton(onClick = { vm.save(onBack) }, enabled = form?.name?.isNotBlank() == true) {
+                        Text(stringResource(if (vm.isNew) R.string.action_add else R.string.action_save))
+                    }
+                },
             )
         },
     ) { padding ->
         form?.let { f ->
-            Form(f, vm, onCamera, onOpenSettings, onSave = { vm.save(onBack) }, modifier = Modifier.padding(padding))
+            Form(f, vm, onCamera, onOpenSettings, modifier = Modifier.padding(padding))
         }
     }
 }
@@ -128,12 +145,16 @@ private fun Form(
     vm: EditViewModel,
     onCamera: (PhotoKind) -> Unit,
     onOpenSettings: () -> Unit,
-    onSave: () -> Unit,
     modifier: Modifier,
 ) {
-    val digits = KeyboardOptions(keyboardType = KeyboardType.Number)
+    val digits = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Next)
+    val words = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Next)
+    val sentences = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Next)
+    // The name is only flagged once the user has been in the field and left it empty, not on a fresh form.
+    var nameVisited by remember { mutableStateOf(false) }
+    var nameLeft by remember { mutableStateOf(false) }
     Column(
-        modifier.verticalScroll(rememberScrollState()).padding(16.dp),
+        modifier.imePadding().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -153,8 +174,16 @@ private fun Form(
 
         if (f.bottomPhoto != null) StampSection(f, vm, onOpenSettings)
 
-        OutlinedTextField(f.name, { v -> vm.update { it.copy(name = v) } }, Modifier.fillMaxWidth(),
-            label = { Text(stringResource(R.string.field_name)) }, singleLine = true, isError = f.name.isBlank())
+        OutlinedTextField(
+            f.name, { v -> vm.update { it.copy(name = v) } },
+            Modifier.fillMaxWidth().onFocusChanged { st ->
+                if (st.isFocused) nameVisited = true else if (nameVisited) nameLeft = true
+            },
+            label = { Text(stringResource(R.string.field_name)) }, singleLine = true,
+            isError = nameLeft && f.name.isBlank(),
+            supportingText = if (nameLeft && f.name.isBlank()) ({ Text(stringResource(R.string.field_name_required)) }) else null,
+            keyboardOptions = words,
+        )
 
         ChipRow(R.string.field_category) {
             Category.entries.forEach { c ->
@@ -162,7 +191,7 @@ private fun Form(
             }
         }
         OutlinedTextField(f.series, { v -> vm.update { it.copy(series = v) } }, Modifier.fillMaxWidth(),
-            label = { Text(stringResource(R.string.field_series)) }, singleLine = true)
+            label = { Text(stringResource(R.string.field_series)) }, singleLine = true, keyboardOptions = words)
         OutlinedTextField(f.year, { v -> vm.update { it.copy(year = v.filter(Char::isDigit).take(4)) } }, Modifier.fillMaxWidth(),
             label = { Text(stringResource(R.string.field_year)) }, singleLine = true, keyboardOptions = digits)
         ChipRow(R.string.field_season) {
@@ -172,9 +201,9 @@ private fun Form(
             }
         }
         OutlinedTextField(f.designer, { v -> vm.update { it.copy(designer = v) } }, Modifier.fillMaxWidth(),
-            label = { Text(stringResource(R.string.field_designer)) }, singleLine = true)
+            label = { Text(stringResource(R.string.field_designer)) }, singleLine = true, keyboardOptions = words)
         OutlinedTextField(f.motifSource, { v -> vm.update { it.copy(motifSource = v) } }, Modifier.fillMaxWidth(),
-            label = { Text(stringResource(R.string.field_motif_source)) }, singleLine = true)
+            label = { Text(stringResource(R.string.field_motif_source)) }, singleLine = true, keyboardOptions = sentences)
 
         ChipRow(R.string.field_condition) {
             Condition.entries.forEach { c ->
@@ -182,22 +211,21 @@ private fun Form(
                     { Text(stringResource(c.label)) })
             }
         }
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.field_original_box), Modifier.weight(1f))
-            Switch(f.originalBox, { v -> vm.update { it.copy(originalBox = v) } })
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                .toggleable(f.originalBox, role = Role.Switch) { v -> vm.update { it.copy(originalBox = v) } },
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(stringResource(R.string.field_original_box), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+            Switch(f.originalBox, null)
         }
         OutlinedTextField(f.price, { v -> vm.update { it.copy(price = v.filter(Char::isDigit).take(7)) } }, Modifier.fillMaxWidth(),
             label = { Text(stringResource(R.string.field_purchase_price)) }, singleLine = true, keyboardOptions = digits)
         OutlinedTextField(f.value, { v -> vm.update { it.copy(value = v.filter(Char::isDigit).take(7)) } }, Modifier.fillMaxWidth(),
             label = { Text(stringResource(R.string.field_own_value)) }, singleLine = true, keyboardOptions = digits)
         OutlinedTextField(f.note, { v -> vm.update { it.copy(note = v) } }, Modifier.fillMaxWidth(),
-            label = { Text(stringResource(R.string.field_note)) }, minLines = 3)
-
-        Button(
-            onClick = onSave,
-            enabled = f.name.isNotBlank(),
-            modifier = Modifier.fillMaxWidth(),
-        ) { Text(stringResource(if (vm.isNew) R.string.action_add else R.string.action_save)) }
+            label = { Text(stringResource(R.string.field_note)) }, minLines = 3,
+            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences))
     }
 }
 
@@ -256,33 +284,39 @@ private fun PhotoSlot(
             Modifier.fillMaxWidth().aspectRatio(1f).clip(MaterialTheme.shapes.large)
                 .background(MaterialTheme.colorScheme.surfaceContainerHigh),
         ) {
+            if (file == null) {
+                Icon(
+                    Icons.Rounded.AddAPhoto, contentDescription = null,
+                    modifier = Modifier.align(Alignment.Center).size(32.dp),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             if (file != null) {
                 AsyncImage(file, contentDescription = stringResource(label),
                     modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-                FilledTonalIconButton(onClick = onRemove, modifier = Modifier.align(Alignment.TopEnd).padding(4.dp).size(36.dp)) {
-                    Icon(Icons.Rounded.Close, stringResource(R.string.photo_remove))
+                FilledTonalIconButton(onClick = onRemove, modifier = Modifier.align(Alignment.TopEnd).padding(4.dp).size(40.dp)) {
+                    Icon(Icons.Rounded.Close, stringResource(R.string.photo_remove_slot, stringResource(label)))
                 }
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilledTonalIconButton(onClick = onCamera) {
-                Icon(Icons.Rounded.PhotoCamera, stringResource(R.string.photo_take))
+                Icon(Icons.Rounded.PhotoCamera, stringResource(R.string.photo_take_slot, stringResource(label)))
             }
             FilledTonalIconButton(onClick = {
                 picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
             }) {
-                Icon(Icons.Rounded.PhotoLibrary, stringResource(R.string.photo_pick))
+                Icon(Icons.Rounded.PhotoLibrary, stringResource(R.string.photo_pick_slot, stringResource(label)))
             }
         }
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ChipRow(label: Int, content: @Composable RowScope.() -> Unit) {
+private fun ChipRow(label: Int, content: @Composable () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(stringResource(label), style = MaterialTheme.typography.labelLarge)
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            content()
-        }
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { content() }
     }
 }

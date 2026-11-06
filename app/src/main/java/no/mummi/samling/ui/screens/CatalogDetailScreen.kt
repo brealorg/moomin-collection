@@ -82,14 +82,13 @@ fun CatalogDetailScreen(onBack: () -> Unit, onOpenOwned: (String) -> Unit) {
             }
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(entry.name, style = MaterialTheme.typography.headlineMedium)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    entry.yearsText()?.let { AssistChip(onClick = {}, label = { Text(it) }) }
-                    if (owned != null) {
-                        AssistChip(
-                            onClick = {},
-                            label = { Text(stringResource(R.string.catalog_you_have)) },
-                            leadingIcon = { Icon(Icons.Rounded.CheckCircle, contentDescription = null) },
-                        )
+                entry.yearsText()?.let {
+                    Text(it, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                if (owned != null) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                        Text(stringResource(R.string.catalog_you_have), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                     }
                 }
                 Actions(vm, owned?.id, wished, onOpenOwned)

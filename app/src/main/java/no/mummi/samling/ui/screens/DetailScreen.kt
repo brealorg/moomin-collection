@@ -103,12 +103,14 @@ private fun Content(item: CollectionItem, vm: DetailViewModel, modifier: Modifie
         PhotoCarousel(item, vm.catalog.let { c -> item.catalogId?.let(c::imageUri) })
         Column(Modifier.padding(horizontal = 16.dp, vertical = 0.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(item.name, style = MaterialTheme.typography.headlineMedium)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                AssistChip(onClick = {}, label = { Text(stringResource(item.category.label)) })
-                if (item.originalBox) {
-                    AssistChip(onClick = {}, label = { Text(stringResource(R.string.chip_original_box)) })
-                }
-            }
+            Text(
+                listOfNotNull(
+                    stringResource(item.category.label),
+                    stringResource(R.string.chip_original_box).takeIf { item.originalBox },
+                ).joinToString(" · "),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
 
         val hasAbout = listOf(item.series, item.year?.toString(), item.season?.name, item.designer, item.motifSource).any { !it.isNullOrBlank() }

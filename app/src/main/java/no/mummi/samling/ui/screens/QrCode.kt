@@ -2,6 +2,8 @@ package no.mummi.samling.ui.screens
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -26,7 +28,7 @@ fun QrCode(text: String, modifier: Modifier = Modifier, size: Dp = 200.dp) {
             mapOf(EncodeHintType.ERROR_CORRECTION to ErrorCorrectionLevel.M, EncodeHintType.MARGIN to 0),
         )
     }
-    Canvas(modifier.size(size).background(Color.White).padding(12.dp)) {
+    Canvas(modifier.size(size).clip(MaterialTheme.shapes.medium).background(Color.White).padding(12.dp)) {
         val cell = this.size.width / matrix.width
         for (x in 0 until matrix.width) for (y in 0 until matrix.height) {
             if (matrix[x, y]) drawRect(Color.Black, Offset(x * cell, y * cell), Size(cell + 0.5f, cell + 0.5f))

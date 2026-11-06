@@ -7,13 +7,13 @@ import org.junit.Test
 class InviteLinkTest {
     private val id = InviteCode.generate()
 
-    @Test fun buildThenParseRoundTrips() {
-        assertEquals(id, InviteLink.parse(InviteLink.build(id)))
+    @Test fun parsesAMoominJoinLink() {
+        assertEquals(id, InviteLink.parse("moomin://join/$id"))
     }
 
     @Test fun parsesPlainCodeAndSharedMessage() {
         assertEquals(id, InviteLink.parse(InviteCode.format(id)))
-        assertEquals(id, InviteLink.parse("Join: ${InviteLink.build(id)}"))
+        assertEquals(id, InviteLink.parse("Join: moomin://join/$id"))
     }
 
     @Test fun ignoresQueryFragmentAndTrailingSlash() {

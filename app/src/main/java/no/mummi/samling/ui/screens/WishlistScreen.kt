@@ -13,6 +13,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.FilledTonalButton
@@ -60,7 +61,7 @@ fun WishlistScreen(onOpenCatalog: (String) -> Unit) {
         OutlinedTextField(
             value = draft,
             onValueChange = { draft = it },
-            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp),
+            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp),
             label = { Text(stringResource(R.string.wish_add_label)) },
             supportingText = { Text(stringResource(R.string.wish_add_hint)) },
             singleLine = true,
@@ -73,18 +74,7 @@ fun WishlistScreen(onOpenCatalog: (String) -> Unit) {
             },
         )
         if (list.isEmpty()) {
-            Column(
-                Modifier.fillMaxSize().padding(32.dp),
-                verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Text(stringResource(R.string.wish_empty), style = MaterialTheme.typography.titleMedium)
-                Text(
-                    stringResource(R.string.wish_empty_hint),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+            EmptyState(Icons.Rounded.Favorite, stringResource(R.string.wish_empty), stringResource(R.string.wish_empty_hint))
             return@Column
         }
         FilledTonalButton(

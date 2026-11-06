@@ -12,7 +12,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ExpandLess
+import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material3.Card
+import androidx.compose.material3.Icon
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ListItem
@@ -26,6 +30,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -101,14 +106,15 @@ private fun StatCard(title: String, value: String, caption: String, modifier: Mo
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(title, style = MaterialTheme.typography.labelLarge)
             Text(value, style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.primary)
-            Text(caption, style = MaterialTheme.typography.bodySmall)
+            Text(caption, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
 
 @Composable
 private fun GroupCard(group: ProgressGroup, expanded: Boolean, onToggle: () -> Unit) {
-    Card(Modifier.fillMaxWidth()) {
+    val colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)
+    val content: @Composable () -> Unit = {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             val title = when (group.kind) {
                 ProgressGroup.Kind.Series -> group.label
@@ -118,18 +124,29 @@ private fun GroupCard(group: ProgressGroup, expanded: Boolean, onToggle: () -> U
             Text(
                 stringResource(R.string.overview_progress, group.ownedCount, group.total),
                 style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             LinearProgressIndicator(progress = { group.progress }, modifier = Modifier.fillMaxWidth())
             if (group.missing.isNotEmpty()) {
-                TextButton(onClick = onToggle) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
                         if (expanded) stringResource(R.string.overview_hide_missing)
-                        else stringResource(R.string.overview_show_missing, group.missing.size)
+                        else stringResource(R.string.overview_show_missing, group.missing.size),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Icon(
+                        if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
                     )
                 }
             }
         }
     }
+    if (group.missing.isNotEmpty()) Card(onClick = onToggle, modifier = Modifier.fillMaxWidth(), colors = colors) { content() }
+    else Card(Modifier.fillMaxWidth(), colors = colors) { content() }
 }
 
 @Composable
@@ -151,8 +168,13 @@ private fun MarketValueCard(vm: OverviewViewModel, s: OverviewState) {
             Text(
                 stringResource(R.string.overview_market_basis, s.estimatedCount, s.itemCount),
                 style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Text(stringResource(R.string.market_disclaimer), style = MaterialTheme.typography.labelSmall)
+            Text(
+                stringResource(R.string.market_disclaimer),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
 
             s.marketChange?.let { c ->
                 val sign = if (c.deltaNok >= 0) "+" else "–"
@@ -172,7 +194,11 @@ private fun MarketValueCard(vm: OverviewViewModel, s: OverviewState) {
                     LinearProgressIndicator(progress = { progress.done.toFloat() / progress.total }, modifier = Modifier.fillMaxWidth())
                     TextButton(onClick = { vm.cancelBulk() }) { Text(stringResource(R.string.action_cancel)) }
                 }
-                !hasKey -> Text(stringResource(R.string.error_no_key), style = MaterialTheme.typography.bodyMedium)
+                !hasKey -> Text(
+                    stringResource(R.string.error_no_key),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
                 s.missingEstimateIds.isNotEmpty() ->
                     Button(onClick = { confirm = true }) {
                         Text(stringResource(R.string.bulk_estimate_all, s.missingEstimateIds.size))
@@ -180,7 +206,7 @@ private fun MarketValueCard(vm: OverviewViewModel, s: OverviewState) {
             }
             error?.let { Text(stringResource(it.message), color = MaterialTheme.colorScheme.error) }
             val detail by vm.bulkErrorDetail.collectAsState()
-            detail?.let { Text(it, style = MaterialTheme.typography.labelSmall) }
+            detail?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         }
     }
 
