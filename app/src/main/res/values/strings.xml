@@ -150,7 +150,9 @@
     <string name="settings_key_builtin">Built-in key in use</string>
     <string name="settings_key_builtin_hint">Photo recognition and price lookups work without any setup.</string>
     <string name="settings_key_use_own">Use my own key</string>
-    <string name="settings_key_use_builtin">Use built-in key</string>
+    <string name="settings_key_use_builtin">Use built-in key instead</string>
+    <string name="settings_key_own_in_use">Your own key is in use</string>
+    <string name="settings_key_own_hint">It is used instead of the key built into the app.</string>
     <string name="settings_model_title">Model</string>
     <string name="settings_model_help">A more advanced model often matches better but costs more per photo. Amounts are rough estimates per photo.</string>
     <string name="model_haiku">Haiku 5.5</string>

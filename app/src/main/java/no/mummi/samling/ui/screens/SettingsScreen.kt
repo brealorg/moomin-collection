@@ -123,9 +123,15 @@ fun SettingsScreen(onOpenTrash: () -> Unit) {
                 ) {
                     Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
                     Column {
-                        Text(stringResource(R.string.settings_key_saved), style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            stringResource(if (vm.settings.hasBuiltInKey) R.string.settings_key_own_in_use else R.string.settings_key_saved),
+                            style = MaterialTheme.typography.titleMedium,
+                        )
                         keyHint?.let {
                             Text(stringResource(R.string.settings_key_hint, it), style = MaterialTheme.typography.bodyMedium)
+                        }
+                        if (vm.settings.hasBuiltInKey) {
+                            Text(stringResource(R.string.settings_key_own_hint), style = MaterialTheme.typography.bodyMedium)
                         }
                     }
                 }

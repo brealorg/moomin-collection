@@ -150,7 +150,9 @@
     <string name="settings_key_builtin">Innebygd nøkkel er i bruk</string>
     <string name="settings_key_builtin_hint">Bildegjenkjenning og prisoppslag fungerer uten oppsett.</string>
     <string name="settings_key_use_own">Bruk min egen nøkkel</string>
-    <string name="settings_key_use_builtin">Bruk innebygd nøkkel</string>
+    <string name="settings_key_use_builtin">Bruk innebygd nøkkel i stedet</string>
+    <string name="settings_key_own_in_use">Din egen nøkkel er i bruk</string>
+    <string name="settings_key_own_hint">Den brukes i stedet for nøkkelen som er bygd inn i appen.</string>
     <string name="settings_model_title">Modell</string>
     <string name="settings_model_help">Mer avansert modell gir ofte bedre treff, men koster mer per bilde. Beløpene er grove anslag per bilde.</string>
     <string name="model_haiku">Haiku 5.5</string>
