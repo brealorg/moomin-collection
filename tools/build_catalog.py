@@ -115,6 +115,16 @@ for r in rows:
 YEAR_FACTS = {
     179: (2026, True, "moomin.com article 'Love in Every Moment' (2.12.2025): Sweethearts and Loving Care from 21 January 2026"),
     182: (2026, True, "Finnish guide: Lomakuumetta (Holiday Rush) opens the 2026 summer collection"),
+    180: (2026, True, "moomin.com article 'Love in Every Moment' (2.12.2025): Sweethearts and Loving Care from 21 January 2026"),
+    178: (2026, True, "moomin.com guide: 'In 2026, Moomin Arabia dedicated the mug's anniversary year to love'"),
+    189: (2026, True, "moomin.com guide: Gift of Love 'marks the 2026 seasonal collection'"),
+    # Not stated per mug. The guide lists mugs in launch order (no exception among the 189 entries), and these sit
+    # between #182 (2026) and #188 (Moomin's Day mug 2026), so they are 2026 by position.
+    183: (2026, True, "derived: guide order, between #182 and #188 (both 2026)"),
+    184: (2026, True, "derived: guide order, between #182 and #188 (both 2026)"),
+    185: (2026, True, "derived: guide order, between #182 and #188 (both 2026)"),
+    186: (2026, True, "derived: guide order, between #182 and #188 (both 2026)"),
+    187: (2026, True, "derived: guide order, between #182 and #188 (both 2026)"),
 }
 for r in rows:
     fact = YEAR_FACTS.get(r["num"])
