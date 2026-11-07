@@ -305,6 +305,7 @@ private fun AiModel.label(): Int = when (this) {
 @Composable
 private fun BackupSection(vm: SettingsViewModel) {
     val context = LocalContext.current
+    val resources = androidx.compose.ui.platform.LocalResources.current
     val busy by vm.busy.collectAsState()
     val result by vm.result.collectAsState()
     val resolver = context.contentResolver
@@ -314,7 +315,7 @@ private fun BackupSection(vm: SettingsViewModel) {
         R.string.field_season, R.string.field_designer, R.string.field_motif_source, R.string.field_condition,
         R.string.field_original_box, R.string.field_purchase_price, R.string.field_own_value, R.string.csv_estimate_low,
         R.string.csv_estimate_high, R.string.csv_estimate_date, R.string.field_note, R.string.csv_catalog_id,
-    ).map { context.getString(it) }
+    ).map { resources.getString(it) }
 
     val exportZip = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
         if (uri != null) vm.exportZip(resolver, uri)
@@ -323,11 +324,11 @@ private fun BackupSection(vm: SettingsViewModel) {
         if (uri != null) vm.exportCsv(
             resolver, uri, headers,
             no.mummi.samling.data.CsvText(
-                status = { context.getString(if (it == no.mummi.samling.data.Status.Samling) R.string.csv_status_collection else R.string.csv_status_wishlist) },
-                category = { context.getString(it.label) },
-                season = { context.getString(it.label) },
-                condition = { context.getString(it.label) },
-                yes = context.getString(R.string.stamp_yes),
+                status = { resources.getString(if (it == no.mummi.samling.data.Status.Samling) R.string.csv_status_collection else R.string.csv_status_wishlist) },
+                category = { resources.getString(it.label) },
+                season = { resources.getString(it.label) },
+                condition = { resources.getString(it.label) },
+                yes = resources.getString(R.string.stamp_yes),
             ),
         )
     }
@@ -438,6 +439,7 @@ private fun VersionLine() {
 @Composable
 private fun SharingSection(vm: SettingsViewModel) {
     val context = LocalContext.current
+    val resources = androidx.compose.ui.platform.LocalResources.current
     val state by vm.sharing.state.collectAsState()
     val lastActivity by vm.sharing.lastActivity.collectAsState()
     var code by remember { mutableStateOf("") }
@@ -494,9 +496,9 @@ private fun SharingSection(vm: SettingsViewModel) {
                     Button(onClick = {
                         val send = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
                             type = "text/plain"
-                            putExtra(android.content.Intent.EXTRA_TEXT, context.getString(R.string.sharing_invite_text, InviteCode.format(st.code)))
+                            putExtra(android.content.Intent.EXTRA_TEXT, resources.getString(R.string.sharing_invite_text, InviteCode.format(st.code)))
                         }
-                        context.startActivity(android.content.Intent.createChooser(send, context.getString(R.string.sharing_title)))
+                        context.startActivity(android.content.Intent.createChooser(send, resources.getString(R.string.sharing_title)))
                     }) { Text(stringResource(R.string.sharing_share_code)) }
                     OutlinedButton(onClick = { confirmStop = true }) { Text(stringResource(R.string.sharing_stop)) }
                 }

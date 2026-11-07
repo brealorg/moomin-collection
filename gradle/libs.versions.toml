@@ -1,5 +1,5 @@
 [versions]
-agp = "9.4.1"
+agp = "9.5.1"
 kotlin = "2.4.21"
 composeBom = "2026.09.00"
 # BOM pins material3 1.4.0; 1.5.0 has the Expressive APIs (checked 2026-11-05).
@@ -11,9 +11,9 @@ coreKtx = "1.19.1"
 room = "2.8.5"
 camerax = "1.6.2"
 coil = "3.6.3"
-anthropic = "3.5.0"
+anthropic = "3.6.0"
 junit = "4.13.2"
-orgjson = "20250517"
+orgjson = "20260814"
 firebaseBom = "35.1.0"
 coroutinesPlayServices = "1.11.0"
 zxingCore = "3.5.4"

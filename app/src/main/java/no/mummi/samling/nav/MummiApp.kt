@@ -81,14 +81,15 @@ fun MummiApp() {
 
     // "Deleted - Undo" is shown here, on whatever screen is open, so screens only report what they deleted.
     val context = LocalContext.current
+    val resources = androidx.compose.ui.platform.LocalResources.current
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val undoDelete: (String, String) -> Unit = { id, name ->
         scope.launch {
             snackbar.currentSnackbarData?.dismiss()
             val result = snackbar.showSnackbar(
-                message = context.getString(R.string.snackbar_deleted, name),
-                actionLabel = context.getString(R.string.action_undo),
+                message = resources.getString(R.string.snackbar_deleted, name),
+                actionLabel = resources.getString(R.string.action_undo),
                 duration = SnackbarDuration.Long,
             )
             if (result == SnackbarResult.ActionPerformed) (context.applicationContext as MummiApplication).repository.restore(id)

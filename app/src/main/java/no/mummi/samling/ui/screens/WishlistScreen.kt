@@ -51,6 +51,7 @@ fun WishlistScreen(onOpenCatalog: (String) -> Unit) {
     val vm: WishlistViewModel = viewModel(factory = MummiViewModelFactory)
     val items by vm.items.collectAsState()
     val context = LocalContext.current
+    val resources = androidx.compose.ui.platform.LocalResources.current
     val undo = LocalUndoDelete.current
     val list = items ?: return
 
@@ -81,7 +82,7 @@ fun WishlistScreen(onOpenCatalog: (String) -> Unit) {
         }
         FilledTonalButton(
             onClick = {
-                val title = context.getString(R.string.wish_share_title)
+                val title = resources.getString(R.string.wish_share_title)
                 val body = list.joinToString("\n") { item ->
                     "• " + listOfNotNull(item.name, yearsOf(item)?.let { "($it)" }).joinToString(" ")
                 }

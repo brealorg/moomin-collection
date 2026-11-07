@@ -1,5 +1,6 @@
 package no.mummi.samling.ai
 
+import kotlin.jvm.optionals.getOrNull
 import android.util.Base64
 import com.anthropic.client.AnthropicClient
 import com.anthropic.client.okhttp.AnthropicOkHttpClient
@@ -140,7 +141,7 @@ class Recognizer(
                 if (response.stopReason().orElse(null) == StopReason.REFUSAL) {
                     throw RecognitionException(RecognitionException.Kind.Refused, "Refused")
                 }
-                val text = response.content().flatMap { it.text().map { t -> t.text() }.stream().toList() }.joinToString("")
+                val text = response.content().mapNotNull { it.text().getOrNull()?.text() }.joinToString("")
                 JSONObject(text)
             } catch (e: RecognitionException) {
                 throw e

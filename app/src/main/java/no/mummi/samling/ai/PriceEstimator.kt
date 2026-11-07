@@ -1,5 +1,6 @@
 package no.mummi.samling.ai
 
+import kotlin.jvm.optionals.getOrNull
 import com.anthropic.client.okhttp.AnthropicOkHttpClient
 import com.anthropic.models.messages.Message
 import com.anthropic.models.messages.MessageCreateParams
@@ -56,7 +57,7 @@ class PriceEstimator(private val settings: Settings, private val catalog: Catalo
             if (response.stopReason().orElse(null) == StopReason.REFUSAL) {
                 throw RecognitionException(RecognitionException.Kind.Refused, "The model declined to answer")
             }
-            fun textOf(r: Message) = r.content().flatMap { it.text().map { t -> t.text() }.stream().toList() }.joinToString("")
+            fun textOf(r: Message) = r.content().mapNotNull { it.text().getOrNull()?.text() }.joinToString("")
             if (response.stopReason().orElse(null) == StopReason.MAX_TOKENS && textOf(response).isBlank()) {
                 throw RecognitionException(RecognitionException.Kind.Other, "Ran out of output space before an answer (stop reason: max_tokens)")
             }
