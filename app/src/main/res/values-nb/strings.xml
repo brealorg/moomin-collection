@@ -94,7 +94,7 @@
     <string name="section_mine">Mitt eksemplar</string>
     <string name="price_nok">%1$d kr</string>
     <string name="delete_title">Slette denne tingen?</string>
-    <string name="delete_text">Den fjernes fra samlingen din.</string>
+    <string name="delete_text">Den fjernes fra samlingen din. Du kan hente den tilbake fra Innstillinger → Nylig slettet.</string>
     <string name="kind_motif">Side 1</string>
     <string name="kind_motif_back">Side 2</string>
     <string name="kind_bottom">Bunn</string>

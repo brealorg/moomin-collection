@@ -94,7 +94,7 @@
     <string name="section_mine">My copy</string>
     <string name="price_nok">NOK %1$d</string>
     <string name="delete_title">Delete this item?</string>
-    <string name="delete_text">It will be removed from your collection.</string>
+    <string name="delete_text">It will be removed from your collection. You can bring it back from Settings → Recently deleted.</string>
     <string name="kind_motif">Side 1</string>
     <string name="kind_motif_back">Side 2</string>
     <string name="kind_bottom">Bottom</string>
