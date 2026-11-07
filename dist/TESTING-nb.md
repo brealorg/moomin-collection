@@ -1,13 +1,13 @@
-# Testguide – Moomin Collection (versjon 0.8-test)
+# Testguide – Moomin Collection (versjon 0.8.1)
 
 En app for å holde oversikt over Mummi-koppene dine. Dette er en testversjon, og jeg trenger at du bruker den litt og forteller meg hva som er rart, vanskelig eller mangler.
 
 ## 1. Installere (én gang)
-1. Få filen `moomin-collection-0.8-test.apk` over på telefonen din (e-post, Drive, Messenger eller kabel).
+1. Få filen `moomin-collection-0.8.1.apk` over på telefonen din (e-post, Drive, Messenger eller kabel).
 2. Åpne filen på telefonen. Android spør om du vil tillate installasjon fra denne kilden (f.eks. Chrome eller Filer): svar **Tillat** og gå tilbake, så starter installasjonen. Play Protect kan skanne appen og advare om en ukjent app: vent til skanningen er ferdig, og velg **Installer likevel**. Appen er laget privat til deg, så den er ikke i Play Store.
 3. Krever Android 8 eller nyere. Appen heter **Moomin Collection** og har et blått ikon med en kopp og et hjerte.
 4. Du trenger ingen konto, verken Google eller GitHub.
-5. Sjekksum (hvis du vil verifisere filen): `264f069d084166af44db2bf45d8ce043265cd8d8e33b3319e13393f56733ec83`
+5. Sjekksum (hvis du vil verifisere filen): `a90657d5ca3b5c12d8d1d7fca73631d401fb34aa20ab2d6f456fdb94f90ba5f9`
 
 ## 1b. Oppdateringer
 Etter første installasjon oppdaterer appen seg selv:
@@ -47,7 +47,7 @@ Appen kan holde samlingen din og hans i synk, med bilder og ønskeliste, så der
 10. **Oppdatering:** sjekk at Innstillinger viser riktig versjon og at «Check for updates» svarer med at du er à jour.
 11. **Backup:** Innstillinger → «Save backup (ZIP)». Lagre filen et trygt sted.
 12. **Automatisk backup:** Innstillinger → «Automatic backup» → **Choose folder**. Velg en mappe som Google Drive eller en annen sky synkroniserer. Appen lager da en backup av seg selv omtrent hver uke, og beholder de fire siste. Der står også når siste backup ble tatt.
-13. **Angre sletting:** slett en kopp, og trykk **Angre** i meldingen nederst. Slettede ting ligger også i Innstillinger → **Nylig slettet**, med «Gjenopprett».
+13. **Angre sletting:** slett en kopp, og trykk **Angre** i meldingen nederst. Slettede ting ligger også i Innstillinger → **Nylig slettet**, med «Gjenopprett». Slette-dialogen sier også hvor du finner dem.
 14. **Samme kopp to ganger:** legger du inn en kopp du allerede har, spør appen «Legge til et eksemplar til?». Svar Ja hvis du faktisk har to.
 
 ## 4. Hva jeg gjerne vil vite
