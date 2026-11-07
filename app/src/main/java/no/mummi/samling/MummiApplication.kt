@@ -23,7 +23,11 @@ class MummiApplication : Application() {
     }
     val photoStore: PhotoStore by lazy { PhotoStore(this) }
     val searchWords: no.mummi.samling.data.SearchWords by lazy { no.mummi.samling.data.SearchWords(this) }
-    val settings: Settings by lazy { Settings(this, SecretStore(this)) }
+    val settings: Settings by lazy { Settings(this, SecretStore(this), builtInKey()) }
+    /** The key shipped in assets/api-key.txt, if the build has one. */
+    private fun builtInKey(): String? = runCatching {
+        assets.open("api-key.txt").bufferedReader().use { it.readText() }.trim()
+    }.getOrNull()?.takeIf { it.startsWith("sk-ant-") }
     val backup: Backup by lazy { Backup(RoomBackupStore(db.collectionDao(), db.pricePointDao()), photoStore.directory, searchWords) }
     val recognitionStats: no.mummi.samling.data.RecognitionStats by lazy { no.mummi.samling.data.RecognitionStats(this) }
     val autoBackup: no.mummi.samling.data.AutoBackup by lazy { no.mummi.samling.data.AutoBackup(this, backup) }

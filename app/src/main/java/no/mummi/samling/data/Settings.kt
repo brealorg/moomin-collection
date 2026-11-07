@@ -30,10 +30,22 @@ enum class Appearance { System, Light, Dark }
 /** How the collection is laid out on the front page. */
 enum class ViewMode { Grid, List, Gallery }
 
-class Settings(context: Context, private val secrets: SecretStore) {
+/**
+ * [bundledKey] is a key shipped inside the app (assets/api-key.txt, not in the repository). The user's own
+ * key, if saved, takes precedence; without either, AI features report "no key".
+ */
+class Settings(context: Context, private val secrets: SecretStore, private val bundledKey: String? = null) {
     private val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
 
-    private val _hasKey = MutableStateFlow(secrets.get() != null)
+    private val _hasOwnKey = MutableStateFlow(secrets.get() != null)
+    /** True when the user saved their own key (overrides the built-in one). */
+    val hasOwnKey: StateFlow<Boolean> = _hasOwnKey
+
+    /** True when the app ships with a key. */
+    val hasBuiltInKey: Boolean get() = bundledKey != null
+
+    private val _hasKey = MutableStateFlow(secrets.get() != null || bundledKey != null)
+    /** True when some key is available, own or built in. */
     val hasKey: StateFlow<Boolean> = _hasKey
 
     private val _model = MutableStateFlow(
@@ -87,11 +99,12 @@ class Settings(context: Context, private val secrets: SecretStore) {
         _viewMode.value = mode
     }
 
-    fun apiKey(): String? = secrets.get()
+    fun apiKey(): String? = secrets.get() ?: bundledKey
 
     fun setApiKey(key: String?) {
         secrets.put(key?.trim())
-        _hasKey.value = secrets.get() != null
+        _hasOwnKey.value = secrets.get() != null
+        _hasKey.value = secrets.get() != null || bundledKey != null
         _keyHint.value = hintOf(secrets.get())
     }
 

@@ -75,6 +75,7 @@ import no.mummi.samling.ui.SettingsViewModel
 fun SettingsScreen(onOpenTrash: () -> Unit) {
     val vm: SettingsViewModel = viewModel(factory = MummiViewModelFactory)
     val hasKey by vm.settings.hasKey.collectAsState()
+    val hasOwnKey by vm.settings.hasOwnKey.collectAsState()
     val model by vm.settings.model.collectAsState()
     val keyHint by vm.settings.keyHint.collectAsState()
     val language by vm.settings.language.collectAsState()
@@ -91,7 +92,25 @@ fun SettingsScreen(onOpenTrash: () -> Unit) {
         SectionHeader(stringResource(R.string.settings_key_title), divider = false)
         Text(stringResource(R.string.settings_key_help), style = MaterialTheme.typography.bodyMedium)
 
-        if (hasKey && !editing) {
+        if (!hasOwnKey && vm.settings.hasBuiltInKey && !editing) {
+            Card(
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Row(
+                    Modifier.padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
+                    Column {
+                        Text(stringResource(R.string.settings_key_builtin), style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.settings_key_builtin_hint), style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+            }
+            OutlinedButton(onClick = { editing = true }) { Text(stringResource(R.string.settings_key_use_own)) }
+        } else if (hasOwnKey && !editing) {
             // Clear confirmation that a key is stored.
             Card(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
@@ -113,7 +132,9 @@ fun SettingsScreen(onOpenTrash: () -> Unit) {
             }
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 OutlinedButton(onClick = { editing = true }) { Text(stringResource(R.string.settings_key_change)) }
-                OutlinedButton(onClick = { vm.settings.setApiKey(null) }) { Text(stringResource(R.string.settings_key_remove)) }
+                OutlinedButton(onClick = { vm.settings.setApiKey(null) }) {
+                    Text(stringResource(if (vm.settings.hasBuiltInKey) R.string.settings_key_use_builtin else R.string.settings_key_remove))
+                }
             }
         } else {
             if (!hasKey) {

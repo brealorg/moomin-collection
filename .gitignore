@@ -12,6 +12,7 @@ local.properties
 /firebase/*-debug.log
 /app/src/debug/assets/
 /app/src/main/assets/update-token.txt
+/app/src/main/assets/api-key.txt
 /dist/*.apk
 /dist/update.json
 /*.pdf

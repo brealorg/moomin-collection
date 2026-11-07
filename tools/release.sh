@@ -11,6 +11,12 @@ cd "$(dirname "$0")/.."
 VC="${1:?versionCode}"; VN="${2:?versionName}"; NOTES="${3:-Release $VN}"
 
 [ -f app/src/main/assets/update-token.txt ] || { echo "Missing app/src/main/assets/update-token.txt: without it the app cannot check for updates."; exit 1; }
+if [ -f app/src/main/assets/api-key.txt ]; then
+  grep -q '^sk-ant-' app/src/main/assets/api-key.txt || { echo "app/src/main/assets/api-key.txt does not look like an Anthropic key (sk-ant-...)."; exit 1; }
+  grep -qi 'faketest' app/src/main/assets/api-key.txt && { echo "api-key.txt holds a test key; put the real key there before releasing."; exit 1; }
+else
+  echo "note: no app/src/main/assets/api-key.txt, so this build has no built-in API key (users must paste their own)."
+fi
 [ -f "$HOME/.mummi/signing.properties" ] || { echo "Missing ~/.mummi/signing.properties (release signing key)."; exit 1; }
 git diff --quiet && git diff --cached --quiet || { echo "Commit your changes first (the release is tagged from main)."; exit 1; }
 CURRENT=$(grep -oE 'appVersionCode"\) as String\?\)\?\.toInt\(\) \?: [0-9]+' app/build.gradle.kts | grep -oE '[0-9]+$' || echo 0)

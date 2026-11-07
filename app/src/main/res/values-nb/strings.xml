@@ -138,7 +138,7 @@
     <string name="error_refused">Tjenesten ville ikke svare på dette bildet.</string>
     <string name="error_other">Noe gikk galt under gjenkjenningen. Prøv igjen.</string>
     <string name="settings_key_title">API-nøkkel</string>
-    <string name="settings_key_help">Appen bruker en Claude API-nøkkel til å kjenne igjen bilder og slå opp priser. Nøkkelen tilhører den som satte opp appen: gjenkjenning og prisoppslag belastes den nøkkelens konto, ikke den som bruker appen. Den lagres kryptert på denne telefonen og sendes bare til tjenesten sammen med forespørselen.</string>
+    <string name="settings_key_help">Appen bruker en Claude API-nøkkel til å kjenne igjen bilder og slå opp priser. En nøkkel følger med appen, så du trenger ikke sette opp noe. Oppslagene belastes den nøkkelens konto, ikke den som bruker appen. Lagrer du en egen nøkkel, brukes den i stedet; den lagres kryptert på denne telefonen og sendes bare til tjenesten sammen med forespørselen.</string>
     <string name="settings_key_saved">Nøkkel er lagret</string>
     <string name="settings_key_saved_toast">Nøkkelen er lagret</string>
     <string name="settings_key_hint">Nøkkel som slutter på %1$s</string>
@@ -147,6 +147,10 @@
     <string name="settings_key_missing">Ingen nøkkel lagret</string>
     <string name="settings_key_field">Lim inn nøkkel</string>
     <string name="settings_key_remove">Fjern nøkkel</string>
+    <string name="settings_key_builtin">Innebygd nøkkel er i bruk</string>
+    <string name="settings_key_builtin_hint">Bildegjenkjenning og prisoppslag fungerer uten oppsett.</string>
+    <string name="settings_key_use_own">Bruk min egen nøkkel</string>
+    <string name="settings_key_use_builtin">Bruk innebygd nøkkel</string>
     <string name="settings_model_title">Modell</string>
     <string name="settings_model_help">Mer avansert modell gir ofte bedre treff, men koster mer per bilde. Beløpene er grove anslag per bilde.</string>
     <string name="model_haiku">Haiku 5.5</string>

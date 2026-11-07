@@ -138,7 +138,7 @@
     <string name="error_refused">The service declined to answer for this photo.</string>
     <string name="error_other">Something went wrong during recognition. Try again.</string>
     <string name="settings_key_title">API key</string>
-    <string name="settings_key_help">The app uses a Claude API key to recognise photos and look up prices. The key belongs to whoever set the app up: recognition and price lookups are billed to that key\'s account, not to the person using the app. It is stored encrypted on this phone and only sent to the service together with the request.</string>
+    <string name="settings_key_help">The app uses a Claude API key to recognise photos and look up prices. A key comes with the app, so nothing needs setting up. Lookups are billed to that key\'s account, not to the person using the app. If you save your own key it is used instead; it is stored encrypted on this phone and only sent to the service together with the request.</string>
     <string name="settings_key_saved">Key saved</string>
     <string name="settings_key_saved_toast">Key saved</string>
     <string name="settings_key_hint">Key ending in %1$s</string>
@@ -147,6 +147,10 @@
     <string name="settings_key_missing">No key saved</string>
     <string name="settings_key_field">Paste key</string>
     <string name="settings_key_remove">Remove key</string>
+    <string name="settings_key_builtin">Built-in key in use</string>
+    <string name="settings_key_builtin_hint">Photo recognition and price lookups work without any setup.</string>
+    <string name="settings_key_use_own">Use my own key</string>
+    <string name="settings_key_use_builtin">Use built-in key</string>
     <string name="settings_model_title">Model</string>
     <string name="settings_model_help">A more advanced model often matches better but costs more per photo. Amounts are rough estimates per photo.</string>
     <string name="model_haiku">Haiku 5.5</string>
