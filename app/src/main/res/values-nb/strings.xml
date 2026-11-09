@@ -257,7 +257,7 @@
     <string name="error_no_browser">Fant ingen app som kan åpne lenken.</string>
     <string name="overview_market_value">Anslått markedsverdi</string>
     <string name="overview_market_basis">Basert på anslag for %1$d av %2$d ting. Atskilt fra verdien du selv har satt.</string>
-    <string name="bulk_estimate_all">Estimer de %1$d uten anslag</string>
+    <string name="bulk_estimate_all">Hent anslag for ting som mangler (%1$d)</string>
     <string name="bulk_progress">Slår opp ting %1$d av %2$d …</string>
     <string name="bulk_confirm_title">Estimere %1$d ting?</string>
     <string name="bulk_confirm_text">Hver ting slås opp på nettet, én om gangen, og det kan ta noen minutter. Du kan avbryte når som helst.</string>

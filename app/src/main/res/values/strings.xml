@@ -257,7 +257,7 @@
     <string name="error_no_browser">No app found that can open this link.</string>
     <string name="overview_market_value">Estimated market value</string>
     <string name="overview_market_basis">Based on estimates for %1$d of %2$d items. Separate from the value you set yourself.</string>
-    <string name="bulk_estimate_all">Estimate the %1$d without an estimate</string>
+    <string name="bulk_estimate_all">Get estimates for missing items (%1$d)</string>
     <string name="bulk_progress">Looking up item %1$d of %2$d …</string>
     <string name="bulk_confirm_title">Estimate %1$d items?</string>
     <string name="bulk_confirm_text">Each item is looked up on the web one at a time, which can take a few minutes. You can cancel at any time.</string>
