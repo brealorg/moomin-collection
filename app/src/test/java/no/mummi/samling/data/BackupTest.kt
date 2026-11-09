@@ -38,7 +38,7 @@ class BackupTest {
         year = 2022, season = Season.Vinter, designer = "Tove Slotte", motifSource = "A (1956); B (1957)", status = Status.Samling,
         condition = Condition.God, originalBox = true, purchasePriceNok = 150, ownValueNok = 900, note = "Gift, from dad",
         motifPhotoPath = "a.jpg", motifBackPhotoPath = "b.jpg", bottomPhotoPath = "c.jpg", stampInfo = "{\"legible\":true}",
-        createdAt = 100, updatedAt = 200, deletedAt = null,
+        addedBy = "Kari", createdAt = 100, updatedAt = 200, deletedAt = null,
     )
     private val point = PricePoint(id = "p1", itemId = "item-1", checkedAt = 5, lowNok = 400, highNok = 800, basis = "Sold", confidence = "High", note = "n", sourcesJson = "[]")
 

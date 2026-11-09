@@ -219,6 +219,12 @@
     <string name="view_list">Liste</string>
     <string name="view_gallery">Galleri</string>
     <string name="settings_language_title">Språk</string>
+    <string name="settings_name_title">Ditt navn</string>
+    <string name="settings_name_help">Vises på tingene du legger inn, så dere ser hvem som la inn hva i en delt samling.</string>
+    <string name="name_prompt_title">Hvem er du?</string>
+    <string name="name_prompt_skip">Ikke nå</string>
+    <string name="settings_name_label">Navn</string>
+    <string name="added_by">Lagt inn av %1$s · %2$s</string>
     <string name="language_english">English</string>
     <string name="language_norwegian">Norsk</string>
     <string name="section_market">Prisanslag</string>

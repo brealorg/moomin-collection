@@ -219,6 +219,12 @@
     <string name="view_list">List</string>
     <string name="view_gallery">Gallery</string>
     <string name="settings_language_title">Language</string>
+    <string name="settings_name_title">Your name</string>
+    <string name="settings_name_help">Shown on the things you add, so you can tell who added what in a shared collection.</string>
+    <string name="name_prompt_title">Who are you?</string>
+    <string name="name_prompt_skip">Not now</string>
+    <string name="settings_name_label">Name</string>
+    <string name="added_by">Added by %1$s · %2$s</string>
     <string name="language_english">English</string>
     <string name="language_norwegian">Norsk</string>
     <string name="section_market">Market estimate</string>

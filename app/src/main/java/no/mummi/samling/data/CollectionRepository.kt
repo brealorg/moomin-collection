@@ -12,6 +12,8 @@ class CollectionRepository(
     private val dao: CollectionDao,
     private val priceDao: PricePointDao,
     private val catalog: Catalog,
+    /** Name set in Settings; stamped on items this phone creates. */
+    private val userName: () -> String? = { null },
 ) {
     /** Set when the collection is shared; every local write is then pushed to the shared copy. */
     @Volatile var sync: SyncHooks = NoSync
@@ -28,7 +30,12 @@ class CollectionRepository(
         val linked = if (item.catalogId == null) {
             catalog.matchByName(item.name)?.let { item.copy(catalogId = it.id) } ?: item
         } else item
-        val stamped = linked.copy(updatedAt = System.currentTimeMillis())
+        // Only a brand-new row gets the name: editing someone else's item must not take it over.
+        val isNew = dao.getRaw(linked.id) == null
+        val stamped = linked.copy(
+            addedBy = if (isNew && linked.addedBy == null) userName() else linked.addedBy,
+            updatedAt = System.currentTimeMillis(),
+        )
         dao.upsert(stamped)
         sync.itemChanged(stamped.id)
     }
@@ -38,7 +45,7 @@ class CollectionRepository(
 
     /** Adds a catalog entry to the collection or the wishlist, without photos. */
     suspend fun addFromCatalog(entry: CatalogEntry, status: Status) {
-        val item = CollectionItem(catalogId = entry.id, name = entry.name, category = entry.category, status = status)
+        val item = CollectionItem(catalogId = entry.id, name = entry.name, category = entry.category, status = status, addedBy = userName())
         dao.upsert(item)
         sync.itemChanged(item.id)
     }

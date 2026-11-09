@@ -11,6 +11,8 @@ import no.mummi.samling.ui.LocalUndoDelete
 import no.mummi.samling.ui.screens.TrashScreen
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Column
+import androidx.compose.ui.unit.dp
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.ViewList
@@ -97,6 +99,34 @@ fun MummiApp() {
     }
 
     CompositionLocalProvider(LocalUndoDelete provides undoDelete) {
+    val appSettings = (context.applicationContext as MummiApplication).settings
+    val nameAsked by appSettings.nameAsked.collectAsState()
+    val savedName by appSettings.userName.collectAsState()
+    if (!nameAsked && savedName == null) {
+        var typed by remember { mutableStateOf("") }
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { appSettings.markNameAsked() },
+            title = { Text(stringResource(R.string.name_prompt_title)) },
+            text = {
+                Column(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp)) {
+                    Text(stringResource(R.string.settings_name_help))
+                    androidx.compose.material3.OutlinedTextField(
+                        value = typed, onValueChange = { typed = it.take(40) }, singleLine = true,
+                        label = { Text(stringResource(R.string.settings_name_label)) },
+                    )
+                }
+            },
+            confirmButton = {
+                androidx.compose.material3.TextButton(
+                    enabled = typed.isNotBlank(),
+                    onClick = { appSettings.setUserName(typed); appSettings.markNameAsked() },
+                ) { Text(stringResource(R.string.action_save)) }
+            },
+            dismissButton = {
+                androidx.compose.material3.TextButton(onClick = { appSettings.markNameAsked() }) { Text(stringResource(R.string.name_prompt_skip)) }
+            },
+        )
+    }
     Scaffold(
         snackbarHost = { SnackbarHost(snackbar) },
         topBar = {

@@ -19,7 +19,7 @@ class MummiApplication : Application() {
     private val db: MummiDatabase by lazy { MummiDatabase.create(this) }
     val catalog: Catalog by lazy { Catalog.load(this) }
     val repository: CollectionRepository by lazy {
-        CollectionRepository(db.collectionDao(), db.pricePointDao(), catalog)
+        CollectionRepository(db.collectionDao(), db.pricePointDao(), catalog) { settings.userName.value }
     }
     val photoStore: PhotoStore by lazy { PhotoStore(this) }
     val searchWords: no.mummi.samling.data.SearchWords by lazy { no.mummi.samling.data.SearchWords(this) }

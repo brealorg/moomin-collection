@@ -118,6 +118,14 @@ private fun Content(item: CollectionItem, vm: DetailViewModel, modifier: Modifie
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            item.addedBy?.let { who ->
+                val date = remember(item.createdAt) { java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM).format(java.util.Date(item.createdAt)) }
+                Text(
+                    stringResource(R.string.added_by, who, date),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
 
         val hasAbout = listOf(item.series, item.year?.toString(), item.season?.name, item.designer, item.motifSource).any { !it.isNullOrBlank() }

@@ -41,6 +41,8 @@ data class CollectionItem(
     val motifBackPhotoPath: String? = null,
     /** JSON of an ai.StampReading from the bottom photo, or null. */
     val stampInfo: String? = null,
+    /** Name of the person who added it (from Settings on the phone that created it); null for older items. */
+    val addedBy: String? = null,
     val createdAt: Long = System.currentTimeMillis(),
     val updatedAt: Long = createdAt,
     val deletedAt: Long? = null,

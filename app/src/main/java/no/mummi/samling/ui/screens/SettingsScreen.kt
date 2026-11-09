@@ -79,6 +79,7 @@ fun SettingsScreen(onOpenTrash: () -> Unit) {
     val model by vm.settings.model.collectAsState()
     val keyHint by vm.settings.keyHint.collectAsState()
     val language by vm.settings.language.collectAsState()
+    val userName by vm.settings.userName.collectAsState()
     val colors by vm.settings.colors.collectAsState()
     val appearance by vm.settings.appearance.collectAsState()
     var key by remember { mutableStateOf("") }
@@ -220,6 +221,16 @@ fun SettingsScreen(onOpenTrash: () -> Unit) {
                 ) { Text(stringResource(a.label())) }
             }
         }
+
+        SectionHeader(stringResource(R.string.settings_name_title))
+        Text(stringResource(R.string.settings_name_help), style = MaterialTheme.typography.bodyMedium)
+        OutlinedTextField(
+            value = userName.orEmpty(),
+            onValueChange = { vm.settings.setUserName(it) },
+            label = { Text(stringResource(R.string.settings_name_label)) },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth(),
+        )
 
         SectionHeader(stringResource(R.string.settings_language_title))
         SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {

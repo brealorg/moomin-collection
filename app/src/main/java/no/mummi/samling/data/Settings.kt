@@ -99,6 +99,20 @@ class Settings(context: Context, private val secrets: SecretStore, private val b
         _viewMode.value = mode
     }
 
+    private val _userName = MutableStateFlow(prefs.getString("user_name", null)?.takeIf { it.isNotBlank() })
+    /** The person using this phone; stamped on items they add so a shared collection shows who added what. */
+    val userName: StateFlow<String?> = _userName
+    fun setUserName(name: String) {
+        val clean = name.trim().take(40).ifEmpty { null }
+        prefs.edit().putString("user_name", clean).apply()
+        _userName.value = clean
+    }
+
+    private val _nameAsked = MutableStateFlow(prefs.getBoolean("name_asked", false))
+    /** True once the start-up "what is your name" question was answered or skipped, so it is only asked once. */
+    val nameAsked: StateFlow<Boolean> = _nameAsked
+    fun markNameAsked() { prefs.edit().putBoolean("name_asked", true).apply(); _nameAsked.value = true }
+
     fun apiKey(): String? = secrets.get() ?: bundledKey
 
     fun setApiKey(key: String?) {
