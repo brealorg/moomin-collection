@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "Facts only (name, other names, years). Source: moomin.com mug guide; numbering is not official.",
+ "note": "Facts only (name, other names, years). Source: moomin.com mug guide; numbering is not official. Plates, bowls and mini mugs: moominarabia.com shop.",
  "items": [
   {
    "id": "m001",
@@ -2156,6 +2156,807 @@
    "description": "A joyful grand finale for Moomin Arabia’s Love 30 anniversary year, the Gift of Love collection is meant for magical shared moments and activities around the home. It marks the 2026 seasonal collection and replaces the traditional winter seasonal collection to celebrate love.",
    "moreUrl": "https://www.moomin.com/en/blog/gift-of-love-moomin-mug/#1aded35a",
    "source": "moomin.com mug guide"
+  },
+  {
+   "id": "p001",
+   "name": "Festive Moments",
+   "category": "Tallerken",
+   "description": "Celebrate the Moomin 80 anniversary in a Moominous way with fireworks and pancakes! The Moomin 80 Festive Moments collection celebrates togetherness and friendship. Let’s celebrate the joy of being together and show gratitude to friends wherever they may be!",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-festive-moments",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p002",
+   "name": "Haru (dining plate 25cm)",
+   "category": "Tallerken",
+   "description": "The harmonious blue and white collection is an ode to Tove Jansson’s life and work. The design is inspired by the soft, tactile forms of the rocky island of Klovharun, where Tove spent her summers. The illustrations are inspired by wreaths designed by the artist herself, celebrating the flora of the island.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-dining-plate-25cm-haru",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p003",
+   "name": "Snufkin green",
+   "category": "Tallerken",
+   "series": "Moomin Classics",
+   "description": "Snufkin is a gentle and carefree vagabond who enjoys simple things in life and comes and goes as he pleases, fishing and playing his harmonica. In the green Snufkin plate from the Moomin Classics collection, Snufkin stands confidently wearing his trademark green wide-brimmed hat.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-snufkin-green",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p004",
+   "name": "Yellow & Hurray",
+   "category": "Tallerken",
+   "year": 2019,
+   "description": "Moomin Arabia Collector's plates set 6/10, released in 2019, includes the eleventh and twelfth plates of the collection, designed as pairs for previously released mugs. The \"Yellow\" illustration was first printed on a mug in 1990, and it features Moominmamma doing typical chores. The \"Hurray\" illustration is from a mug that was designed in honour of Helsinki as the chosen World Design Capital 2012. It shows the Moomins at an amusement park, and is based on Tove Jansson's picture book \"Who Will Confort Toffle?\" (1960).",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-plate-set-19cm-yellow-hurray",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p005",
+   "name": "Sniff blue",
+   "category": "Tallerken",
+   "description": "Sniff is almost as a younger sibling to Moomintroll, having been adopted by the Moomin family at an early age. He is good-natured and eager to join in any mission, but his taste for adventure is not often matched by his bravery… He dreams of finding riches and being famous - and loves all things sparkly and shiny.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-sniff-blue",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p006",
+   "name": "Little My and meadow",
+   "category": "Tallerken",
+   "series": "Moomin Classics",
+   "description": "Little My is brave and fearless. In the Little My and Meadow plate from the Moomin Classics collection, Little My marvels at the big new star shining in the sky – a comet that is about to hit Moominvalley. Little My seems not to be too worried about it. You might even say that she enjoys the potential catastrophe approaching.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-little-my-and-meadow",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p007",
+   "name": "True to its origins",
+   "category": "Tallerken",
+   "description": "The Moomin Arabia True to Its Origins is a collection of dishes, each with a different illustration. In the backstory, the Moomin decide it is time for a change, and Moominpappa takes the family to live on an island with a deserted lighthouse. The True to Its Origins plate shows Moomintroll and Moominpappa on a row boat, fishing. The dishes in black and white illustrations with subtle yellow, orange, and light blue highlights look timeless beside any of Arabia's classic Moomin dishes.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-true-to-its-origins",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p008",
+   "name": "Snorkmaiden lila",
+   "category": "Tallerken",
+   "series": "Moomin Classics",
+   "description": "Snorkmaiden enjoys being the centre of attention. She charms and loves to be charmed. She is feminine and a little vain but plucky and resourceful. In Snorkmaiden Lila plate from the Moomin Classics collection, she has decided to try on a bikini, but she finds her reflection in the mirror unflattering.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-snorkmaiden-lila",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p009",
+   "name": "Haru (mini plate 12cm)",
+   "category": "Tallerken",
+   "description": "The harmonious blue and white collection is an ode to Tove Jansson’s life and work. The design is inspired by the soft, tactile forms of the rocky island of Klovharun, where Tove spent her summers. The illustrations are inspired by wreaths designed by the artist herself, celebrating the flora of the island.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-12cm-haru",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p010",
+   "name": "Moominmamma marmelade",
+   "category": "Tallerken",
+   "series": "Moomin Classics",
+   "description": "The Moominmamma Marmalade plate from the Moomin Classics collection features the gentle and imaginative mother figure in a rocking chair, enjoying a cup of coffee. Moominmamma knows the right thing to do at all times and is always ready to give advice and comfort. But she also knows how to enjoy life.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-moominmamma-marmelade",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p011",
+   "name": "Bonfire & Sailing 2set",
+   "category": "Tallerken",
+   "year": 2024,
+   "description": "Collector’s plates 2024. In the Bonfire illustration from 2008, Moomintroll and Snorkmaiden are cuddling to keep each other warm in the cold, wintry night - a torch lighting up beside them. In Sailing from 2014, the Moomins are spending a cozy summer day on the boat together with a Nibling and Too-Ticky.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-bonfire-sailing-2set",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p012",
+   "name": "Love 30",
+   "category": "Tallerken",
+   "description": "The Love 30 saucer pictures the heart-warming scene pictures Snorkmaiden and Moomintroll painting flowers on the wall together. The illustration is based on a comic strip “Moomin Builds a House” in which Moomintroll starts building a house for himself and Snorkmaiden.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-saucer-15cm-love-30",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p013",
+   "name": "Moominpappa grey",
+   "category": "Tallerken",
+   "series": "Moomin Classics",
+   "description": "Often longing for adventures and telling stories about the courageous travels of his youth, Moominpappa is also a dedicated family moomin who always does his best to take care of his duties. In the Moominpappa Grey Moomin plate from the Moomin Classics collection, Moominpappa prepares the Moominhouse for the winter and the family's hibernation.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-moominpappa-grey",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p014",
+   "name": "Clear",
+   "category": "Tallerken",
+   "description": "Explore the stunning embossed glassware collection inspired by Tove Jansson’s novel “Finn Family Moomintroll”. Each piece is decorated with beautiful textures that capture the magic of mystical forest while the Moomins are playing hide and seek.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-plate-155mm-clear",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p015",
+   "name": "Muskrat beige",
+   "category": "Tallerken",
+   "description": "The Muskrat is a philosopher who reads dark, philosophical books and shares his pessimistic views with others. The Muskrat likes to spend time in the Moomin family’s hammock, reading his favourite book. The worst thing he knows is to lose his dignity, which unfortunately happens all too often in the Moominhouse.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-muskrat-beige",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p016",
+   "name": "Moomintroll grassgreen",
+   "category": "Tallerken",
+   "series": "Moomin Classics",
+   "description": "Moomintroll is a happy fellow and endlessly curious. He is everyone's friend and loves adventures. On the Moomintroll Grass-green plate from the Moomin Classics collection, he has once again found something new to wonder about. It's one of the tiny Martians that have landed in Moominvalley.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-moomintroll-grassgreen",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p017",
+   "name": "Thingumy and Bob green",
+   "category": "Tallerken",
+   "series": "Moomin Classics",
+   "description": "Thingumy and Bob arrive in the Moominhouse carrying a mysterious suitcase. At first, the Moomins have difficulty understanding what they are saying because the tiny duo has developed their own language. Eventually, Thingumy and Bob decide to reveal the contents of their suitcase. On this green Thingumy and Bob plate from the Moomin Classics collection, we see that it’s a huge gem. In fact, it’s the King’s Ruby, the one both Hobgoblin and the Groke are after.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-thingumy-and-bob-green",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p018",
+   "name": "Pine green",
+   "category": "Tallerken",
+   "description": "Explore the stunning embossed glassware collection inspired by Tove Jansson’s novel “Finn Family Moomintroll”. Each piece is decorated with beautiful textures that capture the magic of mystical forest while the Moomins are playing hide and seek.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-plate-155mm-pine-green",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p019",
+   "name": "Family time",
+   "category": "Tallerken",
+   "description": "The Moomin family cherishes their time together, finding joy in each other's presence—even in quiet moments. The collection is a testimony to what it means to be a family.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-saucer-15cm-family-time",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p020",
+   "name": "Ninny powder",
+   "category": "Tallerken",
+   "series": "Moomin Classics",
+   "description": "Ninny, the invisible child, became unnoticeable due to mistreatment. When she was taken to the Moomin family, the Moomins welcome her with open arms, and their love and caring ways restore Ninny's confidence and, with it, her visibility. In Ninny Powder plate from the Moomin Classics collection, Ninny is gradually becoming visible again with her tiny paws and legs already showing.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-ninny-powder",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p021",
+   "name": "Aqua blue",
+   "category": "Tallerken",
+   "description": "Explore the stunning embossed glassware collection inspired by Tove Jansson’s novel “Finn Family Moomintroll”. Each piece is decorated with beautiful textures that capture the magic of mystical forest while the Moomins are playing hide and seek. Made in Finland.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-plate-155mm-aqua-blue",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p022",
+   "name": "Fillyfjonk grey",
+   "category": "Tallerken",
+   "series": "Moomin Classics",
+   "description": "Mrs Filyjonk loves keeping things clean and in order. If the status quo is shaken, she becomes frustrated or even panics. In the Fillyjonk Grey plate from the Moomin Classics collection, Mrs Fillyjonk is happy doing what she’s best at – taking care of her house chores.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-fillyfjonk-grey",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p023",
+   "name": "Hobgoblin purple",
+   "category": "Tallerken",
+   "series": "Moomin Classics",
+   "description": "Hobgoblin is a mysterious man with magical powers. He lives at the world's edge in a house without windows or doors. As we see in the Hobgoblin plate from the Moomin Classics collection, he rides a black panther through the skies. His mission is to find the world’s largest and most beautiful ruby, the King’s Ruby.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-hobgoblin-purple",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p024",
+   "name": "Adventure Move",
+   "category": "Tallerken",
+   "description": "Moomintroll and Snorkmaiden decide to go and find out why everyone is leaving the Moominvalley. Soon they find out that the reason for the sudden escape is a comet that is anticipated to hit the ground any day now. The Moomin family heads towards a cave to stay safe. The Moomin Arabia Adventure Move collection includes different tableware items, each with a different lovely illustration from the story. The Adventure Move plate features Snorkmaiden and Hattifatteners.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-adventure-move",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p025",
+   "name": "Hemulen yellow",
+   "category": "Tallerken",
+   "series": "Moomin Classics",
+   "description": "The Hemulen belongs to a species of hemulen, a group of tall, long-snouted creatures. The Hemulen we see in the Hemulen Yellow plate from the Moomin Classics collection is a naturalist collecting plants and planning to put together the finest herbarium in the world. To him, there’s no such plant that wouldn’t awaken a collector’s sense in him. While travelling to the Hattifattener’s island, he has once again found astonishingly rare collectibles.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-hemulen-yellow",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p026",
+   "name": "Ancestor black",
+   "category": "Tallerken",
+   "series": "Moomin Classics",
+   "description": "The Ancestor is an enchanting little hairball who lives behind a tile stove in the Moominhouse. He only moves in the nighttime and never speaks. Resembling the Moomins, he truly is their ancestor, the last of its kind. On the Ancestor Black plate from the Moomin Classics collection, we see him on his secretive nocturnal activities – moving things in the Moominhouse to new spots.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-ancestor-black",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p027",
+   "name": "Stinky in action",
+   "category": "Tallerken",
+   "description": "Stinky is the crook of Moominvalley, and likes to boast about his achievements. Luckily he always gets caught and is not always all mischievous. In the brown Stinky in Action plate from the Moomin Classics Collection, a playful dog has stolen Moominmamma’s handbag. Stinky catches the dog by the tail, and Moominmamma gets her handbag back because, according to Stinky, there's never any money in it.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-stinky-in-action",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p028",
+   "name": "Tooticky violet",
+   "category": "Tallerken",
+   "series": "Moomin Classics",
+   "description": "On the violet Tooticky plate from the Moomin Classics collection, we see the Moomin family's dear friend, Too-ticky, playing her positive organ. Unlike the Moomins, she does not hibernate but spends her winters in the Moomins' bathhouse by the sea. Too-ticky is very helpful by nature and often helps the Moomins by repairing and keeping things in order.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-tooticky-violet",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p029",
+   "name": "Misabel yellow",
+   "category": "Tallerken",
+   "description": "Misabel is Moominmamma’s maid. Misabel is very dutiful and wants to do her work as she best sees it. If her ways are questioned, she immediately gets offended, and drama follows. She shares secrets and trouble with her dog, Sorry-oo. In the yellow Misabel plate, she’s doing the dishes and washing the carpets with a worried look on her face – or is that just a bad mood?",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-misabel-yellow",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b001",
+   "name": "Haru (pasta bowl 21cm)",
+   "category": "Bolle",
+   "description": "The harmonious blue and white collection is an ode to Tove Jansson’s life and work. The design is inspired by the soft, tactile forms of the rocky island of Klovharun, where Tove spent her summers. The illustrations are inspired by wreaths designed by the artist herself, celebrating the flora of the island.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-pasta-bowl-21cm-haru",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b002",
+   "name": "Haru (bowl 12cm)",
+   "category": "Bolle",
+   "description": "The harmonious blue and white collection is an ode to Tove Jansson’s life and work. The design is inspired by the soft, tactile forms of the rocky island of Klovharun, where Tove spent her summers. The illustrations are inspired by wreaths designed by the artist herself, celebrating the flora of the island.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-12cm-haru",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b003",
+   "name": "Snufkin green",
+   "category": "Bolle",
+   "series": "Moomin Classics",
+   "description": "The harmonica-playing Snufkin is a gentle and carefree vagabond who loves to fish. His best friend is Moomintroll, and Little My is his half-sister. Snufkin wears a green wide-brimmed hat and goes his own way. In the green Snufkin bowl from the Moomin Classics collection, Snufkin stands confidently wearing his trademark clothes and with a pipe between his lips. He has just given advice to Moomintroll and Sniff on how to spend their money.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-snufkin-green",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b004",
+   "name": "Moomintroll recirculated ceramics",
+   "category": "Bolle",
+   "description": "This playful Moomin bowl is crafted from recirculated ceramics, giving a new life to internal factory waste.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-120mm-moomintroll-recirculated-ceramics",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b005",
+   "name": "Clear",
+   "category": "Bolle",
+   "description": "Explore the stunning embossed glassware collection inspired by Tove Jansson’s novel “Finn Family Moomintroll”. Each piece is decorated with beautiful textures that capture the magic of mystical forest while the Moomins are playing hide and seek.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-35cl-clear",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b006",
+   "name": "Gift of Love",
+   "category": "Bolle",
+   "description": "The Moomins have never needed an excuse to celebrate! Any day is a reason enough to pop open a bottle, dance on the table, or bake a cake. Perfect for any season and occasion, this festive collection is a joyful tribute to love – where every moment is a gift to cherish. What would you love to celebrate today?",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-gift-of-love",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b007",
+   "name": "Little My and meadow",
+   "category": "Bolle",
+   "series": "Moomin Classics",
+   "description": "Little My is brave and fearless, which can be great qualities. In the Little My and Meadow bowl from the Moomin Classics collection, Little My is lying in a flower meadow and marvels at the big new star shining in the sky – a comet that is threatening to hit Moominvalley. Does she even seem to enjoy the potential catastrophe approaching?",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-little-my-and-meadow",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b008",
+   "name": "Loving Care",
+   "category": "Bolle",
+   "description": "The Loving Care bowl's illustration embodies the spirit of the Moomin family where love and care are extended to all beings in Moominvalley. The illustration shows a heart-warming adventure where a picnic turns into a daring rescue as the Moomins save shipwrecked travelers.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-loving-care",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b009",
+   "name": "Aqua blue",
+   "category": "Bolle",
+   "description": "Explore the stunning embossed glassware collection inspired by Tove Jansson’s novel “Finn Family Moomintroll”. Each piece is decorated with beautiful textures that capture the magic of mystical forest while the Moomins are playing hide and seek. Made in Finland.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-35cl-aqua-blue",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b010",
+   "name": "Sniff blue",
+   "category": "Bolle",
+   "description": "Sniff is almost as a younger sibling to Moomintroll, having been adopted by the Moomin family at an early age. He is good-natured and eager to join in any mission, but his taste for adventure is not often matched by his bravery… He dreams of finding riches and being famous - and loves all things sparkly and shiny.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-sniff-blue",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b011",
+   "name": "Snorkmaiden lila",
+   "category": "Bolle",
+   "description": "Snorkmaiden is sweet and sensitive, sometimes a little vain and flirtatious snork who enjoys being the centre of attention. In the Snorkmaiden Lila bowl from the Moomin Classics Collection, she has bought her first-ever lipstick and bikini and is trying them on. However, she rejects them both after realising they are not for her after all.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-snorkmaiden-lila",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b012",
+   "name": "Sweethearts",
+   "category": "Bolle",
+   "description": "The Sweetheart bowl's illustration captures the fun and endearing relationship between the playmates and sweethearts Moomintroll and Snorkmaiden. They remind us that while we may not be perfect, we are always better together!",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-sweethearts",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b013",
+   "name": "True to its origins",
+   "category": "Bolle",
+   "description": "The Moomin Arabia True to Its Origins is a collection of dishes, each with a different illustration. In the backstory, the Moomin decide it is time for a change, and Moominpappa takes the family to live on an island with a deserted lighthouse. The True to its origins bowl features a forest with large treetrunks showing. From afar, we see two characters, Snufkin and The Hemulen. The dishes in black and white illustrations with subtle yellow, orange, and light blue highlights look timeless beside any of Arabia's classic Moomin dishes.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-true-to-its-origins",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b014",
+   "name": "Moominmamma marmelade",
+   "category": "Bolle",
+   "series": "Moomin Classics",
+   "description": "Moominmamma is the pillar of Moominvalley and the heart of Moominhouse – a gentle and imaginative mother figure who doesn’t let little things get to her. Moominmamma knows the right thing to do at all times and is always ready to give advice and comfort. But she also knows how to enjoy life and has a knack for making time for herself. In the Moominmamma Marmalade bowl from the Moomin Classics collection, she's in a rocking chair, enjoying a cup of coffee.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-moominmamma-marmelade",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b015",
+   "name": "Adventure Move",
+   "category": "Bolle",
+   "description": "Moomintroll and Snorkmaiden decide to go and find out why everyone is leaving the Moominvalley. Soon they find out that the reason for the sudden escape is a comet that is anticipated to hit the ground any day now. The Moomin family heads towards a cave to stay safe. The Moomin Arabia Adventure Move collection includes different tableware items, each with a different lovely illustration from this story. The Adventure Move bowl features Moomintroll, Little My, Stinky, Sniff, Mrs Fillyjonk and other Moominvalley residents.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-adventure-move",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b016",
+   "name": "Mymble's mother",
+   "category": "Bolle",
+   "series": "Moomin Classics",
+   "description": "The older Mymble is the mother of the younger Mymble, Little My, Snufkin and their numerous siblings. In the Mymble’s Mother bowl from the Moomin Classics collection, we see a cheerful and warm mother figure surrounded by her children. Little My is standing among them too.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-mymbles-mother",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b017",
+   "name": "Friends Forever",
+   "category": "Bolle",
+   "description": "The Friends Forever ceramics capture the unconventional friendship of Snufkin, Moomintroll, and Little My. Snufkin is a wise philosopher, Moomintroll a kind and caring friend, and Little My a fiery, independent fellow with a sharp tongue! They all share the readiness to embark on adventures with friends.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-friends-forever",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b018",
+   "name": "Pine green",
+   "category": "Bolle",
+   "description": "Explore the stunning embossed glassware collection inspired by Tove Jansson’s novel “Finn Family Moomintroll”. Each piece is decorated with beautiful textures that capture the magic of mystical forest while the Moomins are playing hide and seek.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-35cl-pine-green",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b019",
+   "name": "Hemulen yellow",
+   "category": "Bolle",
+   "series": "Moomin Classics",
+   "description": "In the Moomin stories, there is not just one Hemulen but many. They all belong to the hemulen species – a group of tall, long-snouted creatures usually passionate about some particular thing or hobby. The Hemulen we see in the Hemulen Yellow bowl from the Moomin Classics collection is a naturalist and a passionate plant collector. To him, there's no such plant that wouldn't awaken his collector's sense. In the bowl's back story, The Hemulen has travelled to the Hattifattener’s island and found, once again, astonishingly rare collectibles. The illustration on the other side of the bowl features The Hemulen holding a dry branch that he will use to build a bonfire to dry his dress that got soaked in the rain.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-hemulen-yellow",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b020",
+   "name": "Moominpappa grey",
+   "category": "Bolle",
+   "series": "Moomin Classics",
+   "description": "Moomipappa is known to be an adventurous type, and he often tells stories about the courageous travels of his youth. But he is also a dedicated family moomin who always does everything for his family and takes care of his duties. In the Moominpappa Grey Moomin bowl from the Moomin Classics collection, Moominpappa prepares the Moominhouse for the winter and the family's hibernation.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-moominpappa-grey",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b021",
+   "name": "Thingumy and Bob green",
+   "category": "Bolle",
+   "series": "Moomin Classics",
+   "description": "Thingumy and Bob are two small creatures who hide the big King’s Ruby in their suitcase. They have developed a language of their own, which is hard for others to understand. Hiding the ruby, they escape to Moominvalley where Moominmamma welcomes them with open arms. On the green Thingumy and Bob bowl from the Moomin Classics collection, Thingumy and Bob have decided to reveal the glowing contents of their suitcase to Moomintroll.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-thingumy-and-bob-green",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b022",
+   "name": "The Groke",
+   "category": "Bolle",
+   "description": "The blue bowl from the Moomin Classics Collection features The Groke, the misunderstood creature condemned to loneliness by her all-pervading coldness. Seeking warmth, she first puts out a blazing bonfire by sitting on it. The next target is Moomintroll's oil lamp, but she only has to approach it, and it's out.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-the-groke",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b023",
+   "name": "Muskrat beige",
+   "category": "Bolle",
+   "description": "The Muskrat is a philosopher who reads dark, philosophical books and shares his pessimistic views with others. The Muskrat likes to spend time in the Moomin family’s hammock, reading his favourite book. The worst thing he knows is to lose his dignity, which unfortunately happens all too often in the Moominhouse.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-muskrat-beige",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b024",
+   "name": "Tooticky violet",
+   "category": "Bolle",
+   "series": "Moomin Classics",
+   "description": "The Moomin family's dear friend is a wise thinker who helps the Moomins keep things in order. Unlike the Moomins, Too-Ticky does not hibernate. Instead, she spends her winters at the Bath House. When spring comes, she wakes up Moominvalley with her positive organ. On the violet Tooticky bowl from the Moomin Classics collection, we see Too-ticky playing her instrument in honour of spring – the whole Moomin family has woken up from their hibernation.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-tooticky-violet",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b025",
+   "name": "Stinky in action",
+   "category": "Bolle",
+   "series": "Moomin Classics",
+   "description": "In the brown Stinky in Action bowl from the Moomin Classics collection, Stinky manages to get Moominmamma's bag back from a playful dog. Even though Stinky is a crook and likes to boast about his mischievous achievements, he is not all bad. This time he is \"an honest thief\", because, according to him, there's never any money in Moominmamma's bag.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-stinky-in-action",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b026",
+   "name": "Hattifatteners",
+   "category": "Bolle",
+   "description": "The orange Hattivatteners bowl from the Moomin Classics Collection features a herd of these mysterious creatures. Three of them are sitting on chairs enjoying coffee. But don't be fooled that they'd usually be this calm and approachable. These electric creatures roam in large numbers, rarely stopping and are charged by thunderstorms.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-hattifatteners",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b027",
+   "name": "Moomintroll grass-green",
+   "category": "Bolle",
+   "series": "Moomin Classics",
+   "description": "Moomintroll is happy and curious. He wants to find out about new things and always helps others. On the grass-green Moominroll bowl from the Moomin Classics collection, Moomintroll has once again found something new to wonder about. It's a tiny Martian that has landed in Moominvalley.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-moomintroll-grass-green",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b028",
+   "name": "Hobgoblin purple",
+   "category": "Bolle",
+   "series": "Moomin Classics",
+   "description": "In the Hobgoblin Purple bowl from the Moomin Classics collection, the mysterious Hobgoblin rides his black panther through the skies with his cape fluttering. His passion is collecting gems, both big and small. But there is a particular ruby he hasn’t found, the biggest and most beautiful of them all – the King’s Ruby.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-hobgoblin-purple",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b029",
+   "name": "Ancestor black",
+   "category": "Bolle",
+   "series": "Moomin Classics",
+   "description": "The enchanting and mystical Ancestor of the Moomins is a small and hairy creature who lives behind a tile stove in the Moominhouse parlour. He only moves in the nighttime and never speaks. When in the story \"Moominland Midwinter\", Moomintroll wakes up in the middle of hibernation, and no one else but the secretive Ancestor is awake in the Moominhouse. One night the Ancestor redecorates the entire Moominhouse by moving things to new spots and turning paintings upside down. In the black Ancestor bowl from the Moomin Classics collection, this tiny creature is on his secretive activities.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-ancestor-black",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b030",
+   "name": "Love beige",
+   "category": "Bolle",
+   "description": "The Love bowl in beige features a heartwarming illustration of Snorkmaiden and Moomintroll hugging. The two like to play and spend time together, but their relationship is also romantic.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-love-beige",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b031",
+   "name": "Mymble",
+   "category": "Bolle",
+   "description": "Mymble dreams about finding the love of her life. Often, when there's a new visitor in Moominvalley, she easily gets infatuated – especially to strong characters, whether it's an athlete, police inspector or a profet. In the Mymble bowl from the Moomin Classics Collection, we see Mymble as quite the charmer, dressed in a ballet outfit. Mymble usually tighs her hair up in a bun, but on the backside of the mug, she has let her hair fall freely.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-mymble",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b032",
+   "name": "Fillyfjonk grey",
+   "category": "Bolle",
+   "description": "Mrs Fillyjonk loves things to be clean and orderly. She cleans her house neurotically and is at her best when organising a major cleanup. In the backstory of the Fillyjonk Grey bowl from the Moomin Classics Collection, a psychiatrist manages to \"cure\" Mrs Fillyjonk’s cleaning complex, but not for long. Moominmamma tricks Mrs Fillyjonk to expect visitors, which restores Mrs Fillyjonk's love of cleaning.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-fillyfjonk-grey",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b033",
+   "name": "Misabel yellow",
+   "category": "Bolle",
+   "description": "Misabel is Moominmamma's maid who tends to be suspicious and quite dramatic, and she shares secrets and trouble with her dog, Sorry-oo. In the Misabel Yellow bowl from the Moomin Classics Collection, Misabel is doing the dishes and washing the carpets. Misabel likes to do her work in her way and gets easily offended if her ways are questioned.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-misabel-yellow",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b034",
+   "name": "Haru green",
+   "category": "Bolle",
+   "description": "The harmonious collection is an ode to Tove Jansson’s life and work. The design is inspired by the soft, tactile forms of the rocky island of Klovharun, where Tove spent her summers. The illustrations are inspired by wreaths designed by the artist herself, celebrating the flora of the island. Now in green!",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-12cm-haru-green",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b035",
+   "name": "Family time",
+   "category": "Bolle",
+   "description": "The Moomin family cherishes their time together, finding joy in each other's presence- even in quiet moments. The collection is a testimony to what it means to be a family.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-family-time",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b036",
+   "name": "Ninny powder",
+   "category": "Bolle",
+   "series": "Moomin Classics",
+   "description": "Ninny, the invisible child, was ill-treated at a very young age and became unnoticeable. The caretaker took Ninny to Too-ticky who, in turn, took the little girl to the Moomin family. The Moomins welcome Ninny with open arms, and with their love and some time, Ninny’s self-confidence is restored, and she becomes visible again. On the powder-coloured Ninny bowl from the Moomin Classics collection, we can already see Ninny’s tiny paws and legs.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-ninny-powder",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "n001",
+   "name": "Muskrat",
+   "category": "MiniKopp",
+   "description": "The Muskrat mini mug is a miniature version of the 0,3L Muskrat beige Moomin mug. The Muskrat is a philosopher who reads dark, philosophical books and shares his pessimistic views with others. The Muskrat likes to spend time in the Moomin family’s hammock, reading his favourite book. Perfect for collecting or as a little gift!",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-mug-muskrat",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "n002",
+   "name": "Sniff",
+   "category": "MiniKopp",
+   "description": "The Sniff mini mug is a miniature version of the 0,3L Sniff blue Moomin mug. Sniff is good-natured and eager to join in any mission, but his taste for adventure is not often matched by his bravery… He dreams of finding riches and being famous - and loves all things sparkly. Perfect for collecting or as a little gift!",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-mug-sniff",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "n003",
+   "name": "Haru Moomintroll",
+   "category": "MiniKopp",
+   "description": "The 12-millilitre mugs are mini-sized reproductions of the beloved Moomin mugs. The beautiful blue and white Haru mini mug features Moomintroll.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-mug-haru-moomintroll",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "n004",
+   "name": "Sweethearts",
+   "category": "MiniKopp",
+   "description": "The 12-millilitre mugs are mini-sized reproductions of the beloved Moomin mugs. The Sweetheart collection captures the fun and endearing relationship between Moomintroll and Snorkmaiden.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-mug-sweethearts",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "n005",
+   "name": "Love",
+   "category": "MiniKopp",
+   "description": "The 12-millilitre mugs are mini-sized reproductions of the beloved Moomin mugs. The minimug features Snorkmaiden and Moomintroll hugging each other. The two like to play and spend time together, but their relationship is also romantic.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-minimug-love",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "n006",
+   "name": "Moominpappa grey",
+   "category": "MiniKopp",
+   "description": "The 12-millilitre mugs are mini-sized reproductions of the beloved Moomin mugs. The mug features the adventurous Moominpappa. Often longing for adventures and telling stories about the travels of his youth, Moominpappa is also a dedicated family moomin who always does his best to take care of his duties.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-mug-moominpappa-grey",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "n007",
+   "name": "Snorkmaiden lila",
+   "category": "MiniKopp",
+   "description": "The 12-millilitre mugs are mini-sized reproductions of the beloved Moomin mugs. The mug features the romantic Snorkmaiden. Snorkmaiden is sweet and sensitive, sometimes a little vain and flirtatious snork who enjoys being the centre of attention.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-mug-snorkmaiden-lila",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "n008",
+   "name": "Haru Snorkmaiden",
+   "category": "MiniKopp",
+   "description": "The Haru mini mug is a decorative, miniature Moomin mug featuring Snorkmaiden and Little My. It's a cute little decoration for table settings and makes a delightful gift for a Moomin collector. The Haru collection is inspired by Tove Jansson's beloved Finnish archipelago.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-mug-haru-snorkmaiden",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "n009",
+   "name": "Moomintroll grass-green",
+   "category": "MiniKopp",
+   "description": "The 12-millilitre mugs are mini-sized reproductions of the beloved Moomin mugs. The mug features the loyal fellow Moomintroll. Moomintroll is a happy fellow and endlessly curious. He is everyone's friend and loves adventures.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-mug-moomintroll-grass-green",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "n010",
+   "name": "Friends Forever",
+   "category": "MiniKopp",
+   "description": "The Moomin 80 collection celebrates the values that connect us to the Moomin stories – love, friendship, and acceptance. The collection honors the adventurous trio of Snufkin, Moomintroll, and Little My. Moomin Arabia mini mug, Friends Forever",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-mug-friends-forever",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "n011",
+   "name": "Love blue",
+   "category": "MiniKopp",
+   "description": "The 12-millilitre mugs are mini-sized reproductions of the beloved Moomin mugs. The minimug features Snorkmaiden and Moomintroll hugging each other. The two like to play and spend time together, but their relationship is also romantic.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-minimug-love-blue",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "n012",
+   "name": "Moominmamma marmalade",
+   "category": "MiniKopp",
+   "description": "The mini mugs are small replicas of the beloved Moomin mugs. The mug features the resourceful Moominmamma. Moominmamma knows the right thing to do at all times and is always ready to give advice and comfort. But she also knows how to enjoy life.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-mug-moominmamma-marmalade",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "n013",
+   "name": "Holiday rush",
+   "category": "MiniKopp",
+   "description": "The 12-millilitre mugs are mini-sized reproductions of the beloved Moomin mugs. This summer, we're heading on a holiday escapade! The Moomins are getting ready for yet another adventure! Before they set off, the Moominhouse is a whirlwind of activity as everyone is packing.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-mug-holiday-rush",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "n014",
+   "name": "Little My and meadow",
+   "category": "MiniKopp",
+   "description": "The 12-millilitre mugs are mini-sized reproductions of the beloved Moomin mugs. The mug features the fiery Little My. Little My is brave and fearless. In the Little My and Meadow illustration Little My marvels at the big new star shining in the sky – a comet that is about to hit Moominvalley.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-mug-little-my-and-meadow",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "n015",
+   "name": "Family time",
+   "category": "MiniKopp",
+   "description": "The mini mugs are small replicas of the beloved Moomin mugs. The Family Time items are about unconditional love and the joy of being together.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-mug-family-time",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "n016",
+   "name": "Gift of Love",
+   "category": "MiniKopp",
+   "description": "The Moomins have never needed an excuse to celebrate! Any day is a reason enough to pop open a bottle, dance on the table, or bake a cake, like the joy of growing a luscious tuft on the tail. Every moment is a gift to cherish. Use the minimug as a cute decoration on table settings, or give as a gift.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-mug-gift-of-love",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p030",
+   "name": "Gift of Love",
+   "category": "Tallerken",
+   "description": "The Moomins have never needed an excuse to celebrate! Any day is a reason enough to pop open a bottle, dance on the table, or bake a cake. Perfect for any season and occasion, this festive collection is a joyful tribute to love – where every moment is a gift to cherish. What would you love to celebrate today?",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-gift-of-love",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p031",
+   "name": "Winternight glow 2pc",
+   "category": "Tallerken",
+   "description": "In the Moominland Midwinter book, Moomintroll experiences the wonders for the first time. The miniplate set is a great gift idea for a Moomin collector. A collaboration with the Moomin Museum located in Tampere, Finland.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-w-night-glw-2pc",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p032",
+   "name": "Little My recirculated",
+   "category": "Tallerken",
+   "description": "The Little My plate brings a touch of whimsy to living room decor and to serving coffee table snacks. This small, peppery little mymble has lent her form to factory waste. Crafted partly of recirculated ceramic powder, the plate has a natural beige tone that fits most interiors and colour palettes.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-plate-16cm-little-my-recirculated",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p033",
+   "name": "Moomin's Day 2026",
+   "category": "Tallerken",
+   "year": 2026,
+   "description": "Autumn is receding, and the Moomins are preparing for hibernation. The family needs a lot of hay to sleep in and pine needles to fill up their stomachs before the long rest. The mini plate matches the Moomin's Day 2026 mini mug. Available for a limited time. Add them to your collection!",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-moomins-day-2026",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p034",
+   "name": "Moomin's Day 2024",
+   "category": "Tallerken",
+   "year": 2024,
+   "description": "Moomintroll and Snorkmaiden have woken up from hibernation and are playing by a stream. On the first day of spring, Snufkin returns to Moominvalley. The mini plate matches the Moomin's Day 2024 mini mug. Add it to your collection! Available for a limited time.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-moomins-day-2024",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p035",
+   "name": "Moomin's Day 2021",
+   "category": "Tallerken",
+   "year": 2021,
+   "description": "Snufkin is returning to Moominvalley from his long travels after winter. Moomintroll and Moominmamma sit on a bridge railing waiting for him. The mini plate matches the Moomin's Day 2021 mini mug. Add it to your collection! Available for a limited time. Add them to your collection!",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-moomins-day-2021",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p036",
+   "name": "Moomin's Day 2018",
+   "category": "Tallerken",
+   "year": 2018,
+   "description": "Moomintroll has snuggled up in his mother’s arms, pressing his snout against hers. On the rock, they can enjoy a moment of peace, marvelling at the sunset. The mini plate matches the Moomin's Day 2018 mini mug. Available for a limited time. Add them to your collection! Available for a limited time.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-moomins-day-2018",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p037",
+   "name": "Friends Forever (plate 19cm)",
+   "category": "Tallerken",
+   "description": "The Friends Forever ceramics capture the unconventional friendship of Snufkin, Moomintroll, and Little My. Snufkin is a wise philosopher, Moomintroll a kind and caring friend, and Little My a fiery, independent fellow with a sharp tongue! They all share the readiness to embark on adventures with friends.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-friends-forever",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p038",
+   "name": "Summer dance (serving plate 30cm)",
+   "category": "Tallerken",
+   "description": "Moomintroll joins the scouts to impress a girl scout called Tuttle. Eventually, he wins her over. Snorkmaiden tries to change Tuttle’s mind. Moomintroll realizes he has made a mistake, he apologizes and gets back with Snorkmaiden. Until the next adventure, they dance away in the sunny meadow.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-serving-plate-30-cm-summer-dance",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p039",
+   "name": "Summer dance (plate 19cm)",
+   "category": "Tallerken",
+   "description": "Moomintroll joins the scouts to impress a girl scout called Tuttle. Eventually, he wins her over. Snorkmaiden tries to change Tuttle’s mind. Moomintroll realizes he has made a mistake, he apologizes and gets back with Snorkmaiden. Until the next adventure, they dance away in the sunny meadow.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-summer-dance",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p040",
+   "name": "Holiday rush",
+   "category": "Tallerken",
+   "description": "This summer, we're heading on a holiday escapade, so don’t forget to pack your travel essentials! The Moomins are getting ready for yet another adventure! Before they set off, the Moominhouse is a whirlwind of activity as everyone is packing.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-holiday-rush",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p041",
+   "name": "Moomintroll recirculated ceramics",
+   "category": "Tallerken",
+   "description": "This playful plate, shaped like our friend Moomintroll, is crafted from recirculated ceramics, giving a new life to internal factory waste.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-plate-180mm-moomintroll-recirculated-ceramics",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p042",
+   "name": "Sweethearts",
+   "category": "Tallerken",
+   "description": "The Sweetheart plate's illustration captures the fun and endearing relationship between the playmates and sweethearts Moomintroll and Snorkmaiden. They remind us that while we may not be perfect, we are always better together!",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-sweethearts",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p043",
+   "name": "Loving Care",
+   "category": "Tallerken",
+   "description": "The Loving Care plate's illustration embodies the spirit of the Moomin family where love and care are extended to all beings in Moominvalley. The illustration shows a heart-warming adventure where a picnic turns into a daring rescue as the Moomins save shipwrecked travelers.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-loving-care",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p044",
+   "name": "Beach Day",
+   "category": "Tallerken",
+   "year": 2025,
+   "description": "Join the Moomins at the beach for a picnic with the Arabia Moomin Beach Day Seasonal Plate. Here, Moominmamma prepares the picnic, and when Snorkmaiden invites Moomintroll for a dip in the water, he's too busy digging for shells and buttons. Offshore comes Muddler, who decides to join the party. Adapted from author Tove Jansson's original comic strip \"Hosulin kosinta\" from 1959, the plate is illuminated with pastel hues of turquoise, purple and more to bring out the soft and sunny shades of summertime. The limited-edition 2025 seasonal plate is crafted from durable vitro-porcelain, which is microwave, freezer, and dishwasher safe for everyday indulgence.",
+   "moreUrl": "https://finnstyle.com/products/arabia-moomin-beach-day-plate-seasonal-2025",
+   "source": "finnstyle.com"
   }
  ]
 }

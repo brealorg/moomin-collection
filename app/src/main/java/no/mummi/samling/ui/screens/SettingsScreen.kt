@@ -67,12 +67,13 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import no.mummi.samling.R
 import no.mummi.samling.data.AiModel
+import no.mummi.samling.data.ListPictures
 import no.mummi.samling.ui.MummiViewModelFactory
 import no.mummi.samling.ui.SettingsViewModel
 
 @OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen(onOpenTrash: () -> Unit) {
+fun SettingsScreen(onOpenTrash: () -> Unit, onOpenReviewTypes: () -> Unit) {
     val vm: SettingsViewModel = viewModel(factory = MummiViewModelFactory)
     val hasKey by vm.settings.hasKey.collectAsState()
     val hasOwnKey by vm.settings.hasOwnKey.collectAsState()
@@ -80,6 +81,7 @@ fun SettingsScreen(onOpenTrash: () -> Unit) {
     val keyHint by vm.settings.keyHint.collectAsState()
     val language by vm.settings.language.collectAsState()
     val userName by vm.settings.userName.collectAsState()
+    val listPictures by vm.settings.listPictures.collectAsState()
     val colors by vm.settings.colors.collectAsState()
     val appearance by vm.settings.appearance.collectAsState()
     var key by remember { mutableStateOf("") }
@@ -198,6 +200,21 @@ fun SettingsScreen(onOpenTrash: () -> Unit) {
             Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null)
         }
 
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 56.dp).selectable(selected = false, role = Role.Button, onClick = onOpenReviewTypes),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.settings_review_types), style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    stringResource(R.string.settings_review_types_hint),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null)
+        }
+
         SectionHeader(stringResource(R.string.settings_colors_title))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             AppColors.entries.forEach { c ->
@@ -231,6 +248,18 @@ fun SettingsScreen(onOpenTrash: () -> Unit) {
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
+
+        SectionHeader(stringResource(R.string.settings_pictures_title))
+        Text(stringResource(R.string.settings_pictures_help), style = MaterialTheme.typography.bodyMedium)
+        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+            ListPictures.entries.forEachIndexed { i, p ->
+                SegmentedButton(
+                    selected = listPictures == p,
+                    onClick = { vm.settings.setListPictures(p) },
+                    shape = SegmentedButtonDefaults.itemShape(i, ListPictures.entries.size),
+                ) { Text(stringResource(if (p == ListPictures.Own) R.string.pictures_own else R.string.pictures_catalog)) }
+            }
+        }
 
         SectionHeader(stringResource(R.string.settings_language_title))
         SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {

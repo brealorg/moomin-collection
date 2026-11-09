@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import no.mummi.samling.R
 import no.mummi.samling.data.CatalogEntry
+import no.mummi.samling.data.Category
 import no.mummi.samling.data.yearsText
 import no.mummi.samling.ui.CatalogViewModel
 import no.mummi.samling.ui.MummiViewModelFactory
@@ -58,6 +59,20 @@ fun CatalogScreen(onOpen: (String) -> Unit) {
 
     Column(Modifier.fillMaxSize().focusRequester(screenFocus).focusable()) {
         SearchField(query, { vm.query.value = it }, stringResource(R.string.catalog_search), Modifier.align(Alignment.CenterHorizontally))
+        val kind by vm.kind.collectAsState()
+        androidx.compose.foundation.lazy.LazyRow(
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp),
+            horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
+        ) {
+            item { androidx.compose.material3.FilterChip(kind == null, { vm.kind.value = null }, { Text(stringResource(R.string.filter_alle)) }) }
+            items(listOf(Category.Kopp, Category.MiniKopp, Category.Bolle, Category.Tallerken)) { c ->
+                androidx.compose.material3.FilterChip(
+                    selected = kind == c,
+                    onClick = { vm.kind.value = if (kind == c) null else c },
+                    label = { Text(stringResource(c.catalogFilterLabel())) },
+                )
+            }
+        }
         if (entries.isEmpty()) {
             EmptyState(Icons.Rounded.SearchOff, stringResource(R.string.catalog_empty), stringResource(R.string.empty_no_matches_hint))
             return@Column
@@ -120,4 +135,12 @@ private fun CatalogRow(
             }
         },
     )
+}
+
+private fun Category.catalogFilterLabel(): Int = when (this) {
+    Category.Kopp -> R.string.filter_kopper
+    Category.MiniKopp -> R.string.filter_mini
+    Category.Bolle -> R.string.filter_boller
+    Category.Tallerken -> R.string.filter_tallerkener
+    Category.Annet -> R.string.filter_annet
 }

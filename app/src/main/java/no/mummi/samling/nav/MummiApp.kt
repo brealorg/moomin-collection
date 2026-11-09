@@ -9,6 +9,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
 import no.mummi.samling.ui.LocalUndoDelete
 import no.mummi.samling.ui.screens.TrashScreen
+import no.mummi.samling.ui.screens.ReviewTypesScreen
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.Column
@@ -66,6 +67,9 @@ import no.mummi.samling.ui.screens.WishlistScreen
 import no.mummi.samling.ui.screens.SettingsScreen
 import no.mummi.samling.ui.screens.SuggestionScreen
 
+/** A re-read result waiting for the user to confirm that it replaces the item's match and facts. */
+private data class PendingMatch(val itemId: String, val catalogId: String?, val type: no.mummi.samling.data.Category?)
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MummiApp() {
@@ -78,6 +82,7 @@ fun MummiApp() {
         Routes.SUGGEST -> R.string.title_suggest
         Routes.SETTINGS -> R.string.title_settings
         Routes.TRASH -> R.string.title_trash
+        Routes.REVIEW_TYPES -> R.string.title_review_types
         else -> null
     }
 
@@ -86,6 +91,7 @@ fun MummiApp() {
     val resources = androidx.compose.ui.platform.LocalResources.current
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+    var pendingMatch by remember { mutableStateOf<PendingMatch?>(null) }
     val undoDelete: (String, String) -> Unit = { id, name ->
         scope.launch {
             snackbar.currentSnackbarData?.dismiss()
@@ -100,6 +106,23 @@ fun MummiApp() {
 
     CompositionLocalProvider(LocalUndoDelete provides undoDelete) {
     val appSettings = (context.applicationContext as MummiApplication).settings
+    pendingMatch?.let { p ->
+        val app = context.applicationContext as MummiApplication
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { pendingMatch = null },
+            title = { Text(stringResource(R.string.match_replace_title)) },
+            text = { Text(stringResource(R.string.match_replace_text)) },
+            confirmButton = {
+                androidx.compose.material3.TextButton(onClick = {
+                    pendingMatch = null
+                    scope.launch { app.repository.applyRecognition(p.itemId, app.catalog.find(p.catalogId), p.type) }
+                }) { Text(stringResource(R.string.match_replace_confirm)) }
+            },
+            dismissButton = {
+                androidx.compose.material3.TextButton(onClick = { pendingMatch = null }) { Text(stringResource(R.string.action_cancel)) }
+            },
+        )
+    }
     val nameAsked by appSettings.nameAsked.collectAsState()
     val savedName by appSettings.userName.collectAsState()
     if (!nameAsked && savedName == null) {
@@ -217,7 +240,7 @@ fun MummiApp() {
                 navArgument(name) { type = NavType.StringType; nullable = true; defaultValue = null }
             }
             val openCamera = { kind: PhotoKind -> navController.navigate(Routes.camera(true, kind)) }
-            composable(Routes.NEW, arguments = listOf(photoArg("motif"), photoArg("motifBack"), photoArg("bottom"), photoArg("catalog"), photoArg("name"))) { entry ->
+            composable(Routes.NEW, arguments = listOf(photoArg("motif"), photoArg("motifBack"), photoArg("bottom"), photoArg("catalog"), photoArg("name"), photoArg("type"))) { entry ->
                 EditItemScreen(
                     onBack = { navController.popBackStack() },
                     onCamera = openCamera,
@@ -274,7 +297,7 @@ fun MummiApp() {
             }
             composable(
                 Routes.SUGGEST,
-                arguments = listOf(navArgument("photo") { type = NavType.StringType }, photoArg("second"), photoArg("bottom")),
+                arguments = listOf(navArgument("photo") { type = NavType.StringType }, photoArg("second"), photoArg("bottom"), photoArg("item")),
             ) { entry ->
                 SuggestionScreen(
                     onRetake = {
@@ -282,9 +305,13 @@ fun MummiApp() {
                             popUpTo(Routes.SUGGEST) { inclusive = true }
                         }
                     },
-                    onConfirm = { photo, second, bottom, candidate ->
-                        navController.navigate(
-                            Routes.newItem(photo, second, bottom, candidate?.catalogId, candidate?.name)
+                    onConfirm = { photo, second, bottom, candidate, type, forItem ->
+                        if (forItem != null) {
+                            // Re-read an existing item: ask before the facts of the new match replace the old ones.
+                            pendingMatch = PendingMatch(forItem, candidate?.catalogId, type)
+                            navController.popBackStack()
+                        } else navController.navigate(
+                            Routes.newItem(photo, second, bottom, candidate?.catalogId, candidate?.name, type?.name)
                         ) { popUpTo(Routes.SUGGEST) { inclusive = true } }
                     },
                     onOpenSettings = { navController.navigate(Routes.SETTINGS) },
@@ -292,7 +319,13 @@ fun MummiApp() {
                     results = entry.savedStateHandle,
                 )
             }
-            composable(Routes.SETTINGS) { SettingsScreen(onOpenTrash = { navController.navigate(Routes.TRASH) }) }
+            composable(Routes.SETTINGS) {
+                SettingsScreen(
+                    onOpenTrash = { navController.navigate(Routes.TRASH) },
+                    onOpenReviewTypes = { navController.navigate(Routes.REVIEW_TYPES) },
+                )
+            }
+            composable(Routes.REVIEW_TYPES) { ReviewTypesScreen(onDone = { navController.popBackStack() }) }
             composable(Routes.TRASH) { TrashScreen() }
             composable(
                 Routes.DETAIL,
@@ -301,6 +334,9 @@ fun MummiApp() {
                 DetailScreen(
                     onBack = { navController.popBackStack() },
                     onEdit = { navController.navigate(Routes.edit(it)) },
+                    onRecognize = { item ->
+                        item.motifPhotoPath?.let { navController.navigate(Routes.suggest(it, item.motifBackPhotoPath, item.bottomPhotoPath, item.id)) }
+                    },
                 )
             }
         }

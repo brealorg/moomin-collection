@@ -13,14 +13,16 @@ import no.mummi.samling.data.PhotoKind
 
 object Routes {
     const val CAMERA = "kamera?result={result}&kind={kind}"
-    const val NEW = "ny?motif={motif}&motifBack={motifBack}&bottom={bottom}&catalog={catalog}&name={name}"
-    const val SUGGEST = "forslag/{photo}?second={second}&bottom={bottom}"
+    const val NEW = "ny?motif={motif}&motifBack={motifBack}&bottom={bottom}&catalog={catalog}&name={name}&type={type}"
+    const val SUGGEST = "forslag/{photo}?second={second}&bottom={bottom}&item={item}"
     const val SETTINGS = "innstillinger"
     const val TRASH = "slettet"
+    const val REVIEW_TYPES = "gjennomgang-type"
     const val CATALOG_DETAIL = "katalog/{id}"
     fun catalogDetail(id: String) = "katalog/$id"
-    fun suggest(photo: String, second: String? = null, bottom: String? = null): String {
-        val args = listOfNotNull(second?.let { "second=$it" }, bottom?.let { "bottom=$it" })
+    /** [item]: re-read the photos of this existing item instead of adding a new one. */
+    fun suggest(photo: String, second: String? = null, bottom: String? = null, item: String? = null): String {
+        val args = listOfNotNull(second?.let { "second=$it" }, bottom?.let { "bottom=$it" }, item?.let { "item=$it" })
         return "forslag/$photo" + if (args.isEmpty()) "" else "?" + args.joinToString("&")
     }
     const val DETAIL = "ting/{id}"
@@ -32,6 +34,7 @@ object Routes {
         bottom: String? = null,
         catalogId: String? = null,
         name: String? = null,
+        type: String? = null,
     ): String {
         val args = buildList {
             motif?.let { add("motif=$it") }
@@ -39,6 +42,7 @@ object Routes {
             bottom?.let { add("bottom=$it") }
             catalogId?.let { add("catalog=${Uri.encode(it)}") }
             name?.let { add("name=${Uri.encode(it)}") }
+            type?.let { add("type=$it") }
         }
         return if (args.isEmpty()) "ny" else "ny?" + args.joinToString("&")
     }

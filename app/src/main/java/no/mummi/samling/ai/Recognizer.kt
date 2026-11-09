@@ -28,7 +28,13 @@ data class Candidate(
     val reason: String?,
 )
 
-data class MotifResult(val candidates: List<Candidate>, val isMoomin: Boolean, val notes: String?)
+/** [itemType] is what the physical thing is (the catalog only lists mugs, so this is judged from the photo). */
+data class MotifResult(
+    val candidates: List<Candidate>,
+    val isMoomin: Boolean,
+    val notes: String?,
+    val itemType: no.mummi.samling.data.Category = no.mummi.samling.data.Category.Kopp,
+)
 
 class RecognitionException(val kind: Kind, message: String) : Exception(message) {
     enum class Kind { NoKey, Refused, Network, Auth, Limit, Other }
@@ -50,12 +56,14 @@ class Recognizer(
     suspend fun recognizeMotif(photoNames: List<String>): MotifResult {
         val system = buildString {
             append("You identify Moomin (Mummi) collectibles from photo(s) of the item's motif. If there are several photos they show different sides of the same item; the sides often have different motifs, so use all of them. ")
+            append("Also set itemType to what the physical item is: mug (a normal-size cup or mug with a handle), mini_mug (a small cup, about half the size), bowl (a bowl or deep dish, no handle), plate (a flat plate) or other. Look at the shape, not the motif: the catalog lists mugs and also some bowls, plates and mini mugs (marked [Bolle], [Tallerken], [MiniKopp]; unmarked entries are mugs). Prefer a catalog entry of the same kind as the physical item. If that kind is not listed but the same illustration is on a catalog mug, give the mug's id; either way itemType must say what the physical item really is. ")
+            append("A photo of the underside may be included. If it shows a printed product label (for example \"Moomin plate 19cm Beach Day 2025\"), read it: the item kind, size, name and year on that label are the strongest evidence, stronger than the look of the motif. Choose the catalog entry of that kind and name; if only a mug of that name is listed, give the mug and keep itemType from the label. Do not invent label text you cannot read. ")
             append("Answer only with the requested JSON. Return up to 3 candidates, best first. Write reason and notes in $replyLanguage, one short sentence each. ")
             append("confidence is between 0 and 1 and must reflect real uncertainty; use a low value when the item is hard to tell apart from similar ones. ")
             if (catalog.entries.isEmpty()) {
                 append("No catalog is available: set catalogId to null and give your best name for the item.")
             } else {
-                append("Prefer items from this catalog (format: id | name | other names | year | season | series). ")
+                append("Prefer items from this catalog (format: id | name | other names | year | season | series | [type if not a mug]). ")
                 append("Use the catalog id when the item matches; use null if it is not in the catalog.\n\nCATALOG:\n")
                 append(catalog.asPromptList())
             }
@@ -71,7 +79,14 @@ class Recognizer(
                 reason = c.optString("reason").takeIf { it.isNotBlank() },
             )
         }.sortedByDescending { it.confidence }
-        return MotifResult(candidates, json.optBoolean("isMoomin", true), json.optString("notes").takeIf { it.isNotBlank() })
+        val type = when (json.optString("itemType")) {
+            "mini_mug" -> no.mummi.samling.data.Category.MiniKopp
+            "bowl" -> no.mummi.samling.data.Category.Bolle
+            "plate" -> no.mummi.samling.data.Category.Tallerken
+            "other" -> no.mummi.samling.data.Category.Annet
+            else -> no.mummi.samling.data.Category.Kopp
+        }
+        return MotifResult(candidates, json.optBoolean("isMoomin", true), json.optString("notes").takeIf { it.isNotBlank() }, type)
     }
 
     suspend fun readStamp(photoName: String): StampReading {
@@ -166,6 +181,7 @@ class Recognizer(
         val MOTIF_SCHEMA: Map<String, Any> = obj(
             mapOf(
                 "isMoomin" to mapOf("type" to "boolean"),
+                "itemType" to mapOf("type" to "string", "enum" to listOf("mug", "mini_mug", "bowl", "plate", "other")),
                 "candidates" to mapOf(
                     "type" to "array",
                     "items" to obj(

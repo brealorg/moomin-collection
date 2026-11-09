@@ -36,8 +36,7 @@ Faste regler for alt arbeid i dette prosjektet. Les også `SPEC.md` før du gjø
 - Offisielle produktbilder av koppene kan brukes som katalogbilder (`assets/catalog-img/`), etter
   eierens eget valg (2026-11-05). Appen er privat, til én person, og skal **ikke distribueres eller
   publiseres** med disse bildene uten tillatelse fra rettighetshaverne (Moomin Characters/Arabia).
-  Bildene lagres av eieren selv fra nettleseren; hent dem ikke automatisk fra nettsteder som
-  blokkerer automatiske klienter eller forbyr det i vilkårene.
+  Eieren har bestemt (2026-11-09) at katalogdata og bilder gjerne kan hentes automatisk fra nettsteder.
 - Korte beskrivelser og lenker fra moomin.com-guiden kan vises på katalogsiden (samme vilkår: privat bruk,
   ikke til distribusjon).
 - Bildene i samlingen er brukerens egne foto, og de vises alltid foran katalogbildene.

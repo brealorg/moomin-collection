@@ -45,8 +45,15 @@ fun CollectionItem.withCatalog(catalog: Catalog): CollectionItem {
 }
 
 /** The catalog entry whose name equals [name] (ignoring case), if exactly one does. */
-fun Catalog.matchByName(name: String): CatalogEntry? =
-    entries.filter { it.name.equals(name.trim(), ignoreCase = true) }.singleOrNull()
+fun Catalog.matchByName(name: String, category: Category? = null): CatalogEntry? =
+    entries.filter { it.name.equals(name.trim(), ignoreCase = true) && (category == null || it.category == category) }.singleOrNull()
+
+/**
+ * The catalog entry for this item only when it is the same kind of thing (a plate linked to a plate entry).
+ * A bowl or plate that merely borrows a mug's illustration is linked to a mug entry and gets null here,
+ * so that mug's product picture is not shown as if it were the item itself.
+ */
+fun Catalog.sameKindEntry(item: CollectionItem): CatalogEntry? = find(item.catalogId)?.takeIf { it.category == item.category }
 
 /** "1990–1993", "1996–" (no end listed), "2017", or null when no year is known. */
 fun CatalogEntry.yearsText(): String? = when {
@@ -67,6 +74,7 @@ class Catalog(val entries: List<CatalogEntry>, private val imageIds: Set<String>
         listOfNotNull(
             e.id, e.name, e.otherNames.takeIf { it.isNotEmpty() }?.joinToString("/"),
             e.yearsText(), e.season?.name, e.series,
+            e.category.takeIf { it != Category.Kopp }?.let { "[" + it.name + "]" },
         ).joinToString(" | ")
     }
 

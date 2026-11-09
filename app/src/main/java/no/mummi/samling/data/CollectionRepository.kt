@@ -28,7 +28,7 @@ class CollectionRepository(
     suspend fun save(item: CollectionItem) {
         // Link to the catalog when the name matches exactly, so facts fill in automatically.
         val linked = if (item.catalogId == null) {
-            catalog.matchByName(item.name)?.let { item.copy(catalogId = it.id) } ?: item
+            catalog.matchByName(item.name, item.category)?.let { item.copy(catalogId = it.id) } ?: item
         } else item
         // Only a brand-new row gets the name: editing someone else's item must not take it over.
         val isNew = dao.getRaw(linked.id) == null
@@ -62,6 +62,31 @@ class CollectionRepository(
         val clean = name.trim()
         if (clean.isEmpty()) return
         save(CollectionItem(name = clean, status = Status.Onske))
+    }
+
+    /** Changes only the type; the rest of the stored row (not the catalog-filled copy) is kept as it is. */
+    suspend fun setCategory(id: String, category: Category) {
+        dao.getRaw(id)?.let { dao.upsert(it.copy(category = category, updatedAt = System.currentTimeMillis())); sync.itemChanged(id) }
+    }
+
+    /**
+     * Fixes a wrong catalog match: points the item at [entry] and replaces the facts that were copied from the
+     * old match (name, series, year, season, designer, motif source). Null removes the link and keeps the facts.
+     */
+    suspend fun relink(id: String, entry: CatalogEntry?) {
+        val raw = dao.getRaw(id) ?: return
+        val updated = if (entry == null) raw.copy(catalogId = null) else raw.copy(
+            catalogId = entry.id, name = entry.name, series = entry.series, year = entry.year,
+            season = entry.season, designer = entry.designer, motifSource = entry.motifSource,
+        )
+        dao.upsert(updated.copy(updatedAt = System.currentTimeMillis()))
+        sync.itemChanged(id)
+    }
+
+    /** Result of "Recognize again": a new type and/or a new catalog match (null entry = no match fits, the link is removed). */
+    suspend fun applyRecognition(id: String, entry: CatalogEntry?, type: Category?) {
+        if (type != null) setCategory(id, type)
+        relink(id, entry)
     }
 
     /** "I have it now": moves a wishlist item to the collection. */

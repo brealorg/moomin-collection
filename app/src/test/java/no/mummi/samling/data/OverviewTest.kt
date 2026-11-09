@@ -37,4 +37,16 @@ class OverviewTest {
     @Test fun emptyCatalogGivesNoGroups() {
         assertTrue(buildGroups(Catalog(emptyList()), emptySet()).isEmpty())
     }
+
+    @Test fun platesBowlsAndMiniMugsDoNotCountTowardsProgress() {
+        val withOthers = Catalog(
+            catalog.entries + listOf(
+                e("p1", 2024, "Alphabet").copy(category = Category.Tallerken),
+                e("b1", null, "Moomin Classics").copy(category = Category.Bolle),
+            )
+        )
+        val groups = buildGroups(withOthers, emptySet())
+        assertEquals(listOf("Alphabet", "Classics", "1990", "2000", "2020"), groups.map { it.label })
+        assertEquals(2, groups.first { it.label == "Alphabet" }.total)
+    }
 }

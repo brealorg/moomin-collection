@@ -47,6 +47,7 @@ import no.mummi.samling.data.CatalogEntry
 import no.mummi.samling.data.yearsText
 import no.mummi.samling.ui.MummiViewModelFactory
 import no.mummi.samling.ui.RecognitionViewModel
+import no.mummi.samling.ui.label
 import no.mummi.samling.ui.message
 import no.mummi.samling.ui.rememberPhotoFile
 import kotlin.math.roundToInt
@@ -58,7 +59,7 @@ import kotlin.math.roundToInt
 @Composable
 fun SuggestionScreen(
     onRetake: () -> Unit,
-    onConfirm: (photo: String, second: String?, bottom: String?, candidate: Candidate?) -> Unit,
+    onConfirm: (photo: String, second: String?, bottom: String?, candidate: Candidate?, type: no.mummi.samling.data.Category?, forItem: String?) -> Unit,
     onOpenSettings: () -> Unit,
     onTakeSecondSide: () -> Unit,
     results: SavedStateHandle,
@@ -74,10 +75,11 @@ fun SuggestionScreen(
         }
     }
     val confirm = { candidate: Candidate? ->
-        val list = (vm.state.value as? RecognitionViewModel.State.Done)?.result?.candidates.orEmpty()
+        val result = (vm.state.value as? RecognitionViewModel.State.Done)?.result
+        val list = result?.candidates.orEmpty()
         vm.recordOutcome(candidate?.let { c -> list.indexOf(c).takeIf { it >= 0 } })
         vm.handOver()
-        onConfirm(vm.photo, vm.second.value, vm.bottom, candidate)
+        onConfirm(vm.photo, vm.second.value, vm.bottom, candidate, result?.takeIf { it.isMoomin }?.itemType, vm.forItem)
     }
     val state by vm.state.collectAsState()
     val selected by vm.selected.collectAsState()
@@ -116,7 +118,7 @@ fun SuggestionScreen(
                         Button(onClick = onOpenSettings) { Text(stringResource(R.string.action_open_settings)) }
                     else -> Button(onClick = { vm.run() }) { Text(stringResource(R.string.action_try_again)) }
                 }
-                TextButton(onClick = { confirm(null) }) { Text(stringResource(R.string.suggest_add_myself)) }
+                TextButton(onClick = { confirm(null) }) { Text(stringResource(if (vm.forItem != null) R.string.suggest_keep_unlinked else R.string.suggest_add_myself)) }
             }
 
             is RecognitionViewModel.State.Done -> {
@@ -124,20 +126,24 @@ fun SuggestionScreen(
                 if (list.isEmpty() || !s.result.isMoomin) {
                     Text(stringResource(R.string.suggest_none), style = MaterialTheme.typography.bodyLarge)
                 } else {
+                    Text(
+                        stringResource(R.string.suggest_looks_like, stringResource(s.result.itemType.label)),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
                     Text(stringResource(R.string.suggest_best), style = MaterialTheme.typography.titleMedium)
                     Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         list.forEachIndexed { i, c ->
                             val entry = vm.catalog.find(c.catalogId)
-                            CandidateCard(c, entry, best = i == 0, selected = i == selected) { vm.selected.value = i }
+                            CandidateCard(c, entry, vm.catalog, best = i == 0, selected = i == selected) { vm.selected.value = i }
                         }
                     }
                 }
-                if (second == null) {
+                if (second == null && vm.forItem == null) {
                     OutlinedButton(onClick = onTakeSecondSide, modifier = Modifier.fillMaxWidth()) {
                         Text(stringResource(R.string.suggest_second_side))
                     }
                 }
-                TextButton(onClick = { confirm(null) }) { Text(stringResource(R.string.suggest_add_myself)) }
+                TextButton(onClick = { confirm(null) }) { Text(stringResource(if (vm.forItem != null) R.string.suggest_keep_unlinked else R.string.suggest_add_myself)) }
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
                     OutlinedButton(onClick = onRetake, modifier = Modifier.weight(1f)) {
                         Text(stringResource(R.string.action_new_photo))
@@ -146,7 +152,7 @@ fun SuggestionScreen(
                         onClick = { confirm(list.getOrNull(selected)) },
                         enabled = list.isNotEmpty() && s.result.isMoomin,
                         modifier = Modifier.weight(1f),
-                    ) { Text(stringResource(R.string.action_yes_add)) }
+                    ) { Text(stringResource(if (vm.forItem != null) R.string.suggest_use_match else R.string.action_yes_add)) }
                 }
             }
         }
@@ -154,7 +160,7 @@ fun SuggestionScreen(
 }
 
 @Composable
-private fun CandidateCard(c: Candidate, entry: CatalogEntry?, best: Boolean, selected: Boolean, onSelect: () -> Unit) {
+private fun CandidateCard(c: Candidate, entry: CatalogEntry?, catalog: no.mummi.samling.data.Catalog, best: Boolean, selected: Boolean, onSelect: () -> Unit) {
     Card(
         colors = CardDefaults.cardColors(
             containerColor = if (selected) MaterialTheme.colorScheme.secondaryContainer
@@ -164,6 +170,8 @@ private fun CandidateCard(c: Candidate, entry: CatalogEntry?, best: Boolean, sel
     ) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             RadioButton(selected = selected, onClick = null)
+            // The catalog picture, so the user can compare it with their own photo above (editions look alike).
+            if (entry != null) CatalogThumb(catalog, entry.id, null, size = 96.dp)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(c.name, style = if (best) MaterialTheme.typography.titleLarge else MaterialTheme.typography.titleMedium)
                 // Years help tell near-identical items apart (e.g. a mug re-released later).

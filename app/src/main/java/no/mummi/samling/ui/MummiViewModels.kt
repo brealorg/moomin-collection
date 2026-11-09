@@ -8,6 +8,7 @@ import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import android.net.Uri
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.SharingStarted
@@ -43,7 +44,7 @@ import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.CreationExtras.Key
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
 
-enum class CollectionFilter { Alle, Kopper, Mini, Boller, Sesong, Annet }
+enum class CollectionFilter { Alle, Kopper, Mini, Boller, Tallerkener, Sesong, Annet }
 
 class CollectionViewModel(repo: CollectionRepository, val catalog: Catalog, val settings: Settings) : ViewModel() {
     val query = MutableStateFlow("")
@@ -58,7 +59,8 @@ class CollectionViewModel(repo: CollectionRepository, val catalog: Catalog, val 
                     CollectionFilter.Mini -> item.category == Category.MiniKopp
                     CollectionFilter.Boller -> item.category == Category.Bolle
                     CollectionFilter.Sesong -> item.season != null
-                    CollectionFilter.Annet -> item.category == Category.Annet || item.category == Category.Tallerken
+                    CollectionFilter.Tallerkener -> item.category == Category.Tallerken
+                    CollectionFilter.Annet -> item.category == Category.Annet
                 } && (q.isBlank() || listOfNotNull(item.name, item.series, item.designer)
                     .any { it.contains(q.trim(), ignoreCase = true) })
             }
@@ -106,6 +108,9 @@ class DetailViewModel(
             estimating.value = false
         }
     }
+
+    /** Wrong catalog match: point the item at another entry (null removes the link). */
+    fun relink(entry: CatalogEntry?) { viewModelScope.launch { repo.relink(id, entry) } }
 
     fun delete(onDone: () -> Unit) = viewModelScope.launch {
         repo.delete(id)
@@ -206,7 +211,9 @@ class EditViewModel(
                     motifBackPhoto = handle["motifBack"] ?: f.motifBackPhoto,
                     bottomPhoto = handle["bottom"] ?: f.bottomPhoto,
                     name = entry?.name ?: handle["name"] ?: f.name,
-                    category = entry?.category ?: f.category,
+                    // The recognised shape wins: a plate with a mug's illustration is a plate, linked to that mug.
+                    category = handle.get<String>("type")?.let { t -> Category.entries.firstOrNull { it.name == t } }
+                        ?: entry?.category ?: f.category,
                     series = entry?.series ?: f.series,
                     year = entry?.year?.toString() ?: f.year,
                     season = entry?.season ?: f.season,
@@ -287,7 +294,7 @@ class EditViewModel(
         val form = draft.value ?: return@launch
         val item = form.toItem()
         if (isNew && !allowDuplicate && item.status == Status.Samling) {
-            val catalogId = item.catalogId ?: catalog.matchByName(item.name)?.id
+            val catalogId = item.catalogId ?: catalog.matchByName(item.name, item.category)?.id
             if (catalogId != null && repo.ownedCopies(catalogId, item.category).isNotEmpty()) {
                 duplicateOf.value = item.name
                 return@launch
@@ -333,6 +340,8 @@ class RecognitionViewModel(
     val photo: String = checkNotNull(handle["photo"])
     /** Bottom photo taken in the guided camera run; read after the item is created. */
     val bottom: String? = handle["bottom"]
+    /** Set when the photos belong to an existing item that is being re-read; they must never be deleted here. */
+    val forItem: String? = handle["item"]
 
     sealed interface State {
         data object Loading : State
@@ -356,7 +365,7 @@ class RecognitionViewModel(
         state.value = State.Loading
         selected.value = 0
         state.value = try {
-            State.Done(recognizer.recognizeMotif(listOfNotNull(photo, second.value)))
+            State.Done(recognizer.recognizeMotif(listOfNotNull(photo, second.value, bottom)))
         } catch (e: RecognitionException) {
             State.Failed(e.kind)
         }
@@ -372,7 +381,7 @@ class RecognitionViewModel(
     fun handOver() { handedOver = true }
 
     override fun onCleared() {
-        if (!handedOver) {
+        if (!handedOver && forItem == null) {
             photos.delete(photo)
             photos.delete(second.value)
             photos.delete(bottom)
@@ -517,21 +526,25 @@ class OverviewViewModel(
 
 class CatalogViewModel(private val repo: CollectionRepository, val catalog: Catalog) : ViewModel() {
     val query = MutableStateFlow("")
+    // Owned = an item of the same kind as the catalog entry (a plate that only borrows a mug's illustration does not count).
+    private fun ownsEntry(i: CollectionItem) = i.catalogId != null && catalog.find(i.catalogId)?.category == i.category
     val ownedIds: StateFlow<Set<String>> = repo.collection()
-        .map { list -> list.filter { it.category == Category.Kopp }.mapNotNull { it.catalogId }.toSet() }
+        .map { list -> list.filter(::ownsEntry).mapNotNull { it.catalogId }.toSet() }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
     val wishIds: StateFlow<Set<String>> = repo.wishlist()
         .map { list -> list.mapNotNull { it.catalogId }.toSet() }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
     val ownPhotos: StateFlow<Map<String, String>> = repo.collection()
-        .map { list -> list.filter { it.category == Category.Kopp }.mapNotNull { i -> i.catalogId?.let { c -> i.motifPhotoPath?.let { c to it } } }.toMap() }
+        .map { list -> list.filter(::ownsEntry).mapNotNull { i -> i.catalogId?.let { c -> i.motifPhotoPath?.let { c to it } } }.toMap() }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
 
-    val entries: StateFlow<List<CatalogEntry>> = query
-        .map { q ->
-            if (q.isBlank()) catalog.entries
-            else catalog.entries.filter { e ->
-                e.name.contains(q.trim(), ignoreCase = true) || e.otherNames.any { it.contains(q.trim(), ignoreCase = true) }
+    /** Null = all kinds. */
+    val kind = MutableStateFlow<Category?>(null)
+
+    val entries: StateFlow<List<CatalogEntry>> = combine(query, kind) { q, k ->
+            catalog.entries.filter { e ->
+                (k == null || e.category == k) &&
+                    (q.isBlank() || e.name.contains(q.trim(), ignoreCase = true) || e.otherNames.any { it.contains(q.trim(), ignoreCase = true) })
             }
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), catalog.entries)
@@ -549,7 +562,7 @@ class CatalogDetailViewModel(
 
     /** The user's own item for this catalog entry, if they have one. */
     val ownedItem: StateFlow<CollectionItem?> = repo.collection()
-        .map { list -> list.firstOrNull { it.catalogId == entry?.id && it.category == Category.Kopp } }
+        .map { list -> list.firstOrNull { it.catalogId == entry?.id && it.category == entry?.category } }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
     val wished: StateFlow<Boolean> = repo.wishlist()
         .map { list -> list.any { it.catalogId == entry?.id } }
@@ -566,6 +579,42 @@ class WishlistViewModel(private val repo: CollectionRepository, val catalog: Cat
     fun addWish(name: String) { viewModelScope.launch { repo.addWish(name) } }
     fun markOwned(id: String) { viewModelScope.launch { repo.markOwned(id) } }
     fun remove(id: String) { viewModelScope.launch { repo.delete(id) } }
+}
+
+/** Walks through the collection one item at a time: confirm the type and that the catalog match is the right mug. */
+class ReviewTypesViewModel(private val repo: CollectionRepository, val catalog: Catalog, private val settings: Settings) : ViewModel() {
+    /** Null until loaded. Fixed when the screen opens, so the order does not jump while items change. */
+    val queue = MutableStateFlow<List<CollectionItem>?>(null)
+    val index = MutableStateFlow(0)
+
+    init {
+        viewModelScope.launch {
+            val reviewed = settings.typeReviewed()
+            queue.value = repo.collection().first().filter { it.id !in reviewed }.sortedBy { it.name.lowercase() }
+        }
+    }
+
+    private suspend fun refresh(id: String) {
+        val fresh = repo.get(id) ?: return
+        queue.update { q -> q?.map { if (it.id == id) fresh else it } }
+    }
+
+    /** Sets the type (also "keep as it is") and moves on. */
+    fun choose(item: CollectionItem, category: Category) {
+        viewModelScope.launch {
+            if (category != item.category) repo.setCategory(item.id, category)
+            settings.markTypeReviewed(item.id)
+            index.value++
+        }
+    }
+
+    /** Wrong match: point the item at another mug (null removes the link). Stays on the same item. */
+    fun relink(item: CollectionItem, entry: CatalogEntry?) {
+        viewModelScope.launch { repo.relink(item.id, entry); refresh(item.id) }
+    }
+
+    fun skip() { index.value++ }
+    fun back() { if (index.value > 0) index.value-- }
 }
 
 class TrashViewModel(private val repo: CollectionRepository, val catalog: Catalog) : ViewModel() {
@@ -589,5 +638,6 @@ val MummiViewModelFactory: ViewModelProvider.Factory = viewModelFactory {
     initializer { CatalogViewModel(repo(), app().catalog) }
     initializer { WishlistViewModel(repo(), app().catalog) }
     initializer { TrashViewModel(repo(), app().catalog) }
+    initializer { ReviewTypesViewModel(repo(), app().catalog, app().settings) }
     initializer { CatalogDetailViewModel(repo(), app().catalog, createSavedStateHandle()) }
 }

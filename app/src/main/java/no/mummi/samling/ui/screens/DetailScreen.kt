@@ -18,6 +18,12 @@ import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import no.mummi.samling.data.CatalogEntry
+import no.mummi.samling.data.sameKindEntry
+import no.mummi.samling.data.yearsText
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -52,7 +58,7 @@ import no.mummi.samling.ui.rememberPhotoFile
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DetailScreen(onBack: () -> Unit, onEdit: (String) -> Unit) {
+fun DetailScreen(onBack: () -> Unit, onEdit: (String) -> Unit, onRecognize: (CollectionItem) -> Unit) {
     val vm: DetailViewModel = viewModel(factory = MummiViewModelFactory)
     val item by vm.item.collectAsState()
     var confirmDelete by remember { mutableStateOf(false) }
@@ -80,7 +86,7 @@ fun DetailScreen(onBack: () -> Unit, onEdit: (String) -> Unit) {
             )
         },
     ) { padding ->
-        item?.let { Content(it, vm, Modifier.padding(padding)) }
+        item?.let { Content(it, vm, onRecognize, Modifier.padding(padding)) }
     }
 
     if (confirmDelete) {
@@ -105,9 +111,9 @@ fun DetailScreen(onBack: () -> Unit, onEdit: (String) -> Unit) {
 }
 
 @Composable
-private fun Content(item: CollectionItem, vm: DetailViewModel, modifier: Modifier) {
+private fun Content(item: CollectionItem, vm: DetailViewModel, onRecognize: (CollectionItem) -> Unit, modifier: Modifier) {
     Column(modifier.verticalScroll(rememberScrollState())) {
-        PhotoCarousel(item, vm.catalog.let { c -> item.catalogId?.takeIf { item.category == Category.Kopp }?.let(c::imageUri) })
+        PhotoCarousel(item, vm.catalog.sameKindEntry(item)?.let { vm.catalog.imageUri(it.id) })
         Column(Modifier.padding(horizontal = 16.dp, vertical = 0.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(item.name, style = MaterialTheme.typography.headlineMedium)
             Text(
@@ -128,6 +134,8 @@ private fun Content(item: CollectionItem, vm: DetailViewModel, modifier: Modifie
             }
         }
 
+        CatalogMatchSection(item, vm, onRecognize)
+
         val hasAbout = listOf(item.series, item.year?.toString(), item.season?.name, item.designer, item.motifSource).any { !it.isNullOrBlank() }
         if (hasAbout) Section(R.string.section_about) {
             Row2(R.string.field_series, item.series)
@@ -137,7 +145,7 @@ private fun Content(item: CollectionItem, vm: DetailViewModel, modifier: Modifie
             Row2(R.string.field_motif_source, item.motifSource)
         }
         vm.catalog.find(item.catalogId)?.description?.let { text ->
-            Section(if (item.category == Category.Kopp) R.string.catalog_about else R.string.catalog_about_motif) {
+            Section(if (vm.catalog.sameKindEntry(item) != null) R.string.catalog_about else R.string.catalog_about_motif) {
                 Text(text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
             }
         }
@@ -155,6 +163,43 @@ private fun Content(item: CollectionItem, vm: DetailViewModel, modifier: Modifie
             Row2(R.string.field_own_value, item.ownValueNok?.let { stringResource(R.string.price_nok, it) })
             Row2(R.string.field_note, item.note)
         }
+    }
+}
+
+/** Which catalog entry this item is matched with, with the ways to fix a wrong match. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun CatalogMatchSection(item: CollectionItem, vm: DetailViewModel, onRecognize: (CollectionItem) -> Unit) {
+    val linked = vm.catalog.find(item.catalogId)
+    val hasKey by vm.settings.hasKey.collectAsState()
+    var picking by remember { mutableStateOf(false) }
+    var chosen by remember { mutableStateOf<CatalogEntry?>(null) }
+    Section(R.string.section_match) {
+        ListItem(
+            leadingContent = if (linked != null) { { CatalogThumb(vm.catalog, linked.id, null) } } else null,
+            headlineContent = { Text(linked?.name ?: stringResource(R.string.match_none)) },
+            supportingContent = (linked?.yearsText() ?: if (linked == null) stringResource(R.string.match_none_hint) else null)?.let { { Text(it) } },
+        )
+        FlowRow(
+            Modifier.padding(horizontal = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            OutlinedButton(onClick = { picking = true }) { Text(stringResource(R.string.match_change)) }
+            if (linked != null) TextButton(onClick = { vm.relink(null) }) { Text(stringResource(R.string.match_remove)) }
+            if (item.motifPhotoPath != null && hasKey) {
+                OutlinedButton(onClick = { onRecognize(item) }) { Text(stringResource(R.string.match_recognize_again)) }
+            }
+        }
+    }
+    if (picking) CatalogPickerSheet(vm.catalog, onPick = { picking = false; chosen = it }, onDismiss = { picking = false })
+    chosen?.let { entry ->
+        AlertDialog(
+            onDismissRequest = { chosen = null },
+            title = { Text(stringResource(R.string.match_replace_title)) },
+            text = { Text(stringResource(R.string.match_replace_text)) },
+            confirmButton = { TextButton(onClick = { vm.relink(entry); chosen = null }) { Text(stringResource(R.string.match_replace_confirm)) } },
+            dismissButton = { TextButton(onClick = { chosen = null }) { Text(stringResource(R.string.action_cancel)) } },
+        )
     }
 }
 

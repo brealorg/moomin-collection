@@ -27,6 +27,9 @@ enum class AppColors { Dynamic, MoominBlue, MoominGreen, MoominRose }
 /** Light/dark: follow the phone or force one. */
 enum class Appearance { System, Light, Dark }
 
+/** Which picture the collection lists show: the user's own photo or the catalog picture. */
+enum class ListPictures { Own, Catalog }
+
 /** How the collection is laid out on the front page. */
 enum class ViewMode { Grid, List, Gallery }
 
@@ -89,6 +92,12 @@ class Settings(context: Context, private val secrets: SecretStore, private val b
     val appearance: StateFlow<Appearance> = _appearance
     fun setAppearance(a: Appearance) { prefs.edit().putString("appearance", a.name).apply(); _appearance.value = a }
 
+    private val _listPictures = MutableStateFlow(
+        runCatching { ListPictures.valueOf(prefs.getString("list_pictures", null) ?: "") }.getOrDefault(ListPictures.Own)
+    )
+    val listPictures: StateFlow<ListPictures> = _listPictures
+    fun setListPictures(p: ListPictures) { prefs.edit().putString("list_pictures", p.name).apply(); _listPictures.value = p }
+
     private val _viewMode = MutableStateFlow(
         runCatching { ViewMode.valueOf(prefs.getString("view_mode", null) ?: "") }.getOrDefault(ViewMode.List)
     )
@@ -112,6 +121,10 @@ class Settings(context: Context, private val secrets: SecretStore, private val b
     /** True once the start-up "what is your name" question was answered or skipped, so it is only asked once. */
     val nameAsked: StateFlow<Boolean> = _nameAsked
     fun markNameAsked() { prefs.edit().putBoolean("name_asked", true).apply(); _nameAsked.value = true }
+
+    /** Items the user has checked (type and catalog match) in the review (per phone). */
+    fun typeReviewed(): Set<String> = prefs.getStringSet("item_reviewed", emptySet()).orEmpty().toSet()
+    fun markTypeReviewed(id: String) { prefs.edit().putStringSet("item_reviewed", typeReviewed() + id).apply() }
 
     fun apiKey(): String? = secrets.get() ?: bundledKey
 

@@ -4,6 +4,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Coffee
 import androidx.compose.material3.Icon
@@ -42,7 +44,7 @@ fun CatalogThumb(catalog: Catalog, catalogId: String?, ownPhoto: String?, size: 
                 model = model,
                 contentDescription = null,
                 contentScale = if (own != null) ContentScale.Crop else ContentScale.Fit,
-                modifier = Modifier.size(size),
+                modifier = if (own != null) Modifier.size(size) else Modifier.size(size).padding(3.dp).graphicsLayer { translationX = this.size.width * HANDLE_SHIFT },
             )
         } else {
             Icon(Icons.Rounded.Coffee, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)

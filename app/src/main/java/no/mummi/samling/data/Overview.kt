@@ -18,11 +18,13 @@ data class ProgressGroup(
 
 /** Named series first, then decades in order. Entries without a year only count towards series. */
 fun buildGroups(catalog: Catalog, ownedIds: Set<String>): List<ProgressGroup> {
-    val series = catalog.entries.filter { it.series != null }
+    // Progress is about the mugs; plates, bowls and mini mugs in the catalog do not count towards a series.
+    val mugs = catalog.entries.filter { it.category == Category.Kopp }
+    val series = mugs.filter { it.series != null }
         .groupBy { it.series!! }
         .map { (name, list) -> ProgressGroup(ProgressGroup.Kind.Series, name, list, ownedIds) }
         .sortedBy { it.label }
-    val decades = catalog.entries.filter { it.year != null }
+    val decades = mugs.filter { it.year != null }
         .groupBy { it.year!! / 10 * 10 }
         .toSortedMap()
         .map { (decade, list) -> ProgressGroup(ProgressGroup.Kind.Decade, decade.toString(), list, ownedIds) }

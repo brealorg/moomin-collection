@@ -373,32 +373,37 @@ private fun MugLinkSection(f: FormState, vm: EditViewModel) {
             Text(stringResource(if (linked == null) R.string.mug_link_choose else R.string.mug_link_change))
         }
     }
-    if (picking) {
-        // Full height from the start and padded for the keyboard, so the results stay visible while typing.
-        ModalBottomSheet(
-            onDismissRequest = { picking = false },
-            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        ) {
-          Column(Modifier.imePadding()) {
+    if (picking) CatalogPickerSheet(vm.catalog, onPick = { vm.linkMug(it); picking = false }, onDismiss = { picking = false })
+}
+
+/** Full-height search list of the catalog; [onPick] gets the chosen mug. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun CatalogPickerSheet(catalog: no.mummi.samling.data.Catalog, onPick: (no.mummi.samling.data.CatalogEntry) -> Unit, onDismiss: () -> Unit) {
+    // Full height from the start and padded for the keyboard, so the results stay visible while typing.
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+    ) {
+        Column(Modifier.imePadding()) {
             var q by remember { mutableStateOf("") }
             SearchField(q, { q = it }, stringResource(R.string.catalog_search), Modifier.padding(bottom = 8.dp))
             val list = remember(q) {
-                vm.catalog.entries.filter { e ->
+                catalog.entries.filter { e ->
                     q.isBlank() || e.name.contains(q.trim(), ignoreCase = true) || e.otherNames.any { it.contains(q.trim(), ignoreCase = true) }
                 }
             }
             LazyColumn(contentPadding = WindowInsets.navigationBars.asPaddingValues()) {
                 items(list, key = { it.id }) { e ->
                     ListItem(
-                        modifier = Modifier.clickable { vm.linkMug(e); picking = false },
+                        modifier = Modifier.clickable { onPick(e) },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        leadingContent = { CatalogThumb(vm.catalog, e.id, null) },
+                        leadingContent = { CatalogThumb(catalog, e.id, null) },
                         headlineContent = { Text(e.name) },
                         supportingContent = e.yearsText()?.let { { Text(it) } },
                     )
                 }
             }
-          }
         }
     }
 }

@@ -43,4 +43,29 @@ class CatalogFillTest {
         val dup = Catalog(listOf(stinky, stinky.copy(id = "m999")))
         assertNull(dup.matchByName("Stinky in Action"))
     }
+
+    private val plate = stinky.copy(id = "p001", category = Category.Tallerken, year = null, series = "Moomin Classics")
+    private val mixed = Catalog(listOf(stinky, plate))
+
+    @Test fun nameMatchOnlyLooksAtTheSameKind() {
+        val samePlateName = Catalog(listOf(stinky, stinky.copy(id = "p001", category = Category.Tallerken)))
+        assertNull(samePlateName.matchByName("Stinky in Action"))                      // ambiguous without a kind
+        assertEquals("m113", samePlateName.matchByName("Stinky in Action", Category.Kopp)?.id)
+        assertEquals("p001", samePlateName.matchByName("Stinky in Action", Category.Tallerken)?.id)
+        assertNull(samePlateName.matchByName("Stinky in Action", Category.Bolle))
+    }
+
+    @Test fun sameKindEntryIgnoresAMugsIllustrationOnAPlate() {
+        assertEquals("m113", mixed.sameKindEntry(CollectionItem(name = "x", catalogId = "m113", category = Category.Kopp))?.id)
+        assertEquals("p001", mixed.sameKindEntry(CollectionItem(name = "x", catalogId = "p001", category = Category.Tallerken))?.id)
+        // a plate that only carries the mug's illustration
+        assertNull(mixed.sameKindEntry(CollectionItem(name = "x", catalogId = "m113", category = Category.Tallerken)))
+        assertNull(mixed.sameKindEntry(CollectionItem(name = "x", catalogId = null)))
+    }
+
+    @Test fun promptListMarksEverythingThatIsNotAMug() {
+        val lines = mixed.asPromptList().lines()
+        assertEquals(false, lines[0].contains("["))
+        assertEquals(true, lines[1].endsWith("[Tallerken]"))
+    }
 }
