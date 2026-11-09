@@ -1,13 +1,13 @@
-# Testguide – Moomin Collection (versjon 0.8.3)
+# Testguide – Moomin Collection (versjon 0.8.4)
 
 En app for å holde oversikt over Mummi-koppene dine. Dette er en testversjon, og jeg trenger at du bruker den litt og forteller meg hva som er rart, vanskelig eller mangler.
 
 ## 1. Installere (én gang)
-1. Få filen `moomin-collection-0.8.3.apk` over på telefonen din (e-post, Drive, Messenger eller kabel).
+1. Få filen `moomin-collection-0.8.4.apk` over på telefonen din (e-post, Drive, Messenger eller kabel).
 2. Åpne filen på telefonen. Android spør om du vil tillate installasjon fra denne kilden (f.eks. Chrome eller Filer): svar **Tillat** og gå tilbake, så starter installasjonen. Play Protect kan skanne appen og advare om en ukjent app: vent til skanningen er ferdig, og velg **Installer likevel**. Appen er laget privat til deg, så den er ikke i Play Store.
 3. Krever Android 8 eller nyere. Appen heter **Moomin Collection** og har et blått ikon med en kopp og et hjerte.
 4. Du trenger ingen konto, verken Google eller GitHub.
-5. Sjekksum (hvis du vil verifisere filen): `88b38d099d24d2e45f8709245001e377be485c8de2095ac1a9014174df75ec02`
+5. Sjekksum (hvis du vil verifisere filen): `1c49df0bf488f2d9f25c2091f5a5117fd9504b55d39dbe78059a3b20defdc5d0`
 
 ## 1b. Oppdateringer
 Etter første installasjon oppdaterer appen seg selv:
@@ -20,6 +20,7 @@ Etter første installasjon oppdaterer appen seg selv:
 
 ## 2. Oppsett 
 - **API-nøkkel:** du trenger ikke gjøre noe. En nøkkel følger med appen, og under **Innstillinger → API key** står det «Built-in key in use». Den bestemmer at appen kan kjenne igjen kopper fra bilde og slå opp priser. (Hvis jeg har lagt inn en annen nøkkel på telefonen din, står det «Your own key is in use»: trykk **Use built-in key instead**.)
+- **Ditt navn:** første gang du åpner appen spørres du «Hvem er du?». Skriv navnet ditt, så ser dere på hver kopp hvem som la den inn (under koppens navn på detaljsiden). Du kan endre det senere under **Innstillinger → Ditt navn / Your name**. Kopper som ble lagt inn før dette har ikke noe navn.
 - **Innstillinger → Language → Norsk** hvis du vil ha appen på norsk (den starter på engelsk).
 - Du kan også velge farger og lys/mørk utseende der.
 
@@ -43,7 +44,7 @@ Appen kan holde samlingen din og hans i synk, med bilder og ønskeliste, så der
 6. **Ønskelisten:** gå til fanen Ønskeliste. Skriv inn noe du ønsker deg i feltet øverst (for eksempel en minikopp som ikke finnes i katalogen) og trykk **+** eller Ferdig-tasten. Når du har kjøpt den, trykker du haken «Jeg har den nå», og så kan du åpne den og sette riktig type og legge til bilde.
 7. **Minikopper og andre typer:** når du legger til eller endrer en ting, velger du **Type**: Kopp, **Minikopp**, Bolle, Tallerken eller Annet. Minikopper har sitt eget filter på forsiden, og telles ikke sammen med de vanlige koppene. Når typen er Minikopp, Bolle eller Tallerken, kommer **«Illustrasjon fra kopp»**: velg koppen illustrasjonen er fra (søk i listen), så fylles navn, år og serie ut. De teller ikke som at du eier koppen, og de vises ikke som eide i katalogen.
 8. **Visning:** ikonet øverst på forsiden bytter mellom rutenett, liste og galleri. Hva liker du best?
-9. **Deling:** legg til en kopp på din telefon og se at den dukker opp på hans (og omvendt), med bilde.
+9. **Deling:** legg til en kopp på din telefon og se at den dukker opp på hans (og omvendt), med bilde. Står riktig navn under koppen («Lagt inn av …»)?
 10. **Oppdatering:** sjekk at Innstillinger viser riktig versjon og at «Check for updates» svarer med at du er à jour.
 11. **Backup:** Innstillinger → «Save backup (ZIP)». Lagre filen et trygt sted.
 12. **Automatisk backup:** Innstillinger → «Automatic backup» → **Choose folder**. Velg en mappe som Google Drive eller en annen sky synkroniserer. Appen lager da en backup av seg selv omtrent hver uke, og beholder de fire siste. Der står også når siste backup ble tatt.
