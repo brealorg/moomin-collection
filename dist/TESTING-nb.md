@@ -1,13 +1,13 @@
-# Testguide – Moomin Collection (versjon 0.8.4)
+# Testguide – Moomin Collection (versjon 0.8.5)
 
 En app for å holde oversikt over Mummi-koppene dine. Dette er en testversjon, og jeg trenger at du bruker den litt og forteller meg hva som er rart, vanskelig eller mangler.
 
 ## 1. Installere (én gang)
-1. Få filen `moomin-collection-0.8.4.apk` over på telefonen din (e-post, Drive, Messenger eller kabel).
+1. Få filen `moomin-collection-0.8.5.apk` over på telefonen din (e-post, Drive, Messenger eller kabel).
 2. Åpne filen på telefonen. Android spør om du vil tillate installasjon fra denne kilden (f.eks. Chrome eller Filer): svar **Tillat** og gå tilbake, så starter installasjonen. Play Protect kan skanne appen og advare om en ukjent app: vent til skanningen er ferdig, og velg **Installer likevel**. Appen er laget privat til deg, så den er ikke i Play Store.
 3. Krever Android 8 eller nyere. Appen heter **Moomin Collection** og har et blått ikon med en kopp og et hjerte.
 4. Du trenger ingen konto, verken Google eller GitHub.
-5. Sjekksum (hvis du vil verifisere filen): `1c49df0bf488f2d9f25c2091f5a5117fd9504b55d39dbe78059a3b20defdc5d0`
+5. Sjekksum (hvis du vil verifisere filen): `d940c0a970d50ca8872c61dababf2eefee8ffa53040ca75e9152952864bc520e`
 
 ## 1b. Oppdateringer
 Etter første installasjon oppdaterer appen seg selv:
@@ -50,6 +50,12 @@ Appen kan holde samlingen din og hans i synk, med bilder og ønskeliste, så der
 12. **Automatisk backup:** Innstillinger → «Automatic backup» → **Choose folder**. Velg en mappe som Google Drive eller en annen sky synkroniserer. Appen lager da en backup av seg selv omtrent hver uke, og beholder de fire siste. Der står også når siste backup ble tatt.
 13. **Angre sletting:** slett en kopp, og trykk **Angre** i meldingen nederst. Slettede ting ligger også i Innstillinger → **Nylig slettet**, med «Gjenopprett». Slette-dialogen sier også hvor du finner dem.
 14. **Samme kopp to ganger:** legger du inn en kopp du allerede har, spør appen «Legge til et eksemplar til?». Svar Ja hvis du faktisk har to.
+15. **Tallerkener og skåler:** ta bilde av en tallerken eller en skål. Appen ser nå selv om det er kopp, minikopp, skål eller tallerken (øverst står «Ser ut som: Tallerken»), og katalogen har rundt 200 tallerkener og skåler, også utgåtte. Stemmer typen, og fant den riktig modell?
+16. **Feil treff?** Åpne en ting og se under **Katalogtreff**: trykk **Bytt** for å velge en annen oppføring, **Fjern treff** eller **Gjenkjenn på nytt** (AI leser bildene en gang til, også teksten på baksiden). Der ser du også alle bildene dine (side 1, side 2, bunn) og katalogbildet ved siden av hverandre, så du selv kan avgjøre om det er samme ting.
+17. **Zoom:** trykk på et bilde på tingen, så åpnes det fullskjerm. Klyp eller dobbelttrykk for å zoome, og dra for å flytte. Prøv å lese den lille skriften på baksiden.
+18. **Ikke i katalogen:** finnes ikke tingen i katalogen (utgått, eller ikke funnet)? Trykk **Legg til i katalogen** under Katalogtreff. Da blir den en egen oppføring med ditt bilde, som dere begge ser i katalogen, og som AI kan foreslå neste gang. **Fjern fra katalogen** tar den bort igjen.
+19. **Katalogbilder i samlingen:** Innstillinger → **Bilder i samlingen** lar deg vise katalogbildene i stedet for dine egne bilder i samlingen. Hvilket liker du best?
+20. **Sjekk typer:** Innstillinger → **Sjekk ting** går gjennom tingene dine én og én, slik at de som ble lagt inn som kopp men egentlig er tallerkener eller skåler kan rettes.
 
 ## 4. Hva jeg gjerne vil vite
 - Var det noe du ikke skjønte uten at jeg forklarte det?
@@ -62,6 +68,6 @@ Skriv gjerne opp koppens navn og hva du gjorde når noe gikk galt. Et skjermbild
 
 ## 5. Bra å vite
 - Bildene dine sendes til en AI-tjeneste (Claude) når appen kjenner igjen en kopp eller leser et stempel. De lagres ellers bare på telefonen din.
-- Beskrivelsene og katalogbildene er fra moomin.com og brukes bare i denne private appen.
+- Beskrivelsene og katalogbildene er fra moomin.com, Moomin Arabia-butikken og finmug.fi, og brukes bare i denne private appen.
 - Prisanslagene er grove og bygger ofte på utropspriser, ikke på hva koppene faktisk selges for.
 - Det finnes en månedlig grense for hvor mange AI-oppslag appen gjør (Innstillinger). Hvis du når den, får du beskjed.
