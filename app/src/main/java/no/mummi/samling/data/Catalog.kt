@@ -26,6 +26,10 @@ data class CatalogEntry(
     val nameFi: String? = null,
     /** Finn search words from what Norwegian shops call this mug (only some mugs have them). */
     val finnQuery: String? = null,
+    /** Added by the user from one of their own items (id "u-<itemId>"); not part of the bundled catalog. */
+    val custom: Boolean = false,
+    /** For custom entries: file URI of the item's own photo, used as the catalog picture. */
+    val localImage: String? = null,
 )
 
 /**
@@ -63,11 +67,25 @@ fun CatalogEntry.yearsText(): String? = when {
     else -> year.toString()
 }
 
-class Catalog(val entries: List<CatalogEntry>, private val imageIds: Set<String> = emptySet()) {
-    /** Asset path of the bundled catalog picture for [id], or null if there is none. */
-    fun imageUri(id: String): String? = if (id in imageIds) "file:///android_asset/catalog-img/$id.jpg" else null
+class Catalog(private val bundled: List<CatalogEntry>, private val imageIds: Set<String> = emptySet()) {
+    private val customEntries = kotlinx.coroutines.flow.MutableStateFlow<List<CatalogEntry>>(emptyList())
+    /** Entries the user added from their own items; emits again whenever they change. */
+    val custom: kotlinx.coroutines.flow.StateFlow<List<CatalogEntry>> = customEntries
 
-    fun find(id: String?): CatalogEntry? = id?.let { wanted -> entries.firstOrNull { it.id == wanted } }
+    fun setCustom(list: List<CatalogEntry>) { customEntries.value = list }
+
+    /** The bundled catalog plus the user's own entries. */
+    val entries: List<CatalogEntry> get() = bundled + customEntries.value
+
+    /** Asset path of the bundled catalog picture for [id], or null if there is none. */
+    fun imageUri(id: String): String? =
+        if (id in imageIds) "file:///android_asset/catalog-img/$id.jpg"
+        else customEntries.value.firstOrNull { it.id == id }?.localImage
+
+    fun find(id: String?): CatalogEntry? = id?.let { wanted ->
+        if (wanted.startsWith("u-")) customEntries.value.firstOrNull { it.id == wanted }
+        else bundled.firstOrNull { it.id == wanted }
+    }
 
     /** Compact one-line-per-item listing for the recognition prompt. */
     fun asPromptList(): String = entries.joinToString("\n") { e ->
@@ -109,3 +127,10 @@ class Catalog(val entries: List<CatalogEntry>, private val imageIds: Set<String>
         }.getOrDefault(Catalog(emptyList()))
     }
 }
+
+/** A catalog entry built from one of the user's own items that they added to the catalog. */
+fun CollectionItem.toCatalogEntry(photoUri: String?) = CatalogEntry(
+    id = "u-$id", name = name, otherNames = emptyList(), category = category, year = year, yearEnd = null,
+    ongoing = false, season = season, series = series, designer = designer, motifSource = motifSource, stamp = null,
+    custom = true, localImage = photoUri,
+)

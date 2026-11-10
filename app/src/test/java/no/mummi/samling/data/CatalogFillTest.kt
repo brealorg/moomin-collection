@@ -68,4 +68,20 @@ class CatalogFillTest {
         assertEquals(false, lines[0].contains("["))
         assertEquals(true, lines[1].endsWith("[Tallerken]"))
     }
+
+    @Test fun itemsAddedToTheCatalogBecomeEntries() {
+        val plate = CollectionItem(id = "abc", name = "Snorkmaiden pink", category = Category.Tallerken, year = 2013, catalogId = "u-abc", inCatalog = true)
+        val cat = Catalog(listOf(stinky))
+        cat.setCustom(listOf(plate.toCatalogEntry("file:///photos/p1.jpg")))
+        assertEquals(2, cat.entries.size)
+        val e = cat.find("u-abc")!!
+        assertEquals("Snorkmaiden pink", e.name)
+        assertEquals(true, e.custom)
+        assertEquals("file:///photos/p1.jpg", cat.imageUri("u-abc"))
+        assertSame(e, cat.sameKindEntry(plate))
+        assertEquals(true, cat.asPromptList().contains("u-abc | Snorkmaiden pink | 2013 | [Tallerken]"))
+        cat.setCustom(emptyList())
+        assertNull(cat.find("u-abc"))
+        assertEquals(1, cat.entries.size)
+    }
 }

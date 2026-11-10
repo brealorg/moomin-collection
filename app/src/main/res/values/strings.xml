@@ -136,9 +136,12 @@
     <string name="review_hint">Changing the match replaces the name, series, year and designer with the catalog\'s. Tap the type to confirm and go on.</string>
     <string name="section_match">Catalog match</string>
     <string name="match_none">Not matched to the catalog</string>
-    <string name="match_none_hint">Nothing in the catalog fits, or it has not been checked</string>
+    <string name="match_none_hint">Nothing in the catalog fits, or it has not been checked. You can add it to the catalog yourself, so the next one like it is found.</string>
     <string name="match_change">Change</string>
     <string name="match_remove">Remove match</string>
+    <string name="match_add_to_catalog">Add to catalog</string>
+    <string name="match_in_catalog">In the catalog (added by you)</string>
+    <string name="match_remove_from_catalog">Remove from catalog</string>
     <string name="match_recognize_again">Recognize again</string>
     <string name="match_replace_title">Replace the details?</string>
     <string name="match_replace_text">The name, series, year, season and designer are replaced with the catalog\'s. Your notes, prices, condition and photos are kept.</string>

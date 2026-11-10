@@ -19,7 +19,7 @@ data class ProgressGroup(
 /** Named series first, then decades in order. Entries without a year only count towards series. */
 fun buildGroups(catalog: Catalog, ownedIds: Set<String>): List<ProgressGroup> {
     // Progress is about the mugs; plates, bowls and mini mugs in the catalog do not count towards a series.
-    val mugs = catalog.entries.filter { it.category == Category.Kopp }
+    val mugs = catalog.entries.filter { it.category == Category.Kopp && !it.custom }
     val series = mugs.filter { it.series != null }
         .groupBy { it.series!! }
         .map { (name, list) -> ProgressGroup(ProgressGroup.Kind.Series, name, list, ownedIds) }

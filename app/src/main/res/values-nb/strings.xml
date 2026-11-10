@@ -136,9 +136,12 @@
     <string name="review_hint">Bytter du treff, erstattes navn, serie, år og designer med katalogens. Trykk typen for å bekrefte og gå videre.</string>
     <string name="section_match">Katalogtreff</string>
     <string name="match_none">Ikke koblet til katalogen</string>
-    <string name="match_none_hint">Ingenting i katalogen passer, eller den er ikke sjekket</string>
+    <string name="match_none_hint">Ingenting i katalogen passer, eller den er ikke sjekket. Du kan legge den til i katalogen selv, så neste som ligner blir funnet.</string>
     <string name="match_change">Bytt</string>
     <string name="match_remove">Fjern treff</string>
+    <string name="match_add_to_catalog">Legg til i katalogen</string>
+    <string name="match_in_catalog">I katalogen (lagt til av dere)</string>
+    <string name="match_remove_from_catalog">Fjern fra katalogen</string>
     <string name="match_recognize_again">Gjenkjenn på nytt</string>
     <string name="match_replace_title">Erstatte detaljene?</string>
     <string name="match_replace_text">Navn, serie, år, sesong og designer erstattes med katalogens. Notater, priser, tilstand og bilder beholdes.</string>

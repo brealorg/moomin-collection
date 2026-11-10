@@ -7,7 +7,7 @@ import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
-@Database(entities = [CollectionItem::class, PricePoint::class], version = 5, exportSchema = true)
+@Database(entities = [CollectionItem::class, PricePoint::class], version = 6, exportSchema = true)
 abstract class MummiDatabase : RoomDatabase() {
     abstract fun collectionDao(): CollectionDao
     abstract fun pricePointDao(): PricePointDao
@@ -46,9 +46,16 @@ abstract class MummiDatabase : RoomDatabase() {
             }
         }
 
+        /** v6: items the user added to the catalog. */
+        private val MIGRATION_5_6 = object : Migration(5, 6) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE items ADD COLUMN inCatalog INTEGER NOT NULL DEFAULT 0")
+            }
+        }
+
         fun create(context: Context): MummiDatabase =
             Room.databaseBuilder(context, MummiDatabase::class.java, "mummi.db")
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
                 .build()
     }
 }

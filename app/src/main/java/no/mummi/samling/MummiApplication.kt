@@ -14,6 +14,7 @@ import no.mummi.samling.data.PhotoStore
 import no.mummi.samling.data.RoomBackupStore
 import no.mummi.samling.data.SecretStore
 import no.mummi.samling.data.Settings
+import no.mummi.samling.data.toCatalogEntry
 
 class MummiApplication : Application() {
     private val db: MummiDatabase by lazy { MummiDatabase.create(this) }
@@ -62,6 +63,14 @@ class MummiApplication : Application() {
         CoroutineScope(Dispatchers.IO).launch {
             runCatching { photoStore.sweep(repository.referencedPhotos()) }
             runCatching { repository.removeEmptyPricePoints() }
+            // Items the user added to the catalog become catalog entries (and follow the sync like any item).
+            launch {
+                repository.catalogSources().collect { list ->
+                    catalog.setCustom(list.map { item ->
+                        item.toCatalogEntry(item.motifPhotoPath?.let { photoStore.file(it) }?.takeIf { it.isFile }?.let { "file://" + it.absolutePath })
+                    })
+                }
+            }
             sharing.start()
             runCatching { autoBackup.runIfDue() }
             updates.checkIfDue()

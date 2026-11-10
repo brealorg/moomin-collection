@@ -27,6 +27,10 @@ interface CollectionDao {
     @Query("SELECT * FROM items WHERE id = :id")
     suspend fun getRaw(id: String): CollectionItem?
 
+    /** Items the user added to the catalog; they act as catalog entries ("u-<id>"). */
+    @Query("SELECT * FROM items WHERE inCatalog = 1 AND deletedAt IS NULL")
+    fun observeCatalogSources(): Flow<List<CollectionItem>>
+
     @Upsert
     suspend fun upsert(item: CollectionItem)
 

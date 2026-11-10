@@ -75,11 +75,29 @@ class CollectionRepository(
      */
     suspend fun relink(id: String, entry: CatalogEntry?) {
         val raw = dao.getRaw(id) ?: return
-        val updated = if (entry == null) raw.copy(catalogId = null) else raw.copy(
+        val ownEntry = "u-$id"
+        val base = if (raw.inCatalog && entry?.id != ownEntry) raw.copy(inCatalog = false) else raw
+        val updated = if (entry == null) base.copy(catalogId = null) else base.copy(
             catalogId = entry.id, name = entry.name, series = entry.series, year = entry.year,
             season = entry.season, designer = entry.designer, motifSource = entry.motifSource,
         )
         dao.upsert(updated.copy(updatedAt = System.currentTimeMillis()))
+        sync.itemChanged(id)
+    }
+
+    /** Items the user added to the catalog, as catalog entries are built from them. */
+    fun catalogSources(): Flow<List<CollectionItem>> = dao.observeCatalogSources()
+
+    /** "Add to catalog": the item becomes catalog entry "u-<id>" (so later scans of the same thing can match it) and links to it. */
+    suspend fun addToCatalog(id: String) {
+        val raw = dao.getRaw(id) ?: return
+        dao.upsert(raw.copy(inCatalog = true, catalogId = "u-$id", updatedAt = System.currentTimeMillis()))
+        sync.itemChanged(id)
+    }
+
+    suspend fun removeFromCatalog(id: String) {
+        val raw = dao.getRaw(id) ?: return
+        dao.upsert(raw.copy(inCatalog = false, catalogId = raw.catalogId?.takeIf { it != "u-$id" }, updatedAt = System.currentTimeMillis()))
         sync.itemChanged(id)
     }
 

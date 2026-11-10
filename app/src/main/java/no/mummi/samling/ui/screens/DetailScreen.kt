@@ -179,14 +179,19 @@ private fun CatalogMatchSection(item: CollectionItem, vm: DetailViewModel, onRec
         ListItem(
             leadingContent = if (linked != null) { { CatalogThumb(vm.catalog, linked.id, null) } } else null,
             headlineContent = { Text(linked?.name ?: stringResource(R.string.match_none)) },
-            supportingContent = (linked?.yearsText() ?: if (linked == null) stringResource(R.string.match_none_hint) else null)?.let { { Text(it) } },
+            supportingContent = (
+                if (linked?.custom == true) stringResource(R.string.match_in_catalog)
+                else linked?.yearsText() ?: if (linked == null) stringResource(R.string.match_none_hint) else null
+                )?.let { { Text(it) } },
         )
         FlowRow(
             Modifier.padding(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             OutlinedButton(onClick = { picking = true }) { Text(stringResource(R.string.match_change)) }
-            if (linked != null) TextButton(onClick = { vm.relink(null) }) { Text(stringResource(R.string.match_remove)) }
+            if (item.inCatalog) TextButton(onClick = { vm.removeFromCatalog() }) { Text(stringResource(R.string.match_remove_from_catalog)) }
+            else if (linked != null) TextButton(onClick = { vm.relink(null) }) { Text(stringResource(R.string.match_remove)) }
+            if (linked == null) OutlinedButton(onClick = { vm.addToCatalog() }) { Text(stringResource(R.string.match_add_to_catalog)) }
             if (item.motifPhotoPath != null && hasKey) {
                 OutlinedButton(onClick = { onRecognize(item) }) { Text(stringResource(R.string.match_recognize_again)) }
             }

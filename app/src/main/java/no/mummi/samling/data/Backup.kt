@@ -167,7 +167,7 @@ fun CollectionItem.toJson(): JSONObject = JSONObject().apply {
     put("note", note ?: JSONObject.NULL); put("motifPhotoPath", motifPhotoPath ?: JSONObject.NULL)
     put("bottomPhotoPath", bottomPhotoPath ?: JSONObject.NULL); put("stampInfo", stampInfo ?: JSONObject.NULL)
     put("motifBackPhotoPath", motifBackPhotoPath ?: JSONObject.NULL)
-    put("addedBy", addedBy ?: JSONObject.NULL)
+    put("addedBy", addedBy ?: JSONObject.NULL); put("inCatalog", inCatalog)
     put("createdAt", createdAt); put("updatedAt", updatedAt); put("deletedAt", deletedAt ?: JSONObject.NULL)
 }
 
@@ -184,7 +184,7 @@ fun itemFromJson(o: JSONObject) = CollectionItem(
     originalBox = o.optBoolean("originalBox"), purchasePriceNok = o.int("purchasePriceNok"), ownValueNok = o.int("ownValueNok"),
     note = o.str("note"), motifPhotoPath = o.str("motifPhotoPath"), motifBackPhotoPath = o.str("motifBackPhotoPath"),
     bottomPhotoPath = o.str("bottomPhotoPath"), stampInfo = o.str("stampInfo"),
-    addedBy = o.str("addedBy"), createdAt = o.getLong("createdAt"), updatedAt = o.getLong("updatedAt"), deletedAt = o.lng("deletedAt"),
+    addedBy = o.str("addedBy"), inCatalog = o.optBoolean("inCatalog"), createdAt = o.getLong("createdAt"), updatedAt = o.getLong("updatedAt"), deletedAt = o.lng("deletedAt"),
 )
 
 fun PricePoint.toJson(): JSONObject = JSONObject().apply {

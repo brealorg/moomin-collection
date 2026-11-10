@@ -43,6 +43,8 @@ data class CollectionItem(
     val stampInfo: String? = null,
     /** Name of the person who added it (from Settings on the phone that created it); null for older items. */
     val addedBy: String? = null,
+    /** The user put this item into the catalog (for things the built-in catalog lacks): it then has the catalog id "u-<id>". */
+    @androidx.room.ColumnInfo(defaultValue = "0") val inCatalog: Boolean = false,
     val createdAt: Long = System.currentTimeMillis(),
     val updatedAt: Long = createdAt,
     val deletedAt: Long? = null,

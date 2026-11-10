@@ -109,6 +109,9 @@ class DetailViewModel(
         }
     }
 
+    /** Not in the catalog: make this item a catalog entry of its own. */
+    fun addToCatalog() { viewModelScope.launch { repo.addToCatalog(id) } }
+    fun removeFromCatalog() { viewModelScope.launch { repo.removeFromCatalog(id) } }
     /** Wrong catalog match: point the item at another entry (null removes the link). */
     fun relink(entry: CatalogEntry?) { viewModelScope.launch { repo.relink(id, entry) } }
 
@@ -541,7 +544,7 @@ class CatalogViewModel(private val repo: CollectionRepository, val catalog: Cata
     /** Null = all kinds. */
     val kind = MutableStateFlow<Category?>(null)
 
-    val entries: StateFlow<List<CatalogEntry>> = combine(query, kind) { q, k ->
+    val entries: StateFlow<List<CatalogEntry>> = combine(query, kind, catalog.custom) { q, k, _ ->
             catalog.entries.filter { e ->
                 (k == null || e.category == k) &&
                     (q.isBlank() || e.name.contains(q.trim(), ignoreCase = true) || e.otherNames.any { it.contains(q.trim(), ignoreCase = true) })
