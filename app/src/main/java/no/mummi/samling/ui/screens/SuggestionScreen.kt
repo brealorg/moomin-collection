@@ -130,6 +130,13 @@ fun SuggestionScreen(
                         stringResource(R.string.suggest_looks_like, stringResource(s.result.itemType.label)),
                         style = MaterialTheme.typography.titleMedium,
                     )
+                    if (list.first().catalogId == null) {
+                        Text(
+                            stringResource(R.string.suggest_not_in_catalog_hint),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                     Text(stringResource(R.string.suggest_best), style = MaterialTheme.typography.titleMedium)
                     Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         list.forEachIndexed { i, c ->

@@ -47,7 +47,7 @@
     <string name="mug_link_choose">Velg kopp</string>
     <string name="mug_link_change">Bytt kopp</string>
     <string name="mug_link_clear">Fjern kobling</string>
-    <string name="catalog_about_motif">Om koppen den bygger på</string>
+    <string name="catalog_about_motif">Om originalen den bygger på</string>
     <string name="search_clear">Tøm søk</string>
     <string name="empty_no_matches">Ingen treff</string>
     <string name="empty_no_matches_hint">Prøv et annet søk eller filter.</string>
@@ -158,6 +158,7 @@
     <string name="suggest_catalog_years">Fra katalogen · produsert %1$s</string>
     <string name="suggest_in_catalog">Fra katalogen</string>
     <string name="suggest_not_in_catalog">Ikke i katalogen</string>
+    <string name="suggest_not_in_catalog_hint">Dette ser ut som en ting som ikke finnes i katalogen (den kan være utgått). Du kan legge den til med foreslått navn, eller velge en av katalogoppføringene under hvis det virkelig er den samme.</string>
     <string name="suggest_confidence">Sikkerhet: %1$d %%</string>
     <string name="error_no_key">Du må legge inn en API-nøkkel i innstillingene for at appen skal kjenne igjen ting.</string>
     <string name="error_auth">API-nøkkelen ble avvist. Sjekk at den er riktig i innstillingene.</string>

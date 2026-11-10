@@ -87,13 +87,19 @@ added = 0
 seen = set(have_names)
 for nm, kind, url, body, year, img, source in cands:
     key = norm(nm)
-    if url in have_urls or key in seen:
+    if url in have_urls:
+        continue
+    if key in seen and source == "moominarabia.com":
+        # Same name already in the catalog (often another size, e.g. 15cm saucer vs 19cm plate): keep both, tell sizes apart.
+        nm = f"{nm} ({kind})"
+        key = norm(nm)
+    if key in seen:
         continue
     if source == "finnstyle.com" and not year and any(k.startswith(key.split()[0]) for k in seen):
         continue  # the Arabia shop already lists this plate under its colour name
     # same motif in several sizes: say which
     dup = [c for c in cands if norm(c[0]) == key]
-    label = f"{nm} ({kind})" if len(dup) > 1 else nm
+    label = f"{nm} ({kind})" if len(dup) > 1 and not nm.endswith(")") else nm
     if norm(label) in seen:
         continue
     seen.add(key if len(dup) == 1 else norm(label))

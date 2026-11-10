@@ -47,7 +47,7 @@
     <string name="mug_link_choose">Choose mug</string>
     <string name="mug_link_change">Change mug</string>
     <string name="mug_link_clear">Remove link</string>
-    <string name="catalog_about_motif">About the mug it is based on</string>
+    <string name="catalog_about_motif">About the original it is based on</string>
     <string name="search_clear">Clear search</string>
     <string name="empty_no_matches">No matches</string>
     <string name="empty_no_matches_hint">Try another search or filter.</string>
@@ -158,6 +158,7 @@
     <string name="suggest_catalog_years">From the catalog · produced %1$s</string>
     <string name="suggest_in_catalog">From the catalog</string>
     <string name="suggest_not_in_catalog">Not in the catalog</string>
+    <string name="suggest_not_in_catalog_hint">This looks like an item that is not in the catalog (it may be discontinued). You can add it with the suggested name, or pick one of the catalog entries below if it really is the same.</string>
     <string name="suggest_confidence">Confidence: %1$d%%</string>
     <string name="error_no_key">Add an API key in Settings so the app can recognise items.</string>
     <string name="error_auth">The API key was rejected. Check that it is correct in Settings.</string>

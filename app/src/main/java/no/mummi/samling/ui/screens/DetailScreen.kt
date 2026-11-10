@@ -2,6 +2,7 @@ package no.mummi.samling.ui.screens
 
 import no.mummi.samling.data.Category
 import no.mummi.samling.ui.LocalUndoDelete
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -216,6 +217,10 @@ private fun PhotoCarousel(item: CollectionItem, catalogImage: String?) {
     ).map { (name, label) -> PhotoSlide(name, null, label) } +
         listOfNotNull(catalogImage?.let { PhotoSlide(null, it, R.string.photo_catalog) })
     if (photos.isEmpty()) return
+    var viewing by remember { mutableStateOf<Int?>(null) }
+    viewing?.let { start ->
+        PhotoViewer(photos.map { StripPhoto(it.label, it.name, it.catalogUri) }, start, onDismiss = { viewing = null })
+    }
     HorizontalUncontainedCarousel(
         state = rememberCarouselState { photos.size },
         itemWidth = 280.dp,
@@ -228,7 +233,7 @@ private fun PhotoCarousel(item: CollectionItem, catalogImage: String?) {
             model = slide.catalogUri ?: rememberPhotoFile(slide.name),
             contentDescription = stringResource(slide.label),
             contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize().maskClip(MaterialTheme.shapes.extraLarge),
+            modifier = Modifier.fillMaxSize().maskClip(MaterialTheme.shapes.extraLarge).clickable { viewing = index },
         )
     }
 }

@@ -64,7 +64,7 @@ class Recognizer(
                 append("No catalog is available: set catalogId to null and give your best name for the item.")
             } else {
                 append("Prefer items from this catalog (format: id | name | other names | year | season | series | [type if not a mug]). ")
-                append("Use the catalog id when the item matches; use null if it is not in the catalog.\n\nCATALOG:\n")
+                append("Use the catalog id only when the item is really that catalog entry: same illustration and colours, same kind of item. The catalog is incomplete (discontinued and older items are often missing). A different colour (for example a pink Snorkmaiden versus a lilac one), a different character or a different kind of item is a different item, so do not pick the nearest entry just to have a match. When the exact item is not listed, put a candidate with catalogId null first, with your best name for it (character or motif, colour, and the year or name printed on the label if readable) and an honest confidence, and list the nearest catalog entries after it as lower-confidence alternatives.\n\nCATALOG:\n")
                 append(catalog.asPromptList())
             }
         }

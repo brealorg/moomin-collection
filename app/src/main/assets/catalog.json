@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "Facts only (name, other names, years). Source: moomin.com mug guide; numbering is not official. Plates, bowls and mini mugs: moominarabia.com shop.",
+ "note": "Facts only (name, other names, years). Source: moomin.com mug guide; numbering is not official. Plates, bowls and mini mugs: moominarabia.com shop. Discontinued plates and bowls: finmug.fi.",
  "items": [
   {
    "id": "m001",
@@ -2312,7 +2312,7 @@
   },
   {
    "id": "p019",
-   "name": "Family time",
+   "name": "Family time (saucer 15cm)",
    "category": "Tallerken",
    "description": "The Moomin family cherishes their time together, finding joy in each other's presence—even in quiet moments. The collection is a testimony to what it means to be a family.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-saucer-15cm-family-time",
@@ -2957,6 +2957,1111 @@
    "description": "Join the Moomins at the beach for a picnic with the Arabia Moomin Beach Day Seasonal Plate. Here, Moominmamma prepares the picnic, and when Snorkmaiden invites Moomintroll for a dip in the water, he's too busy digging for shells and buttons. Offshore comes Muddler, who decides to join the party. Adapted from author Tove Jansson's original comic strip \"Hosulin kosinta\" from 1959, the plate is illuminated with pastel hues of turquoise, purple and more to bring out the soft and sunny shades of summertime. The limited-edition 2025 seasonal plate is crafted from durable vitro-porcelain, which is microwave, freezer, and dishwasher safe for everyday indulgence.",
    "moreUrl": "https://finnstyle.com/products/arabia-moomin-beach-day-plate-seasonal-2025",
    "source": "finnstyle.com"
+  },
+  {
+   "id": "p045",
+   "name": "Little My Red",
+   "category": "Tallerken",
+   "year": 2015,
+   "yearEnd": 2021,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-pikkumyy-punainen",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p046",
+   "name": "Stockmann",
+   "category": "Tallerken",
+   "year": 2015,
+   "yearEnd": 2015,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-stockmann",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p047",
+   "name": "Adventure",
+   "category": "Tallerken",
+   "year": 2009,
+   "yearEnd": 2013,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-seikkailu",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p048",
+   "name": "Snorkmaiden Yellow",
+   "category": "Tallerken",
+   "year": 2003,
+   "yearEnd": 2007,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-niiskuneiti-ja-aarrearkku-keltainen",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p049",
+   "name": "Thingumy and Bob",
+   "category": "Tallerken",
+   "year": 2006,
+   "yearEnd": 2007,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-tiuhti-ja-viuhti",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p050",
+   "name": "Love",
+   "category": "Tallerken",
+   "year": 2006,
+   "ongoing": true,
+   "moreUrl": "https://finmug.fi/en/products/moomin-plate-love",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p051",
+   "name": "Moomintroll turquoise",
+   "category": "Tallerken",
+   "year": 2013,
+   "yearEnd": 2018,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-muumipeikko-turkoosi",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p052",
+   "name": "Moominmamma and Berries Red",
+   "category": "Tallerken",
+   "year": 2002,
+   "yearEnd": 2007,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-muumimamma-ja-marjat-punainen",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p053",
+   "name": "Moomintroll on Ice",
+   "category": "Tallerken",
+   "year": 2002,
+   "yearEnd": 2007,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-muumipeikko-jaeaellae-sininen",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p054",
+   "name": "Hemulen",
+   "category": "Tallerken",
+   "year": 2004,
+   "yearEnd": 2006,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-hemuli",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p055",
+   "name": "Moomin Dance",
+   "category": "Tallerken",
+   "year": 2012,
+   "yearEnd": 2013,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-muumitanssi",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p056",
+   "name": "Snorkmaiden pink",
+   "category": "Tallerken",
+   "year": 2013,
+   "yearEnd": 2019,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-niiskuneiti-vaaleanpunainen",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p057",
+   "name": "Moominpappa Black",
+   "category": "Tallerken",
+   "year": 2002,
+   "yearEnd": 2007,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-muumipappa-tuumiskelee-musta",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p058",
+   "name": "Too-Ticky Blue",
+   "category": "Tallerken",
+   "year": 2006,
+   "yearEnd": 2007,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-tuutikki-sininen",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p059",
+   "name": "Fillyjonk",
+   "category": "Tallerken",
+   "year": 2005,
+   "yearEnd": 2006,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-vilijonkka",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p060",
+   "name": "Moominmamma Apricot",
+   "category": "Tallerken",
+   "year": 2014,
+   "yearEnd": 2020,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-muumimamma-oranssi",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p061",
+   "name": "Running",
+   "category": "Tallerken",
+   "year": 2011,
+   "yearEnd": 2013,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-juoksujalka",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p062",
+   "name": "Together",
+   "category": "Tallerken",
+   "year": 2011,
+   "yearEnd": 2013,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-yhdessae",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p063",
+   "name": "Stinky",
+   "category": "Tallerken",
+   "year": 2003,
+   "yearEnd": 2006,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-haisuli",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p064",
+   "name": "Little My Glider Green",
+   "category": "Tallerken",
+   "year": 2002,
+   "yearEnd": 2007,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-pikkumyy-liukumaeessae-vihreae",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p065",
+   "name": "Moominpappa Dark Blue",
+   "category": "Tallerken",
+   "year": 2014,
+   "yearEnd": 2022,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-muumipappa-sininen",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p066",
+   "name": "Family",
+   "category": "Tallerken",
+   "year": 2004,
+   "yearEnd": 2007,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-perhe",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p067",
+   "name": "Groke",
+   "category": "Tallerken",
+   "year": 2005,
+   "yearEnd": 2007,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-moerkoe",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p068",
+   "name": "Spring Melody",
+   "category": "Tallerken",
+   "year": 2012,
+   "yearEnd": 2013,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-kevaetsaevel",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p069",
+   "name": "Children's Day Barnens dag",
+   "category": "Tallerken",
+   "year": 1977,
+   "yearEnd": 1977,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-lasten-paiva-barnens-dag-1977",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p070",
+   "name": "Snufkin Blue",
+   "category": "Tallerken",
+   "year": 2004,
+   "yearEnd": 2006,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-nuuskamuikkunen-sininen",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p071",
+   "name": "Sniff Brown",
+   "category": "Tallerken",
+   "year": 2004,
+   "yearEnd": 2006,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-nipsu-ruskea",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b037",
+   "name": "Moominpappa Black",
+   "category": "Bolle",
+   "year": 2004,
+   "yearEnd": 2013,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumipappa-tuumiskelee",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b038",
+   "name": "Moominmamma and Berries Red",
+   "category": "Bolle",
+   "year": 2004,
+   "yearEnd": 2013,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-muumimamma-ja-marjat",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b039",
+   "name": "Moomintroll on Ice",
+   "category": "Bolle",
+   "year": 2004,
+   "yearEnd": 2012,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-muumipeikko-jaalla",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b040",
+   "name": "Little My Glider Green",
+   "category": "Bolle",
+   "year": 2004,
+   "yearEnd": 2008,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-pikku-myy-liukumaessa-vihrea",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b041",
+   "name": "Sniff Brown",
+   "category": "Bolle",
+   "year": 2004,
+   "yearEnd": 2008,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-nipsu-ruskea",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b042",
+   "name": "Family",
+   "category": "Bolle",
+   "year": 2004,
+   "yearEnd": 2010,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-perhe",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b043",
+   "name": "Fillyjonk",
+   "category": "Bolle",
+   "year": 2005,
+   "yearEnd": 2013,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-vilijonkka",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b044",
+   "name": "Hemulen",
+   "category": "Bolle",
+   "year": 2004,
+   "yearEnd": 2013,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b045",
+   "name": "Thingumy and Bob Old",
+   "category": "Bolle",
+   "year": 2006,
+   "yearEnd": 2017,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-tiuhti-ja-viuhti-vanha",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b046",
+   "name": "Too-Ticky Blue",
+   "category": "Bolle",
+   "year": 2006,
+   "yearEnd": 2015,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-tuutikki-sininen",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b047",
+   "name": "Little My Yellow",
+   "category": "Bolle",
+   "year": 2008,
+   "yearEnd": 2014,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-pikkumyy-keltainen",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b048",
+   "name": "Inpector",
+   "category": "Bolle",
+   "year": 2009,
+   "yearEnd": 2015,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-poliisimestari",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b049",
+   "name": "Adventure",
+   "category": "Bolle",
+   "year": 2009,
+   "yearEnd": 2013,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-seikkailu",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b050",
+   "name": "Muddler",
+   "category": "Bolle",
+   "year": 2010,
+   "yearEnd": 2015,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-hosuli",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b051",
+   "name": "Moomintroll turquoise",
+   "category": "Bolle",
+   "year": 2013,
+   "yearEnd": 2018,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-muumipeikko-turkoosi",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b052",
+   "name": "Snorkmaiden pink",
+   "category": "Bolle",
+   "year": 2013,
+   "yearEnd": 2019,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-niiskuneiti-vaaleanpunainen",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b053",
+   "name": "Moominpappa sails blue",
+   "category": "Bolle",
+   "year": 2014,
+   "yearEnd": 2022,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-muumipappa-purjehtii-sininen",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b054",
+   "name": "Little My red",
+   "category": "Bolle",
+   "year": 2015,
+   "yearEnd": 2021,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-pikku-myy-punainen",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b055",
+   "name": "ABC Snufkin Red Cross",
+   "category": "Bolle",
+   "year": 2022,
+   "yearEnd": 2022,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-muumipeikko-punainen-risti-2022",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b056",
+   "name": "Moomintroll and Snorkmaiden",
+   "category": "Bolle",
+   "year": 2024,
+   "yearEnd": 2025,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-muumipeikko-ja-niiskuneiti-2024",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b057",
+   "name": "Festive Moments",
+   "category": "Bolle",
+   "year": 2025,
+   "yearEnd": 2025,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/moomin-bowl-festive-moments",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b058",
+   "name": "Fazer",
+   "category": "Bolle",
+   "year": 2025,
+   "yearEnd": 2025,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/moomin-bowl-fazer",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b059",
+   "name": "Snufkin Blue",
+   "category": "Bolle",
+   "year": 2004,
+   "yearEnd": 2014,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-nuuskamuikkunen-sininen",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b060",
+   "name": "Snorkmaiden Yellow",
+   "category": "Bolle",
+   "year": 2004,
+   "yearEnd": 2012,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-niiskuneiti-ja-aarrearkku-keltainen",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p072",
+   "name": "Fazer",
+   "category": "Tallerken",
+   "year": 2014,
+   "yearEnd": 2014,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-fazer-2014",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p073",
+   "name": "Moomintroll Daydreaming",
+   "category": "Tallerken",
+   "year": 2014,
+   "yearEnd": 2014,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-muumipeikko-unelmoi-2014",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p074",
+   "name": "Cartoon Green",
+   "category": "Tallerken",
+   "year": 2015,
+   "yearEnd": 2015,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-sarjakuva-vihreae-2015",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p075",
+   "name": "Christmas Greeting",
+   "category": "Tallerken",
+   "year": 2015,
+   "yearEnd": 2015,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-joulutervehdys-2015",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p076",
+   "name": "Blue",
+   "category": "Tallerken",
+   "year": 2016,
+   "yearEnd": 2016,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-sininen-20",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p077",
+   "name": "Tove 100 Glasses",
+   "category": "Tallerken",
+   "year": 2016,
+   "yearEnd": 2016,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-tove-100-rillilautanen-2016",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p078",
+   "name": "Peace",
+   "category": "Tallerken",
+   "year": 2017,
+   "yearEnd": 2017,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-rauha-2017",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p079",
+   "name": "Nightsailing",
+   "category": "Tallerken",
+   "year": 2017,
+   "yearEnd": 2017,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-iltapurjehdus-2018",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p080",
+   "name": "Cartoon Rose",
+   "category": "Tallerken",
+   "year": 2018,
+   "yearEnd": 2018,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-sarjakuva-roosa-2018",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p081",
+   "name": "Millennium",
+   "category": "Tallerken",
+   "year": 2018,
+   "yearEnd": 2018,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-millenium-2018",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p082",
+   "name": "Hurray",
+   "category": "Tallerken",
+   "year": 2019,
+   "yearEnd": 2019,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-hurraa-2019",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p083",
+   "name": "Yellow",
+   "category": "Tallerken",
+   "year": 2019,
+   "yearEnd": 2019,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-keltainen-2019",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p084",
+   "name": "Christmas",
+   "category": "Tallerken",
+   "year": 2021,
+   "yearEnd": 2021,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-joulu-2021",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p085",
+   "name": "Drawing",
+   "category": "Tallerken",
+   "year": 2021,
+   "yearEnd": 2021,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-piirustus-2021",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p086",
+   "name": "Moomin's Day",
+   "category": "Tallerken",
+   "year": 2023,
+   "yearEnd": 2023,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/moomin-plate-moomins-day",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p087",
+   "name": "Snowlantern",
+   "category": "Tallerken",
+   "year": 2023,
+   "yearEnd": 2023,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/moomin-plate-snowlantern",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p088",
+   "name": "Sailing with Nibling and Tooticky",
+   "category": "Tallerken",
+   "year": 2024,
+   "yearEnd": 2024,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/moomin-plate-sailing",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p089",
+   "name": "Winter Bonfire",
+   "category": "Tallerken",
+   "year": 2024,
+   "yearEnd": 2024,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/moomin-plate-winter-bonfire",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p090",
+   "name": "Berry Season",
+   "category": "Tallerken",
+   "year": 2024,
+   "yearEnd": 2024,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/moomin-plate-berry-season",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p091",
+   "name": "Garden Party",
+   "category": "Tallerken",
+   "year": 2023,
+   "yearEnd": 2023,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-puutarhajuhlat-2023",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p092",
+   "name": "Fishing",
+   "category": "Tallerken",
+   "year": 2022,
+   "yearEnd": 2022,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-kalassa-202",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p093",
+   "name": "Relaxing",
+   "category": "Tallerken",
+   "year": 2020,
+   "yearEnd": 2020,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-loikoilua-2020",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p094",
+   "name": "Evening Swim",
+   "category": "Tallerken",
+   "year": 2019,
+   "yearEnd": 2019,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-iltauinti-2019",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p095",
+   "name": "Going on Vacation",
+   "category": "Tallerken",
+   "year": 2018,
+   "yearEnd": 2018,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-laehdetaeaen-lomalle",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p096",
+   "name": "Summer Theater",
+   "category": "Tallerken",
+   "year": 2017,
+   "yearEnd": 2017,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-kesaeteatteri",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p097",
+   "name": "Midsummer",
+   "category": "Tallerken",
+   "year": 2016,
+   "yearEnd": 2016,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-juhannus",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b061",
+   "name": "Ice swimming",
+   "category": "Bolle",
+   "year": 2025,
+   "yearEnd": 2025,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/moomin-bowl-ice-swimming",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b062",
+   "name": "Ski Jumping",
+   "category": "Bolle",
+   "year": 2024,
+   "yearEnd": 2024,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/moomin-bowl-ski-jumping",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b063",
+   "name": "Sliding",
+   "category": "Bolle",
+   "year": 2023,
+   "yearEnd": 2023,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-maenlasku-2023",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b064",
+   "name": "Winter Wonders",
+   "category": "Bolle",
+   "year": 2022,
+   "yearEnd": 2022,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-talven-ihmeet",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b065",
+   "name": "Snow Moonlight",
+   "category": "Bolle",
+   "year": 2021,
+   "yearEnd": 2021,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-lumikuutamo-2021",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b066",
+   "name": "Snowstorm",
+   "category": "Bolle",
+   "year": 2020,
+   "yearEnd": 2020,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-lumituisku-2020",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b067",
+   "name": "Crown Snow-Load",
+   "category": "Bolle",
+   "year": 2019,
+   "yearEnd": 2019,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-tykkylumi",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b068",
+   "name": "Light Snow Fall",
+   "category": "Bolle",
+   "year": 2018,
+   "yearEnd": 2018,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-hento-lumisade",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b069",
+   "name": "Spring Winter",
+   "category": "Bolle",
+   "year": 2017,
+   "yearEnd": 2017,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-kevaettalvi",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b070",
+   "name": "Snow Horse",
+   "category": "Bolle",
+   "year": 2016,
+   "yearEnd": 2016,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-lumihevonen",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b071",
+   "name": "Hibernation",
+   "category": "Bolle",
+   "year": 2015,
+   "yearEnd": 2015,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-talviuni",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b072",
+   "name": "Moment on the Shore",
+   "category": "Bolle",
+   "year": 2015,
+   "yearEnd": 2015,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-hetki-rannalla",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b073",
+   "name": "Skiing with Mr. Brisk",
+   "category": "Bolle",
+   "year": 2014,
+   "yearEnd": 2014,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-hiihtaeen-kera-herra-virkkunen",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b074",
+   "name": "Sailing with Nibling and Tooticky",
+   "category": "Bolle",
+   "year": 2014,
+   "yearEnd": 2014,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-purjehtien-tahmatassun-ja-tuutikin-kanssa",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b075",
+   "name": "Under Christmast Tree",
+   "category": "Bolle",
+   "year": 2013,
+   "yearEnd": 2013,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-kuusen-alla",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b076",
+   "name": "Snorkmaiden and Poet",
+   "category": "Bolle",
+   "year": 2013,
+   "yearEnd": 2013,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-niiskuneiti-ja-runoilija",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b077",
+   "name": "Primadonnas' Horse",
+   "category": "Bolle",
+   "year": 2012,
+   "yearEnd": 2012,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-primadonnan-hevonen",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b078",
+   "name": "Soapbubbles",
+   "category": "Bolle",
+   "year": 2011,
+   "yearEnd": 2011,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-saippoakuplia",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b079",
+   "name": "Rosegarden",
+   "category": "Bolle",
+   "year": 2010,
+   "yearEnd": 2010,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-ruusutarha",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b080",
+   "name": "Siesta",
+   "category": "Bolle",
+   "year": 2009,
+   "yearEnd": 2009,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-1",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b081",
+   "name": "On the Beach",
+   "category": "Bolle",
+   "year": 2008,
+   "yearEnd": 2008,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-rantaelaemaeae",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b082",
+   "name": "Dolphin dive",
+   "category": "Bolle",
+   "year": 2007,
+   "yearEnd": 2007,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-delfiinisukellus",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b083",
+   "name": "Dive",
+   "category": "Bolle",
+   "year": 2006,
+   "yearEnd": 2006,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-uimahyppy",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p098",
+   "name": "ABC Moomintroll red cross 15cm",
+   "category": "Tallerken",
+   "year": 2022,
+   "yearEnd": 2022,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumilautanen-muumipeikko-punainen-risti-15cm-2022",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b084",
+   "name": "True to His Origins",
+   "category": "Bolle",
+   "year": 2017,
+   "ongoing": true,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-alkuperaeae-kunnioittaen",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b085",
+   "name": "Ancestor",
+   "category": "Bolle",
+   "year": 2016,
+   "ongoing": true,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-esi-isa",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b086",
+   "name": "Misabel",
+   "category": "Bolle",
+   "year": 2020,
+   "ongoing": true,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-miisa-2020",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b087",
+   "name": "Groke",
+   "category": "Bolle",
+   "year": 2005,
+   "ongoing": true,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-morko",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b088",
+   "name": "Snorkmaiden purple",
+   "category": "Bolle",
+   "year": 2020,
+   "ongoing": true,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-niiskuneiti-lila",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b089",
+   "name": "Sniff Turquoise",
+   "category": "Bolle",
+   "year": 2008,
+   "ongoing": true,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-nipsu-turkoosi",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b090",
+   "name": "Love",
+   "category": "Bolle",
+   "year": 2006,
+   "ongoing": true,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-rakkaus",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "b091",
+   "name": "Bob and Thingumy Red Rubin",
+   "category": "Bolle",
+   "year": 2018,
+   "ongoing": true,
+   "moreUrl": "https://finmug.fi/en/products/muumikulho-tiuhti-ja-viuhti-rubiini",
+   "source": "finmug.fi (discontinued)"
+  },
+  {
+   "id": "p099",
+   "name": "Family time (plate 19cm)",
+   "category": "Tallerken",
+   "description": "The Moomin family cherishes their time together, finding joy in each other's presence—even in quiet moments. The collection is a testimony to what it means to be a family.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-family-time",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p100",
+   "name": "Love 30 (serving plate 30cm)",
+   "category": "Tallerken",
+   "description": "The Love 30 serving plate showcases a sweet encounter between the sweethearts, Moomintroll and Snorkmaiden. The two like to play and spend time together, but their relationship is also romantic.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-serving-plate-30cm-love-30",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p101",
+   "name": "Festive Moments (serving plate 30cm)",
+   "category": "Tallerken",
+   "description": "Celebrate the Moomin 80 anniversary in a Moominous way with fireworks and pancakes! The Moomin 80 Festive Moments collection celebrates togetherness and friendship. Let’s celebrate the joy of being together and show gratitude to friends wherever they may be!",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-serving-plate-30cm-festive-moments",
+   "source": "moominarabia.com"
   }
  ]
 }
