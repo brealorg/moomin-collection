@@ -24,6 +24,7 @@ android {
         // Overridable for release builds: ./gradlew assembleRelease -PappVersionCode=5 -PappVersionName=0.5-test
         versionCode = (project.findProperty("appVersionCode") as String?)?.toInt() ?: 18
         versionName = (project.findProperty("appVersionName") as String?) ?: "0.8.6"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     signingConfigs {
@@ -82,4 +83,6 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     testImplementation(libs.junit)
     testImplementation(libs.org.json) // android.jar only has stubs for org.json in JVM tests
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.ext.junit)
 }
