@@ -2,6 +2,7 @@ package no.mummi.samling.ai
 
 import kotlin.jvm.optionals.getOrNull
 import com.anthropic.client.okhttp.AnthropicOkHttpClient
+import com.anthropic.models.messages.CacheControlEphemeral
 import com.anthropic.models.messages.Message
 import com.anthropic.models.messages.MessageCreateParams
 import com.anthropic.models.messages.OutputConfig
@@ -34,6 +35,10 @@ class PriceEstimator(private val settings: Settings, private val catalog: Catalo
                 .model(model.id)
                 .maxTokens(16000L)
                 .system(SYSTEM)
+                // Automatic caching: the breakpoint follows the end of the conversation, so the long web search
+                // results are read from cache (not paid in full again) when a paused turn or the JSON follow-up
+                // resends them, and between the search tool's own rounds inside one request.
+                .cacheControl(CacheControlEphemeral.builder().build())
                 .outputConfig(OutputConfig.builder().effort(OutputConfig.Effort.MEDIUM).build())
                 .addUserMessage(describe(item))
                 .apply {
@@ -45,12 +50,14 @@ class PriceEstimator(private val settings: Settings, private val catalog: Catalo
 
             val sources = LinkedHashMap<String, PriceSource>()
             var response: Message = client.messages().create(params)
+            UsageLog.log("price", response)
             collectSources(response, sources)
             var continuations = 0
             // A long search can pause the turn; hand the partial answer back to let it continue.
             while (response.stopReason().orElse(null) == StopReason.PAUSE_TURN && continuations < 3) {
                 params = params.toBuilder().addMessage(response).build()
                 response = client.messages().create(params)
+                UsageLog.log("price-continue", response)
                 collectSources(response, sources)
                 continuations++
             }
@@ -70,6 +77,7 @@ class PriceEstimator(private val settings: Settings, private val catalog: Catalo
                 .addUserMessage("Do not search again. Reply with ONLY the JSON object described in the instructions, based on what you found.")
                 .build()
             val second = client.messages().create(followUp)
+            UsageLog.log("price-json-retry", second)
             collectSources(second, sources)
             text = textOf(second)
             PriceEstimate.fromModelReply(text, sources.values.take(6), now)

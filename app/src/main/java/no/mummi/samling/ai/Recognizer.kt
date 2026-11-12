@@ -68,7 +68,7 @@ class Recognizer(
                 append(catalog.asPromptList())
             }
         }
-        val json = call(system, photoNames, "Which item is this?", MOTIF_SCHEMA)
+        val json = call("motif", system, photoNames, "Which item is this?", MOTIF_SCHEMA)
         val arr = json.optJSONArray("candidates")
         val candidates = (0 until (arr?.length() ?: 0)).map { i ->
             val c = arr!!.getJSONObject(i)
@@ -95,7 +95,7 @@ class Recognizer(
             "crownStamp is true for the crown logo with 'Arabia Finland'. yearStamp is a 4-digit year printed under the crown, or null. " +
             "ghostStamp is a code of two letters followed by four digits (for example CR1013), or null. " +
             "label is the printed origin label. In notes, only quote the printed text you can read and say what is missing; do not name or identify characters or illustrations. Write notes in $replyLanguage, at most two short sentences. Answer only with the requested JSON."
-        val json = call(system, listOf(photoName), "Read the stamp and label on the bottom of this item.", STAMP_SCHEMA)
+        val json = call("stamp", system, listOf(photoName), "Read the stamp and label on the bottom of this item.", STAMP_SCHEMA)
         return StampReading(
             legible = json.optBoolean("legible", true),
             crownStamp = json.optBoolean("crownStamp"),
@@ -112,7 +112,7 @@ class Recognizer(
         )
     }
 
-    private suspend fun call(system: String, photoNames: List<String>, question: String, schema: Map<String, Any>): JSONObject =
+    private suspend fun call(logName: String, system: String, photoNames: List<String>, question: String, schema: Map<String, Any>): JSONObject =
         withContext(Dispatchers.IO) {
             val key = settings.apiKey() ?: throw RecognitionException(RecognitionException.Kind.NoKey, "No API key")
             if (!settings.budget.tryUse()) throw RecognitionException(RecognitionException.Kind.Limit, "Monthly limit reached")
@@ -153,6 +153,7 @@ class Recognizer(
                     )
                     .build()
                 val response = client.messages().create(params)
+                UsageLog.log(logName, response)
                 if (response.stopReason().orElse(null) == StopReason.REFUSAL) {
                     throw RecognitionException(RecognitionException.Kind.Refused, "Refused")
                 }
