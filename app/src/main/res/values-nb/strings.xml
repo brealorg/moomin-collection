@@ -330,7 +330,7 @@
     <string name="appearance_dark">Mørk</string>
     <string name="error_limit">Den månedlige grensen for oppslag er nådd. Den kan endres i Innstillinger.</string>
     <string name="settings_limit_title">Månedlig grense for oppslag</string>
-    <string name="settings_limit_help">Bildegjenkjenning, stempelavlesning og prisoppslag bruker API-nøkkelen. Dette setter en grense for hvor mange som gjøres hver måned, så regningen ikke kan løpe løpsk.</string>
+    <string name="settings_limit_help">Bildegjenkjenning, stempelavlesning og prisoppslag bruker API-nøkkelen. Dette setter en grense for hvor mange som gjøres hver måned, så regningen ikke kan løpe løpsk. Et prisoppslag som trenger flere søkerunder, teller én gang per runde.</string>
     <string name="limit_none">Ingen</string>
     <string name="settings_limit_used">Brukt denne måneden: %1$d</string>
     <string name="settings_version">Versjon %1$s</string>

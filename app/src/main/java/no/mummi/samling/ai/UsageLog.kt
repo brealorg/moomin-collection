@@ -1,6 +1,8 @@
 package no.mummi.samling.ai
 
+import com.anthropic.client.AnthropicClient
 import com.anthropic.models.messages.Message
+import com.anthropic.models.messages.MessageCreateParams
 
 /**
  * Logs token usage per Claude call (logcat tag "ClaudeUsage") so prompt caching can be checked:
@@ -17,3 +19,7 @@ internal object UsageLog {
         )
     }
 }
+
+/** Every Claude call goes through here, so its usage is always logged. */
+internal fun AnthropicClient.createLogged(call: String, params: MessageCreateParams): Message =
+    messages().create(params).also { UsageLog.log(call, it) }

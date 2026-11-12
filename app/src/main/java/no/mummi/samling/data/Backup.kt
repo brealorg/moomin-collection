@@ -106,7 +106,18 @@ class Backup(private val store: BackupStore, private val photoDir: File, private
                         // Only plain file names: nothing from the zip can escape the photo folder.
                         if (SAFE_NAME.matches(name)) {
                             val target = File(photoDir, name)
-                            if (!target.exists()) { target.outputStream().use { zip.copyTo(it) }; photos++ }
+                            if (!target.exists()) {
+                                // Write to a temp file and rename it into place, so an interrupted restore never
+                                // leaves a half-written photo under the real name (a later restore would skip it).
+                                val part = File(photoDir, "$name$PARTIAL")
+                                try {
+                                    part.outputStream().use { zip.copyTo(it) }
+                                    if (!part.renameTo(target)) throw BackupException("Could not save photo $name")
+                                    photos++
+                                } finally {
+                                    part.delete()
+                                }
+                            }
                         }
                     }
                 }
@@ -146,6 +157,8 @@ class Backup(private val store: BackupStore, private val photoDir: File, private
         const val VERSION = 1
         private const val JSON_ENTRY = "collection.json"
         private val SAFE_NAME = Regex("^[A-Za-z0-9._-]+$")
+        /** Suffix of a photo still being restored; such files are never treated as photos. */
+        const val PARTIAL = ".part"
     }
 }
 

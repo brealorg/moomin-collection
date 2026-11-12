@@ -27,7 +27,7 @@ class PriceEstimator(private val settings: Settings, private val catalog: Catalo
 
     suspend fun estimate(item: CollectionItem): PriceEstimate = withContext(Dispatchers.IO) {
         val key = settings.apiKey() ?: throw RecognitionException(RecognitionException.Kind.NoKey, "No API key")
-        if (!settings.budget.tryUse()) throw RecognitionException(RecognitionException.Kind.Limit, "Monthly limit reached")
+        useBudget()
         val client = AnthropicOkHttpClient.builder().apiKey(key).build()
         try {
             val model = settings.model.value
@@ -49,17 +49,21 @@ class PriceEstimator(private val settings: Settings, private val catalog: Catalo
                 .build()
 
             val sources = LinkedHashMap<String, PriceSource>()
-            var response: Message = client.messages().create(params)
-            UsageLog.log("price", response)
+            var response: Message = client.createLogged("price", params)
             collectSources(response, sources)
             var continuations = 0
             // A long search can pause the turn; hand the partial answer back to let it continue.
+            // Every extra call counts against the monthly limit, like the first one.
             while (response.stopReason().orElse(null) == StopReason.PAUSE_TURN && continuations < 3) {
+                useBudget()
                 params = params.toBuilder().addMessage(response).build()
-                response = client.messages().create(params)
-                UsageLog.log("price-continue", response)
+                response = client.createLogged("price-continue", params)
                 collectSources(response, sources)
                 continuations++
+            }
+            if (response.stopReason().orElse(null) == StopReason.PAUSE_TURN) {
+                // Still searching after every continuation: a JSON follow-up on a paused turn is rejected, so stop here.
+                throw RecognitionException(RecognitionException.Kind.Other, "The web search did not finish. Try again later.")
             }
             if (response.stopReason().orElse(null) == StopReason.REFUSAL) {
                 throw RecognitionException(RecognitionException.Kind.Refused, "The model declined to answer")
@@ -76,8 +80,8 @@ class PriceEstimator(private val settings: Settings, private val catalog: Catalo
             val followUp = params.toBuilder().addMessage(response)
                 .addUserMessage("Do not search again. Reply with ONLY the JSON object described in the instructions, based on what you found.")
                 .build()
-            val second = client.messages().create(followUp)
-            UsageLog.log("price-json-retry", second)
+            useBudget()
+            val second = client.createLogged("price-json-retry", followUp)
             collectSources(second, sources)
             text = textOf(second)
             PriceEstimate.fromModelReply(text, sources.values.take(6), now)
@@ -101,6 +105,10 @@ class PriceEstimator(private val settings: Settings, private val catalog: Catalo
         } finally {
             client.close()
         }
+    }
+
+    private fun useBudget() {
+        if (!settings.budget.tryUse()) throw RecognitionException(RecognitionException.Kind.Limit, "Monthly limit reached")
     }
 
     private fun collectSources(response: Message, into: MutableMap<String, PriceSource>) {

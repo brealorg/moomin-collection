@@ -152,8 +152,7 @@ class Recognizer(
                         } + ContentBlockParam.ofText(TextBlockParam.builder().text(question).build())
                     )
                     .build()
-                val response = client.messages().create(params)
-                UsageLog.log(logName, response)
+                val response = client.createLogged(logName, params)
                 if (response.stopReason().orElse(null) == StopReason.REFUSAL) {
                     throw RecognitionException(RecognitionException.Kind.Refused, "Refused")
                 }

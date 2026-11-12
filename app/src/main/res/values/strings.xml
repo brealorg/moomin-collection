@@ -330,7 +330,7 @@
     <string name="appearance_dark">Dark</string>
     <string name="error_limit">The monthly lookup limit is reached. It can be changed in Settings.</string>
     <string name="settings_limit_title">Monthly lookup limit</string>
-    <string name="settings_limit_help">Photo recognition, stamp reading and price lookups use the API key. This caps how many are made each month so the bill cannot run away.</string>
+    <string name="settings_limit_help">Photo recognition, stamp reading and price lookups use the API key. This caps how many are made each month so the bill cannot run away. A price lookup that needs extra rounds of searching counts once per round.</string>
     <string name="limit_none">None</string>
     <string name="settings_limit_used">Used this month: %1$d</string>
     <string name="settings_version">Version %1$s</string>

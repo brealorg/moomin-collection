@@ -24,7 +24,7 @@ android {
         // Overridable for release builds: ./gradlew assembleRelease -PappVersionCode=5 -PappVersionName=0.5-test
         versionCode = (project.findProperty("appVersionCode") as String?)?.toInt() ?: 19
         versionName = (project.findProperty("appVersionName") as String?) ?: "0.8.7"
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunner = "no.mummi.samling.TestRunner"
     }
 
     signingConfigs {

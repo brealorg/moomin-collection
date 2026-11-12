@@ -8,6 +8,9 @@ import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -24,27 +27,26 @@ class BackupRoundTripTest {
     private val context: Context = InstrumentationRegistry.getInstrumentation().targetContext
     private val root = File(context.cacheDir, "backup-roundtrip")
     private val opened = mutableListOf<MummiDatabase>()
+    private var phones = 0
 
     private class MemWords(val map: MutableMap<String, String> = mutableMapOf()) : SearchWordsStore {
         override fun all(): Map<String, String> = map
         override fun addMissing(entries: Map<String, String>) { entries.forEach { (k, v) -> map.putIfAbsent(k, v) } }
     }
 
-    private inner class Phone(name: String) {
-        val db = Room.databaseBuilder(context, MummiDatabase::class.java, "roundtrip-$name.db").build().also { opened += it }
-        val photos = File(root, "photos-$name").apply { mkdirs() }
+    private inner class Phone {
+        val db = Room.inMemoryDatabaseBuilder(context, MummiDatabase::class.java).build().also { opened += it }
+        val photos = File(root, "photos-${phones++}").apply { mkdirs() }
         val words = MemWords()
         val backup = Backup(RoomBackupStore(db.collectionDao(), db.pricePointDao()), photos, words)
     }
 
     @Before fun clean() {
         root.deleteRecursively(); root.mkdirs()
-        listOf("a", "b").forEach { context.deleteDatabase("roundtrip-$it.db") }
     }
 
     @After fun close() {
         opened.forEach { it.close() }
-        listOf("a", "b").forEach { context.deleteDatabase("roundtrip-$it.db") }
         root.deleteRecursively()
     }
 
@@ -73,23 +75,27 @@ class BackupRoundTripTest {
         sourcesJson = """[{"title":"Finn «x»","url":"https://www.finn.no/$i"}]""",
     )
 
-    @Test fun backupRestoresEverythingOnAnEmptyPhone() = runBlocking {
-        val a = Phone("a")
+    /** A filled phone and its backup file. Random photo bytes so any corruption shows; two are photo-sized. */
+    private suspend fun filledPhoneWithBackup(): Triple<Phone, List<CollectionItem>, File> {
+        val a = Phone()
         val items = (1..60).map(::item)
-        val points = (0 until 25).map(::point)
         items.forEach { a.db.collectionDao().upsert(it) }
-        points.forEach { a.db.pricePointDao().insert(it) }
+        (0 until 25).map(::point).forEach { a.db.pricePointDao().insert(it) }
         a.words.map["item-1"] = "mumi «blå»"
-        // Photos of realistic size (a few hundred kB each), random bytes so any corruption shows.
         val rnd = Random(42)
         items.flatMap { listOfNotNull(it.motifPhotoPath, it.motifBackPhotoPath, it.bottomPhotoPath) }
-            .forEach { File(a.photos, it).writeBytes(rnd.nextBytes(200_000 + rnd.nextInt(300_000))) }
-
+            .forEachIndexed { i, name -> File(a.photos, name).writeBytes(rnd.nextBytes(if (i < 2) 1_500_000 else 2_000 + rnd.nextInt(8_000))) }
         val zip = File(root, "backup.zip")
         val exported = zip.outputStream().use { a.backup.exportZip(it) }
         assertEquals(items.count { it.deletedAt == null }, exported.items)
+        return Triple(a, items, zip)
+    }
 
-        val b = Phone("b")
+    @Test fun backupRestoresEverythingOnAnEmptyPhone(): Unit = runBlocking {
+        val (a, items, zip) = filledPhoneWithBackup()
+        val points = (0 until 25).map(::point)
+
+        val b = Phone()
         val restored = zip.inputStream().use { b.backup.importZip(it) }
         assertEquals(items.size, restored.added)
         assertEquals(0, restored.updated)
@@ -108,18 +114,51 @@ class BackupRoundTripTest {
         assertEquals(points.size, b.db.pricePointDao().getAll().size)
     }
 
-    @Test fun restoreKeepsNewerEditsOnThePhone() = runBlocking {
-        val a = Phone("a")
+    @Test fun restoreKeepsNewerEditsOnThePhone(): Unit = runBlocking {
+        val a = Phone()
         val old = item(1)
         a.db.collectionDao().upsert(old)
         val zip = File(root, "backup.zip")
         zip.outputStream().use { a.backup.exportZip(it) }
 
-        val b = Phone("b")
+        val b = Phone()
         val newer = old.copy(name = "Edited after the backup", updatedAt = old.updatedAt + 10)
         b.db.collectionDao().upsert(newer)
         val r = zip.inputStream().use { b.backup.importZip(it) }
         assertEquals(1, r.unchanged)
         assertEquals("Edited after the backup", b.db.collectionDao().getRaw(old.id)!!.name)
+    }
+
+    @Test fun restoreReplacesOlderRowsOnThePhone(): Unit = runBlocking {
+        val a = Phone()
+        val fresh = item(2)
+        a.db.collectionDao().upsert(fresh)
+        val zip = File(root, "backup.zip")
+        zip.outputStream().use { a.backup.exportZip(it) }
+
+        val b = Phone()
+        b.db.collectionDao().upsert(fresh.copy(name = "Stale copy", updatedAt = fresh.updatedAt - 10))
+        val r = zip.inputStream().use { b.backup.importZip(it) }
+        assertEquals(1, r.updated)
+        assertEquals(fresh, b.db.collectionDao().getRaw(fresh.id))
+    }
+
+    @Test fun interruptedRestoreLeavesNoHalfPhotoAndCanBeRunAgain(): Unit = runBlocking {
+        val (a, _, zip) = filledPhoneWithBackup()
+        val b = Phone()
+        // The restore stops halfway through the file (app killed, file cut off): no photo may be half-written.
+        val cut = zip.readBytes().let { it.copyOf(it.size / 2) }
+        try { cut.inputStream().use { b.backup.importZip(it) }; fail("a cut-off backup should not restore cleanly") } catch (_: Exception) {}
+        b.photos.listFiles()!!.forEach { f ->
+            assertFalse("leftover temp file ${f.name}", f.name.endsWith(Backup.PARTIAL))
+            assertArrayEquals(f.name, File(a.photos, f.name).readBytes(), f.readBytes())
+        }
+        assertTrue("the first half should have restored some photos", b.photos.list()!!.isNotEmpty())
+
+        // Running the restore again with the whole file completes every photo.
+        zip.inputStream().use { b.backup.importZip(it) }
+        val names = a.photos.list()!!.sorted()
+        assertEquals(names, b.photos.list()!!.sorted())
+        names.forEach { assertArrayEquals(it, File(a.photos, it).readBytes(), File(b.photos, it).readBytes()) }
     }
 }
