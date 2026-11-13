@@ -107,6 +107,16 @@ class CollectionRepository(
         relink(id, entry)
     }
 
+    /** A scan saw the original sticker and/or hang tag: switch them on. A tag that was not seen is left as it is. */
+    suspend fun markTagsSeen(id: String, sticker: Boolean, hangTag: Boolean) {
+        if (!sticker && !hangTag) return
+        val raw = dao.getRaw(id) ?: return
+        val updated = raw.copy(originalSticker = raw.originalSticker || sticker, hangTag = raw.hangTag || hangTag)
+        if (updated == raw) return
+        dao.upsert(updated.copy(updatedAt = System.currentTimeMillis()))
+        sync.itemChanged(id)
+    }
+
     /** "I have it now": moves a wishlist item to the collection. */
     suspend fun markOwned(id: String) {
         dao.get(id)?.let { dao.upsert(it.copy(status = Status.Samling, updatedAt = System.currentTimeMillis())); sync.itemChanged(id) }

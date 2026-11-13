@@ -91,6 +91,11 @@
     <string name="field_own_value">My value (NOK)</string>
     <string name="field_note">Note</string>
     <string name="chip_original_box">Original box</string>
+    <string name="field_original_sticker">Original sticker</string>
+    <string name="field_hang_tag">Original hang tag</string>
+    <string name="chip_original_sticker">Sticker</string>
+    <string name="chip_hang_tag">Hang tag</string>
+    <string name="suggest_found_tags">Found on the photos: %1$s</string>
     <string name="section_about">About this item</string>
     <string name="section_mine">My copy</string>
     <string name="price_nok">NOK %1$d</string>

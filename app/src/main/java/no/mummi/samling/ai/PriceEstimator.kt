@@ -133,6 +133,8 @@ class PriceEstimator(private val settings: Settings, private val catalog: Catalo
             entry?.otherNames?.takeIf { it.isNotEmpty() }?.let { appendLine("Also known as: ${it.joinToString(", ")}") }
             item.condition?.let { appendLine("Condition: ${it.english()}") }
             if (item.originalBox) appendLine("Comes with the original box.")
+            if (item.originalSticker) appendLine("The original Arabia shop sticker (barcode label) is still on it.")
+            if (item.hangTag) appendLine("The original \"by Arabia\" hang tag is still on the handle.")
             if (stamp != null && stamp.legible) {
                 if (stamp.crownStamp) appendLine("Bottom has the Arabia crown stamp.")
                 stamp.yearStamp?.let { appendLine("Bottom has a year stamp: $it.") }

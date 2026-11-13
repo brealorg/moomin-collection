@@ -133,6 +133,8 @@ data class FormState(
     val motifSource: String,
     val condition: Condition?,
     val originalBox: Boolean,
+    val originalSticker: Boolean = false,
+    val hangTag: Boolean = false,
     val price: String,
     val value: String,
     val note: String,
@@ -151,6 +153,8 @@ data class FormState(
         motifSource = motifSource.trim().ifEmpty { null },
         condition = condition,
         originalBox = originalBox,
+        originalSticker = originalSticker,
+        hangTag = hangTag,
         purchasePriceNok = price.toIntOrNull(),
         ownValueNok = value.toIntOrNull(),
         note = note.trim().ifEmpty { null },
@@ -172,6 +176,8 @@ data class FormState(
             motifSource = item.motifSource.orEmpty(),
             condition = item.condition,
             originalBox = item.originalBox,
+            originalSticker = item.originalSticker,
+            hangTag = item.hangTag,
             price = item.purchasePriceNok?.toString().orEmpty(),
             value = item.ownValueNok?.toString().orEmpty(),
             note = item.note.orEmpty(),
@@ -223,6 +229,9 @@ class EditViewModel(
                     designer = entry?.designer ?: f.designer,
                     motifSource = entry?.motifSource ?: f.motifSource,
                     base = f.base.copy(catalogId = entry?.id),
+                    // Seen by the scan; the user can still switch them off.
+                    originalSticker = handle.get<String>("sticker") == "1" || f.originalSticker,
+                    hangTag = handle.get<String>("hangTag") == "1" || f.hangTag,
                 )
             }
             // A bottom photo that came with a new item is read right away.

@@ -121,6 +121,8 @@ private fun Content(item: CollectionItem, vm: DetailViewModel, onRecognize: (Col
                 listOfNotNull(
                     stringResource(item.category.label),
                     stringResource(R.string.chip_original_box).takeIf { item.originalBox },
+                    stringResource(R.string.chip_original_sticker).takeIf { item.originalSticker },
+                    stringResource(R.string.chip_hang_tag).takeIf { item.hangTag },
                 ).joinToString(" · "),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,

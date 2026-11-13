@@ -240,7 +240,7 @@ fun MummiApp() {
                 navArgument(name) { type = NavType.StringType; nullable = true; defaultValue = null }
             }
             val openCamera = { kind: PhotoKind -> navController.navigate(Routes.camera(true, kind)) }
-            composable(Routes.NEW, arguments = listOf(photoArg("motif"), photoArg("motifBack"), photoArg("bottom"), photoArg("catalog"), photoArg("name"), photoArg("type"))) { entry ->
+            composable(Routes.NEW, arguments = listOf(photoArg("motif"), photoArg("motifBack"), photoArg("bottom"), photoArg("catalog"), photoArg("name"), photoArg("type"), photoArg("sticker"), photoArg("hangTag"))) { entry ->
                 EditItemScreen(
                     onBack = { navController.popBackStack() },
                     onCamera = openCamera,
@@ -305,13 +305,16 @@ fun MummiApp() {
                             popUpTo(Routes.SUGGEST) { inclusive = true }
                         }
                     },
-                    onConfirm = { photo, second, bottom, candidate, type, forItem ->
+                    onConfirm = { photo, second, bottom, candidate, type, tags, forItem ->
                         if (forItem != null) {
+                            // Tags seen on the photos are saved right away; only the match itself is asked about.
+                            val app = context.applicationContext as MummiApplication
+                            scope.launch { app.repository.markTagsSeen(forItem, tags.sticker, tags.hangTag) }
                             // Re-read an existing item: ask before the facts of the new match replace the old ones.
                             pendingMatch = PendingMatch(forItem, candidate?.catalogId, type)
                             navController.popBackStack()
                         } else navController.navigate(
-                            Routes.newItem(photo, second, bottom, candidate?.catalogId, candidate?.name, type?.name)
+                            Routes.newItem(photo, second, bottom, candidate?.catalogId, candidate?.name, type?.name, tags.sticker, tags.hangTag)
                         ) { popUpTo(Routes.SUGGEST) { inclusive = true } }
                     },
                     onOpenSettings = { navController.navigate(Routes.SETTINGS) },

@@ -32,6 +32,10 @@ data class CollectionItem(
     val status: Status = Status.Samling,
     val condition: Condition? = null,
     val originalBox: Boolean = false,
+    /** The shop sticker (barcode label with product name) is still on it; raises the value for collectors. */
+    @androidx.room.ColumnInfo(defaultValue = "0") val originalSticker: Boolean = false,
+    /** The "by Arabia" card hanging from the handle is still there. */
+    @androidx.room.ColumnInfo(defaultValue = "0") val hangTag: Boolean = false,
     val purchasePriceNok: Int? = null,
     val ownValueNok: Int? = null,
     val note: String? = null,

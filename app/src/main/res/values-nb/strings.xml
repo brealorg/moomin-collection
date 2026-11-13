@@ -91,6 +91,11 @@
     <string name="field_own_value">Min verdi (kr)</string>
     <string name="field_note">Notat</string>
     <string name="chip_original_box">Original eske</string>
+    <string name="field_original_sticker">Originalt klistremerke</string>
+    <string name="field_hang_tag">Original hengelapp</string>
+    <string name="chip_original_sticker">Klistremerke</string>
+    <string name="chip_hang_tag">Hengelapp</string>
+    <string name="suggest_found_tags">Funnet på bildene: %1$s</string>
     <string name="section_about">Om tingen</string>
     <string name="section_mine">Mitt eksemplar</string>
     <string name="price_nok">%1$d kr</string>

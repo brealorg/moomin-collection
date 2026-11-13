@@ -353,7 +353,7 @@ private fun BackupSection(vm: SettingsViewModel) {
     val headers = listOf(
         R.string.field_name, R.string.csv_status, R.string.field_category, R.string.field_year, R.string.field_series,
         R.string.field_season, R.string.field_designer, R.string.field_motif_source, R.string.field_condition,
-        R.string.field_original_box, R.string.field_purchase_price, R.string.field_own_value, R.string.csv_estimate_low,
+        R.string.field_original_box, R.string.field_original_sticker, R.string.field_hang_tag, R.string.field_purchase_price, R.string.field_own_value, R.string.csv_estimate_low,
         R.string.csv_estimate_high, R.string.csv_estimate_date, R.string.field_note, R.string.csv_catalog_id,
     ).map { resources.getString(it) }
 

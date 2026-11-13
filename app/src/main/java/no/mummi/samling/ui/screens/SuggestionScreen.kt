@@ -59,7 +59,7 @@ import kotlin.math.roundToInt
 @Composable
 fun SuggestionScreen(
     onRetake: () -> Unit,
-    onConfirm: (photo: String, second: String?, bottom: String?, candidate: Candidate?, type: no.mummi.samling.data.Category?, forItem: String?) -> Unit,
+    onConfirm: (photo: String, second: String?, bottom: String?, candidate: Candidate?, type: no.mummi.samling.data.Category?, tags: no.mummi.samling.ai.SeenTags, forItem: String?) -> Unit,
     onOpenSettings: () -> Unit,
     onTakeSecondSide: () -> Unit,
     results: SavedStateHandle,
@@ -79,7 +79,7 @@ fun SuggestionScreen(
         val list = result?.candidates.orEmpty()
         vm.recordOutcome(candidate?.let { c -> list.indexOf(c).takeIf { it >= 0 } })
         vm.handOver()
-        onConfirm(vm.photo, vm.second.value, vm.bottom, candidate, result?.takeIf { it.isMoomin }?.itemType, vm.forItem)
+        onConfirm(vm.photo, vm.second.value, vm.bottom, candidate, result?.takeIf { it.isMoomin }?.itemType, result?.tags ?: no.mummi.samling.ai.SeenTags(), vm.forItem)
     }
     val state by vm.state.collectAsState()
     val selected by vm.selected.collectAsState()
@@ -130,6 +130,17 @@ fun SuggestionScreen(
                         stringResource(R.string.suggest_looks_like, stringResource(s.result.itemType.label)),
                         style = MaterialTheme.typography.titleMedium,
                     )
+                    val found = listOfNotNull(
+                        stringResource(R.string.field_original_sticker).takeIf { s.result.sticker },
+                        stringResource(R.string.field_hang_tag).takeIf { s.result.hangTag },
+                    )
+                    if (found.isNotEmpty()) {
+                        Text(
+                            stringResource(R.string.suggest_found_tags, found.joinToString(", ")),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    }
                     if (list.first().catalogId == null) {
                         Text(
                             stringResource(R.string.suggest_not_in_catalog_hint),

@@ -36,7 +36,7 @@ class BackupTest {
     private val full = CollectionItem(
         id = "item-1", catalogId = "m113", name = "Stinky in Action, \"special\"", category = Category.Kopp, series = "Alphabet",
         year = 2022, season = Season.Vinter, designer = "Tove Slotte", motifSource = "A (1956); B (1957)", status = Status.Samling,
-        condition = Condition.God, originalBox = true, purchasePriceNok = 150, ownValueNok = 900, note = "Gift, from dad",
+        condition = Condition.God, originalBox = true, originalSticker = true, hangTag = true, purchasePriceNok = 150, ownValueNok = 900, note = "Gift, from dad",
         motifPhotoPath = "a.jpg", motifBackPhotoPath = "b.jpg", bottomPhotoPath = "c.jpg", stampInfo = "{\"legible\":true}",
         addedBy = "Kari", createdAt = 100, updatedAt = 200, deletedAt = null,
     )

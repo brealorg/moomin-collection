@@ -248,6 +248,22 @@ private fun Form(
             Text(stringResource(R.string.field_original_box), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
             Switch(f.originalBox, null)
         }
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                .toggleable(f.originalSticker, role = Role.Switch) { v -> vm.update { it.copy(originalSticker = v) } },
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(stringResource(R.string.field_original_sticker), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+            Switch(f.originalSticker, null)
+        }
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                .toggleable(f.hangTag, role = Role.Switch) { v -> vm.update { it.copy(hangTag = v) } },
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(stringResource(R.string.field_hang_tag), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+            Switch(f.hangTag, null)
+        }
         OutlinedTextField(f.price, { v -> vm.update { it.copy(price = v.filter(Char::isDigit).take(7)) } }, Modifier.fillMaxWidth(),
             label = { Text(stringResource(R.string.field_purchase_price)) }, singleLine = true, keyboardOptions = digits)
         OutlinedTextField(f.value, { v -> vm.update { it.copy(value = v.filter(Char::isDigit).take(7)) } }, Modifier.fillMaxWidth(),
