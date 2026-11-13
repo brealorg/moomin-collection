@@ -133,7 +133,15 @@ fun SuggestionScreen(
                     val found = listOfNotNull(
                         stringResource(R.string.field_original_sticker).takeIf { s.result.sticker },
                         stringResource(R.string.field_hang_tag).takeIf { s.result.hangTag },
+                        stringResource(R.string.field_sealed).takeIf { s.result.sealed },
                     )
+                    val parts = s.result.tags.parts
+                    if (parts.isNotEmpty()) {
+                        Text(
+                            stringResource(R.string.suggest_set_contents, parts.joinToString(", ") { it.name }),
+                            style = MaterialTheme.typography.bodyLarge,
+                        )
+                    }
                     if (found.isNotEmpty()) {
                         Text(
                             stringResource(R.string.suggest_found_tags, found.joinToString(", ")),

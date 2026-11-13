@@ -24,6 +24,8 @@ interface SyncRemote {
     fun uploadPhoto(name: String, bytes: ByteArray)
     /** The photo's bytes, or null when it is not there (yet) or cannot be fetched. */
     suspend fun downloadPhoto(name: String): ByteArray?
+    /** True when the shared copy answers right now (used by pull to refresh). */
+    suspend fun reachable(): Boolean = true
 }
 
 /** Called by the repository after every local write so the change is sent to the shared copy. */
@@ -71,6 +73,12 @@ class SyncEngine(
 
     /** Sends everything local again (used when joining and after restoring a backup); stale copies are refused remotely. */
     fun resyncAll() { scope.launch { pushEverything() } }
+
+    /** Pull to refresh: sends everything local again and checks that the shared copy answers. */
+    suspend fun refresh(): Boolean {
+        pushEverything()
+        return remote.reachable()
+    }
 
     override fun itemChanged(id: String) {
         scope.launch { store.item(id)?.let { pushItem(it) } }

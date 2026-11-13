@@ -142,5 +142,7 @@ private fun Category.catalogFilterLabel(): Int = when (this) {
     Category.MiniKopp -> R.string.filter_mini
     Category.Bolle -> R.string.filter_boller
     Category.Tallerken -> R.string.filter_tallerkener
+    Category.Kanne -> R.string.filter_kanner
+    Category.Sett -> R.string.filter_sett
     Category.Annet -> R.string.filter_annet
 }

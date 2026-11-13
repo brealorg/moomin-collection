@@ -123,6 +123,7 @@ private fun Content(item: CollectionItem, vm: DetailViewModel, onRecognize: (Col
                     stringResource(R.string.chip_original_box).takeIf { item.originalBox },
                     stringResource(R.string.chip_original_sticker).takeIf { item.originalSticker },
                     stringResource(R.string.chip_hang_tag).takeIf { item.hangTag },
+                    stringResource(R.string.chip_sealed).takeIf { item.sealed },
                 ).joinToString(" · "),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -138,6 +139,17 @@ private fun Content(item: CollectionItem, vm: DetailViewModel, onRecognize: (Col
         }
 
         CatalogMatchSection(item, vm, onRecognize)
+
+        val parts = remember(item.setContents) { no.mummi.samling.data.SetParts.decode(item.setContents) }
+        if (item.category == Category.Sett && parts.isNotEmpty()) Section(R.string.set_contents_title) {
+            parts.forEach { p ->
+                androidx.compose.material3.ListItem(
+                    leadingContent = p.catalogId?.let { id -> { CatalogThumb(vm.catalog, id, null) } },
+                    headlineContent = { Text(p.name) },
+                    supportingContent = vm.catalog.find(p.catalogId)?.yearsText()?.let { { Text(it) } },
+                )
+            }
+        }
 
         val hasAbout = listOf(item.series, item.year?.toString(), item.season?.name, item.designer, item.motifSource).any { !it.isNullOrBlank() }
         if (hasAbout) Section(R.string.section_about) {

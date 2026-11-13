@@ -80,6 +80,16 @@ class SharingManager(
         _state.value = if (config == null) SharingState.NotAvailable else SharingState.Off
     }
 
+    /**
+     * Pull to refresh. True when everything is in step: nothing is shared, or the shared copy answered.
+     * False when sharing is on but not connected, or the server cannot be reached.
+     */
+    suspend fun refresh(): Boolean = when (state.value) {
+        is SharingState.Active -> engine?.refresh() ?: false
+        is SharingState.Connecting, is SharingState.Failed -> false
+        else -> true
+    }
+
     /** Sends everything again, e.g. after a backup was restored. */
     fun resync() { engine?.resyncAll() }
 

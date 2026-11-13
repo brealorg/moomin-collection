@@ -5,7 +5,8 @@ import androidx.room.Index
 import androidx.room.PrimaryKey
 import java.util.UUID
 
-enum class Category { Kopp, MiniKopp, Bolle, Tallerken, Annet }
+/** Stored by name, so new kinds can go anywhere in the list (Annet stays last in the UI). */
+enum class Category { Kopp, MiniKopp, Bolle, Tallerken, Kanne, Sett, Annet }
 enum class Season { Sommer, Vinter }
 enum class Condition { SomNy, MegetGod, God, Slitt }
 enum class Status { Samling, Onske }
@@ -36,6 +37,10 @@ data class CollectionItem(
     @androidx.room.ColumnInfo(defaultValue = "0") val originalSticker: Boolean = false,
     /** The "by Arabia" card hanging from the handle is still there. */
     @androidx.room.ColumnInfo(defaultValue = "0") val hangTag: Boolean = false,
+    /** Never taken out of the original packaging (a sealed set or a boxed item that was never opened). */
+    @androidx.room.ColumnInfo(defaultValue = "0") val sealed: Boolean = false,
+    /** For a set: JSON list of the things in it (see SetParts). */
+    val setContents: String? = null,
     val purchasePriceNok: Int? = null,
     val ownValueNok: Int? = null,
     val note: String? = null,

@@ -40,13 +40,37 @@ import no.mummi.samling.data.PhotoKind
 import no.mummi.samling.data.PhotoStore
 import no.mummi.samling.data.PricePoint
 import no.mummi.samling.data.Season
+import no.mummi.samling.data.setCatalogIds
 import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.CreationExtras.Key
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
 
-enum class CollectionFilter { Alle, Kopper, Mini, Boller, Tallerkener, Sesong, Annet }
+enum class CollectionFilter { Alle, Kopper, Mini, Boller, Tallerkener, Kanner, Sett, Sesong, Annet }
 
-class CollectionViewModel(repo: CollectionRepository, val catalog: Catalog, val settings: Settings) : ViewModel() {
+class CollectionViewModel(
+    repo: CollectionRepository,
+    val catalog: Catalog,
+    val settings: Settings,
+    private val sharing: no.mummi.samling.sync.SharingManager,
+) : ViewModel() {
+    /** Pull to refresh: the spinner shows while this is true. */
+    val refreshing = MutableStateFlow(false)
+    /** Result of the last pull to refresh, shown once as a snackbar: true = up to date. */
+    val refreshResult = kotlinx.coroutines.channels.Channel<Boolean>(kotlinx.coroutines.channels.Channel.CONFLATED)
+
+    fun refresh() {
+        if (refreshing.value) return
+        refreshing.value = true
+        viewModelScope.launch {
+            val started = System.currentTimeMillis()
+            val ok = kotlinx.coroutines.withTimeoutOrNull(15_000) { runCatching { sharing.refresh() }.getOrDefault(false) } ?: false
+            // Long enough that the spinner is seen, also when there is nothing to sync.
+            (600 - (System.currentTimeMillis() - started)).takeIf { it > 0 }?.let { kotlinx.coroutines.delay(it) }
+            refreshing.value = false
+            refreshResult.trySend(ok)
+        }
+    }
+
     val query = MutableStateFlow("")
     val filter = MutableStateFlow(CollectionFilter.Alle)
 
@@ -60,6 +84,8 @@ class CollectionViewModel(repo: CollectionRepository, val catalog: Catalog, val 
                     CollectionFilter.Boller -> item.category == Category.Bolle
                     CollectionFilter.Sesong -> item.season != null
                     CollectionFilter.Tallerkener -> item.category == Category.Tallerken
+                    CollectionFilter.Kanner -> item.category == Category.Kanne
+                    CollectionFilter.Sett -> item.category == Category.Sett
                     CollectionFilter.Annet -> item.category == Category.Annet
                 } && (q.isBlank() || listOfNotNull(item.name, item.series, item.designer)
                     .any { it.contains(q.trim(), ignoreCase = true) })
@@ -135,6 +161,8 @@ data class FormState(
     val originalBox: Boolean,
     val originalSticker: Boolean = false,
     val hangTag: Boolean = false,
+    val sealed: Boolean = false,
+    val parts: List<no.mummi.samling.data.SetPart> = emptyList(),
     val price: String,
     val value: String,
     val note: String,
@@ -155,6 +183,8 @@ data class FormState(
         originalBox = originalBox,
         originalSticker = originalSticker,
         hangTag = hangTag,
+        sealed = sealed,
+        setContents = if (category == Category.Sett) no.mummi.samling.data.SetParts.encode(parts) else null,
         purchasePriceNok = price.toIntOrNull(),
         ownValueNok = value.toIntOrNull(),
         note = note.trim().ifEmpty { null },
@@ -178,6 +208,8 @@ data class FormState(
             originalBox = item.originalBox,
             originalSticker = item.originalSticker,
             hangTag = item.hangTag,
+            sealed = item.sealed,
+            parts = no.mummi.samling.data.SetParts.decode(item.setContents),
             price = item.purchasePriceNok?.toString().orEmpty(),
             value = item.ownValueNok?.toString().orEmpty(),
             note = item.note.orEmpty(),
@@ -232,6 +264,8 @@ class EditViewModel(
                     // Seen by the scan; the user can still switch them off.
                     originalSticker = handle.get<String>("sticker") == "1" || f.originalSticker,
                     hangTag = handle.get<String>("hangTag") == "1" || f.hangTag,
+                    sealed = handle.get<String>("sealed") == "1" || f.sealed,
+                    parts = no.mummi.samling.data.SetParts.decode(handle.get<String>("parts")).ifEmpty { f.parts },
                 )
             }
             // A bottom photo that came with a new item is read right away.
@@ -493,7 +527,7 @@ class OverviewViewModel(
             cupCount = owned.count { it.category == Category.Kopp },
             totalValueNok = owned.sumOf { (it.ownValueNok ?: 0).toLong() },
             // Only mugs count towards the series and decades: a bowl or plate is not the mug it is based on.
-            groups = buildGroups(catalog, owned.filter { it.category == Category.Kopp }.mapNotNull { it.catalogId }.toSet()),
+            groups = buildGroups(catalog, owned.filter { it.category == Category.Kopp }.mapNotNull { it.catalogId }.toSet() + owned.flatMap { it.setCatalogIds() }),
             wishIds = wished.mapNotNull { it.catalogId }.toSet(),
             ownPhotos = owned.filter { it.category == Category.Kopp }
                 .mapNotNull { i -> i.catalogId?.let { c -> i.motifPhotoPath?.let { c to it } } }.toMap(),
@@ -541,7 +575,7 @@ class CatalogViewModel(private val repo: CollectionRepository, val catalog: Cata
     // Owned = an item of the same kind as the catalog entry (a plate that only borrows a mug's illustration does not count).
     private fun ownsEntry(i: CollectionItem) = i.catalogId != null && catalog.find(i.catalogId)?.category == i.category
     val ownedIds: StateFlow<Set<String>> = repo.collection()
-        .map { list -> list.filter(::ownsEntry).mapNotNull { it.catalogId }.toSet() }
+        .map { list -> list.filter(::ownsEntry).mapNotNull { it.catalogId }.toSet() + list.flatMap { it.setCatalogIds() } }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
     val wishIds: StateFlow<Set<String>> = repo.wishlist()
         .map { list -> list.mapNotNull { it.catalogId }.toSet() }
@@ -574,7 +608,10 @@ class CatalogDetailViewModel(
 
     /** The user's own item for this catalog entry, if they have one. */
     val ownedItem: StateFlow<CollectionItem?> = repo.collection()
-        .map { list -> list.firstOrNull { it.catalogId == entry?.id && it.category == entry?.category } }
+        .map { list ->
+            list.firstOrNull { it.catalogId == entry?.id && it.category == entry?.category }
+                ?: list.firstOrNull { entry != null && entry.id in it.setCatalogIds() } // inside a set
+        }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
     val wished: StateFlow<Boolean> = repo.wishlist()
         .map { list -> list.any { it.catalogId == entry?.id } }
@@ -639,7 +676,7 @@ class TrashViewModel(private val repo: CollectionRepository, val catalog: Catalo
 val MummiViewModelFactory: ViewModelProvider.Factory = viewModelFactory {
     fun CreationExtras.app() = this[APPLICATION_KEY] as MummiApplication
     fun CreationExtras.repo() = app().repository
-    initializer { CollectionViewModel(repo(), app().catalog, app().settings) }
+    initializer { CollectionViewModel(repo(), app().catalog, app().settings, app().sharing) }
     initializer { DetailViewModel(repo(), app().catalog, app().priceEstimator, app().settings, createSavedStateHandle()) }
     initializer {
         EditViewModel(repo(), app().photoStore, app().recognizer, app().catalog, app().settings, createSavedStateHandle())

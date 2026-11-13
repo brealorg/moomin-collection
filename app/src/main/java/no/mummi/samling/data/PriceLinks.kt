@@ -40,6 +40,8 @@ object PriceLinks {
             Category.MiniKopp -> "minikopp"
             Category.Bolle -> "bolle"
             Category.Tallerken -> "asjett"       // what Norwegian sellers and shops call a plate
+            Category.Kanne -> "kanne"
+            Category.Sett -> "sett"
             else -> null
         }
         // What Norwegian shops call this mug beats the translated English name.
@@ -59,6 +61,8 @@ object PriceLinks {
             Category.MiniKopp -> "minimuki"
             Category.Bolle -> "kulho"
             Category.Tallerken -> "lautanen"
+            Category.Kanne -> "kaadin"
+            Category.Sett -> "setti"
             else -> null
         }
         characterIn(name)?.let { return it.finnish + (word?.let { w -> " $w" } ?: "") }
@@ -76,6 +80,8 @@ object PriceLinks {
         Category.MiniKopp -> " mini mug"
         Category.Bolle -> " bowl"
         Category.Tallerken -> " plate"
+        Category.Kanne -> " pitcher"
+        Category.Sett -> " set"
         else -> ""
     }
 

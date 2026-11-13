@@ -88,7 +88,12 @@ fun CatalogDetailScreen(onBack: () -> Unit, onOpenOwned: (String) -> Unit) {
                 if (owned != null) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                        Text(stringResource(R.string.catalog_you_have), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                        Text(
+                            if (owned?.category == no.mummi.samling.data.Category.Sett && owned?.catalogId != entry.id)
+                                stringResource(R.string.catalog_you_have_in_set, owned?.name.orEmpty())
+                            else stringResource(R.string.catalog_you_have),
+                            style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary,
+                        )
                     }
                 }
                 Actions(vm, owned?.id, wished, onOpenOwned)

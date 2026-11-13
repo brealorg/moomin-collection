@@ -13,6 +13,8 @@ import no.mummi.samling.data.Season
         Category.MiniKopp -> R.string.category_mini
         Category.Bolle -> R.string.category_bolle
         Category.Tallerken -> R.string.category_tallerken
+        Category.Kanne -> R.string.category_kanne
+        Category.Sett -> R.string.category_sett
         Category.Annet -> R.string.category_annet
     }
 

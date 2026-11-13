@@ -59,6 +59,8 @@
     <string name="filter_boller">Bowls</string>
     <string name="filter_sesong">Seasonal</string>
     <string name="filter_annet">Other</string>
+    <string name="filter_kanner">Jugs</string>
+    <string name="filter_sett">Sets</string>
     <string name="empty_collection">Your collection is empty</string>
     <string name="empty_collection_hint">Add your first item by hand, or take a photo.</string>
     <string name="title_new_item">New item</string>
@@ -68,6 +70,8 @@
     <string name="category_bolle">Bowl</string>
     <string name="category_tallerken">Plate</string>
     <string name="category_annet">Other</string>
+    <string name="category_kanne">Jug</string>
+    <string name="category_sett">Set</string>
     <string name="season_sommer">Summer</string>
     <string name="season_vinter">Winter</string>
     <string name="condition_som_ny">Like new</string>
@@ -95,7 +99,19 @@
     <string name="field_hang_tag">Original hang tag</string>
     <string name="chip_original_sticker">Sticker</string>
     <string name="chip_hang_tag">Hang tag</string>
+    <string name="field_sealed">Unopened in original packaging</string>
+    <string name="chip_sealed">Unopened</string>
+    <string name="set_contents_title">In the set</string>
+    <string name="set_contents_help">The items in this set. They count as owned in the catalog.</string>
+    <string name="set_contents_empty">No items listed yet.</string>
+    <string name="set_add_from_catalog">Add from catalog</string>
+    <string name="set_add_by_name">Add by name</string>
+    <string name="set_remove">Remove %1$s</string>
+    <string name="field_set_contents">Contents</string>
+    <string name="refresh_done">Up to date</string>
+    <string name="refresh_failed">Couldn\'t sync – check your connection</string>
     <string name="suggest_found_tags">Found on the photos: %1$s</string>
+    <string name="suggest_set_contents">In the set: %1$s</string>
     <string name="section_about">About this item</string>
     <string name="section_mine">My copy</string>
     <string name="price_nok">NOK %1$d</string>
@@ -249,6 +265,7 @@
     <string name="catalog_read_more">Read more on moomin.com</string>
     <string name="catalog_also_known">Also known as</string>
     <string name="catalog_you_have">You have this</string>
+    <string name="catalog_you_have_in_set">You have this, in the set %1$s</string>
     <string name="catalog_open_mine">Open my mug</string>
     <string name="view_mode">View</string>
     <string name="view_grid">Grid</string>

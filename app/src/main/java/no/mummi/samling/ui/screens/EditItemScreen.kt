@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.AddAPhoto
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.semantics.Role
@@ -219,6 +220,7 @@ private fun Form(
             }
         }
         if (f.category in setOf(Category.MiniKopp, Category.Bolle, Category.Tallerken)) MugLinkSection(f, vm)
+        if (f.category == Category.Sett) SetContentsSection(f, vm)
         OutlinedTextField(f.series, { v -> vm.update { it.copy(series = v) } }, Modifier.fillMaxWidth(),
             label = { Text(stringResource(R.string.field_series)) }, singleLine = true, keyboardOptions = words)
         OutlinedTextField(f.year, { v -> vm.update { it.copy(year = v.filter(Char::isDigit).take(4)) } }, Modifier.fillMaxWidth(),
@@ -263,6 +265,14 @@ private fun Form(
         ) {
             Text(stringResource(R.string.field_hang_tag), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
             Switch(f.hangTag, null)
+        }
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                .toggleable(f.sealed, role = Role.Switch) { v -> vm.update { it.copy(sealed = v) } },
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(stringResource(R.string.field_sealed), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+            Switch(f.sealed, null)
         }
         OutlinedTextField(f.price, { v -> vm.update { it.copy(price = v.filter(Char::isDigit).take(7)) } }, Modifier.fillMaxWidth(),
             label = { Text(stringResource(R.string.field_purchase_price)) }, singleLine = true, keyboardOptions = digits)
@@ -390,6 +400,44 @@ private fun MugLinkSection(f: FormState, vm: EditViewModel) {
         }
     }
     if (picking) CatalogPickerSheet(vm.catalog, onPick = { vm.linkMug(it); picking = false }, onDismiss = { picking = false })
+}
+
+/** What is inside a set: catalog entries or plain names. They count as owned in the catalog. */
+@Composable
+private fun SetContentsSection(f: FormState, vm: EditViewModel) {
+    var picking by remember { mutableStateOf(false) }
+    var typed by remember { mutableStateOf("") }
+    val add = { p: no.mummi.samling.data.SetPart -> vm.update { it.copy(parts = it.parts + p) } }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(R.string.set_contents_title), style = MaterialTheme.typography.labelLarge)
+        Text(stringResource(R.string.set_contents_help), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (f.parts.isEmpty()) {
+            Text(stringResource(R.string.set_contents_empty), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        f.parts.forEachIndexed { i, p ->
+            ListItem(
+                leadingContent = p.catalogId?.let { id -> { CatalogThumb(vm.catalog, id, null) } },
+                headlineContent = { Text(p.name) },
+                supportingContent = vm.catalog.find(p.catalogId)?.yearsText()?.let { { Text(it) } },
+                trailingContent = {
+                    IconButton(onClick = { vm.update { it.copy(parts = it.parts.filterIndexed { j, _ -> j != i }) } }) {
+                        Icon(Icons.Rounded.Close, stringResource(R.string.set_remove, p.name))
+                    }
+                },
+            )
+        }
+        OutlinedButton(onClick = { picking = true }) { Text(stringResource(R.string.set_add_from_catalog)) }
+        OutlinedTextField(
+            typed, { typed = it.take(80) }, Modifier.fillMaxWidth(),
+            label = { Text(stringResource(R.string.set_add_by_name)) }, singleLine = true,
+            trailingIcon = {
+                IconButton(enabled = typed.isNotBlank(), onClick = { add(no.mummi.samling.data.SetPart(null, typed.trim())); typed = "" }) {
+                    Icon(Icons.Rounded.Add, stringResource(R.string.set_add_by_name))
+                }
+            },
+        )
+    }
+    if (picking) CatalogPickerSheet(vm.catalog, onPick = { add(no.mummi.samling.data.SetPart(it.id, it.name)); picking = false }, onDismiss = { picking = false })
 }
 
 /** Full-height search list of the catalog; [onPick] gets the chosen mug. */

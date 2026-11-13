@@ -59,6 +59,8 @@
     <string name="filter_boller">Boller</string>
     <string name="filter_sesong">Sesong</string>
     <string name="filter_annet">Annet</string>
+    <string name="filter_kanner">Kanner</string>
+    <string name="filter_sett">Sett</string>
     <string name="empty_collection">Samlingen er tom</string>
     <string name="empty_collection_hint">Legg til den første tingen for hånd, eller ta et bilde.</string>
     <string name="title_new_item">Ny ting</string>
@@ -68,6 +70,8 @@
     <string name="category_bolle">Bolle</string>
     <string name="category_tallerken">Tallerken</string>
     <string name="category_annet">Annet</string>
+    <string name="category_kanne">Kanne</string>
+    <string name="category_sett">Sett</string>
     <string name="season_sommer">Sommer</string>
     <string name="season_vinter">Vinter</string>
     <string name="condition_som_ny">Som ny</string>
@@ -95,7 +99,19 @@
     <string name="field_hang_tag">Original hengelapp</string>
     <string name="chip_original_sticker">Klistremerke</string>
     <string name="chip_hang_tag">Hengelapp</string>
+    <string name="field_sealed">Uåpnet i originalpakning</string>
+    <string name="chip_sealed">Uåpnet</string>
+    <string name="set_contents_title">I settet</string>
+    <string name="set_contents_help">Tingene i dette settet. De regnes som dine i katalogen.</string>
+    <string name="set_contents_empty">Ingen ting lagt inn ennå.</string>
+    <string name="set_add_from_catalog">Legg til fra katalogen</string>
+    <string name="set_add_by_name">Legg til med navn</string>
+    <string name="set_remove">Fjern %1$s</string>
+    <string name="field_set_contents">Innhold</string>
+    <string name="refresh_done">Oppdatert</string>
+    <string name="refresh_failed">Kunne ikke synke – sjekk nettet</string>
     <string name="suggest_found_tags">Funnet på bildene: %1$s</string>
+    <string name="suggest_set_contents">I settet: %1$s</string>
     <string name="section_about">Om tingen</string>
     <string name="section_mine">Mitt eksemplar</string>
     <string name="price_nok">%1$d kr</string>
@@ -249,6 +265,7 @@
     <string name="catalog_read_more">Les mer på moomin.com</string>
     <string name="catalog_also_known">Også kjent som</string>
     <string name="catalog_you_have">Du har denne</string>
+    <string name="catalog_you_have_in_set">Du har denne, i settet %1$s</string>
     <string name="catalog_open_mine">Åpne min kopp</string>
     <string name="view_mode">Visning</string>
     <string name="view_grid">Rutenett</string>

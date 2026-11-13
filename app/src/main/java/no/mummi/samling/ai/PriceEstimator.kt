@@ -127,7 +127,11 @@ class PriceEstimator(private val settings: Settings, private val catalog: Catalo
         val entry = catalog.find(item.catalogId)
         val stamp = StampReading.fromJson(item.stampInfo)
         return buildString {
-            appendLine("Item: Arabia Moomin ${item.category.name.lowercase()} \"${item.name}\"")
+            appendLine("Item: Arabia Moomin ${item.category.english()} \"${item.name}\"")
+            no.mummi.samling.data.SetParts.decode(item.setContents).takeIf { item.category == no.mummi.samling.data.Category.Sett && it.isNotEmpty() }?.let { parts ->
+                appendLine("The set holds ${parts.size} items: ${parts.joinToString(", ") { it.name }}. Estimate the value of the whole set.")
+            }
+            if (item.sealed) appendLine("Still unopened in its original packaging.")
             (entry?.yearsText() ?: item.year?.toString())?.let { appendLine("Produced: $it") }
             (item.series ?: entry?.series)?.let { appendLine("Series: $it") }
             entry?.otherNames?.takeIf { it.isNotEmpty() }?.let { appendLine("Also known as: ${it.joinToString(", ")}") }
@@ -143,6 +147,16 @@ class PriceEstimator(private val settings: Settings, private val catalog: Catalo
             }
             append("What does this typically sell for second-hand right now?")
         }
+    }
+
+    private fun no.mummi.samling.data.Category.english() = when (this) {
+        no.mummi.samling.data.Category.Kopp -> "mug"
+        no.mummi.samling.data.Category.MiniKopp -> "mini mug"
+        no.mummi.samling.data.Category.Bolle -> "bowl"
+        no.mummi.samling.data.Category.Tallerken -> "plate"
+        no.mummi.samling.data.Category.Kanne -> "jug"
+        no.mummi.samling.data.Category.Sett -> "set"
+        no.mummi.samling.data.Category.Annet -> "item"
     }
 
     private fun Condition.english() = when (this) {

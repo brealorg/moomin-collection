@@ -141,7 +141,8 @@ class Backup(private val store: BackupStore, private val photoDir: File, private
                         listOf(
                             i.name, text.status(i.status), text.category(i.category), i.year?.toString(), i.series, i.season?.let(text.season), i.designer,
                             i.motifSource, i.condition?.let(text.condition), if (i.originalBox) text.yes else "",
-                            if (i.originalSticker) text.yes else "", if (i.hangTag) text.yes else "", i.purchasePriceNok?.toString(),
+                            if (i.originalSticker) text.yes else "", if (i.hangTag) text.yes else "",
+                            if (i.sealed) text.yes else "", SetParts.decode(i.setContents).joinToString("; ") { it.name }.ifEmpty { null }, i.purchasePriceNok?.toString(),
                             i.ownValueNok?.toString(), p?.lowNok?.toString(), p?.highNok?.toString(),
                             p?.let { java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date(it.checkedAt)) },
                             i.note, i.catalogId,
@@ -178,6 +179,7 @@ fun CollectionItem.toJson(): JSONObject = JSONObject().apply {
     put("motifSource", motifSource ?: JSONObject.NULL); put("status", status.name)
     put("condition", condition?.name ?: JSONObject.NULL); put("originalBox", originalBox)
     put("originalSticker", originalSticker); put("hangTag", hangTag)
+    put("sealed", sealed); put("setContents", setContents ?: JSONObject.NULL)
     put("purchasePriceNok", purchasePriceNok ?: JSONObject.NULL); put("ownValueNok", ownValueNok ?: JSONObject.NULL)
     put("note", note ?: JSONObject.NULL); put("motifPhotoPath", motifPhotoPath ?: JSONObject.NULL)
     put("bottomPhotoPath", bottomPhotoPath ?: JSONObject.NULL); put("stampInfo", stampInfo ?: JSONObject.NULL)
@@ -197,6 +199,7 @@ fun itemFromJson(o: JSONObject) = CollectionItem(
     season = o.enum<Season>("season"), designer = o.str("designer"), motifSource = o.str("motifSource"),
     status = o.enum<Status>("status") ?: Status.Samling, condition = o.enum<Condition>("condition"),
     originalBox = o.optBoolean("originalBox"), originalSticker = o.optBoolean("originalSticker"), hangTag = o.optBoolean("hangTag"),
+    sealed = o.optBoolean("sealed"), setContents = o.str("setContents"),
     purchasePriceNok = o.int("purchasePriceNok"), ownValueNok = o.int("ownValueNok"),
     note = o.str("note"), motifPhotoPath = o.str("motifPhotoPath"), motifBackPhotoPath = o.str("motifBackPhotoPath"),
     bottomPhotoPath = o.str("bottomPhotoPath"), stampInfo = o.str("stampInfo"),

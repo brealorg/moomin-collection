@@ -107,11 +107,15 @@ class CollectionRepository(
         relink(id, entry)
     }
 
-    /** A scan saw the original sticker and/or hang tag: switch them on. A tag that was not seen is left as it is. */
-    suspend fun markTagsSeen(id: String, sticker: Boolean, hangTag: Boolean) {
-        if (!sticker && !hangTag) return
+    /** A scan saw the original sticker, hang tag or unopened packaging: switch them on. What was not seen is left as it is. */
+    suspend fun markTagsSeen(id: String, sticker: Boolean, hangTag: Boolean, sealed: Boolean = false, parts: List<SetPart> = emptyList()) {
+        if (!sticker && !hangTag && !sealed && parts.isEmpty()) return
         val raw = dao.getRaw(id) ?: return
-        val updated = raw.copy(originalSticker = raw.originalSticker || sticker, hangTag = raw.hangTag || hangTag)
+        val updated = raw.copy(
+            originalSticker = raw.originalSticker || sticker, hangTag = raw.hangTag || hangTag, sealed = raw.sealed || sealed,
+            // a set's contents are filled in once; what the user already listed is kept
+            setContents = raw.setContents ?: SetParts.encode(parts),
+        )
         if (updated == raw) return
         dao.upsert(updated.copy(updatedAt = System.currentTimeMillis()))
         sync.itemChanged(id)
@@ -144,7 +148,11 @@ class CollectionRepository(
 
     /** Items in the collection (not the wishlist) that are this catalog mug; used to warn before adding a second. */
     suspend fun ownedCopies(catalogId: String, category: Category): List<CollectionItem> =
-        dao.getByCatalog(catalogId, Status.Samling).filter { it.category == category }
+        dao.getByCatalog(catalogId, Status.Samling).filter { it.category == category } +
+            // a set that holds it counts too (only when the catalog entry is that kind of thing)
+            (if (catalog.find(catalogId)?.category == category)
+                dao.getAll().filter { it.deletedAt == null && it.status == Status.Samling && catalogId in it.setCatalogIds() }
+            else emptyList())
 
     /** Everything that was deleted, newest first, so a mistake can be undone. */
     fun deleted(): Flow<List<CollectionItem>> =

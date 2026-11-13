@@ -46,6 +46,11 @@ class FirestoreRemote(private val db: FirebaseFirestore, private val householdId
         awaitClose { items.remove(); points.remove() }
     }
 
+    /** One small read from the server (not the local cache): fails when the phone is offline. */
+    override suspend fun reachable(): Boolean = runCatching {
+        col("items").limit(1).get(com.google.firebase.firestore.Source.SERVER).await()
+    }.onFailure { Log.w(TAG, "server not reachable", it) }.isSuccess
+
     override fun push(item: CollectionItem) {
         col("items").document(item.id).set(item.toJson().toMap())
             .addOnFailureListener { Log.w(TAG, "item write refused or failed: ${item.id}", it) }

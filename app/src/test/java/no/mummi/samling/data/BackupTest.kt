@@ -36,7 +36,7 @@ class BackupTest {
     private val full = CollectionItem(
         id = "item-1", catalogId = "m113", name = "Stinky in Action, \"special\"", category = Category.Kopp, series = "Alphabet",
         year = 2022, season = Season.Vinter, designer = "Tove Slotte", motifSource = "A (1956); B (1957)", status = Status.Samling,
-        condition = Condition.God, originalBox = true, originalSticker = true, hangTag = true, purchasePriceNok = 150, ownValueNok = 900, note = "Gift, from dad",
+        condition = Condition.God, originalBox = true, originalSticker = true, hangTag = true, sealed = true, setContents = SetParts.encode(listOf(SetPart("m1", "Mini A"), SetPart(null, "Mini B"))), purchasePriceNok = 150, ownValueNok = 900, note = "Gift, from dad",
         motifPhotoPath = "a.jpg", motifBackPhotoPath = "b.jpg", bottomPhotoPath = "c.jpg", stampInfo = "{\"legible\":true}",
         addedBy = "Kari", createdAt = 100, updatedAt = 200, deletedAt = null,
     )
@@ -144,6 +144,6 @@ class BackupTest {
         assertEquals("Name,Status,Type", lines[0])
         assertEquals(2, lines.size)  // header + the one active item; the deleted one is left out
         assertTrue(lines[1].startsWith("\"Stinky in Action, \"\"special\"\"\",Collection,Mug,2022,Alphabet,Winter,"))
-        assertTrue(lines[1].contains(",yes,150,900,400,800,"))
+        assertTrue(lines[1].contains(",yes,yes,yes,yes,Mini A; Mini B,150,900,400,800,"))  // box, sticker, hang tag, unopened, contents
     }
 }

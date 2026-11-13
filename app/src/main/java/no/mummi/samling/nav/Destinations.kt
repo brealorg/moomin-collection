@@ -13,7 +13,7 @@ import no.mummi.samling.data.PhotoKind
 
 object Routes {
     const val CAMERA = "kamera?result={result}&kind={kind}"
-    const val NEW = "ny?motif={motif}&motifBack={motifBack}&bottom={bottom}&catalog={catalog}&name={name}&type={type}&sticker={sticker}&hangTag={hangTag}"
+    const val NEW = "ny?motif={motif}&motifBack={motifBack}&bottom={bottom}&catalog={catalog}&name={name}&type={type}&sticker={sticker}&hangTag={hangTag}&sealed={sealed}&parts={parts}"
     const val SUGGEST = "forslag/{photo}?second={second}&bottom={bottom}&item={item}"
     const val SETTINGS = "innstillinger"
     const val TRASH = "slettet"
@@ -37,6 +37,8 @@ object Routes {
         type: String? = null,
         sticker: Boolean = false,
         hangTag: Boolean = false,
+        sealed: Boolean = false,
+        parts: String? = null,
     ): String {
         val args = buildList {
             motif?.let { add("motif=$it") }
@@ -47,6 +49,8 @@ object Routes {
             type?.let { add("type=$it") }
             if (sticker) add("sticker=1")
             if (hangTag) add("hangTag=1")
+            if (sealed) add("sealed=1")
+            parts?.let { add("parts=${Uri.encode(it)}") }
         }
         return if (args.isEmpty()) "ny" else "ny?" + args.joinToString("&")
     }

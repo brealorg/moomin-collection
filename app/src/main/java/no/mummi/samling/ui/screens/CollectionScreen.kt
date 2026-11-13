@@ -71,6 +71,15 @@ fun CollectionScreen(onOpenItem: (String) -> Unit, onAdd: () -> Unit) {
     val filter by vm.filter.collectAsState()
     val items by vm.items.collectAsState()
     val viewMode by vm.settings.viewMode.collectAsState()
+    val refreshing by vm.refreshing.collectAsState()
+    val snackbar = no.mummi.samling.ui.LocalSnackbarHost.current
+    val resources = androidx.compose.ui.platform.LocalResources.current
+    LaunchedEffect(vm) {
+        for (ok in vm.refreshResult) {
+            snackbar?.currentSnackbarData?.dismiss()
+            snackbar?.showSnackbar(resources.getString(if (ok) R.string.refresh_done else R.string.refresh_failed))
+        }
+    }
 
     // Give focus to the screen itself so the search field does not get the initial focus (and open
     // the keyboard) when the screen appears. The user can still tap the field.
@@ -94,6 +103,11 @@ fun CollectionScreen(onOpenItem: (String) -> Unit, onAdd: () -> Unit) {
         }
 
         val list = items
+        androidx.compose.material3.pulltorefresh.PullToRefreshBox(
+            isRefreshing = refreshing,
+            onRefresh = vm::refresh,
+            modifier = Modifier.fillMaxSize(),
+        ) {
         when {
             list == null -> Unit
             list.isEmpty() && (query.isNotBlank() || filter != CollectionFilter.Alle) ->
@@ -110,6 +124,7 @@ fun CollectionScreen(onOpenItem: (String) -> Unit, onAdd: () -> Unit) {
                 ViewMode.List -> ItemList(list, vm.catalog, onOpenItem)
                 ViewMode.Gallery -> ItemGallery(list, vm.catalog, onOpenItem)
             }
+        }
         }
     }
 }
@@ -197,6 +212,8 @@ private fun CollectionFilter.label(): Int = when (this) {
     CollectionFilter.Mini -> R.string.filter_mini
     CollectionFilter.Boller -> R.string.filter_boller
     CollectionFilter.Tallerkener -> R.string.filter_tallerkener
+    CollectionFilter.Kanner -> R.string.filter_kanner
+    CollectionFilter.Sett -> R.string.filter_sett
     CollectionFilter.Sesong -> R.string.filter_sesong
     CollectionFilter.Annet -> R.string.filter_annet
 }

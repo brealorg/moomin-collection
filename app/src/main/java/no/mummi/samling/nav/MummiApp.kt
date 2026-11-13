@@ -104,7 +104,7 @@ fun MummiApp() {
         }
     }
 
-    CompositionLocalProvider(LocalUndoDelete provides undoDelete) {
+    CompositionLocalProvider(LocalUndoDelete provides undoDelete, no.mummi.samling.ui.LocalSnackbarHost provides snackbar) {
     val appSettings = (context.applicationContext as MummiApplication).settings
     pendingMatch?.let { p ->
         val app = context.applicationContext as MummiApplication
@@ -240,7 +240,7 @@ fun MummiApp() {
                 navArgument(name) { type = NavType.StringType; nullable = true; defaultValue = null }
             }
             val openCamera = { kind: PhotoKind -> navController.navigate(Routes.camera(true, kind)) }
-            composable(Routes.NEW, arguments = listOf(photoArg("motif"), photoArg("motifBack"), photoArg("bottom"), photoArg("catalog"), photoArg("name"), photoArg("type"), photoArg("sticker"), photoArg("hangTag"))) { entry ->
+            composable(Routes.NEW, arguments = listOf(photoArg("motif"), photoArg("motifBack"), photoArg("bottom"), photoArg("catalog"), photoArg("name"), photoArg("type"), photoArg("sticker"), photoArg("hangTag"), photoArg("sealed"), photoArg("parts"))) { entry ->
                 EditItemScreen(
                     onBack = { navController.popBackStack() },
                     onCamera = openCamera,
@@ -309,12 +309,12 @@ fun MummiApp() {
                         if (forItem != null) {
                             // Tags seen on the photos are saved right away; only the match itself is asked about.
                             val app = context.applicationContext as MummiApplication
-                            scope.launch { app.repository.markTagsSeen(forItem, tags.sticker, tags.hangTag) }
+                            scope.launch { app.repository.markTagsSeen(forItem, tags.sticker, tags.hangTag, tags.sealed, tags.parts) }
                             // Re-read an existing item: ask before the facts of the new match replace the old ones.
                             pendingMatch = PendingMatch(forItem, candidate?.catalogId, type)
                             navController.popBackStack()
                         } else navController.navigate(
-                            Routes.newItem(photo, second, bottom, candidate?.catalogId, candidate?.name, type?.name, tags.sticker, tags.hangTag)
+                            Routes.newItem(photo, second, bottom, candidate?.catalogId, candidate?.name, type?.name, tags.sticker, tags.hangTag, tags.sealed, no.mummi.samling.data.SetParts.encode(tags.parts))
                         ) { popUpTo(Routes.SUGGEST) { inclusive = true } }
                     },
                     onOpenSettings = { navController.navigate(Routes.SETTINGS) },
