@@ -26,6 +26,7 @@ class LookupBudget(private val storage: BudgetStorage, private val now: () -> Lo
     val used: Int get() = storage.getInt("lookups_${month()}", 0)
 
     /** Counts one lookup. Returns false (and counts nothing) when the monthly limit is reached. */
+    @Synchronized
     fun tryUse(): Boolean {
         val l = limit
         if (l > 0 && used >= l) return false

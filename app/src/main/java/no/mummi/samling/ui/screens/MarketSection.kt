@@ -43,6 +43,7 @@ import no.mummi.samling.data.PriceLinks
 import no.mummi.samling.data.PricePoint
 import no.mummi.samling.ui.DetailViewModel
 import no.mummi.samling.ui.message
+import no.mummi.samling.work.PriceJob
 import java.text.DateFormat
 import java.text.NumberFormat
 import java.util.Date
@@ -112,8 +113,9 @@ fun PriceLinksSection(name: String, nameFi: String? = null, key: String, kind: C
 /** The stored web-search estimate (if any) and the button that fetches or refreshes it. */
 @Composable
 fun MarketEstimateSection(item: CollectionItem, vm: DetailViewModel) {
-    val busy by vm.estimating.collectAsState()
-    val error by vm.estimateError.collectAsState()
+    val job by vm.priceJob.collectAsState()
+    val outcome by vm.priceOutcome.collectAsState()
+    val askForNotifications = rememberAskForNotifications()
     val hasKey by vm.settings.hasKey.collectAsState()
     val points by vm.points.collectAsState()
     val estimate = remember(points) { points.lastOrNull()?.let(PriceEstimate::fromPoint) }
@@ -159,25 +161,32 @@ fun MarketEstimateSection(item: CollectionItem, vm: DetailViewModel) {
         if (points.size >= 2) PriceHistory(points)
 
         when {
-            busy -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            job != PriceJob.None -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
-                Text(stringResource(R.string.market_working))
+                Column {
+                    Text(stringResource(if (job == PriceJob.Running) R.string.market_working else R.string.market_queued))
+                    Text(
+                        stringResource(R.string.market_background_hint),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
             !hasKey -> Text(stringResource(R.string.error_no_key), style = MaterialTheme.typography.bodyMedium)
             else -> {
-                Button(onClick = { vm.estimate() }) {
+                Button(onClick = { askForNotifications { vm.estimate() } }) {
                     Text(stringResource(if (estimate == null) R.string.market_estimate else R.string.market_update))
                 }
             }
         }
-        error?.let { Text(stringResource(it.message), color = MaterialTheme.colorScheme.error) }
-        val noData by vm.estimateNoData.collectAsState()
-        noData?.let {
-            Text(stringResource(R.string.market_no_data), style = MaterialTheme.typography.bodyMedium)
-            if (it.isNotBlank()) Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        // The last check that gave no price, until the next one is queued.
+        outcome?.takeIf { job == PriceJob.None }?.let { o ->
+            if (o.error != null) Text(stringResource(o.error.message), color = MaterialTheme.colorScheme.error)
+            else Text(stringResource(R.string.market_no_data), style = MaterialTheme.typography.bodyMedium)
+            o.detail?.takeIf { it.isNotBlank() }?.let {
+                Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
         }
-        val detail by vm.estimateErrorDetail.collectAsState()
-        detail?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
     }
 }
 

@@ -296,7 +296,7 @@
     <string name="price_link_ebay">eBay (sold)</string>
     <string name="market_estimate">Estimate price</string>
     <string name="market_update">Update estimate</string>
-    <string name="market_working">Searching the web …</string>
+    <string name="market_working">Checking prices …</string>
     <string name="market_range">≈ NOK %1$s – %2$s</string>
     <string name="market_single">≈ NOK %1$s</string>
     <string name="market_none">Not enough data found</string>
@@ -315,9 +315,8 @@
     <string name="overview_market_value">Estimated market value</string>
     <string name="overview_market_basis">Based on estimates for %1$d of %2$d items. Separate from the value you set yourself.</string>
     <string name="bulk_estimate_all">Get estimates for missing items (%1$d)</string>
-    <string name="bulk_progress">Looking up item %1$d of %2$d …</string>
     <string name="bulk_confirm_title">Estimate %1$d items?</string>
-    <string name="bulk_confirm_text">Each item is looked up on the web one at a time, which can take a few minutes. You can cancel at any time.</string>
+    <string name="bulk_confirm_text">The prices are checked in the background, three at a time, also when the app is closed. Mugs from the catalog share one web search per mug and are then adjusted for each piece, so they go quicker. You get a notification when all are done.</string>
     <string name="bulk_start">Start</string>
     <string name="overview_market_change">Since the previous lookup: %2$s NOK (%3$s%%) across %1$d items looked up more than once.</string>
     <string name="market_chart_description">Chart of %1$d price estimates over time</string>
@@ -400,4 +399,13 @@
     <string name="update_err_unauthorized">The update access was rejected. The token in this app may have expired.</string>
     <string name="update_err_network">Could not reach the update server. Check your connection.</string>
     <string name="update_err_checksum">The downloaded file was damaged and was thrown away. Try again.</string>
+    <string name="market_queued">Price check queued</string>
+    <string name="market_background_hint">Runs in the background, also when the app is closed.</string>
+    <string name="bulk_pending">%1$d price checks left</string>
+    <string name="bulk_stop">Stop</string>
+    <string name="bulk_failed">%1$d items could not be checked: %2$s</string>
+    <string name="notif_price_channel">Price checks</string>
+    <string name="notif_price_title">Price check done</string>
+    <string name="notif_price_text">New estimates for %1$d of %2$d items.</string>
+    <string name="notif_price_failed">%1$d could not be checked: %2$s</string>
 </resources>

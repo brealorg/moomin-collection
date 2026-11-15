@@ -72,6 +72,7 @@ dependencies {
     implementation(libs.androidx.camera.compose)
     implementation(libs.androidx.exifinterface)
     implementation(libs.coil.compose)
+    implementation(libs.androidx.work.runtime)
     implementation(libs.anthropic.java)
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.firestore)

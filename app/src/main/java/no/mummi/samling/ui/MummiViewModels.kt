@@ -20,7 +20,9 @@ import kotlinx.coroutines.launch
 import no.mummi.samling.MummiApplication
 import no.mummi.samling.ai.MotifResult
 import no.mummi.samling.ai.PriceEstimate
-import no.mummi.samling.ai.PriceEstimator
+import no.mummi.samling.work.PriceJob
+import no.mummi.samling.work.PriceOutcome
+import no.mummi.samling.work.PriceQueue
 import no.mummi.samling.ai.RecognitionException
 import no.mummi.samling.ai.Recognizer
 import no.mummi.samling.data.Catalog
@@ -96,7 +98,7 @@ class CollectionViewModel(
 class DetailViewModel(
     private val repo: CollectionRepository,
     val catalog: Catalog,
-    private val estimator: PriceEstimator,
+    private val queue: PriceQueue,
     val settings: Settings,
     handle: SavedStateHandle,
 ) : ViewModel() {
@@ -108,32 +110,14 @@ class DetailViewModel(
     val points: StateFlow<List<PricePoint>> =
         repo.pricePoints(id).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    val estimating = MutableStateFlow(false)
-    val estimateError = MutableStateFlow<RecognitionException.Kind?>(null)
-    /** The service's or parser's own explanation, shown small under the error so a failure can be understood. */
-    val estimateErrorDetail = MutableStateFlow<String?>(null)
-    /** Set when the lookup worked but found no price; holds the model's explanation. Nothing is saved then. */
-    val estimateNoData = MutableStateFlow<String?>(null)
+    /** Whether a price check for this item is waiting or running in the background. */
+    val priceJob: StateFlow<PriceJob> = queue.job(id).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PriceJob.None)
+    /** Why the last check gave no price (error or nothing found); null after a price was saved. */
+    val priceOutcome: StateFlow<PriceOutcome?> = queue.outcomes.map { it[id] }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
-    /** Looks up a market price estimate and stores it on the item (the user's own value is untouched). */
-    fun estimate() = viewModelScope.launch {
-        val current = item.value ?: return@launch
-        if (estimating.value) return@launch
-        estimating.value = true
-        estimateError.value = null
-        estimateErrorDetail.value = null
-        estimateNoData.value = null
-        try {
-            val result = estimator.estimate(current)
-            if (result.midNok == null) estimateNoData.value = result.note ?: ""
-            else repo.addPricePoint(result.toPoint(current.id))
-        } catch (e: RecognitionException) {
-            estimateError.value = e.kind
-            estimateErrorDetail.value = e.message?.takeIf { e.kind == RecognitionException.Kind.Other || e.kind == RecognitionException.Kind.Refused }
-        } finally {
-            estimating.value = false
-        }
-    }
+    /** Queues a price check; it runs in the background and the result shows up here when it is saved. */
+    fun estimate() { viewModelScope.launch { queue.enqueue(listOf(id)) } }
 
     /** Not in the catalog: make this item a catalog entry of its own. */
     fun addToCatalog() { viewModelScope.launch { repo.addToCatalog(id) } }
@@ -509,13 +493,10 @@ data class OverviewState(
     val marketChange: MarketChange?,
 )
 
-/** Progress of "estimate all": how many are done of how many, or null when idle. */
-data class BulkProgress(val done: Int, val total: Int)
-
 class OverviewViewModel(
     private val repo: CollectionRepository,
     val catalog: Catalog,
-    private val estimator: PriceEstimator,
+    private val queue: PriceQueue,
     val settings: Settings,
 ) : ViewModel() {
     val state: StateFlow<OverviewState?> = combine(repo.collection(), repo.wishlist(), repo.allPricePoints()) { owned, wished, points ->
@@ -538,36 +519,16 @@ class OverviewViewModel(
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
-    val bulk = MutableStateFlow<BulkProgress?>(null)
-    val bulkError = MutableStateFlow<RecognitionException.Kind?>(null)
-    val bulkErrorDetail = MutableStateFlow<String?>(null)
-    private var bulkJob: kotlinx.coroutines.Job? = null
+    /** Price checks still waiting or running in the background (0 = idle). */
+    val pending: StateFlow<Int> = queue.pending.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
+    val outcomes: StateFlow<Map<String, PriceOutcome>> = queue.outcomes
 
     fun toggleWish(entry: CatalogEntry) { viewModelScope.launch { repo.toggleWish(entry) } }
 
-    /** Looks up every item that has no estimate yet, one at a time. Stops at the first error. */
-    fun estimateAll(ids: List<String>) {
-        if (bulkJob?.isActive == true || ids.isEmpty()) return
-        bulkError.value = null
-        bulkErrorDetail.value = null
-        bulkJob = viewModelScope.launch {
-            try {
-                ids.forEachIndexed { index, id ->
-                    bulk.value = BulkProgress(index, ids.size)
-                    val item = repo.get(id) ?: return@forEachIndexed
-                    val result = estimator.estimate(item)
-                    if (result.midNok != null) repo.addPricePoint(result.toPoint(id)) // empty answers are not stored
-                }
-            } catch (e: RecognitionException) {
-                bulkError.value = e.kind
-                bulkErrorDetail.value = e.message?.takeIf { e.kind == RecognitionException.Kind.Other || e.kind == RecognitionException.Kind.Refused }
-            } finally {
-                bulk.value = null
-            }
-        }
-    }
+    /** Queues every item that has no estimate yet; they are checked in the background, a few at a time. */
+    fun estimateAll(ids: List<String>) { viewModelScope.launch { queue.enqueue(ids) } }
 
-    fun cancelBulk() { bulkJob?.cancel() }
+    fun cancelBulk() { queue.cancelAll() }
 }
 
 class CatalogViewModel(private val repo: CollectionRepository, val catalog: Catalog) : ViewModel() {
@@ -677,13 +638,13 @@ val MummiViewModelFactory: ViewModelProvider.Factory = viewModelFactory {
     fun CreationExtras.app() = this[APPLICATION_KEY] as MummiApplication
     fun CreationExtras.repo() = app().repository
     initializer { CollectionViewModel(repo(), app().catalog, app().settings, app().sharing) }
-    initializer { DetailViewModel(repo(), app().catalog, app().priceEstimator, app().settings, createSavedStateHandle()) }
+    initializer { DetailViewModel(repo(), app().catalog, app().priceQueue, app().settings, createSavedStateHandle()) }
     initializer {
         EditViewModel(repo(), app().photoStore, app().recognizer, app().catalog, app().settings, createSavedStateHandle())
     }
     initializer { RecognitionViewModel(app().recognizer, app().photoStore, app().catalog, app().recognitionStats, createSavedStateHandle()) }
     initializer { SettingsViewModel(app().settings, app().backup, app().catalog, app().sharing, app().updates, app().autoBackup, app().recognitionStats) }
-    initializer { OverviewViewModel(repo(), app().catalog, app().priceEstimator, app().settings) }
+    initializer { OverviewViewModel(repo(), app().catalog, app().priceQueue, app().settings) }
     initializer { CatalogViewModel(repo(), app().catalog) }
     initializer { WishlistViewModel(repo(), app().catalog) }
     initializer { TrashViewModel(repo(), app().catalog) }

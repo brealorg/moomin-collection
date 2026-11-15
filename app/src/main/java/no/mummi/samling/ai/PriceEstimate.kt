@@ -30,7 +30,13 @@ data class PriceEstimate(
     fun toPoint(itemId: String) = no.mummi.samling.data.PricePoint(
         itemId = itemId, checkedAt = checkedAt, lowNok = lowNok, highNok = highNok,
         basis = basis.name, confidence = confidence.name, note = note,
-        sourcesJson = JSONArray(sources.map { JSONObject().put("title", it.title).put("url", it.url) }).toString(),
+        sourcesJson = sourcesJson(sources),
+    )
+
+    /** Stored as the shared price of a catalog entry (see data.BasePrice). */
+    fun toBase(catalogId: String, category: String) = no.mummi.samling.data.BasePrice(
+        catalogId = catalogId, category = category, checkedAt = checkedAt, lowNok = lowNok, highNok = highNok,
+        basis = basis.name, confidence = confidence.name, note = note, sourcesJson = sourcesJson(sources),
     )
 
     fun toJson(): String = JSONObject().apply {
@@ -44,17 +50,27 @@ data class PriceEstimate(
     }.toString()
 
     companion object {
-        fun fromPoint(p: no.mummi.samling.data.PricePoint): PriceEstimate = PriceEstimate(
-            lowNok = p.lowNok, highNok = p.highNok,
-            basis = runCatching { PriceBasis.valueOf(p.basis) }.getOrDefault(PriceBasis.Unknown),
-            confidence = runCatching { PriceConfidence.valueOf(p.confidence) }.getOrDefault(PriceConfidence.Low),
-            note = p.note,
-            sources = runCatching {
-                val a = JSONArray(p.sourcesJson)
-                (0 until a.length()).map { a.getJSONObject(it) }.map { PriceSource(it.optString("title"), it.optString("url")) }
-            }.getOrDefault(emptyList()),
-            checkedAt = p.checkedAt,
-        )
+        private fun sourcesJson(sources: List<PriceSource>): String =
+            JSONArray(sources.map { JSONObject().put("title", it.title).put("url", it.url) }).toString()
+
+        private fun parseSources(json: String): List<PriceSource> = runCatching {
+            val a = JSONArray(json)
+            (0 until a.length()).map { a.getJSONObject(it) }.map { PriceSource(it.optString("title"), it.optString("url")) }
+        }.getOrDefault(emptyList())
+
+        private fun stored(lowNok: Int?, highNok: Int?, basis: String, confidence: String, note: String?, sourcesJson: String, checkedAt: Long) =
+            PriceEstimate(
+                lowNok = lowNok, highNok = highNok,
+                basis = runCatching { PriceBasis.valueOf(basis) }.getOrDefault(PriceBasis.Unknown),
+                confidence = runCatching { PriceConfidence.valueOf(confidence) }.getOrDefault(PriceConfidence.Low),
+                note = note, sources = parseSources(sourcesJson), checkedAt = checkedAt,
+            )
+
+        fun fromPoint(p: no.mummi.samling.data.PricePoint): PriceEstimate =
+            stored(p.lowNok, p.highNok, p.basis, p.confidence, p.note, p.sourcesJson, p.checkedAt)
+
+        fun fromBase(b: no.mummi.samling.data.BasePrice): PriceEstimate =
+            stored(b.lowNok, b.highNok, b.basis, b.confidence, b.note, b.sourcesJson, b.checkedAt)
 
         fun fromJson(text: String?): PriceEstimate? = runCatching {
             val o = JSONObject(text ?: return null)

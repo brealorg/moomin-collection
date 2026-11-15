@@ -151,8 +151,9 @@ private fun GroupCard(group: ProgressGroup, expanded: Boolean, onToggle: () -> U
 
 @Composable
 private fun MarketValueCard(vm: OverviewViewModel, s: OverviewState) {
-    val bulk by vm.bulk.collectAsState()
-    val error by vm.bulkError.collectAsState()
+    val pending by vm.pending.collectAsState()
+    val outcomes by vm.outcomes.collectAsState()
+    val askForNotifications = rememberAskForNotifications()
     val hasKey by vm.settings.hasKey.collectAsState()
     var confirm by remember { mutableStateOf(false) }
     val nf = NumberFormat.getIntegerInstance()
@@ -187,12 +188,16 @@ private fun MarketValueCard(vm: OverviewViewModel, s: OverviewState) {
                 )
             }
 
-            val progress = bulk
             when {
-                progress != null -> {
-                    Text(stringResource(R.string.bulk_progress, progress.done + 1, progress.total))
-                    LinearProgressIndicator(progress = { progress.done.toFloat() / progress.total }, modifier = Modifier.fillMaxWidth())
-                    TextButton(onClick = { vm.cancelBulk() }) { Text(stringResource(R.string.action_cancel)) }
+                pending > 0 -> {
+                    Text(stringResource(R.string.bulk_pending, pending))
+                    LinearProgressIndicator(Modifier.fillMaxWidth())
+                    Text(
+                        stringResource(R.string.market_background_hint),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    TextButton(onClick = { vm.cancelBulk() }) { Text(stringResource(R.string.bulk_stop)) }
                 }
                 !hasKey -> Text(
                     stringResource(R.string.error_no_key),
@@ -204,9 +209,13 @@ private fun MarketValueCard(vm: OverviewViewModel, s: OverviewState) {
                         Text(stringResource(R.string.bulk_estimate_all, s.missingEstimateIds.size))
                     }
             }
-            error?.let { Text(stringResource(it.message), color = MaterialTheme.colorScheme.error) }
-            val detail by vm.bulkErrorDetail.collectAsState()
-            detail?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            // Items still without a price because their last check failed: say why (the button above tries them again).
+            if (pending == 0) {
+                val failed = s.missingEstimateIds.mapNotNull { outcomes[it]?.error }
+                failed.firstOrNull()?.let { kind ->
+                    Text(stringResource(R.string.bulk_failed, failed.size, stringResource(kind.message)), color = MaterialTheme.colorScheme.error)
+                }
+            }
         }
     }
 
@@ -216,7 +225,7 @@ private fun MarketValueCard(vm: OverviewViewModel, s: OverviewState) {
             title = { Text(stringResource(R.string.bulk_confirm_title, s.missingEstimateIds.size)) },
             text = { Text(stringResource(R.string.bulk_confirm_text)) },
             confirmButton = {
-                TextButton(onClick = { confirm = false; vm.estimateAll(s.missingEstimateIds) }) {
+                TextButton(onClick = { confirm = false; askForNotifications { vm.estimateAll(s.missingEstimateIds) } }) {
                     Text(stringResource(R.string.bulk_start))
                 }
             },

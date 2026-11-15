@@ -7,10 +7,11 @@ import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
-@Database(entities = [CollectionItem::class, PricePoint::class], version = 8, exportSchema = true)
+@Database(entities = [CollectionItem::class, PricePoint::class, BasePrice::class], version = 9, exportSchema = true)
 abstract class MummiDatabase : RoomDatabase() {
     abstract fun collectionDao(): CollectionDao
     abstract fun pricePointDao(): PricePointDao
+    abstract fun basePriceDao(): BasePriceDao
 
     companion object {
         /** v2: stamp reading from the bottom photo. */
@@ -69,9 +70,20 @@ abstract class MummiDatabase : RoomDatabase() {
             }
         }
 
+        /** v9: shared market price per catalog entry, adjusted per item. */
+        private val MIGRATION_8_9 = object : Migration(8, 9) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `base_prices` (`catalogId` TEXT NOT NULL, `category` TEXT NOT NULL, " +
+                        "`checkedAt` INTEGER NOT NULL, `lowNok` INTEGER, `highNok` INTEGER, `basis` TEXT NOT NULL, " +
+                        "`confidence` TEXT NOT NULL, `note` TEXT, `sourcesJson` TEXT NOT NULL, PRIMARY KEY(`catalogId`, `category`))"
+                )
+            }
+        }
+
         fun create(context: Context): MummiDatabase =
             Room.databaseBuilder(context, MummiDatabase::class.java, "mummi.db")
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9)
                 .build()
     }
 }

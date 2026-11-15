@@ -13,6 +13,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import no.mummi.samling.data.AiModel
 import no.mummi.samling.data.Catalog
+import no.mummi.samling.data.CatalogEntry
+import no.mummi.samling.data.Category
 import no.mummi.samling.data.CollectionItem
 import no.mummi.samling.data.Condition
 import no.mummi.samling.data.Settings
@@ -25,11 +27,49 @@ import no.mummi.samling.data.yearsText
  */
 class PriceEstimator(private val settings: Settings, private val catalog: Catalog) {
 
-    suspend fun estimate(item: CollectionItem): PriceEstimate = withContext(Dispatchers.IO) {
-        val key = settings.apiKey() ?: throw RecognitionException(RecognitionException.Kind.NoKey, "No API key")
+    /** Full lookup for this one item (items without a catalog entry, sets, and the user's own catalog entries). */
+    suspend fun estimate(item: CollectionItem): PriceEstimate = search(describe(item))
+
+    /**
+     * Market price of a catalog entry as a typical used piece, shared by every copy of it (see [BasePrice]).
+     * [category] can differ from the entry's own kind: a bowl with a mug's illustration.
+     */
+    suspend fun estimateBase(entry: CatalogEntry, category: Category): PriceEstimate = search(describeBase(entry, category))
+
+    /**
+     * Adjusts a [base] price to this item (condition, box, sticker, tag, stamps, unopened) without searching.
+     * Fast and cheap, so it is not counted against the monthly limit. With nothing to adjust for, the base is used as it is.
+     * The result keeps the base's sources and date: the market data is that old.
+     */
+    suspend fun adjust(item: CollectionItem, base: PriceEstimate): PriceEstimate {
+        val details = itemDetails(item)
+        if (details.isEmpty() || base.midNok == null) return base
+        return call { client ->
+            val params = MessageCreateParams.builder()
+                .model(settings.model.value.id)
+                .maxTokens(2000L)
+                .system(ADJUST_SYSTEM)
+                .outputConfig(OutputConfig.builder().effort(OutputConfig.Effort.LOW).build())
+                .addUserMessage(buildString {
+                    appendLine("Item: Arabia Moomin ${item.category.english()} \"${item.name}\"")
+                    appendLine("Reference (typical used piece in good condition, no box, sticker or tag): ")
+                    appendLine("lowNok ${base.lowNok}, highNok ${base.highNok}, basis ${base.basis.name.lowercase()}, confidence ${base.confidence.name.lowercase()}.")
+                    base.note?.let { appendLine("Reference note: $it") }
+                    appendLine("This piece:")
+                    details.forEach { appendLine("- $it") }
+                })
+                .build()
+            val reply = client.createLogged("price-adjust", params)
+            val text = reply.content().mapNotNull { it.text().getOrNull()?.text() }.joinToString("")
+            PriceEstimate.fromModelReply(text, base.sources, base.checkedAt)
+                ?.let { if (it.midNok == null) base else it.copy(basis = base.basis) }
+                ?: base
+        }
+    }
+
+    private suspend fun search(prompt: String): PriceEstimate = call { client ->
         useBudget()
-        val client = AnthropicOkHttpClient.builder().apiKey(key).build()
-        try {
+        run {
             val model = settings.model.value
             var params = MessageCreateParams.builder()
                 .model(model.id)
@@ -40,7 +80,7 @@ class PriceEstimator(private val settings: Settings, private val catalog: Catalo
                 // resends them, and between the search tool's own rounds inside one request.
                 .cacheControl(CacheControlEphemeral.builder().build())
                 .outputConfig(OutputConfig.builder().effort(OutputConfig.Effort.MEDIUM).build())
-                .addUserMessage(describe(item))
+                .addUserMessage(prompt)
                 .apply {
                     // Haiku only takes the basic web search tool; the others get dynamic filtering.
                     if (model == AiModel.Haiku) addTool(WebSearchTool20250305.builder().maxUses(MAX_SEARCHES).build())
@@ -74,7 +114,7 @@ class PriceEstimator(private val settings: Settings, private val catalog: Catalo
             }
             val now = System.currentTimeMillis()
             var text = textOf(response)
-            PriceEstimate.fromModelReply(text, sources.values.take(6), now)?.let { return@withContext it }
+            PriceEstimate.fromModelReply(text, sources.values.take(6), now)?.let { return@run it }
 
             // The model wrote prose instead of the JSON: ask once, without searching again, for just the JSON.
             val followUp = params.toBuilder().addMessage(response)
@@ -89,7 +129,18 @@ class PriceEstimator(private val settings: Settings, private val catalog: Catalo
                     RecognitionException.Kind.Other,
                     "The answer was not in the expected format (stop reason: ${second.stopReason().orElse(null)}): " + text.take(160).replace('\n', ' '),
                 )
+        }
+    }
+
+    /** Opens a client, runs [block] on the IO dispatcher and turns SDK errors into [RecognitionException]s. */
+    private suspend fun <T> call(block: suspend (com.anthropic.client.AnthropicClient) -> T): T = withContext(Dispatchers.IO) {
+        val key = settings.apiKey() ?: throw RecognitionException(RecognitionException.Kind.NoKey, "No API key")
+        val client = AnthropicOkHttpClient.builder().apiKey(key).build()
+        try {
+            block(client)
         } catch (e: RecognitionException) {
+            throw e
+        } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (e: com.anthropic.errors.UnauthorizedException) {
             throw RecognitionException(RecognitionException.Kind.Auth, e.message ?: "auth")
@@ -125,38 +176,54 @@ class PriceEstimator(private val settings: Settings, private val catalog: Catalo
 
     private fun describe(item: CollectionItem): String {
         val entry = catalog.find(item.catalogId)
-        val stamp = StampReading.fromJson(item.stampInfo)
         return buildString {
             appendLine("Item: Arabia Moomin ${item.category.english()} \"${item.name}\"")
-            no.mummi.samling.data.SetParts.decode(item.setContents).takeIf { item.category == no.mummi.samling.data.Category.Sett && it.isNotEmpty() }?.let { parts ->
+            no.mummi.samling.data.SetParts.decode(item.setContents).takeIf { item.category == Category.Sett && it.isNotEmpty() }?.let { parts ->
                 appendLine("The set holds ${parts.size} items: ${parts.joinToString(", ") { it.name }}. Estimate the value of the whole set.")
             }
-            if (item.sealed) appendLine("Still unopened in its original packaging.")
             (entry?.yearsText() ?: item.year?.toString())?.let { appendLine("Produced: $it") }
             (item.series ?: entry?.series)?.let { appendLine("Series: $it") }
             entry?.otherNames?.takeIf { it.isNotEmpty() }?.let { appendLine("Also known as: ${it.joinToString(", ")}") }
-            item.condition?.let { appendLine("Condition: ${it.english()}") }
-            if (item.originalBox) appendLine("Comes with the original box.")
-            if (item.originalSticker) appendLine("The original Arabia shop sticker (barcode label) is still on it.")
-            if (item.hangTag) appendLine("The original \"by Arabia\" hang tag is still on the handle.")
-            if (stamp != null && stamp.legible) {
-                if (stamp.crownStamp) appendLine("Bottom has the Arabia crown stamp.")
-                stamp.yearStamp?.let { appendLine("Bottom has a year stamp: $it.") }
-                stamp.ghostStamp?.let { appendLine("Ghost stamp: $it.") }
-                appendLine("Origin label: ${stamp.label.name}.")
-            }
+            itemDetails(item).forEach { appendLine(it) }
             append("What does this typically sell for second-hand right now?")
         }
     }
 
-    private fun no.mummi.samling.data.Category.english() = when (this) {
-        no.mummi.samling.data.Category.Kopp -> "mug"
-        no.mummi.samling.data.Category.MiniKopp -> "mini mug"
-        no.mummi.samling.data.Category.Bolle -> "bowl"
-        no.mummi.samling.data.Category.Tallerken -> "plate"
-        no.mummi.samling.data.Category.Kanne -> "jug"
-        no.mummi.samling.data.Category.Sett -> "set"
-        no.mummi.samling.data.Category.Annet -> "item"
+    /** The catalog entry alone, priced as a typical used piece; the item's own details are added by [adjust]. */
+    private fun describeBase(entry: CatalogEntry, category: Category): String = buildString {
+        appendLine("Item: Arabia Moomin ${category.english()} \"${entry.name}\"")
+        if (category != entry.category) appendLine("It carries the illustration of the ${entry.category.english()} \"${entry.name}\".")
+        entry.yearsText()?.let { appendLine("Produced: $it") }
+        entry.series?.let { appendLine("Series: $it") }
+        entry.otherNames.takeIf { it.isNotEmpty() }?.let { appendLine("Also known as: ${it.joinToString(", ")}") }
+        appendLine("Estimate for a typical used piece in good condition, without the original box, sticker or hang tag.")
+        append("What does this typically sell for second-hand right now?")
+    }
+
+    /** What sets this piece apart from a typical used one. Empty = nothing to adjust for. */
+    private fun itemDetails(item: CollectionItem): List<String> = buildList {
+        val stamp = StampReading.fromJson(item.stampInfo)
+        if (item.sealed) add("Still unopened in its original packaging.")
+        item.condition?.let { add("Condition: ${it.english()}") }
+        if (item.originalBox) add("Comes with the original box.")
+        if (item.originalSticker) add("The original Arabia shop sticker (barcode label) is still on it.")
+        if (item.hangTag) add("The original \"by Arabia\" hang tag is still on the handle.")
+        if (stamp != null && stamp.legible) {
+            if (stamp.crownStamp) add("Bottom has the Arabia crown stamp.")
+            stamp.yearStamp?.let { add("Bottom has a year stamp: $it.") }
+            stamp.ghostStamp?.let { add("Ghost stamp: $it.") }
+            add("Origin label: ${stamp.label.name}.")
+        }
+    }
+
+    private fun Category.english() = when (this) {
+        Category.Kopp -> "mug"
+        Category.MiniKopp -> "mini mug"
+        Category.Bolle -> "bowl"
+        Category.Tallerken -> "plate"
+        Category.Kanne -> "jug"
+        Category.Sett -> "set"
+        Category.Annet -> "item"
     }
 
     private fun Condition.english() = when (this) {
@@ -182,5 +249,13 @@ class PriceEstimator(private val settings: Settings, private val catalog: Catalo
             "Answer with ONLY one JSON object and nothing else, with these keys: " +
             "lowNok (number or null), highNok (number or null), basis (\"sold\", \"asking\", \"mixed\" or \"unknown\"), " +
             "confidence (\"low\", \"medium\" or \"high\"), note (one or two short sentences in English about what the numbers are based on)."
+
+        const val ADJUST_SYSTEM = "You adjust a reference second-hand price for a collectible Arabia Moomin (Mummi, Muumi) item to one specific piece. " +
+            "The reference comes from a recent web search and is for a typical used piece in good condition without the original box, sticker or hang tag. " +
+            "Do not search. Adjust only for what is listed about this piece (condition, unopened packaging, original box, sticker, hang tag, " +
+            "and for older items the bottom stamps), using what collectors usually pay extra or less for. Keep the reference range when nothing matters. " +
+            "Never invent market data. Answer with ONLY one JSON object and nothing else, with these keys: " +
+            "lowNok (number), highNok (number), basis (copy the reference basis), confidence (\"low\", \"medium\" or \"high\", never higher than the reference), " +
+            "note (one or two short sentences in English: what the reference was based on and how you adjusted it for this piece)."
     }
 }

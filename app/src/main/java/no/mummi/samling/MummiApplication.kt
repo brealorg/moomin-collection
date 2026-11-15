@@ -56,9 +56,30 @@ class MummiApplication : Application() {
     }
     val recognizer: Recognizer by lazy { Recognizer(photoStore, settings, catalog) }
     val priceEstimator: PriceEstimator by lazy { PriceEstimator(settings, catalog) }
+    val priceLookup: no.mummi.samling.ai.PriceLookup by lazy { no.mummi.samling.ai.PriceLookup(priceEstimator, db.basePriceDao(), catalog) }
+    val priceQueue: no.mummi.samling.work.PriceQueue by lazy {
+        no.mummi.samling.work.PriceQueue(this).also { it.appVisible = { startedActivities > 0 } }
+    }
+
+    /** Activities on screen; the "prices checked" notification is skipped while the app is in view. */
+    @Volatile private var startedActivities = 0
 
     override fun onCreate() {
         super.onCreate()
+        registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
+            override fun onActivityStarted(activity: android.app.Activity) { startedActivities++ }
+            override fun onActivityStopped(activity: android.app.Activity) { startedActivities-- }
+            override fun onActivityCreated(activity: android.app.Activity, savedInstanceState: android.os.Bundle?) {}
+            override fun onActivityResumed(activity: android.app.Activity) {}
+            override fun onActivityPaused(activity: android.app.Activity) {}
+            override fun onActivitySaveInstanceState(activity: android.app.Activity, outState: android.os.Bundle) {}
+            override fun onActivityDestroyed(activity: android.app.Activity) {}
+        })
+        // A new item in the collection gets a price check by itself, in the background. The short wait lets
+        // the photo scan fill in sticker, hang tag and stamps first.
+        repository.onAddedToCollection = { id ->
+            if (settings.apiKey() != null) appScope.launch { runCatching { priceQueue.enqueue(listOf(id), delayMs = 60_000) } }
+        }
         // A fresh process has no edit in flight, so photos nothing refers to are leftovers.
         CoroutineScope(Dispatchers.IO).launch {
             runCatching { photoStore.sweep(repository.referencedPhotos()) }

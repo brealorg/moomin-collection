@@ -18,6 +18,9 @@ class CollectionRepository(
     /** Set when the collection is shared; every local write is then pushed to the shared copy. */
     @Volatile var sync: SyncHooks = NoSync
 
+    /** Called with the id of an item this phone just put in the collection (the app queues a price check). */
+    @Volatile var onAddedToCollection: (String) -> Unit = {}
+
     fun collection(): Flow<List<CollectionItem>> =
         dao.observeByStatus(Status.Samling).map { list -> list.map { it.withCatalog(catalog) } }
 
@@ -38,6 +41,7 @@ class CollectionRepository(
         )
         dao.upsert(stamped)
         sync.itemChanged(stamped.id)
+        if (isNew && stamped.status == Status.Samling) onAddedToCollection(stamped.id)
     }
 
     fun wishlist(): Flow<List<CollectionItem>> =
@@ -48,6 +52,7 @@ class CollectionRepository(
         val item = CollectionItem(catalogId = entry.id, name = entry.name, category = entry.category, status = status, addedBy = userName())
         dao.upsert(item)
         sync.itemChanged(item.id)
+        if (status == Status.Samling) onAddedToCollection(item.id)
     }
 
     /** Wishlist heart: adds the entry to the wishlist, or removes it if it is already there. */
@@ -124,6 +129,7 @@ class CollectionRepository(
     /** "I have it now": moves a wishlist item to the collection. */
     suspend fun markOwned(id: String) {
         dao.get(id)?.let { dao.upsert(it.copy(status = Status.Samling, updatedAt = System.currentTimeMillis())); sync.itemChanged(id) }
+        onAddedToCollection(id)
     }
 
     /** File names of all photos any item (even soft-deleted) still refers to. */

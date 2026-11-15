@@ -296,7 +296,7 @@
     <string name="price_link_ebay">eBay (solgte)</string>
     <string name="market_estimate">Estimer pris</string>
     <string name="market_update">Oppdater anslaget</string>
-    <string name="market_working">Søker på nettet …</string>
+    <string name="market_working">Sjekker priser …</string>
     <string name="market_range">≈ NOK %1$s – %2$s</string>
     <string name="market_single">≈ NOK %1$s</string>
     <string name="market_none">Fant ikke nok data</string>
@@ -315,9 +315,8 @@
     <string name="overview_market_value">Anslått markedsverdi</string>
     <string name="overview_market_basis">Basert på anslag for %1$d av %2$d ting. Atskilt fra verdien du selv har satt.</string>
     <string name="bulk_estimate_all">Hent anslag for ting som mangler (%1$d)</string>
-    <string name="bulk_progress">Slår opp ting %1$d av %2$d …</string>
     <string name="bulk_confirm_title">Estimere %1$d ting?</string>
-    <string name="bulk_confirm_text">Hver ting slås opp på nettet, én om gangen, og det kan ta noen minutter. Du kan avbryte når som helst.</string>
+    <string name="bulk_confirm_text">Prisene sjekkes i bakgrunnen, tre om gangen, også når appen er lukket. Kopper fra katalogen deler ett nettsøk per kopp og justeres så for hver enkelt, så de går raskere. Du får et varsel når alt er ferdig.</string>
     <string name="bulk_start">Start</string>
     <string name="overview_market_change">Siden forrige oppslag: %2$s NOK (%3$s %%) for %1$d ting som er slått opp mer enn én gang.</string>
     <string name="market_chart_description">Diagram over %1$d prisanslag over tid</string>
@@ -400,4 +399,13 @@
     <string name="update_err_unauthorized">Tilgangen til oppdateringer ble avvist. Nøkkelen i appen kan ha gått ut.</string>
     <string name="update_err_network">Fikk ikke kontakt med oppdateringsserveren. Sjekk nettforbindelsen.</string>
     <string name="update_err_checksum">Den nedlastede filen var skadet og ble kastet. Prøv igjen.</string>
+    <string name="market_queued">Prissjekk i kø</string>
+    <string name="market_background_hint">Kjører i bakgrunnen, også når appen er lukket.</string>
+    <string name="bulk_pending">%1$d prissjekker igjen</string>
+    <string name="bulk_stop">Stopp</string>
+    <string name="bulk_failed">%1$d ting kunne ikke sjekkes: %2$s</string>
+    <string name="notif_price_channel">Prissjekk</string>
+    <string name="notif_price_title">Prissjekk ferdig</string>
+    <string name="notif_price_text">Nye anslag for %1$d av %2$d ting.</string>
+    <string name="notif_price_failed">%1$d kunne ikke sjekkes: %2$s</string>
 </resources>
