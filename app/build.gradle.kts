@@ -22,8 +22,8 @@ android {
         minSdk = 26
         targetSdk = 36
         // Overridable for release builds: ./gradlew assembleRelease -PappVersionCode=5 -PappVersionName=0.5-test
-        versionCode = (project.findProperty("appVersionCode") as String?)?.toInt() ?: 24
-        versionName = (project.findProperty("appVersionName") as String?) ?: "0.9.2"
+        versionCode = (project.findProperty("appVersionCode") as String?)?.toInt() ?: 25
+        versionName = (project.findProperty("appVersionName") as String?) ?: "0.9.3"
         testInstrumentationRunner = "no.mummi.samling.TestRunner"
     }
 
