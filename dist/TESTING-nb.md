@@ -1,13 +1,13 @@
-# Testguide – Moomin Collection (versjon 0.9.0)
+# Testguide – Moomin Collection (versjon 0.9.1)
 
 En app for å holde oversikt over Mummi-koppene dine. Dette er en testversjon, og jeg trenger at du bruker den litt og forteller meg hva som er rart, vanskelig eller mangler.
 
 ## 1. Installere (én gang)
-1. Få filen `moomin-collection-0.9.0.apk` over på telefonen din (e-post, Drive, Messenger eller kabel).
+1. Få filen `moomin-collection-0.9.1.apk` over på telefonen din (e-post, Drive, Messenger eller kabel).
 2. Åpne filen på telefonen. Android spør om du vil tillate installasjon fra denne kilden (f.eks. Chrome eller Filer): svar **Tillat** og gå tilbake, så starter installasjonen. Play Protect kan skanne appen og advare om en ukjent app: vent til skanningen er ferdig, og velg **Installer likevel**. Appen er laget privat til deg, så den er ikke i Play Store.
 3. Krever Android 8 eller nyere. Appen heter **Moomin Collection** og har et blått ikon med en kopp og et hjerte.
 4. Du trenger ingen konto, verken Google eller GitHub.
-5. Sjekksum (hvis du vil verifisere filen): `c1d7ab71ffdfe9c7d65feca9d31aabb20c5d36786a1eb97ed5d54d96ca5b9400`
+5. Sjekksum (hvis du vil verifisere filen): `4e5265a858b5cf09177d9c9af243701964de08b499e1ea03100bd4fc1e0b4204`
 
 ## 1b. Oppdateringer
 Etter første installasjon oppdaterer appen seg selv:
