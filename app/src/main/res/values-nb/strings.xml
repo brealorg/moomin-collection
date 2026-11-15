@@ -102,7 +102,7 @@
     <string name="field_sealed">Uåpnet i originalpakning</string>
     <string name="chip_sealed">Uåpnet</string>
     <string name="set_contents_title">I settet</string>
-    <string name="set_contents_help">Tingene i dette settet. De regnes som dine i katalogen.</string>
+    <string name="set_contents_help">Tingene i dette settet, én rad per del (fire like minikopper er fire rader). De regnes som dine i katalogen og i antallet.</string>
     <string name="set_contents_empty">Ingen ting lagt inn ennå.</string>
     <string name="set_add_from_catalog">Legg til fra katalogen</string>
     <string name="set_add_by_name">Legg til med navn</string>
@@ -426,4 +426,9 @@
     <string name="wish_share_owned_text">Finnes allerede i samlingen:</string>
     <string name="wish_share_making">Lager PDF …</string>
     <string name="wish_share_failed">Klarte ikke å lage PDF-en. Prøv igjen, eller del som tekst.</string>
+    <string name="set_in">I sett: %1$s</string>
+    <string name="set_pieces">%1$d stk</string>
+    <string name="set_contents_title_count">I settet (%1$d)</string>
+    <string name="set_one_more">Én til: %1$s</string>
+    <string name="set_piece_kind">Type for deler som legges til med navn</string>
 </resources>

@@ -1,6 +1,7 @@
 package no.mummi.samling.ui.screens
 
 import no.mummi.samling.data.Category
+import no.mummi.samling.data.kindIn
 import no.mummi.samling.ui.LocalUndoDelete
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -120,6 +121,8 @@ private fun Content(item: CollectionItem, vm: DetailViewModel, onRecognize: (Col
             Text(
                 listOfNotNull(
                     stringResource(item.category.label),
+                    no.mummi.samling.data.SetParts.decode(item.setContents).size
+                        .takeIf { item.category == Category.Sett && it > 1 }?.let { stringResource(R.string.set_pieces, it) },
                     stringResource(R.string.chip_original_box).takeIf { item.originalBox },
                     stringResource(R.string.chip_original_sticker).takeIf { item.originalSticker },
                     stringResource(R.string.chip_hang_tag).takeIf { item.hangTag },
@@ -146,7 +149,9 @@ private fun Content(item: CollectionItem, vm: DetailViewModel, onRecognize: (Col
                 androidx.compose.material3.ListItem(
                     leadingContent = p.catalogId?.let { id -> { CatalogThumb(vm.catalog, id, null) } },
                     headlineContent = { Text(p.name) },
-                    supportingContent = vm.catalog.find(p.catalogId)?.yearsText()?.let { { Text(it) } },
+                    supportingContent = listOfNotNull(
+                        p.kindIn(vm.catalog)?.let { stringResource(it.label) }, vm.catalog.find(p.catalogId)?.yearsText(),
+                    ).takeIf { it.isNotEmpty() }?.let { { Text(it.joinToString(" · ")) } },
                 )
             }
         }

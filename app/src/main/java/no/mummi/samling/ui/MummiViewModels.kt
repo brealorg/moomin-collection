@@ -45,6 +45,9 @@ import no.mummi.samling.data.PhotoStore
 import no.mummi.samling.data.PricePoint
 import no.mummi.samling.data.Season
 import no.mummi.samling.data.setCatalogIds
+import no.mummi.samling.data.setParts
+import no.mummi.samling.data.pieces
+import no.mummi.samling.data.kindIn
 import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.CreationExtras.Key
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
@@ -78,24 +81,57 @@ class CollectionViewModel(
     val query = MutableStateFlow("")
     val filter = MutableStateFlow(CollectionFilter.Alle)
 
-    val items: StateFlow<List<CollectionItem>?> =
+    /**
+     * The rows to show. Under a kind filter (Mini mugs, Mugs …) each piece inside a set of that kind shows as its own
+     * row, so the four mini mugs of a set appear among the mini mugs; "All" and "Sets" keep the set as one row.
+     */
+    val items: StateFlow<List<CollectionRow>?> =
         combine(repo.collection(), query, filter) { all, q, f ->
-            all.filter { item ->
-                when (f) {
+            fun matches(vararg texts: String?) = q.isBlank() || texts.filterNotNull().any { it.contains(q.trim(), ignoreCase = true) }
+            val kind: Category? = when (f) {
+                CollectionFilter.Kopper -> Category.Kopp
+                CollectionFilter.Mini -> Category.MiniKopp
+                CollectionFilter.Boller -> Category.Bolle
+                CollectionFilter.Tallerkener -> Category.Tallerken
+                CollectionFilter.Kanner -> Category.Kanne
+                CollectionFilter.Annet -> Category.Annet
+                else -> null
+            }
+            all.flatMap { item ->
+                val own = when (f) {
                     CollectionFilter.Alle -> true
-                    CollectionFilter.Kopper -> item.category == Category.Kopp
-                    CollectionFilter.Mini -> item.category == Category.MiniKopp
-                    CollectionFilter.Boller -> item.category == Category.Bolle
                     CollectionFilter.Sesong -> item.season != null
-                    CollectionFilter.Tallerkener -> item.category == Category.Tallerken
-                    CollectionFilter.Kanner -> item.category == Category.Kanne
                     CollectionFilter.Sett -> item.category == Category.Sett
-                    CollectionFilter.Annet -> item.category == Category.Annet
-                } && (q.isBlank() || listOfNotNull(item.name, item.series, item.designer)
-                    .any { it.contains(q.trim(), ignoreCase = true) })
+                    else -> item.category == kind
+                }
+                val parts = item.setParts()
+                buildList {
+                    // a set is also found by the names of the pieces in it
+                    if (own && matches(item.name, item.series, item.designer, *parts.map { it.name }.toTypedArray())) {
+                        add(CollectionRow(item, pieces = parts.size.takeIf { it > 1 }))
+                    }
+                    if (kind != null) parts.forEachIndexed { i, part ->
+                        if (part.kindIn(catalog) == kind && matches(part.name, item.name)) {
+                            add(
+                                CollectionRow(
+                                    // the piece's own catalog picture; a piece without one shows the set's picture (own photo or the box)
+                                    if (part.catalogId != null) item.copy(name = part.name, catalogId = part.catalogId, category = kind, motifPhotoPath = null)
+                                    else item.copy(name = part.name),
+                                    inSet = item.name, key = "${item.id}#$i",
+                                )
+                            )
+                        }
+                    }
+                }
             }
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 }
+
+/**
+ * One row in the collection: an item, or a piece inside a set ([inSet] = the set's name; [item] then carries the
+ * piece's name and picture but the set's id, so tapping it opens the set). [pieces] is shown for a set of several.
+ */
+data class CollectionRow(val item: CollectionItem, val inSet: String? = null, val pieces: Int? = null, val key: String = item.id)
 
 class DetailViewModel(
     private val repo: CollectionRepository,
@@ -506,8 +542,10 @@ class OverviewViewModel(
         val ownedIds = owned.map { it.id }.toSet()
         val mids = owned.mapNotNull { i -> latest[i.id]?.let { PriceEstimate.fromPoint(it).midNok }?.let { i.id to it } }.toMap()
         OverviewState(
-            itemCount = owned.size,
-            cupCount = owned.count { it.category == Category.Kopp },
+            // A set counts each piece in it: a box of four mini mugs is four.
+            itemCount = owned.sumOf { it.pieces() },
+            cupCount = owned.count { it.category == Category.Kopp } +
+                owned.sumOf { set -> set.setParts().count { it.kindIn(catalog) == Category.Kopp } },
             totalValueNok = owned.sumOf { (it.ownValueNok ?: 0).toLong() },
             // Only mugs count towards the series and decades: a bowl or plate is not the mug it is based on.
             groups = buildGroups(catalog, owned.filter { it.category == Category.Kopp }.mapNotNull { it.catalogId }.toSet() + owned.flatMap { it.setCatalogIds() }),

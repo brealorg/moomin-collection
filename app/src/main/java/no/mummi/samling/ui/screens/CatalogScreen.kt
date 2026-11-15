@@ -65,7 +65,7 @@ fun CatalogScreen(onOpen: (String) -> Unit) {
             horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
         ) {
             item { androidx.compose.material3.FilterChip(kind == null, { vm.kind.value = null }, { Text(stringResource(R.string.filter_alle)) }) }
-            items(listOf(Category.Kopp, Category.MiniKopp, Category.Bolle, Category.Tallerken, Category.Kanne)) { c ->
+            items(listOf(Category.Kopp, Category.MiniKopp, Category.Bolle, Category.Tallerken, Category.Kanne, Category.Sett)) { c ->
                 androidx.compose.material3.FilterChip(
                     selected = kind == c,
                     onClick = { vm.kind.value = if (kind == c) null else c },

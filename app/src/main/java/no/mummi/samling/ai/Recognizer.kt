@@ -79,7 +79,7 @@ class Recognizer(
             append("A photo of the underside may be included. If it shows a printed product label (for example \"Moomin plate 19cm Beach Day 2025\"), read it: the item kind, size, name and year on that label are the strongest evidence, stronger than the look of the motif. Choose the catalog entry of that kind and name; if only a mug of that name is listed, give the mug and keep itemType from the label. Do not invent label text you cannot read. ")
             append("Set sticker to true only if a photo clearly shows the original Arabia shop sticker still stuck on the item: a white paper label with a barcode, the product name (often in Finnish and English, for example \"Moomin mug 0,3L ...\"), \"Designed in Finland\" / \"Made in ...\" and www.arabia.fi. It can be on the side or on the underside. A printed or fired-on backstamp is not a sticker. If such a sticker is readable, its product name is as strong evidence as a label on the underside. ")
             append("Set hangTag to true only if a photo clearly shows the original card tag hanging from the handle on a string (a small card with an illustration and \"by Arabia\"). If you cannot see one, set the field to false. ")
-            append("For a set, list every item you can see in it in setItems (catalogId from the catalog when it is that exact entry, else null, and a name), and give the set itself as the candidates (usually catalogId null, named after the set or its contents). For anything that is not a set, setItems is empty. ")
+            append("For a set, list every item in it in setItems (catalogId from the catalog when it is that exact entry, else null, a name, and kind: what the piece is, using the same words as itemType). Identical pieces are listed one by one: a box of four identical mini mugs is four setItems. When the packaging shows or states how many pieces it holds, list that many. For the set itself, give the matching catalog set (marked [Sett]) as the candidate when there is one, else catalogId null named after the set or its contents. For anything that is not a set, setItems is empty. ")
             append("Set unopened to true only if the item is clearly still sealed or fixed in its original retail packaging (shrink wrap, a closed gift box with a window, items held in a cardboard insert). A box standing next to the item does not count. ")
             append("Answer only with the requested JSON. Return up to 3 candidates, best first. Write reason and notes in $replyLanguage, one short sentence each. ")
             append("confidence is between 0 and 1 and must reflect real uncertainty; use a low value when the item is hard to tell apart from similar ones. ")
@@ -102,15 +102,7 @@ class Recognizer(
                 reason = c.optString("reason").takeIf { it.isNotBlank() },
             )
         }.sortedByDescending { it.confidence }
-        val type = when (json.optString("itemType")) {
-            "mini_mug" -> no.mummi.samling.data.Category.MiniKopp
-            "bowl" -> no.mummi.samling.data.Category.Bolle
-            "plate" -> no.mummi.samling.data.Category.Tallerken
-            "jug" -> no.mummi.samling.data.Category.Kanne
-            "set" -> no.mummi.samling.data.Category.Sett
-            "other" -> no.mummi.samling.data.Category.Annet
-            else -> no.mummi.samling.data.Category.Kopp
-        }
+        val type = kindOf(json.optString("itemType"))
         return MotifResult(
             candidates, json.optBoolean("isMoomin", true), json.optString("notes").takeIf { it.isNotBlank() }, type,
             sticker = json.optBoolean("sticker"), hangTag = json.optBoolean("hangTag"), sealed = json.optBoolean("unopened"),
@@ -119,10 +111,21 @@ class Recognizer(
                     val o = a.optJSONObject(i) ?: return@mapNotNull null
                     val id = o.optString("catalogId").takeIf { it.isNotBlank() && it != "null" && catalog.find(it) != null }
                     val name = o.optString("name").trim().ifEmpty { id?.let { catalog.find(it)?.name }.orEmpty() }
-                    if (name.isEmpty()) null else no.mummi.samling.data.SetPart(id, catalog.find(id)?.name ?: name)
+                    if (name.isEmpty()) null else no.mummi.samling.data.SetPart(id, catalog.find(id)?.name ?: name, kindOf(o.optString("kind")))
                 }
             }.orEmpty(),
         )
+    }
+
+    /** The model's item words ("mini_mug" …) as a type; anything unknown is a mug. */
+    private fun kindOf(word: String): no.mummi.samling.data.Category = when (word) {
+        "mini_mug" -> no.mummi.samling.data.Category.MiniKopp
+        "bowl" -> no.mummi.samling.data.Category.Bolle
+        "plate" -> no.mummi.samling.data.Category.Tallerken
+        "jug" -> no.mummi.samling.data.Category.Kanne
+        "set" -> no.mummi.samling.data.Category.Sett
+        "other" -> no.mummi.samling.data.Category.Annet
+        else -> no.mummi.samling.data.Category.Kopp
     }
 
     suspend fun readStamp(photoName: String): StampReading {
@@ -234,7 +237,11 @@ class Recognizer(
                 "unopened" to mapOf("type" to "boolean"),
                 "setItems" to mapOf(
                     "type" to "array",
-                    "items" to obj(mapOf("catalogId" to mapOf("type" to listOf("string", "null")), "name" to mapOf("type" to "string"))),
+                    "items" to obj(mapOf(
+                        "catalogId" to mapOf("type" to listOf("string", "null")),
+                        "name" to mapOf("type" to "string"),
+                        "kind" to mapOf("type" to "string", "enum" to listOf("mug", "mini_mug", "bowl", "plate", "jug", "other")),
+                    )),
                 ),
                 "notes" to mapOf("type" to "string"),
             )

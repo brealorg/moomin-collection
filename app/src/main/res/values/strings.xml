@@ -102,7 +102,7 @@
     <string name="field_sealed">Unopened in original packaging</string>
     <string name="chip_sealed">Unopened</string>
     <string name="set_contents_title">In the set</string>
-    <string name="set_contents_help">The items in this set. They count as owned in the catalog.</string>
+    <string name="set_contents_help">The items in this set, one row per piece (four identical mini mugs are four rows). They count as owned in the catalog and in the totals.</string>
     <string name="set_contents_empty">No items listed yet.</string>
     <string name="set_add_from_catalog">Add from catalog</string>
     <string name="set_add_by_name">Add by name</string>
@@ -426,4 +426,9 @@
     <string name="wish_share_owned_text">Already in the collection:</string>
     <string name="wish_share_making">Making the PDF …</string>
     <string name="wish_share_failed">Could not make the PDF. Try again, or share as text.</string>
+    <string name="set_in">In set: %1$s</string>
+    <string name="set_pieces">%1$d pieces</string>
+    <string name="set_contents_title_count">In the set (%1$d)</string>
+    <string name="set_one_more">One more %1$s</string>
+    <string name="set_piece_kind">Type of piece added by name</string>
 </resources>

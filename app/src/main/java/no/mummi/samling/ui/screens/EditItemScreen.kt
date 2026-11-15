@@ -50,6 +50,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.PhotoCamera
 import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material3.Button
@@ -87,6 +88,7 @@ import coil3.compose.AsyncImage
 import no.mummi.samling.R
 import no.mummi.samling.ai.StampReading
 import no.mummi.samling.data.Category
+import no.mummi.samling.data.kindIn
 import no.mummi.samling.data.Condition
 import no.mummi.samling.data.PhotoKind
 import no.mummi.samling.data.Season
@@ -402,14 +404,22 @@ private fun MugLinkSection(f: FormState, vm: EditViewModel) {
     if (picking) CatalogPickerSheet(vm.catalog, onPick = { vm.linkMug(it); picking = false }, onDismiss = { picking = false })
 }
 
-/** What is inside a set: catalog entries or plain names. They count as owned in the catalog. */
+/**
+ * What is inside a set: catalog entries or plain names, each with what kind of piece it is. Identical pieces are
+ * separate rows ("one more" copies a row), so a box of four mini mugs counts as four.
+ */
 @Composable
 private fun SetContentsSection(f: FormState, vm: EditViewModel) {
     var picking by remember { mutableStateOf(false) }
     var typed by remember { mutableStateOf("") }
+    // A typed piece gets this kind; it follows the last piece, so a box of mini mugs needs choosing once.
+    var typedKind by remember { mutableStateOf(f.parts.lastOrNull()?.kind ?: Category.MiniKopp) }
     val add = { p: no.mummi.samling.data.SetPart -> vm.update { it.copy(parts = it.parts + p) } }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(stringResource(R.string.set_contents_title), style = MaterialTheme.typography.labelLarge)
+        Text(
+            if (f.parts.size > 1) stringResource(R.string.set_contents_title_count, f.parts.size) else stringResource(R.string.set_contents_title),
+            style = MaterialTheme.typography.labelLarge,
+        )
         Text(stringResource(R.string.set_contents_help), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (f.parts.isEmpty()) {
             Text(stringResource(R.string.set_contents_empty), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -418,26 +428,39 @@ private fun SetContentsSection(f: FormState, vm: EditViewModel) {
             ListItem(
                 leadingContent = p.catalogId?.let { id -> { CatalogThumb(vm.catalog, id, null) } },
                 headlineContent = { Text(p.name) },
-                supportingContent = vm.catalog.find(p.catalogId)?.yearsText()?.let { { Text(it) } },
+                supportingContent = listOfNotNull(
+                    p.kindIn(vm.catalog)?.let { stringResource(it.label) }, vm.catalog.find(p.catalogId)?.yearsText(),
+                ).takeIf { it.isNotEmpty() }?.let { { Text(it.joinToString(" · ")) } },
                 trailingContent = {
-                    IconButton(onClick = { vm.update { it.copy(parts = it.parts.filterIndexed { j, _ -> j != i }) } }) {
-                        Icon(Icons.Rounded.Close, stringResource(R.string.set_remove, p.name))
+                    Row {
+                        IconButton(onClick = { add(p) }) {
+                            Icon(Icons.Rounded.ContentCopy, stringResource(R.string.set_one_more, p.name))
+                        }
+                        IconButton(onClick = { vm.update { it.copy(parts = it.parts.filterIndexed { j, _ -> j != i }) } }) {
+                            Icon(Icons.Rounded.Close, stringResource(R.string.set_remove, p.name))
+                        }
                     }
                 },
             )
         }
         OutlinedButton(onClick = { picking = true }) { Text(stringResource(R.string.set_add_from_catalog)) }
+        Text(stringResource(R.string.set_piece_kind), style = MaterialTheme.typography.labelMedium)
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf(Category.Kopp, Category.MiniKopp, Category.Bolle, Category.Tallerken, Category.Kanne, Category.Annet).forEach { k ->
+                FilterChip(selected = typedKind == k, onClick = { typedKind = k }, label = { Text(stringResource(k.label)) })
+            }
+        }
         OutlinedTextField(
             typed, { typed = it.take(80) }, Modifier.fillMaxWidth(),
             label = { Text(stringResource(R.string.set_add_by_name)) }, singleLine = true,
             trailingIcon = {
-                IconButton(enabled = typed.isNotBlank(), onClick = { add(no.mummi.samling.data.SetPart(null, typed.trim())); typed = "" }) {
+                IconButton(enabled = typed.isNotBlank(), onClick = { add(no.mummi.samling.data.SetPart(null, typed.trim(), typedKind)); typed = "" }) {
                     Icon(Icons.Rounded.Add, stringResource(R.string.set_add_by_name))
                 }
             },
         )
     }
-    if (picking) CatalogPickerSheet(vm.catalog, onPick = { add(no.mummi.samling.data.SetPart(it.id, it.name)); picking = false }, onDismiss = { picking = false })
+    if (picking) CatalogPickerSheet(vm.catalog, onPick = { add(no.mummi.samling.data.SetPart(it.id, it.name, it.category)); picking = false }, onDismiss = { picking = false })
 }
 
 /** Full-height search list of the catalog; [onPick] gets the chosen mug. */

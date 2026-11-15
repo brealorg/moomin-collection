@@ -58,6 +58,7 @@ import no.mummi.samling.data.Catalog
 import no.mummi.samling.data.CollectionItem
 import no.mummi.samling.data.ViewMode
 import no.mummi.samling.data.yearsText
+import no.mummi.samling.ui.CollectionRow
 import no.mummi.samling.ui.CollectionFilter
 import no.mummi.samling.ui.CollectionViewModel
 import no.mummi.samling.ui.MummiViewModelFactory
@@ -133,8 +134,16 @@ fun CollectionScreen(onOpenItem: (String) -> Unit, onAdd: () -> Unit) {
 private fun yearsLabel(item: CollectionItem, catalog: Catalog): String? =
     catalog.find(item.catalogId)?.yearsText() ?: item.year?.toString()
 
+/** The line under a row's name: "In set: <name>" for a piece of a set, else years, plus "4 pieces" for a set. */
 @Composable
-private fun ItemGrid(list: List<CollectionItem>, catalog: Catalog, onOpenItem: (String) -> Unit) {
+private fun rowDetail(row: CollectionRow, catalog: Catalog): String? {
+    row.inSet?.let { return stringResource(R.string.set_in, it) }
+    return listOfNotNull(yearsLabel(row.item, catalog), row.pieces?.let { stringResource(R.string.set_pieces, it) })
+        .joinToString(" · ").ifEmpty { null }
+}
+
+@Composable
+private fun ItemGrid(list: List<CollectionRow>, catalog: Catalog, onOpenItem: (String) -> Unit) {
     LazyVerticalGrid(
         columns = GridCells.Adaptive(104.dp),
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 96.dp),
@@ -142,14 +151,15 @@ private fun ItemGrid(list: List<CollectionItem>, catalog: Catalog, onOpenItem: (
         verticalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier.fillMaxSize(),
     ) {
-        items(list, key = { it.id }) { item ->
+        items(list, key = { it.key }) { row ->
+            val item = row.item
             Card(onClick = { onOpenItem(item.id) }, modifier = Modifier.fillMaxWidth()) {
                 ItemImage(item, catalog, Modifier.fillMaxWidth().aspectRatio(1f))
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     // Two title lines and a years line are always reserved, so every card in a row is equally tall.
                     Text(item.name, style = MaterialTheme.typography.titleSmall, minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     Text(
-                        yearsLabel(item, catalog) ?: " ",
+                        rowDetail(row, catalog) ?: " ",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
@@ -161,15 +171,18 @@ private fun ItemGrid(list: List<CollectionItem>, catalog: Catalog, onOpenItem: (
 }
 
 @Composable
-private fun ItemList(list: List<CollectionItem>, catalog: Catalog, onOpenItem: (String) -> Unit) {
+private fun ItemList(list: List<CollectionRow>, catalog: Catalog, onOpenItem: (String) -> Unit) {
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 96.dp)) {
-        items(list, key = { it.id }) { item ->
+        items(list, key = { it.key }) { row ->
+            val item = row.item
             ListItem(
                 modifier = Modifier.clickable { onOpenItem(item.id) },
                 leadingContent = { ItemImage(item, catalog, Modifier.size(ThumbSize).clip(MaterialTheme.shapes.medium)) },
                 headlineContent = { Text(item.name) },
-                supportingContent = listOfNotNull(yearsLabel(item, catalog), item.series).takeIf { it.isNotEmpty() }
-                    ?.let { parts -> { Text(parts.joinToString(" · ")) } },
+                supportingContent = (
+                    if (row.inSet != null) listOfNotNull(rowDetail(row, catalog))
+                    else listOfNotNull(rowDetail(row, catalog), item.series)
+                ).takeIf { it.isNotEmpty() }?.let { parts -> { Text(parts.joinToString(" · ")) } },
             )
         }
     }
@@ -178,7 +191,7 @@ private fun ItemList(list: List<CollectionItem>, catalog: Catalog, onOpenItem: (
 /** Large pictures in a Material 3 multi-browse carousel. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ItemGallery(list: List<CollectionItem>, catalog: Catalog, onOpenItem: (String) -> Unit) {
+private fun ItemGallery(list: List<CollectionRow>, catalog: Catalog, onOpenItem: (String) -> Unit) {
     HorizontalMultiBrowseCarousel(
         state = rememberCarouselState { list.size },
         preferredItemWidth = 260.dp,
@@ -186,7 +199,8 @@ private fun ItemGallery(list: List<CollectionItem>, catalog: Catalog, onOpenItem
         contentPadding = PaddingValues(horizontal = 16.dp),
         modifier = Modifier.fillMaxWidth().height(440.dp).padding(top = 16.dp),
     ) { index ->
-        val item = list[index]
+        val row = list[index]
+        val item = row.item
         Box(
             Modifier.fillMaxSize().maskClip(MaterialTheme.shapes.extraLarge).clickable { onOpenItem(item.id) },
         ) {
@@ -197,7 +211,7 @@ private fun ItemGallery(list: List<CollectionItem>, catalog: Catalog, onOpenItem
                         .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.85f)).padding(12.dp),
                 ) {
                     Text(item.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    yearsLabel(item, catalog)?.let {
+                    rowDetail(row, catalog)?.let {
                         Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }

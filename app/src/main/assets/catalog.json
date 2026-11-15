@@ -1,6 +1,6 @@
 {
- "version": 2,
- "note": "Facts only (name, other names, years). Source: moomin.com mug guide; numbering is not official. Plates, bowls and mini mugs: moominarabia.com shop. Discontinued plates and bowls: finmug.fi. Pitchers, serving bowls and other discontinued plates: moominarabia.com and finmug.fi.",
+ "version": 3,
+ "note": "Facts only (name, other names, years). Source: moomin.com mug guide; numbering is not official. Plates, bowls and mini mugs: moominarabia.com shop. Discontinued plates and bowls: finmug.fi. Pitchers, serving bowls and other discontinued plates: moominarabia.com and finmug.fi. Boxed mini mug sets: finmug.fi.",
  "items": [
   {
    "id": "m001",
@@ -4429,6 +4429,207 @@
    "nameFi": "Ystävyys",
    "category": "Tallerken",
    "moreUrl": "https://finmug.fi/en/products/muumi-tarjoiluvati-ystaevyys",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "s001",
+   "name": "Moomin’s Day, The Seasons mini mugs",
+   "otherNames": [
+    "Moomin Mini Mugs Moomin’s Day, The Seasons"
+   ],
+   "category": "Sett",
+   "nameFi": "Muumin päivä, vuodenajat minimukit",
+   "year": 2026,
+   "yearEnd": 2026,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/moomin-mini-mugs-moomin-s-day",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "s002",
+   "name": "Winter Games mini mugs",
+   "otherNames": [
+    "Moomin Mini Mugs Winter Games"
+   ],
+   "category": "Sett",
+   "nameFi": "Lumileikkejä minimukit",
+   "year": 2011,
+   "yearEnd": 2011,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/moomin-mini-mugs-winter-games-2011",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "s003",
+   "name": "Classic 3 mini mugs",
+   "otherNames": [
+    "Moomin Mini Mugs Classic 3"
+   ],
+   "category": "Sett",
+   "nameFi": "Klassikot 3 minimukit",
+   "moreUrl": "https://finmug.fi/en/products/moomin-mini-mugs-3-classics-6-pcs",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "s004",
+   "name": "Classic 2 mini mugs",
+   "otherNames": [
+    "Moomin Mini Mugs Classic 2"
+   ],
+   "category": "Sett",
+   "nameFi": "Klassikot 2 minimukit",
+   "moreUrl": "https://finmug.fi/en/products/moomin-mini-mugs-2-classics-6-pcs",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "s005",
+   "name": "Classic 1 mini mugs",
+   "otherNames": [
+    "Moomin Mini Mugs Classic 1"
+   ],
+   "category": "Sett",
+   "nameFi": "Klassikot 1 minimukit",
+   "moreUrl": "https://finmug.fi/en/products/moomin-mini-mugs-1-classic",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "s006",
+   "name": "Snow Moonlight mini mugs",
+   "otherNames": [
+    "Moomin Mini Mugs Snow Moonlight"
+   ],
+   "category": "Sett",
+   "nameFi": "Lumikuutamo minimukit",
+   "year": 2021,
+   "yearEnd": 2021,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/moomin-mini-mugs-snow-moonlight-2021",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "s007",
+   "name": "Snow Blizzard mini mugs",
+   "otherNames": [
+    "Moomin Mini Mugs Snow Blizzard"
+   ],
+   "category": "Sett",
+   "nameFi": "Lumituisku minimukit",
+   "year": 2020,
+   "yearEnd": 2020,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/moomin-mini-mugs-snow-blizzard-2020",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "s008",
+   "name": "Crown Snow-load mini mugs",
+   "otherNames": [
+    "Moomin Mini Mugs Crown Snow-load"
+   ],
+   "category": "Sett",
+   "nameFi": "Tykkylumi minimukit",
+   "year": 2019,
+   "yearEnd": 2019,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/moomin-mini-mugs-crown-snow-load-2019",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "s009",
+   "name": "Light Snowfall mini mugs",
+   "otherNames": [
+    "Moomin Mini Mugs Light Snowfall"
+   ],
+   "category": "Sett",
+   "nameFi": "Hento lumisade minimukit",
+   "year": 2018,
+   "yearEnd": 2018,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/moomin-mini-mugs-light-snowfall-2018",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "s010",
+   "name": "Spring Winter mini mugs",
+   "otherNames": [
+    "Moomin Mini Mugs Spring Winter"
+   ],
+   "category": "Sett",
+   "nameFi": "Kevättalvi minimukit",
+   "year": 2017,
+   "yearEnd": 2017,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/moomin-mini-mugs-spring-winter-2017",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "s011",
+   "name": "Snow Horse mini mugs",
+   "otherNames": [
+    "Moomin Mini Mugs Snow Horse"
+   ],
+   "category": "Sett",
+   "nameFi": "Lumihevonen minimukit",
+   "year": 2016,
+   "yearEnd": 2016,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/moomin-mini-mugs-snow-horse-2016",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "s012",
+   "name": "Hibernation mini mugs",
+   "otherNames": [
+    "Moomin Mini Mugs Hibernation"
+   ],
+   "category": "Sett",
+   "nameFi": "Talviuni minimukit",
+   "year": 2015,
+   "yearEnd": 2015,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/moomin-mini-mugs-hibernation-2015",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "s013",
+   "name": "Skiing with Mr. Brisk mini mugs",
+   "otherNames": [
+    "Moomin Mini Mugs Skiing with Mr. Brisk"
+   ],
+   "category": "Sett",
+   "nameFi": "Hiihtäen kera herra Virkkunen minimukit",
+   "year": 2014,
+   "yearEnd": 2014,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/moomin-mini-mugs-skiing-with-mr-brisk-2014",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "s014",
+   "name": "Under the Christmas Tree mini mugs",
+   "otherNames": [
+    "Moomin Mini Mugs Under the Christmas Tree"
+   ],
+   "category": "Sett",
+   "nameFi": "Kuusen alla minimukit",
+   "year": 2013,
+   "yearEnd": 2013,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/moomin-mini-mugs-under-the-christmas-tree-2013",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "s015",
+   "name": "Winter Forest mini mugs",
+   "otherNames": [
+    "Moomin Mini Mugs Winter Forest"
+   ],
+   "category": "Sett",
+   "nameFi": "Talvimetsä minimukit",
+   "year": 2012,
+   "yearEnd": 2012,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/moomin-mini-mugs-winter-forest-2012",
    "source": "finmug.fi"
   }
  ]

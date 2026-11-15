@@ -25,6 +25,7 @@ import no.mummi.samling.data.Category
 import no.mummi.samling.data.CollectionItem
 import no.mummi.samling.data.PhotoStore
 import no.mummi.samling.data.SetParts
+import no.mummi.samling.data.kindIn
 import no.mummi.samling.data.yearsText
 import no.mummi.samling.ui.label
 
@@ -68,7 +69,7 @@ class WishSheet(private val res: Resources, private val catalog: Catalog, privat
                 if (i.category == Category.Sett) {
                     // a set counts as the pieces in it: those are the mugs no one should buy again
                     SetParts.decode(i.setContents).forEach { part ->
-                        val kind = catalog.find(part.catalogId)?.category ?: Category.Annet
+                        val kind = part.kindIn(catalog) ?: Category.Annet
                         add(SheetEntry(part.name, details(kind, part.catalogId, null), null, part.catalogId, null, null, null) to kind)
                     }
                 } else {
