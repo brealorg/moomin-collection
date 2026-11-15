@@ -591,7 +591,8 @@ class CatalogViewModel(private val repo: CollectionRepository, val catalog: Cata
     val entries: StateFlow<List<CatalogEntry>> = combine(query, kind, catalog.custom) { q, k, _ ->
             catalog.entries.filter { e ->
                 (k == null || e.category == k) &&
-                    (q.isBlank() || e.name.contains(q.trim(), ignoreCase = true) || e.otherNames.any { it.contains(q.trim(), ignoreCase = true) })
+                    // the maker and series are searchable too, so "porsgrund" finds that whole line
+                    (q.isBlank() || listOfNotNull(e.name, e.nameFi, e.series, e.maker).plus(e.otherNames).any { it.contains(q.trim(), ignoreCase = true) })
             }
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), catalog.entries)

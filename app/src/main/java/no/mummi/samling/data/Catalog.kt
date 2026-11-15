@@ -30,7 +30,12 @@ data class CatalogEntry(
     val custom: Boolean = false,
     /** For custom entries: file URI of the item's own photo, used as the catalog picture. */
     val localImage: String? = null,
+    /** Who made it when it is not Arabia (e.g. "Porsgrund"); null = Arabia, like most of the catalog. */
+    val maker: String? = null,
 )
+
+/** The maker to name in searches and prompts: the entry's own, else Arabia. */
+val CatalogEntry.makerName: String get() = maker ?: "Arabia"
 
 /**
  * Fills fields the user has not set from the catalog entry the item is linked to.
@@ -103,6 +108,7 @@ class Catalog(private val bundled: List<CatalogEntry>, private val imageIds: Set
             e.id, e.name, e.otherNames.takeIf { it.isNotEmpty() }?.joinToString("/"),
             e.yearsText(), e.season?.name, e.series,
             e.category.takeIf { it != Category.Kopp }?.let { "[" + it.name + "]" },
+            e.maker?.let { "(by $it)" },
         ).joinToString(" | ")
     }
 
@@ -132,6 +138,7 @@ class Catalog(private val bundled: List<CatalogEntry>, private val imageIds: Set
                     moreUrl = str("moreUrl"),
                     nameFi = str("nameFi"),
                     finnQuery = str("finnQuery"),
+                    maker = str("maker"),
                 )
             }, images, JSONObject(text).optInt("version", 1))
         }.getOrDefault(Catalog(emptyList()))

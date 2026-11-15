@@ -121,6 +121,7 @@ private fun Content(item: CollectionItem, vm: DetailViewModel, onRecognize: (Col
             Text(
                 listOfNotNull(
                     stringResource(item.category.label),
+                    vm.catalog.find(item.catalogId)?.maker,
                     no.mummi.samling.data.SetParts.decode(item.setContents).size
                         .takeIf { item.category == Category.Sett && it > 1 }?.let { stringResource(R.string.set_pieces, it) },
                     stringResource(R.string.chip_original_box).takeIf { item.originalBox },

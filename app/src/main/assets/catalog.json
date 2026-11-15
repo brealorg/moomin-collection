@@ -1,6 +1,6 @@
 {
- "version": 5,
- "note": "Facts only (name, other names, years). Source: moomin.com mug guide; numbering is not official. Plates, bowls and mini mugs: moominarabia.com shop. Discontinued plates and bowls: finmug.fi. Pitchers, serving bowls and other discontinued plates: moominarabia.com and finmug.fi. Boxed mini mug sets: finmug.fi. More mini mugs and their Finnish names: finmug.fi. Mini plates (ABC, Haru) and small plates: moominarabia.com and finmug.fi.",
+ "version": 6,
+ "note": "Facts only (name, other names, years). Source: moomin.com mug guide; numbering is not official. Plates, bowls and mini mugs: moominarabia.com shop. Discontinued plates and bowls: finmug.fi. Pitchers, serving bowls and other discontinued plates: moominarabia.com and finmug.fi. Boxed mini mug sets: finmug.fi. More mini mugs and their Finnish names: finmug.fi. Mini plates (ABC, Haru) and small plates: moominarabia.com and finmug.fi. Porsgrund's Moomin Christmas balls and lanterns: by hand from press releases.",
  "items": [
   {
    "id": "m001",
@@ -5084,6 +5084,101 @@
    "ongoing": false,
    "moreUrl": "https://finmug.fi/en/products/moomin-plate-love-blue",
    "source": "finmug.fi"
+  },
+  {
+   "id": "g001",
+   "name": "Snorkmaiden knitting",
+   "otherNames": [
+    "Snorkfrøken strikker",
+    "Mummi julekule Snorkfrøken strikker",
+    "353-119049"
+   ],
+   "description": "Porsgrund porcelain Christmas ball, 6.5 x 8.5 cm: Snorkmaiden knits by a campfire while curious Hattifatteners gather around.",
+   "moreUrl": "https://www.multitrend.no/mummi-julekule-snorkfroken-strikker-porsgrund-porselen/cat-p/c/p10518553",
+   "category": "Annet",
+   "series": "Porsgrund Christmas balls",
+   "maker": "Porsgrund",
+   "finnQuery": "porsgrund mummi julekule",
+   "source": "Porsgrund (press releases, retailers)"
+  },
+  {
+   "id": "g002",
+   "name": "Fun in the snow",
+   "otherNames": [
+    "Årets Mummi julekule 2019"
+   ],
+   "year": 2019,
+   "description": "Porsgrund's Moomin Christmas ball of the year 2019.",
+   "moreUrl": "https://www.mynewsdesk.com/no/3-norske-design-group/pressreleases/aarets-mummi-julekule-fra-porsgrunds-porselaensfabrik-2929105",
+   "category": "Annet",
+   "series": "Porsgrund Christmas balls",
+   "maker": "Porsgrund",
+   "finnQuery": "porsgrund mummi julekule",
+   "source": "Porsgrund (press releases, retailers)"
+  },
+  {
+   "id": "g003",
+   "name": "Ski trip",
+   "otherNames": [
+    "Lille My tar Mummitrollet og Snorkfrøken med på skitur",
+    "Årets Mummi julekule 2020"
+   ],
+   "year": 2020,
+   "description": "Porsgrund's Moomin Christmas ball of the year 2020: Little My takes Moomintroll and Snorkmaiden skiing.",
+   "moreUrl": "https://www.mynewsdesk.com/no/3-norske-design-group/news/aarets-mummijulekule-fra-porsgrunds-porselaensfabrik-er-snart-her-413951",
+   "category": "Annet",
+   "series": "Porsgrund Christmas balls",
+   "maker": "Porsgrund",
+   "finnQuery": "porsgrund mummi julekule",
+   "source": "Porsgrund (press releases, retailers)"
+  },
+  {
+   "id": "g004",
+   "name": "Moomin on ice",
+   "otherNames": [
+    "Mummitrollet og Lille My på isen",
+    "Årets Mummi julekule 2021"
+   ],
+   "year": 2021,
+   "description": "Porsgrund's Moomin Christmas ball of the year 2021: Moomintroll and Little My playing on the ice.",
+   "moreUrl": "https://www.mynewsdesk.com/no/3-norske-design-group/pressreleases/aarets-mummi-julekule-fra-porsgrunds-porselaensfabrik-3136523",
+   "category": "Annet",
+   "series": "Porsgrund Christmas balls",
+   "maker": "Porsgrund",
+   "finnQuery": "porsgrund mummi julekule",
+   "source": "Porsgrund (press releases, retailers)"
+  },
+  {
+   "id": "g005",
+   "name": "Summer in Moominvalley (lantern)",
+   "otherNames": [
+    "Lyslykt Sommer i Mummidalen",
+    "Flowerfield"
+   ],
+   "year": 2019,
+   "description": "Tea-light lantern in thin tinted porcelain, Porsgrund's Nordic Light series, made with Moomin Characters.",
+   "moreUrl": "https://www.mynewsdesk.com/no/3-norske-design-group/pressreleases/aarets-julegave-til-alle-moomin-fans-fra-porsgrunds-porselaensfabrik-2928941",
+   "category": "Annet",
+   "series": "Porsgrund lanterns",
+   "maker": "Porsgrund",
+   "finnQuery": "porsgrund mummi lyslykt",
+   "source": "Porsgrund (press releases, retailers)"
+  },
+  {
+   "id": "g006",
+   "name": "Friends in Moominvalley (lantern)",
+   "otherNames": [
+    "Lyslykt Venner i Mummidalen",
+    "Friendship"
+   ],
+   "year": 2019,
+   "description": "Tea-light lantern in thin tinted porcelain, Porsgrund's Nordic Light series, made with Moomin Characters.",
+   "moreUrl": "https://www.mynewsdesk.com/no/3-norske-design-group/pressreleases/aarets-julegave-til-alle-moomin-fans-fra-porsgrunds-porselaensfabrik-2928941",
+   "category": "Annet",
+   "series": "Porsgrund lanterns",
+   "maker": "Porsgrund",
+   "finnQuery": "porsgrund mummi lyslykt",
+   "source": "Porsgrund (press releases, retailers)"
   }
  ]
 }

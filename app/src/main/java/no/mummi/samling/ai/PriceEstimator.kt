@@ -17,6 +17,7 @@ import no.mummi.samling.data.CatalogEntry
 import no.mummi.samling.data.Category
 import no.mummi.samling.data.CollectionItem
 import no.mummi.samling.data.Condition
+import no.mummi.samling.data.makerName
 import no.mummi.samling.data.Settings
 import no.mummi.samling.data.yearsText
 
@@ -51,7 +52,7 @@ class PriceEstimator(private val settings: Settings, private val catalog: Catalo
                 .system(ADJUST_SYSTEM)
                 .outputConfig(OutputConfig.builder().effort(OutputConfig.Effort.LOW).build())
                 .addUserMessage(buildString {
-                    appendLine("Item: Arabia Moomin ${item.category.english()} \"${item.name}\"")
+                    appendLine("Item: ${makerOf(item)} Moomin ${item.category.english()} \"${item.name}\"")
                     appendLine("Reference (typical used piece in good condition, no box, sticker or tag): ")
                     appendLine("lowNok ${base.lowNok}, highNok ${base.highNok}, basis ${base.basis.name.lowercase()}, confidence ${base.confidence.name.lowercase()}.")
                     base.note?.let { appendLine("Reference note: $it") }
@@ -177,7 +178,7 @@ class PriceEstimator(private val settings: Settings, private val catalog: Catalo
     private fun describe(item: CollectionItem): String {
         val entry = catalog.find(item.catalogId)
         return buildString {
-            appendLine("Item: Arabia Moomin ${item.category.english()} \"${item.name}\"")
+            appendLine("Item: ${makerOf(item)} Moomin ${item.category.english()} \"${item.name}\"")
             no.mummi.samling.data.SetParts.decode(item.setContents).takeIf { item.category == Category.Sett && it.isNotEmpty() }?.let { parts ->
                 appendLine("The set holds ${parts.size} items: ${parts.joinToString(", ") { it.name }}. Estimate the value of the whole set.")
             }
@@ -191,7 +192,7 @@ class PriceEstimator(private val settings: Settings, private val catalog: Catalo
 
     /** The catalog entry alone, priced as a typical used piece; the item's own details are added by [adjust]. */
     private fun describeBase(entry: CatalogEntry, category: Category): String = buildString {
-        appendLine("Item: Arabia Moomin ${category.english()} \"${entry.name}\"")
+        appendLine("Item: ${entry.makerName} Moomin ${category.english()} \"${entry.name}\"")
         if (category != entry.category) appendLine("It carries the illustration of the ${entry.category.english()} \"${entry.name}\".")
         entry.yearsText()?.let { appendLine("Produced: $it") }
         entry.series?.let { appendLine("Series: $it") }
@@ -199,6 +200,15 @@ class PriceEstimator(private val settings: Settings, private val catalog: Catalo
         appendLine("Estimate for a typical used piece in good condition, without the original box, sticker or hang tag.")
         append("What does this typically sell for second-hand right now?")
     }
+
+    /**
+     * Who made the item: its catalog entry's maker, else a maker named in what the user typed or the scan read
+     * ("Porsgrund Moomin Christmas Ball …"), else Arabia, which makes nearly all of them.
+     */
+    private fun makerOf(item: CollectionItem): String =
+        catalog.find(item.catalogId)?.maker
+            ?: OTHER_MAKERS.firstOrNull { item.name.contains(it, ignoreCase = true) }
+            ?: "Arabia"
 
     /** What sets this piece apart from a typical used one. Empty = nothing to adjust for. */
     private fun itemDetails(item: CollectionItem): List<String> = buildList {
@@ -240,7 +250,10 @@ class PriceEstimator(private val settings: Settings, private val catalog: Catalo
          */
         const val MAX_SEARCHES = 10L
 
-        const val SYSTEM = "You estimate the current second-hand market value of a collectible Arabia Moomin (Mummi, Muumi) item. " +
+        /** Other makers of Moomin porcelain and decorations, recognized in an item's own name. */
+        val OTHER_MAKERS = listOf("Porsgrund", "Muurla", "Iittala", "Rörstrand", "Royal Copenhagen")
+
+        const val SYSTEM = "You estimate the current second-hand market value of a collectible Moomin (Mummi, Muumi) item. Most are Arabia porcelain; the item line says who made it, so search for that maker. " +
             "Use web search on marketplaces and sold listings (eBay sold listings, Finn.no, Tori.fi, Huuto.net and similar). " +
             "Be economical: use at most 6 searches, start with eBay sold listings, and stop searching as soon as you have three or more real prices. " +
             "Prefer SOLD prices. If you only find asking prices, say so, because asking prices are usually higher than sale prices. " +
@@ -250,7 +263,7 @@ class PriceEstimator(private val settings: Settings, private val catalog: Catalo
             "lowNok (number or null), highNok (number or null), basis (\"sold\", \"asking\", \"mixed\" or \"unknown\"), " +
             "confidence (\"low\", \"medium\" or \"high\"), note (one or two short sentences in English about what the numbers are based on)."
 
-        const val ADJUST_SYSTEM = "You adjust a reference second-hand price for a collectible Arabia Moomin (Mummi, Muumi) item to one specific piece. " +
+        const val ADJUST_SYSTEM = "You adjust a reference second-hand price for a collectible Moomin (Mummi, Muumi) item, usually Arabia porcelain, to one specific piece. " +
             "The reference comes from a recent web search and is for a typical used piece in good condition without the original box, sticker or hang tag. " +
             "Do not search. Adjust only for what is listed about this piece (condition, unopened packaging, original box, sticker, hang tag, " +
             "and for older items the bottom stamps), using what collectors usually pay extra or less for. Keep the reference range when nothing matters. " +
