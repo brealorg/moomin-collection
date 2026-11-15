@@ -34,7 +34,9 @@ import no.mummi.samling.data.buildGroups
 import no.mummi.samling.data.MarketChange
 import no.mummi.samling.data.marketChange
 import no.mummi.samling.data.Settings
+import no.mummi.samling.R
 import no.mummi.samling.data.Category
+import no.mummi.samling.data.yearsText
 import no.mummi.samling.data.CollectionItem
 import no.mummi.samling.data.CollectionRepository
 import no.mummi.samling.data.Condition
@@ -582,9 +584,51 @@ class CatalogDetailViewModel(
     fun addToCollection() { entry?.let { e -> viewModelScope.launch { repo.addFromCatalog(e, Status.Samling) } } }
 }
 
-class WishlistViewModel(private val repo: CollectionRepository, val catalog: Catalog) : ViewModel() {
+class WishlistViewModel(
+    private val repo: CollectionRepository,
+    val catalog: Catalog,
+    private val photoStore: no.mummi.samling.data.PhotoStore,
+    private val settings: Settings,
+    basePrices: kotlinx.coroutines.flow.Flow<List<no.mummi.samling.data.BasePrice>>,
+    private val refreshGuides: suspend () -> Unit,
+) : ViewModel() {
     val items: StateFlow<List<CollectionItem>?> = repo.wishlist()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    /** "catalogId|Category" -> the shared catalog price, shown as a rough used price under each wish. */
+    val prices: StateFlow<Map<String, no.mummi.samling.data.BasePrice>> = basePrices
+        .map { list -> list.associateBy { it.catalogId + "|" + it.category } }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
+
+    /** Last choice for "include what I already have" on the shared list. */
+    val includeOwned = MutableStateFlow(true)
+
+    /** Writes the wishlist PDF into the cache (shared through FileProvider). [res] carries the app's language. */
+    suspend fun writeSheet(res: android.content.res.Resources, assets: android.content.res.AssetManager, cacheDir: java.io.File): java.io.File =
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            val sheet = no.mummi.samling.ui.share.WishSheet(res, catalog, photoStore, assets)
+            val (wishes, owned) = sheet.entries(
+                repo.wishlist().first(), repo.collection().first(), prices.value.values.toList(), includeOwned.value,
+            )
+            val title = settings.userName.value?.let { res.getString(R.string.wish_sheet_title_named, it) } ?: res.getString(R.string.wish_sheet_title)
+            val file = java.io.File(cacheDir, "share/" + res.getString(R.string.wish_sheet_file) + ".pdf")
+            sheet.write(file, title, wishes, owned)
+            // Old price guides are fetched again in the background, so the next sheet is up to date.
+            runCatching { refreshGuides() }
+            file
+        }
+
+    /** The plain-text list, with what the collector already has when [includeOwned] is on. */
+    suspend fun text(res: android.content.res.Resources): String {
+        fun years(i: CollectionItem) = catalog.find(i.catalogId)?.yearsText() ?: i.year?.toString()
+        val wishes = repo.wishlist().first().joinToString("\n") { "• " + listOfNotNull(it.name, years(it)?.let { y -> "($y)" }).joinToString(" ") }
+        val title = res.getString(R.string.wish_share_title)
+        if (!includeOwned.value) return "$title\n\n$wishes"
+        val owned = repo.collection().first().flatMap { i ->
+            if (i.category == Category.Sett) no.mummi.samling.data.SetParts.decode(i.setContents).map { it.name } else listOf(i.name)
+        }.distinct().sortedBy { it.lowercase() }.joinToString("\n") { "• $it" }
+        return "$title\n\n$wishes\n\n${res.getString(R.string.wish_share_owned_text)}\n$owned"
+    }
 
     fun addWish(name: String) { viewModelScope.launch { repo.addWish(name) } }
     fun markOwned(id: String) { viewModelScope.launch { repo.markOwned(id) } }
@@ -646,7 +690,7 @@ val MummiViewModelFactory: ViewModelProvider.Factory = viewModelFactory {
     initializer { SettingsViewModel(app().settings, app().backup, app().catalog, app().sharing, app().updates, app().autoBackup, app().recognitionStats) }
     initializer { OverviewViewModel(repo(), app().catalog, app().priceQueue, app().settings) }
     initializer { CatalogViewModel(repo(), app().catalog) }
-    initializer { WishlistViewModel(repo(), app().catalog) }
+    initializer { WishlistViewModel(repo(), app().catalog, app().photoStore, app().settings, app().basePrices) { app().queuePriceGuides(onlyMissing = false) } }
     initializer { TrashViewModel(repo(), app().catalog) }
     initializer { ReviewTypesViewModel(repo(), app().catalog, app().settings) }
     initializer { CatalogDetailViewModel(repo(), app().catalog, createSavedStateHandle()) }

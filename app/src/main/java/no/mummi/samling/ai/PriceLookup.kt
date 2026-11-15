@@ -20,6 +20,8 @@ class PriceLookup(
     private val catalog: Catalog,
     private val now: () -> Long = System::currentTimeMillis,
 ) {
+    private companion object { const val DAY = 24L * 60 * 60 * 1000 }
+
     /** One search per entry at a time: two copies of the same mug in the queue share one search. */
     private val locks = ConcurrentHashMap<String, Mutex>()
 
@@ -37,10 +39,18 @@ class PriceLookup(
         }
     }
 
-    private suspend fun baseFor(entry: no.mummi.samling.data.CatalogEntry, category: Category): PriceEstimate {
+    private suspend fun baseFor(entry: no.mummi.samling.data.CatalogEntry, category: Category): PriceEstimate = base(entry, category, refresh = false)
+
+    /**
+     * The shared price of [entry] as [category], searched only when missing or too old. With [refresh] a stored price
+     * older than a day is searched again (a queued price guide refresh); a younger one is kept.
+     */
+    suspend fun base(entry: no.mummi.samling.data.CatalogEntry, category: Category, refresh: Boolean): PriceEstimate {
         val key = entry.id + "|" + category.name
         return locks.getOrPut(key) { Mutex() }.withLock {
-            bases.get(entry.id, category.name)?.takeIf { it.isFresh(now()) }?.let { return@withLock PriceEstimate.fromBase(it) }
+            bases.get(entry.id, category.name)
+                ?.takeIf { it.isFresh(now()) && (!refresh || now() - it.checkedAt < DAY) }
+                ?.let { return@withLock PriceEstimate.fromBase(it) }
             estimator.estimateBase(entry, category).also { bases.put(it.toBase(entry.id, category.name)) }
         }
     }

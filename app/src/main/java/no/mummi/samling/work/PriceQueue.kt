@@ -79,21 +79,39 @@ class PriceQueue(private val context: Context) {
      * Queues price checks for [ids] (items already waiting are skipped). [delayMs] lets a just-added item settle first:
      * the photo scan may still be filling in sticker, tag and stamp.
      */
-    suspend fun enqueue(ids: List<String>, delayMs: Long = 0) = withContext(Dispatchers.IO) {
+    suspend fun enqueue(ids: List<String>, delayMs: Long = 0) {
+        val jobs = ids.distinct().map { id -> Job(itemTag(id), workDataOf(PriceWorker.KEY_ITEM to id), id) }
+        enqueueJobs(jobs, delayMs)
+    }
+
+    /**
+     * Queues the shared catalog price (no item estimate) for each (catalog id, category): the wishlist's price guide.
+     * Not counted in the "prices checked" notification.
+     */
+    suspend fun enqueueBases(keys: List<Pair<String, no.mummi.samling.data.Category>>) {
+        val jobs = keys.distinct().map { (catalogId, category) ->
+            Job(baseTag(catalogId, category.name), workDataOf(PriceWorker.KEY_BASE_ID to catalogId, PriceWorker.KEY_BASE_CATEGORY to category.name), null)
+        }
+        enqueueJobs(jobs, 0)
+    }
+
+    private class Job(val tag: String, val data: androidx.work.Data, val itemId: String?)
+
+    private suspend fun enqueueJobs(jobs: List<Job>, delayMs: Long) = withContext(Dispatchers.IO) {
         val waiting = wm.getWorkInfosByTag(TAG).get().filter { !it.state.isFinished }
         val queued = waiting.flatMap { it.tags }.toSet()
         val laneLoad = IntArray(LANES) { lane -> waiting.count { laneTag(lane) in it.tags } }
-        val fresh = ids.distinct().filter { itemTag(it) !in queued }
-        clearOutcomes(fresh)
-        for (id in fresh) {
+        val fresh = jobs.filter { it.tag !in queued }
+        clearOutcomes(fresh.mapNotNull { it.itemId })
+        for (job in fresh) {
             val lane = laneLoad.indices.minBy { laneLoad[it] }
             laneLoad[lane]++
             val request = OneTimeWorkRequestBuilder<PriceWorker>()
-                .setInputData(workDataOf(PriceWorker.KEY_ITEM to id))
+                .setInputData(job.data)
                 .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
                 .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.SECONDS)
                 .setInitialDelay(delayMs, TimeUnit.MILLISECONDS)
-                .addTag(TAG).addTag(itemTag(id)).addTag(laneTag(lane))
+                .addTag(TAG).addTag(job.tag).addTag(laneTag(lane))
                 .build()
             // Jobs never end as failed (errors are recorded instead), so a chain keeps going after a bad item.
             wm.enqueueUniqueWork("price-lane-$lane", ExistingWorkPolicy.APPEND_OR_REPLACE, request)
@@ -108,9 +126,12 @@ class PriceQueue(private val context: Context) {
     /** Jobs that have returned but may still show as running in WorkManager for a moment. */
     private val finishedJobs = mutableSetOf<UUID>()
 
-    /** Called by each job at its end: [outcome] null = a price was saved; [counted] false = skipped (already priced, deleted). */
-    suspend fun finished(itemId: String, jobId: UUID, outcome: PriceOutcome?, counted: Boolean) = finishLock.withLock {
-        if (outcome == null) clearOutcomes(listOf(itemId)) else setOutcome(itemId, outcome)
+    /**
+     * Called by each job at its end: [outcome] null = a price was saved; [counted] false = not an item estimate
+     * (skipped item, or a shared catalog price for the wishlist). [itemId] null = no item to record an outcome on.
+     */
+    suspend fun finished(itemId: String?, jobId: UUID, outcome: PriceOutcome?, counted: Boolean) = finishLock.withLock {
+        if (itemId != null) { if (outcome == null) clearOutcomes(listOf(itemId)) else setOutcome(itemId, outcome) }
         if (counted) {
             val edit = prefs.edit()
                 .putInt("done", prefs.getInt("done", 0) + 1)
@@ -209,5 +230,6 @@ class PriceQueue(private val context: Context) {
         private const val NOTIFICATION_ID = 4101
         private fun itemTag(id: String) = "item:$id"
         private fun laneTag(lane: Int) = "lane:$lane"
+        private fun baseTag(catalogId: String, category: String) = "base:$catalogId|$category"
     }
 }

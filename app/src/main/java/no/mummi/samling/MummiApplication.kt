@@ -3,6 +3,7 @@ package no.mummi.samling
 import android.app.Application
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import no.mummi.samling.ai.PriceEstimator
 import no.mummi.samling.ai.Recognizer
@@ -64,6 +65,26 @@ class MummiApplication : Application() {
     /** Activities on screen; the "prices checked" notification is skipped while the app is in view. */
     @Volatile private var startedActivities = 0
 
+    /** Shared catalog prices: the wishlist's price guide. */
+    val basePrices: kotlinx.coroutines.flow.Flow<List<no.mummi.samling.data.BasePrice>> get() = db.basePriceDao().observeAll()
+
+    /**
+     * Queues the shared catalog price for wishlist entries: those without one ([onlyMissing]), or also those older
+     * than a month. Only catalog wishes (not the user's own entries or sets) have one.
+     */
+    suspend fun queuePriceGuides(onlyMissing: Boolean, ids: Set<String>? = null) {
+        if (settings.apiKey() == null) return
+        val now = System.currentTimeMillis()
+        val keys = repository.wishlist().first()
+            .filter { ids == null || it.id in ids }
+            .mapNotNull { w -> catalog.find(w.catalogId)?.takeIf { !it.custom && w.category != no.mummi.samling.data.Category.Sett }?.let { it.id to w.category } }
+            .filter { (catalogId, category) ->
+                val stored = db.basePriceDao().get(catalogId, category.name)
+                stored == null || (!onlyMissing && !stored.isFresh(now))
+            }
+        if (keys.isNotEmpty()) priceQueue.enqueueBases(keys)
+    }
+
     override fun onCreate() {
         super.onCreate()
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
@@ -80,10 +101,20 @@ class MummiApplication : Application() {
         repository.onAddedToCollection = { id ->
             if (settings.apiKey() != null) appScope.launch { runCatching { priceQueue.enqueue(listOf(id), delayMs = 60_000) } }
         }
+        repository.onAddedToWishlist = { id -> appScope.launch { runCatching { queuePriceGuides(onlyMissing = true, ids = setOf(id)) } } }
         // A fresh process has no edit in flight, so photos nothing refers to are leftovers.
         CoroutineScope(Dispatchers.IO).launch {
             runCatching { photoStore.sweep(repository.referencedPhotos()) }
             runCatching { repository.removeEmptyPricePoints() }
+            // A new catalog (for example the pitchers in version 2) links items typed in by name before it existed.
+            runCatching {
+                val prefs = getSharedPreferences("catalog", MODE_PRIVATE)
+                if (prefs.getInt("linked_version", 1) < catalog.version) {
+                    val n = repository.linkToCatalog()
+                    android.util.Log.i("Catalog", "Linked $n items to catalog version ${catalog.version}")
+                    prefs.edit().putInt("linked_version", catalog.version).apply()
+                }
+            }
             // Items the user added to the catalog become catalog entries (and follow the sync like any item).
             launch {
                 repository.catalogSources().collect { list ->
@@ -92,6 +123,8 @@ class MummiApplication : Application() {
                     })
                 }
             }
+            // Wishes from the catalog get a price guide (the shared catalog price) once; refreshed when the list is shared.
+            runCatching { queuePriceGuides(onlyMissing = true) }
             sharing.start()
             runCatching { autoBackup.runIfDue() }
             updates.checkIfDue()

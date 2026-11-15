@@ -408,4 +408,22 @@
     <string name="notif_price_title">Price check done</string>
     <string name="notif_price_text">New estimates for %1$d of %2$d items.</string>
     <string name="notif_price_failed">%1$d could not be checked: %2$s</string>
+    <string name="wish_sheet_title">Moomin wishlist</string>
+    <string name="wish_sheet_title_named">%1$s’s Moomin wishlist</string>
+    <string name="wish_sheet_subtitle">Made %1$s. The prices are a rough guide to what a used one sells for second-hand.</string>
+    <string name="wish_sheet_price">Used: about NOK %1$s–%2$s</string>
+    <string name="wish_sheet_price_single">Used: about NOK %1$s</string>
+    <string name="wish_sheet_fi">Finnish: %1$s</string>
+    <string name="wish_sheet_owned">Already in the collection – please don’t buy these</string>
+    <string name="wish_sheet_footer">Moomin Collection · page %1$d · Pictures: Moomin Characters / Arabia, for private use only</string>
+    <string name="wish_sheet_file">moomin-wishlist</string>
+    <string name="wish_share_include_owned">Include what I already have</string>
+    <string name="wish_share_include_owned_hint">So no one buys something that is already in the collection</string>
+    <string name="wish_share_pdf">Share as PDF with pictures</string>
+    <string name="wish_share_pdf_hint">For Messenger, e-mail or Drive</string>
+    <string name="wish_share_print">Print</string>
+    <string name="wish_share_text">Share as text</string>
+    <string name="wish_share_owned_text">Already in the collection:</string>
+    <string name="wish_share_making">Making the PDF …</string>
+    <string name="wish_share_failed">Could not make the PDF. Try again, or share as text.</string>
 </resources>

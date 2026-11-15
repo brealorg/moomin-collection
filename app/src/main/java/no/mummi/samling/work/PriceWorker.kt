@@ -13,6 +13,7 @@ class PriceWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
     override suspend fun doWork(): Result {
         val app = applicationContext as MummiApplication
         val queue = app.priceQueue
+        inputData.getString(KEY_BASE_ID)?.let { return base(app, it, inputData.getString(KEY_BASE_CATEGORY)) }
         val itemId = inputData.getString(KEY_ITEM) ?: return Result.success()
         val item = app.repository.get(itemId)?.takeIf { it.deletedAt == null }
         if (item == null) {
@@ -41,8 +42,26 @@ class PriceWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
         return Result.success()
     }
 
+    /** Only the shared catalog price (the wishlist's price guide); nothing is saved on an item. */
+    private suspend fun base(app: MummiApplication, catalogId: String, categoryName: String?): Result {
+        val entry = app.catalog.find(catalogId)
+        val category = categoryName?.let { runCatching { no.mummi.samling.data.Category.valueOf(it) }.getOrNull() }
+        if (entry != null && category != null) {
+            try {
+                app.priceLookup.base(entry, category, refresh = true)
+            } catch (e: RecognitionException) {
+                if (e.kind == RecognitionException.Kind.Network && runAttemptCount < MAX_NETWORK_RETRIES) return Result.retry()
+                android.util.Log.w("PriceWorker", "Price guide for $catalogId failed: ${e.kind}")
+            }
+        }
+        app.priceQueue.finished(null, id, outcome = null, counted = false)
+        return Result.success()
+    }
+
     companion object {
         const val KEY_ITEM = "itemId"
+        const val KEY_BASE_ID = "baseCatalogId"
+        const val KEY_BASE_CATEGORY = "baseCategory"
         private const val MAX_NETWORK_RETRIES = 3
     }
 }

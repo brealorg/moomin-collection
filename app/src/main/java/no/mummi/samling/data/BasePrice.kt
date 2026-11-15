@@ -39,6 +39,9 @@ interface BasePriceDao {
     @Query("SELECT * FROM base_prices WHERE catalogId = :catalogId AND category = :category")
     suspend fun get(catalogId: String, category: String): BasePrice?
 
+    @Query("SELECT * FROM base_prices")
+    fun observeAll(): kotlinx.coroutines.flow.Flow<List<BasePrice>>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun put(price: BasePrice)
 }

@@ -43,10 +43,10 @@ class MainActivity : ComponentActivity() {
     /** Uses the language chosen in Settings instead of the phone's language. */
     override fun attachBaseContext(newBase: Context) {
         val saved = newBase.getSharedPreferences("settings", Context.MODE_PRIVATE).getString("language", null)
-        val config = Configuration(newBase.resources.configuration).apply {
-            setLocale(Locale.forLanguageTag(AppLanguage.from(saved).tag))
-        }
-        super.attachBaseContext(newBase.createConfigurationContext(config))
+        super.attachBaseContext(newBase)
+        // Override only the language. Replacing the base context (createConfigurationContext) made system services
+        // such as printing see a plain context instead of this activity ("Can print only from an activity").
+        applyOverrideConfiguration(Configuration().apply { setLocale(Locale.forLanguageTag(AppLanguage.from(saved).tag)) })
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

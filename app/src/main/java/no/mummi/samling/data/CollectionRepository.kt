@@ -21,6 +21,9 @@ class CollectionRepository(
     /** Called with the id of an item this phone just put in the collection (the app queues a price check). */
     @Volatile var onAddedToCollection: (String) -> Unit = {}
 
+    /** Called with the id of an item this phone just put on the wishlist (the app fetches its price guide). */
+    @Volatile var onAddedToWishlist: (String) -> Unit = {}
+
     fun collection(): Flow<List<CollectionItem>> =
         dao.observeByStatus(Status.Samling).map { list -> list.map { it.withCatalog(catalog) } }
 
@@ -42,6 +45,7 @@ class CollectionRepository(
         dao.upsert(stamped)
         sync.itemChanged(stamped.id)
         if (isNew && stamped.status == Status.Samling) onAddedToCollection(stamped.id)
+        if (isNew && stamped.status == Status.Onske) onAddedToWishlist(stamped.id)
     }
 
     fun wishlist(): Flow<List<CollectionItem>> =
@@ -52,7 +56,7 @@ class CollectionRepository(
         val item = CollectionItem(catalogId = entry.id, name = entry.name, category = entry.category, status = status, addedBy = userName())
         dao.upsert(item)
         sync.itemChanged(item.id)
-        if (status == Status.Samling) onAddedToCollection(item.id)
+        if (status == Status.Samling) onAddedToCollection(item.id) else onAddedToWishlist(item.id)
     }
 
     /** Wishlist heart: adds the entry to the wishlist, or removes it if it is already there. */
@@ -66,7 +70,9 @@ class CollectionRepository(
     suspend fun addWish(name: String) {
         val clean = name.trim()
         if (clean.isEmpty()) return
-        save(CollectionItem(name = clean, status = Status.Onske))
+        // A typed wish has no type of its own: a name only one catalog entry has (any type) links it, type and all.
+        val entry = catalog.matchByName(clean)?.takeIf { !it.custom }
+        save(CollectionItem(name = clean, status = Status.Onske, catalogId = entry?.id, category = entry?.category ?: Category.Kopp))
     }
 
     /** Changes only the type; the rest of the stored row (not the catalog-filled copy) is kept as it is. */
@@ -88,6 +94,24 @@ class CollectionRepository(
         )
         dao.upsert(updated.copy(updatedAt = System.currentTimeMillis()))
         sync.itemChanged(id)
+    }
+
+    /**
+     * After a catalog update: items without a catalog link whose name is exactly a catalog name (English, Finnish or
+     * another known name) of the same type get linked, so they show the picture and facts. Only the link is set;
+     * the name the user typed is kept. Returns how many were linked.
+     */
+    suspend fun linkToCatalog(): Int {
+        var linked = 0
+        dao.getAll().filter { it.deletedAt == null && it.catalogId == null && it.category != Category.Sett }.forEach { raw ->
+            // Typed wishes were always stored as mugs, so for a wish any type counts (and the type follows the entry).
+            val entry = (if (raw.status == Status.Onske) catalog.matchByName(raw.name) else catalog.matchByName(raw.name, raw.category))
+                ?.takeIf { !it.custom } ?: return@forEach
+            dao.upsert(raw.copy(catalogId = entry.id, category = entry.category, updatedAt = System.currentTimeMillis()))
+            sync.itemChanged(raw.id)
+            linked++
+        }
+        return linked
     }
 
     /** Items the user added to the catalog, as catalog entries are built from them. */

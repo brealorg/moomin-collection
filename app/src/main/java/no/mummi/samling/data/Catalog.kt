@@ -48,9 +48,19 @@ fun CollectionItem.withCatalog(catalog: Catalog): CollectionItem {
     )
 }
 
-/** The catalog entry whose name equals [name] (ignoring case), if exactly one does. */
-fun Catalog.matchByName(name: String, category: Category? = null): CatalogEntry? =
-    entries.filter { it.name.equals(name.trim(), ignoreCase = true) && (category == null || it.category == category) }.singleOrNull()
+/**
+ * The catalog entry known by exactly [name] (ignoring case and punctuation), if exactly one is: its English name,
+ * its Finnish name or one of its other names. So "Uimahuone" or "Bath house" both find the pitcher.
+ */
+fun Catalog.matchByName(name: String, category: Category? = null): CatalogEntry? {
+    val wanted = nameKey(name).ifEmpty { return null }
+    return entries.filter { e ->
+        (category == null || e.category == category) &&
+            (listOf(e.name) + listOfNotNull(e.nameFi) + e.otherNames).any { nameKey(it) == wanted }
+    }.singleOrNull()
+}
+
+private fun nameKey(s: String) = s.lowercase().replace(Regex("[^\\p{L}\\p{N}]+"), " ").trim()
 
 /**
  * The catalog entry for this item only when it is the same kind of thing (a plate linked to a plate entry).
@@ -67,7 +77,7 @@ fun CatalogEntry.yearsText(): String? = when {
     else -> year.toString()
 }
 
-class Catalog(private val bundled: List<CatalogEntry>, private val imageIds: Set<String> = emptySet()) {
+class Catalog(private val bundled: List<CatalogEntry>, private val imageIds: Set<String> = emptySet(), val version: Int = 1) {
     private val customEntries = kotlinx.coroutines.flow.MutableStateFlow<List<CatalogEntry>>(emptyList())
     /** Entries the user added from their own items; emits again whenever they change. */
     val custom: kotlinx.coroutines.flow.StateFlow<List<CatalogEntry>> = customEntries
@@ -123,7 +133,7 @@ class Catalog(private val bundled: List<CatalogEntry>, private val imageIds: Set
                     nameFi = str("nameFi"),
                     finnQuery = str("finnQuery"),
                 )
-            }, images)
+            }, images, JSONObject(text).optInt("version", 1))
         }.getOrDefault(Catalog(emptyList()))
     }
 }

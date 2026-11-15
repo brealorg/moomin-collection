@@ -408,4 +408,22 @@
     <string name="notif_price_title">Prissjekk ferdig</string>
     <string name="notif_price_text">Nye anslag for %1$d av %2$d ting.</string>
     <string name="notif_price_failed">%1$d kunne ikke sjekkes: %2$s</string>
+    <string name="wish_sheet_title">Mummi-ønskeliste</string>
+    <string name="wish_sheet_title_named">Mummi-ønskelisten til %1$s</string>
+    <string name="wish_sheet_subtitle">Laget %1$s. Prisene er en grov pekepinn på hva en brukt selges for.</string>
+    <string name="wish_sheet_price">Brukt: ca. %1$s–%2$s kr</string>
+    <string name="wish_sheet_price_single">Brukt: ca. %1$s kr</string>
+    <string name="wish_sheet_fi">Finsk: %1$s</string>
+    <string name="wish_sheet_owned">Finnes allerede i samlingen – ikke kjøp disse</string>
+    <string name="wish_sheet_footer">Mummisamlingen · side %1$d · Bilder: Moomin Characters / Arabia, kun til privat bruk</string>
+    <string name="wish_sheet_file">mummi-onskeliste</string>
+    <string name="wish_share_include_owned">Ta med det jeg allerede har</string>
+    <string name="wish_share_include_owned_hint">Så ingen kjøper noe som allerede er i samlingen</string>
+    <string name="wish_share_pdf">Del som PDF med bilder</string>
+    <string name="wish_share_pdf_hint">Til Messenger, e-post eller Drive</string>
+    <string name="wish_share_print">Skriv ut</string>
+    <string name="wish_share_text">Del som tekst</string>
+    <string name="wish_share_owned_text">Finnes allerede i samlingen:</string>
+    <string name="wish_share_making">Lager PDF …</string>
+    <string name="wish_share_failed">Klarte ikke å lage PDF-en. Prøv igjen, eller del som tekst.</string>
 </resources>

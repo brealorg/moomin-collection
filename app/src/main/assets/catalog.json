@@ -1,6 +1,6 @@
 {
- "version": 1,
- "note": "Facts only (name, other names, years). Source: moomin.com mug guide; numbering is not official. Plates, bowls and mini mugs: moominarabia.com shop. Discontinued plates and bowls: finmug.fi.",
+ "version": 2,
+ "note": "Facts only (name, other names, years). Source: moomin.com mug guide; numbering is not official. Plates, bowls and mini mugs: moominarabia.com shop. Discontinued plates and bowls: finmug.fi. Pitchers, serving bowls and other discontinued plates: moominarabia.com and finmug.fi.",
  "items": [
   {
    "id": "m001",
@@ -4062,6 +4062,374 @@
    "description": "Celebrate the Moomin 80 anniversary in a Moominous way with fireworks and pancakes! The Moomin 80 Festive Moments collection celebrates togetherness and friendship. Let’s celebrate the joy of being together and show gratitude to friends wherever they may be!",
    "moreUrl": "https://www.moominarabia.com/products/moomin-serving-plate-30cm-festive-moments",
    "source": "moominarabia.com"
+  },
+  {
+   "id": "b092",
+   "name": "Friendship serving bowl",
+   "nameFi": "Ystävyys",
+   "category": "Bolle",
+   "moreUrl": "https://finmug.fi/en/products/muumi-tarjoilukulho-ystavyys",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "b093",
+   "name": "Adventure large serving bowl",
+   "nameFi": "seikkailu iso",
+   "category": "Bolle",
+   "year": 2009,
+   "yearEnd": 2013,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/muumi-tarjoilukulho-seikkailu-iso-2009-2013",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "b094",
+   "name": "Haru green dipping bowl",
+   "category": "Bolle",
+   "ongoing": true,
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-dipping-bowl-haru-green",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b095",
+   "name": "Aqua blue serving bowl",
+   "otherNames": [
+    "Aqua blue serving bowl serving bowl 140 mm"
+   ],
+   "category": "Bolle",
+   "ongoing": true,
+   "moreUrl": "https://www.moominarabia.com/products/moomin-serving-bowl-140mm-aqua-blue",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b096",
+   "name": "Pine green serving bowl",
+   "otherNames": [
+    "Pine green serving bowl serving bowl 140 mm"
+   ],
+   "category": "Bolle",
+   "ongoing": true,
+   "moreUrl": "https://www.moominarabia.com/products/moomin-serving-bowl-140mm-pine-green",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b097",
+   "name": "Summer dance serving bowl",
+   "otherNames": [
+    "Summer dance serving bowl serving bowl 23 cm"
+   ],
+   "category": "Bolle",
+   "ongoing": true,
+   "moreUrl": "https://www.moominarabia.com/products/moomin-serving-bowl-23cm-summer-dance",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b098",
+   "name": "Haru The Groke serving bowl",
+   "otherNames": [
+    "Haru The Groke serving bowl serving bowl 12 cm"
+   ],
+   "category": "Bolle",
+   "ongoing": true,
+   "moreUrl": "https://www.moominarabia.com/products/moomin-serving-bowl-12cm-haru-the-groke",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b099",
+   "name": "Haru serving bowl",
+   "otherNames": [
+    "Haru serving bowl serving bowl 28 cm"
+   ],
+   "category": "Bolle",
+   "ongoing": true,
+   "moreUrl": "https://www.moominarabia.com/products/moomin-serving-bowl-28cm-haru",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b100",
+   "name": "Friends Forever serving bowl",
+   "otherNames": [
+    "Friends Forever serving bowl serving bowl 23 cm"
+   ],
+   "category": "Bolle",
+   "ongoing": true,
+   "moreUrl": "https://www.moominarabia.com/products/moomin-serving-bowl-23cm-friends-forever",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b101",
+   "name": "Haru dipping bowl",
+   "category": "Bolle",
+   "ongoing": true,
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-dipping-bowl-haru",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "b102",
+   "name": "True to its origins serving bowl",
+   "otherNames": [
+    "True to its origins serving bowl serving bowl 23 cm"
+   ],
+   "category": "Bolle",
+   "ongoing": true,
+   "moreUrl": "https://www.moominarabia.com/products/moomin-serving-bowl-23-cm-true-to-its-origins",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "k001",
+   "name": "Family 1.1 L",
+   "otherNames": [
+    "Family pitcher 1.1 L"
+   ],
+   "nameFi": "Perhe 1.1 L",
+   "category": "Kanne",
+   "year": 2024,
+   "yearEnd": 2025,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/moomin-pitcher-family-1-0l-2024",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "k002",
+   "name": "Family 0.6 L",
+   "otherNames": [
+    "Family pitcher 0.6 L"
+   ],
+   "nameFi": "Perhe 0.6 L",
+   "category": "Kanne",
+   "year": 2005,
+   "yearEnd": 2007,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/moomin-pitcher-family-0-6l",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "k003",
+   "name": "Friendship",
+   "otherNames": [
+    "Friendship pitcher 1.1 L"
+   ],
+   "nameFi": "Ystävyys",
+   "category": "Kanne",
+   "year": 2016,
+   "ongoing": true,
+   "moreUrl": "https://finmug.fi/en/products/moomin-pitcher-friendship",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "k004",
+   "name": "Stockmann",
+   "otherNames": [
+    "Stockmann pitcher 1.1 L"
+   ],
+   "nameFi": "Stockmann",
+   "category": "Kanne",
+   "year": 2016,
+   "yearEnd": 2017,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/moomin-pitcher-stockmann",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "k005",
+   "name": "Little My's Day Red",
+   "otherNames": [
+    "Little My's Day Red pitcher 1.1 L"
+   ],
+   "nameFi": "Pikku Myyn päivä punainen",
+   "category": "Kanne",
+   "year": 2015,
+   "yearEnd": 2016,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/moomin-pitcher-little-mys-day",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "k006",
+   "name": "Moominmamma's Day",
+   "otherNames": [
+    "Moominmamma's Day pitcher 1.1 L"
+   ],
+   "nameFi": "Muumimamman päivä",
+   "category": "Kanne",
+   "year": 2014,
+   "yearEnd": 2015,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/moomin-pitcher-moominmammas-day",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "k007",
+   "name": "Party Time Mymble with number scale",
+   "nameFi": "Juhlahetki Mymmeli numeroasteikolla",
+   "category": "Kanne",
+   "year": 2012,
+   "yearEnd": 2015,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/moomin-pitcher-party-time-mymble-with-number-scale",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "k008",
+   "name": "Party Time Mymble with scale",
+   "nameFi": "Juhlahetki Mymmeli asteikolla",
+   "category": "Kanne",
+   "year": 2012,
+   "yearEnd": 2015,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/moomin-pitcher-party-time-mymble-with-scale",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "k009",
+   "name": "Party Time Mymble",
+   "nameFi": "Juhlahetki Mymmeli",
+   "category": "Kanne",
+   "year": 2012,
+   "yearEnd": 2015,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/moomin-pitcher-party-time-mymble",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "k010",
+   "name": "Adventure",
+   "otherNames": [
+    "Adventure pitcher 1.1 L"
+   ],
+   "nameFi": "Seikkailu",
+   "category": "Kanne",
+   "year": 2008,
+   "yearEnd": 2013,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/moomin-pitcher-adventure",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "k011",
+   "name": "Happy Family",
+   "otherNames": [
+    "Happy Family pitcher 0.6 L"
+   ],
+   "nameFi": "Iloinen perhe",
+   "category": "Kanne",
+   "year": 1995,
+   "yearEnd": 2005,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/moomin-pitcher-happy-family",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "k012",
+   "name": "Summer dance",
+   "otherNames": [
+    "Summer dance pitcher 1 L"
+   ],
+   "category": "Kanne",
+   "ongoing": true,
+   "moreUrl": "https://www.moominarabia.com/products/moomin-pitcher-1l-summer-dance",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "k013",
+   "name": "Friends Forever",
+   "otherNames": [
+    "Friends Forever pitcher 1 L"
+   ],
+   "category": "Kanne",
+   "ongoing": true,
+   "moreUrl": "https://www.moominarabia.com/products/moomin-pitcher-1l-friends-forever",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "k014",
+   "name": "Ancestor",
+   "otherNames": [
+    "Ancestor pitcher 1 L",
+    "Ancestor pitcher 1.1 L"
+   ],
+   "nameFi": "Esi-isä",
+   "category": "Kanne",
+   "year": 2016,
+   "ongoing": true,
+   "moreUrl": "https://www.moominarabia.com/products/moomin-pitcher-1l-ancestor",
+   "source": "moominarabia.com + finmug.fi"
+  },
+  {
+   "id": "k015",
+   "name": "Bath house",
+   "otherNames": [
+    "Bath house pitcher 1 L",
+    "Bath house pitcher 1.1 L"
+   ],
+   "nameFi": "Uimahuone",
+   "category": "Kanne",
+   "year": 2020,
+   "ongoing": true,
+   "moreUrl": "https://www.moominarabia.com/products/moomin-pitcher-1l-bath-house",
+   "source": "moominarabia.com + finmug.fi"
+  },
+  {
+   "id": "k016",
+   "name": "Moment of twilight",
+   "otherNames": [
+    "Moment of twilight pitcher 0.35 L"
+   ],
+   "nameFi": "Hämärän hetki",
+   "category": "Kanne",
+   "year": 2020,
+   "ongoing": true,
+   "moreUrl": "https://www.moominarabia.com/products/moomin-pitcher-0-35l-moment-of-twilight",
+   "source": "moominarabia.com + finmug.fi"
+  },
+  {
+   "id": "k017",
+   "name": "Afternoon in parlor",
+   "otherNames": [
+    "Afternoon in parlor pitcher 0.35 L"
+   ],
+   "nameFi": "Iltapäivä salongissa",
+   "category": "Kanne",
+   "year": 2018,
+   "ongoing": true,
+   "moreUrl": "https://www.moominarabia.com/products/moomin-pitcher-0-35l-afternoon-in-parlor",
+   "source": "moominarabia.com + finmug.fi"
+  },
+  {
+   "id": "k018",
+   "name": "Moominhouse",
+   "otherNames": [
+    "Moominhouse pitcher 1 L",
+    "Moominhouse pitcher 1.1 L"
+   ],
+   "nameFi": "Muumitalo",
+   "category": "Kanne",
+   "year": 2018,
+   "ongoing": true,
+   "moreUrl": "https://www.moominarabia.com/products/moomin-pitcher-1l-moominhouse",
+   "source": "moominarabia.com + finmug.fi"
+  },
+  {
+   "id": "k019",
+   "name": "Adventure Move",
+   "otherNames": [
+    "Adventure Move pitcher 1 L",
+    "Adventure Move pitcher 1.1 L"
+   ],
+   "nameFi": "Seikkailumuutto",
+   "category": "Kanne",
+   "year": 2013,
+   "ongoing": true,
+   "moreUrl": "https://www.moominarabia.com/products/moomin-pitcher-adventure-move-1l",
+   "source": "moominarabia.com + finmug.fi"
+  },
+  {
+   "id": "p102",
+   "name": "Friendship serving dish",
+   "nameFi": "Ystävyys",
+   "category": "Tallerken",
+   "moreUrl": "https://finmug.fi/en/products/muumi-tarjoiluvati-ystaevyys",
+   "source": "finmug.fi"
   }
  ]
 }

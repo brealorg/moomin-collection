@@ -2,4 +2,6 @@
 <!-- Downloaded updates are saved in cache/updates and shared with the installer through FileProvider. -->
 <paths>
     <cache-path name="updates" path="updates/" />
+    <!-- The wishlist PDF, shared with other apps -->
+    <cache-path name="share" path="share/" />
 </paths>
