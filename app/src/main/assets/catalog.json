@@ -1,6 +1,6 @@
 {
- "version": 3,
- "note": "Facts only (name, other names, years). Source: moomin.com mug guide; numbering is not official. Plates, bowls and mini mugs: moominarabia.com shop. Discontinued plates and bowls: finmug.fi. Pitchers, serving bowls and other discontinued plates: moominarabia.com and finmug.fi. Boxed mini mug sets: finmug.fi.",
+ "version": 4,
+ "note": "Facts only (name, other names, years). Source: moomin.com mug guide; numbering is not official. Plates, bowls and mini mugs: moominarabia.com shop. Discontinued plates and bowls: finmug.fi. Pitchers, serving bowls and other discontinued plates: moominarabia.com and finmug.fi. Boxed mini mug sets: finmug.fi. More mini mugs and their Finnish names: finmug.fi.",
  "items": [
   {
    "id": "m001",
@@ -2711,7 +2711,14 @@
    "category": "MiniKopp",
    "description": "The Muskrat mini mug is a miniature version of the 0,3L Muskrat beige Moomin mug. The Muskrat is a philosopher who reads dark, philosophical books and shares his pessimistic views with others. The Muskrat likes to spend time in the Moomin family’s hammock, reading his favourite book. Perfect for collecting or as a little gift!",
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-mug-muskrat",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "nameFi": "Piisamirotta luolassa",
+   "otherNames": [
+    "The Muskrat On Cave"
+   ],
+   "year": 2026,
+   "ongoing": false,
+   "yearEnd": 2026
   },
   {
    "id": "n002",
@@ -2719,7 +2726,14 @@
    "category": "MiniKopp",
    "description": "The Sniff mini mug is a miniature version of the 0,3L Sniff blue Moomin mug. Sniff is good-natured and eager to join in any mission, but his taste for adventure is not often matched by his bravery… He dreams of finding riches and being famous - and loves all things sparkly. Perfect for collecting or as a little gift!",
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-mug-sniff",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "nameFi": "Nipsu rannalla, Sininen",
+   "otherNames": [
+    "Sniff on the Beach, Blue"
+   ],
+   "year": 2026,
+   "ongoing": false,
+   "yearEnd": 2026
   },
   {
    "id": "n003",
@@ -2727,7 +2741,11 @@
    "category": "MiniKopp",
    "description": "The 12-millilitre mugs are mini-sized reproductions of the beloved Moomin mugs. The beautiful blue and white Haru mini mug features Moomintroll.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-mug-haru-moomintroll",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "nameFi": "Haru, Muumipeikko",
+   "year": 2026,
+   "ongoing": false,
+   "yearEnd": 2026
   },
   {
    "id": "n004",
@@ -2735,7 +2753,8 @@
    "category": "MiniKopp",
    "description": "The 12-millilitre mugs are mini-sized reproductions of the beloved Moomin mugs. The Sweetheart collection captures the fun and endearing relationship between Moomintroll and Snorkmaiden.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-mug-sweethearts",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "nameFi": "Sydänkäpyset"
   },
   {
    "id": "n005",
@@ -2743,7 +2762,14 @@
    "category": "MiniKopp",
    "description": "The 12-millilitre mugs are mini-sized reproductions of the beloved Moomin mugs. The minimug features Snorkmaiden and Moomintroll hugging each other. The two like to play and spend time together, but their relationship is also romantic.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-minimug-love",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "nameFi": "Rakkaus, Vaaleanpunainen",
+   "otherNames": [
+    "Love, Pink"
+   ],
+   "year": 2024,
+   "ongoing": false,
+   "yearEnd": 2026
   },
   {
    "id": "n006",
@@ -2751,7 +2777,11 @@
    "category": "MiniKopp",
    "description": "The 12-millilitre mugs are mini-sized reproductions of the beloved Moomin mugs. The mug features the adventurous Moominpappa. Often longing for adventures and telling stories about the travels of his youth, Moominpappa is also a dedicated family moomin who always does his best to take care of his duties.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-mug-moominpappa-grey",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "nameFi": "Muumipappa, Harmaa",
+   "year": 2026,
+   "ongoing": false,
+   "yearEnd": 2026
   },
   {
    "id": "n007",
@@ -2759,7 +2789,11 @@
    "category": "MiniKopp",
    "description": "The 12-millilitre mugs are mini-sized reproductions of the beloved Moomin mugs. The mug features the romantic Snorkmaiden. Snorkmaiden is sweet and sensitive, sometimes a little vain and flirtatious snork who enjoys being the centre of attention.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-mug-snorkmaiden-lila",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "nameFi": "Niiskuneiti, Liila",
+   "year": 2026,
+   "ongoing": false,
+   "yearEnd": 2026
   },
   {
    "id": "n008",
@@ -2767,7 +2801,11 @@
    "category": "MiniKopp",
    "description": "The Haru mini mug is a decorative, miniature Moomin mug featuring Snorkmaiden and Little My. It's a cute little decoration for table settings and makes a delightful gift for a Moomin collector. The Haru collection is inspired by Tove Jansson's beloved Finnish archipelago.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-mug-haru-snorkmaiden",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "nameFi": "Haru, Niiskuneiti",
+   "year": 2026,
+   "ongoing": false,
+   "yearEnd": 2026
   },
   {
    "id": "n009",
@@ -2775,7 +2813,11 @@
    "category": "MiniKopp",
    "description": "The 12-millilitre mugs are mini-sized reproductions of the beloved Moomin mugs. The mug features the loyal fellow Moomintroll. Moomintroll is a happy fellow and endlessly curious. He is everyone's friend and loves adventures.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-mug-moomintroll-grass-green",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "nameFi": "Muumipeikko, Nurmenvihreä",
+   "year": 2026,
+   "ongoing": false,
+   "yearEnd": 2026
   },
   {
    "id": "n010",
@@ -2791,7 +2833,8 @@
    "category": "MiniKopp",
    "description": "The 12-millilitre mugs are mini-sized reproductions of the beloved Moomin mugs. The minimug features Snorkmaiden and Moomintroll hugging each other. The two like to play and spend time together, but their relationship is also romantic.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-minimug-love-blue",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "nameFi": "Rakkaus, Sininen"
   },
   {
    "id": "n012",
@@ -2799,7 +2842,14 @@
    "category": "MiniKopp",
    "description": "The mini mugs are small replicas of the beloved Moomin mugs. The mug features the resourceful Moominmamma. Moominmamma knows the right thing to do at all times and is always ready to give advice and comfort. But she also knows how to enjoy life.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-mug-moominmamma-marmalade",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "nameFi": "Muumimamma, Marmeladi",
+   "otherNames": [
+    "Moominmamma, Marmelade"
+   ],
+   "year": 2026,
+   "ongoing": false,
+   "yearEnd": 2026
   },
   {
    "id": "n013",
@@ -2807,7 +2857,11 @@
    "category": "MiniKopp",
    "description": "The 12-millilitre mugs are mini-sized reproductions of the beloved Moomin mugs. This summer, we're heading on a holiday escapade! The Moomins are getting ready for yet another adventure! Before they set off, the Moominhouse is a whirlwind of activity as everyone is packing.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-mug-holiday-rush",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "nameFi": "Lomakuumetta",
+   "year": 2026,
+   "ongoing": false,
+   "yearEnd": 2026
   },
   {
    "id": "n014",
@@ -2815,7 +2869,11 @@
    "category": "MiniKopp",
    "description": "The 12-millilitre mugs are mini-sized reproductions of the beloved Moomin mugs. The mug features the fiery Little My. Little My is brave and fearless. In the Little My and Meadow illustration Little My marvels at the big new star shining in the sky – a comet that is about to hit Moominvalley.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-mug-little-my-and-meadow",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "nameFi": "Pikku Myy niityllä, Valkoinen",
+   "year": 2026,
+   "ongoing": false,
+   "yearEnd": 2026
   },
   {
    "id": "n015",
@@ -2823,7 +2881,11 @@
    "category": "MiniKopp",
    "description": "The mini mugs are small replicas of the beloved Moomin mugs. The Family Time items are about unconditional love and the joy of being together.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-mug-family-time",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "nameFi": "Perheen parissa",
+   "year": 2026,
+   "ongoing": false,
+   "yearEnd": 2026
   },
   {
    "id": "n016",
@@ -2831,7 +2893,11 @@
    "category": "MiniKopp",
    "description": "The Moomins have never needed an excuse to celebrate! Any day is a reason enough to pop open a bottle, dance on the table, or bake a cake, like the joy of growing a luscious tuft on the tail. Every moment is a gift to cherish. Use the minimug as a cute decoration on table settings, or give as a gift.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-mug-gift-of-love",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "nameFi": "Lahjana Rakkaus",
+   "year": 2026,
+   "ongoing": false,
+   "yearEnd": 2026
   },
   {
    "id": "p030",
@@ -4630,6 +4696,151 @@
    "yearEnd": 2012,
    "ongoing": false,
    "moreUrl": "https://finmug.fi/en/products/moomin-mini-mugs-winter-forest-2012",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "n017",
+   "name": "Moomin’s Day 2025",
+   "otherNames": [
+    "Moomin’s Day 2025 & Moomin Mugs Book"
+   ],
+   "nameFi": "Muumin päivä 2025",
+   "category": "MiniKopp",
+   "moreUrl": "https://finmug.fi/en/products/mini-moomin-mug-moomin-s-day-2025",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "n018",
+   "name": "Summer Dance Sweden",
+   "otherNames": [
+    "Summer Dance"
+   ],
+   "nameFi": "Kesätanssit",
+   "category": "MiniKopp",
+   "year": 2026,
+   "yearEnd": 2026,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/mini-moomin-mug-summer-dance",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "n019",
+   "name": "Snufkin Green",
+   "otherNames": [
+    "Snufkin, Green"
+   ],
+   "nameFi": "Nuuskamuikkunen, Vihreä",
+   "category": "MiniKopp",
+   "year": 2026,
+   "yearEnd": 2026,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/mini-moomin-mug-snufkin-green",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "n020",
+   "name": "Love Yellow",
+   "otherNames": [
+    "Love, Yellow"
+   ],
+   "nameFi": "Rakkaus, Keltainen",
+   "category": "MiniKopp",
+   "year": 2026,
+   "yearEnd": 2026,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/mini-moomin-mug-love-yellow",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "n021",
+   "name": "Love Green",
+   "otherNames": [
+    "Love, Green"
+   ],
+   "nameFi": "Rakkaus, Vihreä",
+   "category": "MiniKopp",
+   "year": 2026,
+   "yearEnd": 2026,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/mini-moomin-mug-love-green",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "n022",
+   "name": "Love Violet",
+   "otherNames": [
+    "Love, Violet"
+   ],
+   "nameFi": "Rakkaus, Violetti",
+   "category": "MiniKopp",
+   "year": 2026,
+   "yearEnd": 2026,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/mini-moomin-mug-love-violet",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "n023",
+   "name": "Love Indigo",
+   "otherNames": [
+    "Love, Indigo"
+   ],
+   "nameFi": "Rakkaus, Indigo",
+   "category": "MiniKopp",
+   "year": 2026,
+   "yearEnd": 2026,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/mini-moomin-mug-love-indigo",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "n024",
+   "name": "Love Red",
+   "otherNames": [
+    "Love, Red"
+   ],
+   "nameFi": "Rakkaus, Punainen",
+   "category": "MiniKopp",
+   "year": 2026,
+   "yearEnd": 2026,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/mini-moomin-mug-love-red",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "n025",
+   "name": "Love Orange",
+   "otherNames": [
+    "Love, Orange"
+   ],
+   "nameFi": "Rakkaus, Oranssi",
+   "category": "MiniKopp",
+   "year": 2026,
+   "yearEnd": 2026,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/mini-moomin-mug-love-orange",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "n026",
+   "name": "Loving Care",
+   "nameFi": "Hellyys",
+   "category": "MiniKopp",
+   "moreUrl": "https://finmug.fi/en/products/mini-moomin-mug-loving-care",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "n027",
+   "name": "Home at Last Japan",
+   "otherNames": [
+    "Home at Last"
+   ],
+   "nameFi": "Viimein kotona",
+   "category": "MiniKopp",
+   "year": 2025,
+   "yearEnd": 2025,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/mini-moomin-mug-home-at-last-2025",
    "source": "finmug.fi"
   }
  ]
