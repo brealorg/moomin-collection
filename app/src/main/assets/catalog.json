@@ -1,6 +1,6 @@
 {
- "version": 4,
- "note": "Facts only (name, other names, years). Source: moomin.com mug guide; numbering is not official. Plates, bowls and mini mugs: moominarabia.com shop. Discontinued plates and bowls: finmug.fi. Pitchers, serving bowls and other discontinued plates: moominarabia.com and finmug.fi. Boxed mini mug sets: finmug.fi. More mini mugs and their Finnish names: finmug.fi.",
+ "version": 5,
+ "note": "Facts only (name, other names, years). Source: moomin.com mug guide; numbering is not official. Plates, bowls and mini mugs: moominarabia.com shop. Discontinued plates and bowls: finmug.fi. Pitchers, serving bowls and other discontinued plates: moominarabia.com and finmug.fi. Boxed mini mug sets: finmug.fi. More mini mugs and their Finnish names: finmug.fi. Mini plates (ABC, Haru) and small plates: moominarabia.com and finmug.fi.",
  "items": [
   {
    "id": "m001",
@@ -2257,7 +2257,13 @@
    "category": "Tallerken",
    "description": "The Love 30 saucer pictures the heart-warming scene pictures Snorkmaiden and Moomintroll painting flowers on the wall together. The illustration is based on a comic strip “Moomin Builds a House” in which Moomintroll starts building a house for himself and Snorkmaiden.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-saucer-15cm-love-30",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "nameFi": "Rakkaus",
+   "year": 2026,
+   "ongoing": true,
+   "otherNames": [
+    "Small Moomin plate: Love, 15cm (2026-)"
+   ]
   },
   {
    "id": "p013",
@@ -2316,7 +2322,13 @@
    "category": "Tallerken",
    "description": "The Moomin family cherishes their time together, finding joy in each other's presence—even in quiet moments. The collection is a testimony to what it means to be a family.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-saucer-15cm-family-time",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "nameFi": "Perheen parissa",
+   "year": 2025,
+   "ongoing": true,
+   "otherNames": [
+    "Small Moomin plate: Family Time, 15cm (2025-)"
+   ]
   },
   {
    "id": "p020",
@@ -4841,6 +4853,236 @@
    "yearEnd": 2025,
    "ongoing": false,
    "moreUrl": "https://finmug.fi/en/products/mini-moomin-mug-home-at-last-2025",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "p103",
+   "name": "Haru green (mini plate 12cm)",
+   "otherNames": [
+    "Moomin mini plate 12cm Haru green"
+   ],
+   "category": "Tallerken",
+   "ongoing": true,
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-12cm-haru-green",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p104",
+   "name": "Haru Hemulen (mini plate 12cm)",
+   "otherNames": [
+    "Moomin mini plate 12cm Haru Hemulen"
+   ],
+   "category": "Tallerken",
+   "ongoing": true,
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-12cm-haru-hemulen",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p105",
+   "name": "Haru 2pc (mini plate 12cm)",
+   "otherNames": [
+    "Moomin mini plate 12cm Haru 2pc"
+   ],
+   "category": "Tallerken",
+   "ongoing": true,
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-12cm-haru-2pc",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p106",
+   "name": "ABC A (mini plate 10.5cm)",
+   "otherNames": [
+    "Moomin mini plate 10,5cm A"
+   ],
+   "category": "Tallerken",
+   "series": "Alphabet",
+   "ongoing": true,
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-a",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p107",
+   "name": "ABC K (mini plate 10.5cm)",
+   "otherNames": [
+    "Moomin mini plate 10,5cm K"
+   ],
+   "category": "Tallerken",
+   "series": "Alphabet",
+   "ongoing": true,
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-k",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p108",
+   "name": "ABC N (mini plate 10.5cm)",
+   "otherNames": [
+    "Moomin mini plate 10,5cm N"
+   ],
+   "category": "Tallerken",
+   "series": "Alphabet",
+   "ongoing": true,
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-n",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p109",
+   "name": "ABC O (mini plate 10.5cm)",
+   "otherNames": [
+    "Moomin mini plate 10,5cm O"
+   ],
+   "category": "Tallerken",
+   "series": "Alphabet",
+   "ongoing": true,
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-o",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p110",
+   "name": "ABC L (mini plate 10.5cm)",
+   "otherNames": [
+    "Moomin mini plate 10,5cm L"
+   ],
+   "category": "Tallerken",
+   "series": "Alphabet",
+   "ongoing": true,
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-l",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p111",
+   "name": "ABC Y (mini plate 10.5cm)",
+   "otherNames": [
+    "Moomin mini plate 10,5cm Y"
+   ],
+   "category": "Tallerken",
+   "series": "Alphabet",
+   "ongoing": true,
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-y",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p112",
+   "name": "ABC T (mini plate 10.5cm)",
+   "otherNames": [
+    "Moomin mini plate 10,5cm T"
+   ],
+   "category": "Tallerken",
+   "series": "Alphabet",
+   "ongoing": true,
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-t",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p113",
+   "name": "ABC S (mini plate 10.5cm)",
+   "otherNames": [
+    "Moomin mini plate 10,5cm S"
+   ],
+   "category": "Tallerken",
+   "series": "Alphabet",
+   "ongoing": true,
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-s",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p114",
+   "name": "ABC R (mini plate 10.5cm)",
+   "otherNames": [
+    "Moomin mini plate 10,5cm R"
+   ],
+   "category": "Tallerken",
+   "series": "Alphabet",
+   "ongoing": true,
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-r",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p115",
+   "name": "ABC M (mini plate 10.5cm)",
+   "otherNames": [
+    "Moomin mini plate 10,5cm M"
+   ],
+   "category": "Tallerken",
+   "series": "Alphabet",
+   "ongoing": true,
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-m",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p116",
+   "name": "ABC V (mini plate 10.5cm)",
+   "otherNames": [
+    "Moomin mini plate 10,5cm V"
+   ],
+   "category": "Tallerken",
+   "series": "Alphabet",
+   "ongoing": true,
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-v",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p117",
+   "name": "ABC E (mini plate 10.5cm)",
+   "otherNames": [
+    "Moomin mini plate 10,5cm E"
+   ],
+   "category": "Tallerken",
+   "series": "Alphabet",
+   "ongoing": true,
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-e",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p118",
+   "name": "ABC H (mini plate 10.5cm)",
+   "otherNames": [
+    "Moomin mini plate 10,5cm H"
+   ],
+   "category": "Tallerken",
+   "series": "Alphabet",
+   "ongoing": true,
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-h",
+   "source": "moominarabia.com"
+  },
+  {
+   "id": "p119",
+   "name": "Love Pink (mini plate 10.5cm)",
+   "otherNames": [
+    "Small Moomin Plate: Love, Pink (10.5cm) (2024-2025)"
+   ],
+   "nameFi": "Rakkaus, Vaaleanpunainen",
+   "category": "Tallerken",
+   "year": 2024,
+   "yearEnd": 2025,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/small-moomin-plate-love-pink",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "p120",
+   "name": "Friends Forever (saucer 15cm)",
+   "otherNames": [
+    "Small Moomin plate: Friends Forever, 15cm (2025-)"
+   ],
+   "nameFi": "Sydänystävät",
+   "category": "Tallerken",
+   "year": 2025,
+   "ongoing": true,
+   "moreUrl": "https://finmug.fi/en/products/small-moomin-plate-friends-forever-15cm-2025",
+   "source": "finmug.fi"
+  },
+  {
+   "id": "p121",
+   "name": "Love Blue (mini plate 10.5cm)",
+   "otherNames": [
+    "Small Moomin Plate: Love, Blue (10,5cm) (2024-2025)"
+   ],
+   "nameFi": "Rakkaus, Sininen",
+   "category": "Tallerken",
+   "year": 2024,
+   "yearEnd": 2025,
+   "ongoing": false,
+   "moreUrl": "https://finmug.fi/en/products/moomin-plate-love-blue",
    "source": "finmug.fi"
   }
  ]
