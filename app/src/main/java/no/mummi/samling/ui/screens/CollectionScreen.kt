@@ -27,6 +27,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SearchBar
 import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.SuggestionChip
+import androidx.compose.material3.SuggestionChipDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.focusable
@@ -183,13 +185,28 @@ private fun ItemList(list: List<CollectionRow>, catalog: Catalog, prices: Map<St
                 modifier = Modifier.clickable { onOpenItem(item.id) },
                 leadingContent = { ItemImage(item, catalog, Modifier.size(ThumbSize).clip(MaterialTheme.shapes.medium)) },
                 headlineContent = { Text(item.name) },
-                supportingContent = (
-                    if (row.inSet != null) listOfNotNull(rowDetail(row, catalog))
+                supportingContent = run {
+                    val parts = if (row.inSet != null) listOfNotNull(rowDetail(row, catalog))
                     else listOfNotNull(rowDetail(row, catalog), item.series)
-                ).takeIf { it.isNotEmpty() }?.let { parts -> { Text(parts.joinToString(" · ")) } },
-                // The estimate's midpoint; a piece shown from inside a set has no price of its own (the set has it).
-                trailingContent = prices[item.id]?.takeIf { row.inSet == null }?.let { mid ->
-                    { Text(stringResource(R.string.collection_row_price, nf.format(mid)), style = MaterialTheme.typography.labelMedium) }
+                    // The estimate's midpoint; a piece shown from inside a set has no price of its own (the set has it).
+                    val price = prices[item.id]?.takeIf { row.inSet == null }
+                    if (parts.isEmpty() && price == null) null
+                    else {
+                        {
+                            Column {
+                                if (parts.isNotEmpty()) Text(parts.joinToString(" · "))
+                                if (price != null) SuggestionChip(
+                                    onClick = { onOpenItem(item.id) },
+                                    label = { Text(stringResource(R.string.collection_row_price, nf.format(price))) },
+                                    colors = SuggestionChipDefaults.suggestionChipColors(
+                                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                                        labelColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                                    ),
+                                    border = null,
+                                )
+                            }
+                        }
+                    }
                 },
             )
         }
