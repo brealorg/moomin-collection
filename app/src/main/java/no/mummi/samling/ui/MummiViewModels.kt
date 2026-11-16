@@ -81,6 +81,11 @@ class CollectionViewModel(
     val query = MutableStateFlow("")
     val filter = MutableStateFlow(CollectionFilter.Alle)
 
+    /** itemId -> midpoint of its latest price estimate, shown at the end of each list row. */
+    val prices: StateFlow<Map<String, Int>> = repo.allPricePoints().map { points ->
+        points.groupBy { it.itemId }.mapNotNull { (id, list) -> PriceEstimate.fromPoint(list.maxBy { it.checkedAt }).midNok?.let { id to it } }.toMap()
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
+
     /**
      * The rows to show. Under a kind filter (Mini mugs, Mugs …) each piece inside a set of that kind shows as its own
      * row, so the four mini mugs of a set appear among the mini mugs; "All" and "Sets" keep the set as one row.

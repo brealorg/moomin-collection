@@ -403,6 +403,7 @@
     <string name="market_background_hint">Kjører i bakgrunnen, også når appen er lukket.</string>
     <string name="bulk_pending">%1$d prissjekker igjen</string>
     <string name="bulk_stop">Stopp</string>
+    <string name="collection_row_price">≈ %1$s kr</string>
     <string name="bulk_failed">%1$d ting kunne ikke sjekkes: %2$s</string>
     <plurals name="bulk_not_found">
         <item quantity="one">%1$d ting fikk ingen pris på nettet siste døgn: %2$s. Knappen prøver igjen i morgen; siden til tingen sier hva søket fant.</item>

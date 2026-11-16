@@ -39,6 +39,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalContext
+import java.text.NumberFormat
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.AsyncImage
@@ -122,7 +124,7 @@ fun CollectionScreen(onOpenItem: (String) -> Unit, onAdd: () -> Unit) {
             }
             else -> when (viewMode) {
                 ViewMode.Grid -> ItemGrid(list, vm.catalog, onOpenItem)
-                ViewMode.List -> ItemList(list, vm.catalog, onOpenItem)
+                ViewMode.List -> ItemList(list, vm.catalog, vm.prices.collectAsState().value, onOpenItem)
                 ViewMode.Gallery -> ItemGallery(list, vm.catalog, onOpenItem)
             }
         }
@@ -171,7 +173,9 @@ private fun ItemGrid(list: List<CollectionRow>, catalog: Catalog, onOpenItem: (S
 }
 
 @Composable
-private fun ItemList(list: List<CollectionRow>, catalog: Catalog, onOpenItem: (String) -> Unit) {
+private fun ItemList(list: List<CollectionRow>, catalog: Catalog, prices: Map<String, Int>, onOpenItem: (String) -> Unit) {
+    val resources = LocalContext.current.resources
+    val nf = remember(resources) { NumberFormat.getIntegerInstance(resources.configuration.locales[0]) }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 96.dp)) {
         items(list, key = { it.key }) { row ->
             val item = row.item
@@ -183,6 +187,10 @@ private fun ItemList(list: List<CollectionRow>, catalog: Catalog, onOpenItem: (S
                     if (row.inSet != null) listOfNotNull(rowDetail(row, catalog))
                     else listOfNotNull(rowDetail(row, catalog), item.series)
                 ).takeIf { it.isNotEmpty() }?.let { parts -> { Text(parts.joinToString(" · ")) } },
+                // The estimate's midpoint; a piece shown from inside a set has no price of its own (the set has it).
+                trailingContent = prices[item.id]?.takeIf { row.inSet == null }?.let { mid ->
+                    { Text(stringResource(R.string.collection_row_price, nf.format(mid)), style = MaterialTheme.typography.labelMedium) }
+                },
             )
         }
     }

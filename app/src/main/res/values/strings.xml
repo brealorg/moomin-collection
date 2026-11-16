@@ -403,6 +403,7 @@
     <string name="market_background_hint">Runs in the background, also when the app is closed.</string>
     <string name="bulk_pending">%1$d price checks left</string>
     <string name="bulk_stop">Stop</string>
+    <string name="collection_row_price">≈ NOK %1$s</string>
     <string name="bulk_failed">%1$d items could not be checked: %2$s</string>
     <plurals name="bulk_not_found">
         <item quantity="one">%1$d item found no price online in the last day: %2$s. The button tries it again tomorrow; the item\'s page says what the search found.</item>
