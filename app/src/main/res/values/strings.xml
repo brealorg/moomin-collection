@@ -404,6 +404,10 @@
     <string name="bulk_pending">%1$d price checks left</string>
     <string name="bulk_stop">Stop</string>
     <string name="bulk_failed">%1$d items could not be checked: %2$s</string>
+    <plurals name="bulk_not_found">
+        <item quantity="one">%1$d item found no price online in the last day: %2$s. The button tries it again tomorrow; the item\'s page says what the search found.</item>
+        <item quantity="other">%1$d items found no price online in the last day: %2$s. The button tries them again tomorrow; each item\'s page says what the search found.</item>
+    </plurals>
     <string name="notif_price_channel">Price checks</string>
     <string name="notif_price_title">Price check done</string>
     <string name="notif_price_text">New estimates for %1$d of %2$d items.</string>

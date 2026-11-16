@@ -25,10 +25,11 @@ class PriceLookup(
     /** One search per entry at a time: two copies of the same mug in the queue share one search. */
     private val locks = ConcurrentHashMap<String, Mutex>()
 
-    suspend fun lookup(item: CollectionItem): PriceEstimate {
+    /** [retry]: the user asked again, so a shared "nothing found" older than a day is searched again (see [base]). */
+    suspend fun lookup(item: CollectionItem, retry: Boolean = false): PriceEstimate {
         val entry = catalog.find(item.catalogId)
         if (entry == null || entry.custom || item.category == Category.Sett) return estimator.estimate(item)
-        val base = baseFor(entry, item.category)
+        val base = base(entry, item.category, refresh = false, retryNoData = retry)
         return try {
             estimator.adjust(item, base)
         } catch (e: RecognitionException) {
@@ -39,17 +40,22 @@ class PriceLookup(
         }
     }
 
-    private suspend fun baseFor(entry: no.mummi.samling.data.CatalogEntry, category: Category): PriceEstimate = base(entry, category, refresh = false)
-
     /**
      * The shared price of [entry] as [category], searched only when missing or too old. With [refresh] a stored price
-     * older than a day is searched again (a queued price guide refresh); a younger one is kept.
+     * older than a day is searched again (a queued price guide refresh); a younger one is kept. With [retryNoData] only a
+     * stored "nothing found" older than a day is searched again; a found price is kept for its month.
      */
-    suspend fun base(entry: no.mummi.samling.data.CatalogEntry, category: Category, refresh: Boolean): PriceEstimate {
+    suspend fun base(
+        entry: no.mummi.samling.data.CatalogEntry,
+        category: Category,
+        refresh: Boolean,
+        retryNoData: Boolean = false,
+    ): PriceEstimate {
         val key = entry.id + "|" + category.name
         return locks.getOrPut(key) { Mutex() }.withLock {
             bases.get(entry.id, category.name)
                 ?.takeIf { it.isFresh(now()) && (!refresh || now() - it.checkedAt < DAY) }
+                ?.takeIf { !retryNoData || it.lowNok != null || it.highNok != null || now() - it.checkedAt < DAY }
                 ?.let { return@withLock PriceEstimate.fromBase(it) }
             estimator.estimateBase(entry, category).also { bases.put(it.toBase(entry.id, category.name)) }
         }

@@ -21,8 +21,9 @@ class PriceWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
             return Result.success()
         }
         val outcome: PriceOutcome? = try {
-            val result = app.priceLookup.lookup(item)
-            if (result.midNok == null) PriceOutcome(error = null, detail = result.note)
+            val result = app.priceLookup.lookup(item, retry = inputData.getBoolean(KEY_RETRY, false))
+            // When the search was made (a shared "nothing found" may be from an earlier check), so the retry waits a day from it.
+            if (result.midNok == null) PriceOutcome(error = null, detail = result.note, at = result.checkedAt)
             else {
                 val latest = app.repository.pricePoints(itemId).first().lastOrNull()
                 val same = latest != null && latest.checkedAt == result.checkedAt &&
@@ -60,6 +61,7 @@ class PriceWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
 
     companion object {
         const val KEY_ITEM = "itemId"
+        const val KEY_RETRY = "retry"
         const val KEY_BASE_ID = "baseCatalogId"
         const val KEY_BASE_CATEGORY = "baseCategory"
         private const val MAX_NETWORK_RETRIES = 3

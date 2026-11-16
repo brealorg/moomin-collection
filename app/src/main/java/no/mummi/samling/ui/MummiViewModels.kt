@@ -155,7 +155,7 @@ class DetailViewModel(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     /** Queues a price check; it runs in the background and the result shows up here when it is saved. */
-    fun estimate() { viewModelScope.launch { queue.enqueue(listOf(id)) } }
+    fun estimate() { viewModelScope.launch { queue.enqueue(listOf(id), retry = true) } }
 
     /** Not in the catalog: make this item a catalog entry of its own. */
     fun addToCatalog() { viewModelScope.launch { repo.addToCatalog(id) } }
@@ -527,6 +527,8 @@ data class OverviewState(
     val estimatedCount: Int,
     /** Collection items that still have no estimate. */
     val missingEstimateIds: List<String>,
+    /** id -> name of the items in [missingEstimateIds], to say which ones found no price. */
+    val missingNames: Map<String, String>,
     /** Change since the previous lookup, for items looked up at least twice. */
     val marketChange: MarketChange?,
 )
@@ -555,6 +557,7 @@ class OverviewViewModel(
             marketValueNok = mids.values.sumOf { it.toLong() },
             estimatedCount = mids.size,
             missingEstimateIds = owned.filter { it.id !in latest }.map { it.id },
+            missingNames = owned.filter { it.id !in latest }.associate { it.id to it.name },
             marketChange = marketChange(points.filter { it.itemId in ownedIds }),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
@@ -566,7 +569,7 @@ class OverviewViewModel(
     fun toggleWish(entry: CatalogEntry) { viewModelScope.launch { repo.toggleWish(entry) } }
 
     /** Queues every item that has no estimate yet; they are checked in the background, a few at a time. */
-    fun estimateAll(ids: List<String>) { viewModelScope.launch { queue.enqueue(ids) } }
+    fun estimateAll(ids: List<String>) { viewModelScope.launch { queue.enqueue(ids, retry = true) } }
 
     fun cancelBulk() { queue.cancelAll() }
 }

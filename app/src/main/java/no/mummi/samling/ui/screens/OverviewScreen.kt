@@ -32,6 +32,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -157,6 +158,12 @@ private fun MarketValueCard(vm: OverviewViewModel, s: OverviewState) {
     val hasKey by vm.settings.hasKey.collectAsState()
     var confirm by remember { mutableStateOf(false) }
     val nf = NumberFormat.getIntegerInstance()
+    // Items whose search found nothing less than a day ago are left off the button: asking again now gives the same answer.
+    val notFound = remember(s.missingEstimateIds, outcomes) {
+        val now = System.currentTimeMillis()
+        s.missingEstimateIds.filter { outcomes[it]?.recentNoData(now) == true }
+    }
+    val toTry = remember(s.missingEstimateIds, notFound) { s.missingEstimateIds - notFound.toSet() }
 
     Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -204,9 +211,9 @@ private fun MarketValueCard(vm: OverviewViewModel, s: OverviewState) {
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                s.missingEstimateIds.isNotEmpty() ->
+                toTry.isNotEmpty() ->
                     Button(onClick = { confirm = true }) {
-                        Text(stringResource(R.string.bulk_estimate_all, s.missingEstimateIds.size))
+                        Text(stringResource(R.string.bulk_estimate_all, toTry.size))
                     }
             }
             // Items still without a price because their last check failed: say why (the button above tries them again).
@@ -215,6 +222,13 @@ private fun MarketValueCard(vm: OverviewViewModel, s: OverviewState) {
                 failed.firstOrNull()?.let { kind ->
                     Text(stringResource(R.string.bulk_failed, failed.size, stringResource(kind.message)), color = MaterialTheme.colorScheme.error)
                 }
+                if (notFound.isNotEmpty()) {
+                    Text(
+                        pluralStringResource(R.plurals.bulk_not_found, notFound.size, notFound.size, notFound.mapNotNull { s.missingNames[it] }.joinToString(", ")),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
         }
     }
@@ -222,10 +236,10 @@ private fun MarketValueCard(vm: OverviewViewModel, s: OverviewState) {
     if (confirm) {
         AlertDialog(
             onDismissRequest = { confirm = false },
-            title = { Text(stringResource(R.string.bulk_confirm_title, s.missingEstimateIds.size)) },
+            title = { Text(stringResource(R.string.bulk_confirm_title, toTry.size)) },
             text = { Text(stringResource(R.string.bulk_confirm_text)) },
             confirmButton = {
-                TextButton(onClick = { confirm = false; askForNotifications { vm.estimateAll(s.missingEstimateIds) } }) {
+                TextButton(onClick = { confirm = false; askForNotifications { vm.estimateAll(toTry) } }) {
                     Text(stringResource(R.string.bulk_start))
                 }
             },

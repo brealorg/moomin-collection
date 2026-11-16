@@ -42,8 +42,13 @@ import org.json.JSONObject
 enum class PriceJob { None, Queued, Running }
 
 /** The last price check that did not give a price: an error, or a search that found nothing. */
-data class PriceOutcome(val error: RecognitionException.Kind?, val detail: String?) {
+data class PriceOutcome(val error: RecognitionException.Kind?, val detail: String?, val at: Long = System.currentTimeMillis()) {
     val noData: Boolean get() = error == null
+
+    /** A search found nothing less than a day ago: asking again now would only give the same answer. */
+    fun recentNoData(now: Long = System.currentTimeMillis()): Boolean = noData && now - at in 0 until RETRY_AFTER_MS
+
+    companion object { const val RETRY_AFTER_MS = 24L * 60 * 60 * 1000 }
 }
 
 /**
@@ -77,10 +82,11 @@ class PriceQueue(private val context: Context) {
 
     /**
      * Queues price checks for [ids] (items already waiting are skipped). [delayMs] lets a just-added item settle first:
-     * the photo scan may still be filling in sticker, tag and stamp.
+     * the photo scan may still be filling in sticker, tag and stamp. [retry] (the user asked again): a shared catalog
+     * price where nothing was found is searched again when it is more than a day old, instead of kept for a week.
      */
-    suspend fun enqueue(ids: List<String>, delayMs: Long = 0) {
-        val jobs = ids.distinct().map { id -> Job(itemTag(id), workDataOf(PriceWorker.KEY_ITEM to id), id) }
+    suspend fun enqueue(ids: List<String>, delayMs: Long = 0, retry: Boolean = false) {
+        val jobs = ids.distinct().map { id -> Job(itemTag(id), workDataOf(PriceWorker.KEY_ITEM to id, PriceWorker.KEY_RETRY to retry), id) }
         enqueueJobs(jobs, delayMs)
     }
 
@@ -206,6 +212,7 @@ class PriceQueue(private val context: Context) {
             PriceOutcome(
                 error = v.optString("error").takeIf { it.isNotEmpty() }?.let { runCatching { RecognitionException.Kind.valueOf(it) }.getOrNull() },
                 detail = v.optString("detail").takeIf { it.isNotEmpty() },
+                at = v.optLong("at", 0L),  // saved before 0.9.4: old enough to try again
             )
         }
     }.getOrDefault(emptyMap())
@@ -213,7 +220,7 @@ class PriceQueue(private val context: Context) {
     @Synchronized private fun save(map: Map<String, PriceOutcome>) {
         _outcomes.value = map
         val o = JSONObject()
-        map.forEach { (k, v) -> o.put(k, JSONObject().put("error", v.error?.name ?: "").put("detail", v.detail ?: "")) }
+        map.forEach { (k, v) -> o.put(k, JSONObject().put("error", v.error?.name ?: "").put("detail", v.detail ?: "").put("at", v.at)) }
         prefs.edit().putString("outcomes", o.toString()).apply()
     }
 

@@ -404,6 +404,10 @@
     <string name="bulk_pending">%1$d prissjekker igjen</string>
     <string name="bulk_stop">Stopp</string>
     <string name="bulk_failed">%1$d ting kunne ikke sjekkes: %2$s</string>
+    <plurals name="bulk_not_found">
+        <item quantity="one">%1$d ting fikk ingen pris på nettet siste døgn: %2$s. Knappen prøver igjen i morgen; siden til tingen sier hva søket fant.</item>
+        <item quantity="other">%1$d ting fikk ingen pris på nettet siste døgn: %2$s. Knappen prøver dem igjen i morgen; siden til hver ting sier hva søket fant.</item>
+    </plurals>
     <string name="notif_price_channel">Prissjekk</string>
     <string name="notif_price_title">Prissjekk ferdig</string>
     <string name="notif_price_text">Nye anslag for %1$d av %2$d ting.</string>
