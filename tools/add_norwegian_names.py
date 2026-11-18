@@ -6,6 +6,7 @@
 Two sources, both what Norwegian shops actually call the item (never our own translations):
   1. a mug's own "finnQuery" (kitchn.no product titles the user saved, 2026-11), minus the
      "(mummi OR mummikopp)" prefix; words that are just the English name are skipped.
+  3. tools/names_arabia.json: Moomin Arabia's own Norwegian product titles (tools/sync_moomin_arabia.py).
   2. tools/names_no.json: {"<catalog id>": {"no": "<name>", "source": "<url>"}}, collected from Norwegian
      retailers' product pages (respecting robots.txt), 2026-11-18; "also" lists other spellings the shops use
      ("Snusmumrikken"). Keys starting with "_" are notes and ignored.
@@ -18,6 +19,7 @@ import json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CATALOG = os.path.join(ROOT, "app/src/main/assets/catalog.json")
 NAMES = os.path.join(ROOT, "tools/names_no.json")
+ARABIA = os.path.join(ROOT, "tools/names_arabia.json")   # written by sync_moomin_arabia.py
 dry = "--dry-run" in sys.argv
 
 
@@ -32,6 +34,7 @@ def nice(words):
 
 data = json.load(open(CATALOG, encoding="utf-8"))
 extra = {k: v for k, v in json.load(open(NAMES, encoding="utf-8")).items() if not k.startswith("_")} if os.path.exists(NAMES) else {}
+arabia = json.load(open(ARABIA, encoding="utf-8")) if os.path.exists(ARABIA) else {}
 ids = {e["id"] for e in data["items"]}
 unknown = sorted(set(extra) - ids)
 if unknown:
@@ -47,6 +50,8 @@ for e in data["items"]:
             names.append(nice(words))
     if e["id"] in extra:
         names += [extra[e["id"]]["no"].strip()] + [a.strip() for a in extra[e["id"]].get("also", [])]
+    if e["id"] in arabia:
+        names.append(arabia[e["id"]]["no"].strip())
     seen, unique = {key(e["name"])} | {key(n) for n in e.get("otherNames", [])}, []
     for n in names:
         # "Party Queue" or "ABC L" are just the English name; nothing new to search for

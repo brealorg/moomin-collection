@@ -13,7 +13,7 @@ class CatalogAssetTest {
 
     @Test fun everyMugHasAFinnishNameWithoutYearsInIt() {
         val mugs = items.filter { it.optString("category", "Kopp") == "Kopp" }
-        assertEquals(189, mugs.size)
+        assertEquals(191, mugs.size)   // the 189 guide mugs + m190 Winternight glow + m191 Love beige 0.4l (tools/add_new_mugs.py, sync_moomin_arabia.py)
         mugs.forEach { o ->
             val fi = o.optString("nameFi")
             assertTrue("${o.getString("id")} has no nameFi", fi.isNotBlank())

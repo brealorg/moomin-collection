@@ -55,6 +55,8 @@ class MummiApplication : Application() {
             },
         )
     }
+    /** The weekly look at Moomin Arabia's shop for items the catalog does not have yet. */
+    val catalogUpdates: no.mummi.samling.work.CatalogUpdates by lazy { no.mummi.samling.work.CatalogUpdates(this, catalog) }
     val recognizer: Recognizer by lazy { Recognizer(photoStore, settings, catalog) }
     val priceEstimator: PriceEstimator by lazy { PriceEstimator(settings, catalog) }
     val priceLookup: no.mummi.samling.ai.PriceLookup by lazy { no.mummi.samling.ai.PriceLookup(priceEstimator, db.basePriceDao(), catalog) }
@@ -104,6 +106,9 @@ class MummiApplication : Application() {
         repository.onAddedToWishlist = { id -> appScope.launch { runCatching { queuePriceGuides(onlyMissing = true, ids = setOf(id)) } } }
         // A fresh process has no edit in flight, so photos nothing refers to are leftovers.
         CoroutineScope(Dispatchers.IO).launch {
+            // items found in the shop by earlier weekly checks (before linking, so typed names can find them)
+            runCatching { catalogUpdates.load() }
+            runCatching { catalogUpdates.schedule() }
             runCatching { photoStore.sweep(repository.referencedPhotos()) }
             runCatching { repository.removeEmptyPricePoints() }
             // A new catalog (for example the pitchers in version 2) links items typed in by name before it existed.

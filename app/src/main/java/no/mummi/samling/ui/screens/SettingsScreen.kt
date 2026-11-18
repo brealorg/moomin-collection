@@ -299,9 +299,40 @@ fun SettingsScreen(onOpenTrash: () -> Unit, onOpenReviewTypes: () -> Unit) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+        CatalogUpdateSection(vm)
         UpdateSection(vm.updates)
         VersionLine()
     }
+}
+
+/** The weekly look at Moomin Arabia's shop: when it last ran, what it found, and a button to look now. */
+@Composable
+private fun CatalogUpdateSection(vm: no.mummi.samling.ui.SettingsViewModel) {
+    val state by vm.catalogUpdate.collectAsState()
+    SectionHeader(stringResource(R.string.catalog_updates_title))
+    Text(stringResource(R.string.catalog_updates_help), style = MaterialTheme.typography.bodyMedium)
+    when {
+        state.checking -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            androidx.compose.material3.CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+            Text(stringResource(R.string.catalog_updates_checking))
+        }
+        state.lastCheck > 0 -> {
+            // in the app's language (chosen in Settings), not the phone's
+            val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
+            val date = java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM, locale).format(java.util.Date(state.lastCheck))
+            Text(
+                stringResource(R.string.catalog_updates_last, date) + " · " + when {
+                    state.error != null -> stringResource(R.string.catalog_updates_failed)
+                    state.lastAdded.isEmpty() -> stringResource(R.string.catalog_updates_none)
+                    else -> stringResource(R.string.catalog_updates_found, state.lastAdded.joinToString(", "))
+                },
+                style = MaterialTheme.typography.bodyMedium,
+                color = if (state.error != null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            state.error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        }
+    }
+    if (!state.checking) OutlinedButton(onClick = { vm.checkCatalogNow() }) { Text(stringResource(R.string.catalog_updates_check)) }
 }
 
 private fun AppColors.label(): Int = when (this) {

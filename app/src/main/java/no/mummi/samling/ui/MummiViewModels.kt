@@ -27,6 +27,7 @@ import no.mummi.samling.ai.RecognitionException
 import no.mummi.samling.ai.Recognizer
 import no.mummi.samling.data.Catalog
 import no.mummi.samling.data.Search
+import no.mummi.samling.data.isNew
 import no.mummi.samling.data.matchByName
 import no.mummi.samling.data.CatalogEntry
 import no.mummi.samling.data.ProgressGroup
@@ -483,7 +484,10 @@ class SettingsViewModel(
     val updates: no.mummi.samling.update.UpdateManager,
     private val autoBackup: no.mummi.samling.data.AutoBackup,
     stats: no.mummi.samling.data.RecognitionStats,
+    private val catalogUpdates: no.mummi.samling.work.CatalogUpdates,
 ) : ViewModel() {
+    val catalogUpdate = catalogUpdates.state
+    fun checkCatalogNow() { viewModelScope.launch { catalogUpdates.check(notify = false) } }
     val recognition = stats.counts
     val auto = autoBackup.state
     fun chooseBackupFolder(tree: Uri) { viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) { autoBackup.setFolder(tree) } }
@@ -600,10 +604,14 @@ class CatalogViewModel(private val repo: CollectionRepository, val catalog: Cata
 
     /** Null = all kinds. */
     val kind = MutableStateFlow<Category?>(null)
+    /** Only the entries the weekly shop check added. */
+    val newOnly = MutableStateFlow(false)
+    val hasNew: StateFlow<Boolean> = catalog.fetched.map { it.isNotEmpty() }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), catalog.fetched.value.isNotEmpty())
 
-    val entries: StateFlow<List<CatalogEntry>> = combine(query, kind, catalog.custom) { q, k, _ ->
+    val entries: StateFlow<List<CatalogEntry>> = combine(query, kind, newOnly, catalog.custom, catalog.fetched) { q, k, n, _, _ ->
             catalog.entries.filter { e ->
-                (k == null || e.category == k) &&
+                (k == null || e.category == k) && (!n || e.isNew) &&
                     // names in every language, the maker and the series, so "porsgrund" finds that whole line
                     catalog.matches(e, q)
             }
@@ -739,7 +747,7 @@ val MummiViewModelFactory: ViewModelProvider.Factory = viewModelFactory {
         EditViewModel(repo(), app().photoStore, app().recognizer, app().catalog, app().settings, createSavedStateHandle())
     }
     initializer { RecognitionViewModel(app().recognizer, app().photoStore, app().catalog, app().recognitionStats, createSavedStateHandle()) }
-    initializer { SettingsViewModel(app().settings, app().backup, app().catalog, app().sharing, app().updates, app().autoBackup, app().recognitionStats) }
+    initializer { SettingsViewModel(app().settings, app().backup, app().catalog, app().sharing, app().updates, app().autoBackup, app().recognitionStats, app().catalogUpdates) }
     initializer { OverviewViewModel(repo(), app().catalog, app().priceQueue, app().settings) }
     initializer { CatalogViewModel(repo(), app().catalog) }
     initializer { WishlistViewModel(repo(), app().catalog, app().photoStore, app().settings, app().basePrices) { app().queuePriceGuides(onlyMissing = false) } }

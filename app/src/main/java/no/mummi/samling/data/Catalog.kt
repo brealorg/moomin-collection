@@ -34,7 +34,14 @@ data class CatalogEntry(
     val maker: String? = null,
     /** What Norwegian shops call it ("Ferieklar" for Holiday Rush); used for search and name matching. */
     val namesNo: List<String> = emptyList(),
+    /** Moomin Arabia's product ids for this entry (moominarabia.com), so the weekly check knows it already. */
+    val shopIds: List<Long> = emptyList(),
+    /** Set on entries the weekly check found in the shop (not in the bundled catalog): when it was added. */
+    val fetchedAt: Long? = null,
 )
+
+/** True for an entry the app found in Moomin Arabia's shop by itself (shown as "New"). */
+val CatalogEntry.isNew: Boolean get() = fetchedAt != null
 
 /** The maker to name in searches and prompts: the entry's own, else Arabia. */
 val CatalogEntry.makerName: String get() = maker ?: "Arabia"
@@ -84,20 +91,38 @@ fun CatalogEntry.yearsText(): String? = when {
     else -> year.toString()
 }
 
-class Catalog(private val bundled: List<CatalogEntry>, private val imageIds: Set<String> = emptySet(), val version: Int = 1) {
+class Catalog(
+    private val bundled: List<CatalogEntry>,
+    private val imageIds: Set<String> = emptySet(),
+    val version: Int = 1,
+    /** Shop products that are not catalog items (towels, bags ...) or were left out on purpose. */
+    val knownShopIds: Set<Long> = emptySet(),
+) {
     private val customEntries = kotlinx.coroutines.flow.MutableStateFlow<List<CatalogEntry>>(emptyList())
+    private val fetchedEntries = kotlinx.coroutines.flow.MutableStateFlow<List<CatalogEntry>>(emptyList())
     /** Entries the user added from their own items; emits again whenever they change. */
     val custom: kotlinx.coroutines.flow.StateFlow<List<CatalogEntry>> = customEntries
+    /** Entries the weekly shop check added (newest first); emits again whenever it finds more. */
+    val fetched: kotlinx.coroutines.flow.StateFlow<List<CatalogEntry>> = fetchedEntries
 
     fun setCustom(list: List<CatalogEntry>) { customEntries.value = list }
 
-    /** The bundled catalog plus the user's own entries. */
-    val entries: List<CatalogEntry> get() = bundled + customEntries.value
+    /** Entries found in the shop; ones a newer bundled catalog already has (same product id) are left out. */
+    fun setFetched(list: List<CatalogEntry>) {
+        val bundledIds = bundledShopIds
+        fetchedEntries.value = list.filter { e -> e.shopIds.none { it in bundledIds } }.sortedByDescending { it.fetchedAt }
+    }
+
+    /** Every shop product id the bundled catalog knows, as an item or as something to leave out. */
+    val bundledShopIds: Set<Long> by lazy { knownShopIds + bundled.flatMap { it.shopIds } }
+
+    /** The bundled catalog, the entries found in the shop and the user's own entries. */
+    val entries: List<CatalogEntry> get() = fetchedEntries.value + bundled + customEntries.value
 
     /** Asset path of the bundled catalog picture for [id], or null if there is none. */
     fun imageUri(id: String): String? =
         if (id in imageIds) "file:///android_asset/catalog-img/$id.jpg"
-        else customEntries.value.firstOrNull { it.id == id }?.localImage
+        else find(id)?.let { e -> if (e.id in imageIds) "file:///android_asset/catalog-img/${e.id}.jpg" else e.localImage }
 
     /**
      * The bundled entries' names (English, Finnish, Norwegian, other names) grouped by the English name, so a plate
@@ -117,8 +142,13 @@ class Catalog(private val bundled: List<CatalogEntry>, private val imageIds: Set
     fun matches(e: CatalogEntry, query: String): Boolean = Search.matches(query, searchTexts(e))
 
     fun find(id: String?): CatalogEntry? = id?.let { wanted ->
-        if (wanted.startsWith("u-")) customEntries.value.firstOrNull { it.id == wanted }
-        else bundled.firstOrNull { it.id == wanted }
+        when {
+            wanted.startsWith("u-") -> customEntries.value.firstOrNull { it.id == wanted }
+            // found in the shop; once a newer app version bundles the product, the bundled entry takes its place
+            wanted.startsWith(SHOP_PREFIX) -> fetchedEntries.value.firstOrNull { it.id == wanted }
+                ?: wanted.removePrefix(SHOP_PREFIX).toLongOrNull()?.let { pid -> bundled.firstOrNull { pid in it.shopIds } }
+            else -> bundled.firstOrNull { it.id == wanted }
+        }
     }
 
     /** Compact one-line-per-item listing for the recognition prompt. */
@@ -132,6 +162,9 @@ class Catalog(private val bundled: List<CatalogEntry>, private val imageIds: Set
     }
 
     companion object {
+        /** Id prefix of entries found in the shop: "shop-" + Moomin Arabia's product id. */
+        const val SHOP_PREFIX = "shop-"
+
         fun load(context: Context): Catalog = runCatching {
             val text = context.assets.open("catalog.json").bufferedReader().use { it.readText() }
             val arr = JSONObject(text).getJSONArray("items")
@@ -159,8 +192,10 @@ class Catalog(private val bundled: List<CatalogEntry>, private val imageIds: Set
                     finnQuery = str("finnQuery"),
                     maker = str("maker"),
                     namesNo = o.optJSONArray("namesNo")?.let { a -> (0 until a.length()).map { a.getString(it) } }.orEmpty(),
+                    shopIds = o.optJSONArray("shopIds")?.let { a -> (0 until a.length()).map { a.getLong(it) } }.orEmpty(),
                 )
-            }, images, JSONObject(text).optInt("version", 1))
+            }, images, JSONObject(text).optInt("version", 1),
+                JSONObject(text).optJSONArray("knownShopIds")?.let { a -> (0 until a.length()).map { a.getLong(it) }.toSet() }.orEmpty())
         }.getOrDefault(Catalog(emptyList()))
     }
 }

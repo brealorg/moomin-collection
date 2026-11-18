@@ -362,6 +362,9 @@
    "source": "moomin.com mug guide",
    "namesNo": [
     "Hufsa"
+   ],
+   "shopIds": [
+    15153603510649
    ]
   },
   {
@@ -447,6 +450,9 @@
    "source": "moomin.com mug guide",
    "namesNo": [
     "Hattifnattene"
+   ],
+   "shopIds": [
+    15153603084665
    ]
   },
   {
@@ -503,6 +509,9 @@
    "source": "moomin.com mug guide",
    "namesNo": [
     "Mymlen"
+   ],
+   "shopIds": [
+    15153602920825
    ]
   },
   {
@@ -780,6 +789,9 @@
    "source": "moomin.com mug guide",
    "namesNo": [
     "Mummi flytter"
+   ],
+   "shopIds": [
+    15153517560185
    ]
   },
   {
@@ -867,6 +879,9 @@
    "source": "moomin.com mug guide",
    "namesNo": [
     "Mummihuset"
+   ],
+   "shopIds": [
+    15153607213433
    ]
   },
   {
@@ -892,6 +907,9 @@
    "namesNo": [
     "Snusmumriken",
     "Snusmumrikken"
+   ],
+   "shopIds": [
+    15153605640569
    ]
   },
   {
@@ -952,7 +970,11 @@
    "moreUrl": "https://www.moomin.com/en/blog/this-detail-distinguishes-the-new-character-mugs-from-the-old-ones-the-history-of-moomin-mugs-by-arabia-part-19/#75d7bc99",
    "source": "moomin.com mug guide",
    "namesNo": [
-    "Tooticki"
+    "Tooticki",
+    "Tootikki"
+   ],
+   "shopIds": [
+    15153607770489
    ]
   },
   {
@@ -968,6 +990,9 @@
    "source": "moomin.com mug guide",
    "namesNo": [
     "Stamfaren"
+   ],
+   "shopIds": [
+    15153607573881
    ]
   },
   {
@@ -1027,6 +1052,9 @@
    "source": "moomin.com mug guide",
    "namesNo": [
     "Tro mot opprinnelsen"
+   ],
+   "shopIds": [
+    15153608393081
    ]
   },
   {
@@ -1054,7 +1082,11 @@
    "source": "moomin.com mug guide",
    "namesNo": [
     "Tufsla vifsla",
-    "Tufsla og Vifsla"
+    "Tufsla og Vifsla",
+    "Tufsla & Vifsla grønn"
+   ],
+   "shopIds": [
+    15153609474425
    ]
   },
   {
@@ -1069,7 +1101,11 @@
    "moreUrl": "https://www.moomin.com/en/blog/the-character-mugs-new-style-the-history-of-moomin-mugs-by-arabia-part-21/#bc75435d",
    "source": "moomin.com mug guide",
    "namesNo": [
-    "Trollmannen"
+    "Trollmannen",
+    "Trollmannen lilla"
+   ],
+   "shopIds": [
+    15153608851833
    ]
   },
   {
@@ -1132,6 +1168,9 @@
    "source": "moomin.com mug guide",
    "namesNo": [
     "Mummitrollet grønn"
+   ],
+   "shopIds": [
+    15153609802105
    ]
   },
   {
@@ -1147,6 +1186,9 @@
    "source": "moomin.com mug guide",
    "namesNo": [
     "Ninni"
+   ],
+   "shopIds": [
+    15153609834873
    ]
   },
   {
@@ -1235,6 +1277,9 @@
    "source": "moomin.com mug guide",
    "namesNo": [
     "Sov godt"
+   ],
+   "shopIds": [
+    15153610162553
    ]
   },
   {
@@ -1259,6 +1304,9 @@
    "source": "moomin.com mug guide",
    "namesNo": [
     "Snorkfrøken lilla"
+   ],
+   "shopIds": [
+    15153610228089
    ]
   },
   {
@@ -1274,6 +1322,9 @@
    "source": "moomin.com mug guide",
    "namesNo": [
     "Misa gul"
+   ],
+   "shopIds": [
+    15153610260857
    ]
   },
   {
@@ -1340,6 +1391,9 @@
    "source": "moomin.com mug guide",
    "namesNo": [
     "Mummimamma marmelade"
+   ],
+   "shopIds": [
+    15153613111673
    ]
   },
   {
@@ -1354,6 +1408,9 @@
    "source": "moomin.com mug guide",
    "namesNo": [
     "Filifjonka grå"
+   ],
+   "shopIds": [
+    15153613209977
    ]
   },
   {
@@ -1420,6 +1477,9 @@
    "source": "moomin.com mug guide",
    "namesNo": [
     "blå"
+   ],
+   "shopIds": [
+    15153613635961
    ]
   },
   {
@@ -1446,6 +1506,9 @@
    "source": "moomin.com mug guide",
    "namesNo": [
     "Stinky i aksjon"
+   ],
+   "shopIds": [
+    15153613734265
    ]
   },
   {
@@ -1460,6 +1523,9 @@
    "source": "moomin.com mug guide",
    "namesNo": [
     "Lille My i engen"
+   ],
+   "shopIds": [
+    15153613701497
    ]
   },
   {
@@ -1545,7 +1611,10 @@
    "ongoing": true,
    "description": "In September 2022, Arabia announced a new mug collection consisting of alphabet mugs. The collection is a part of the Reading, Writing and the Moomins initiative, spreading the joy of reading and writing in the lives of children, youth, and adults.",
    "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#bc75435d",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "shopIds": [
+    15153600037241
+   ]
   },
   {
    "id": "m122",
@@ -1556,7 +1625,10 @@
    "ongoing": true,
    "description": "With new alphabets planned to be launched every year, the L, O, V, and E were the first alphabet mugs to come for sale. For the first two months, the mugs were only sold at Iittala stores and Iittala.com.",
    "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#bc75435d",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "shopIds": [
+    15153600397689
+   ]
   },
   {
    "id": "m123",
@@ -1567,7 +1639,10 @@
    "ongoing": true,
    "description": "The candy-coloured alphabet mugs brought Tove Jansson’s wonderful alphabet illustrations to the Moomin by Arabia collections for the first time. The alphabet is based on the initials and lettering that Jansson hand-drew for the book “The Memoirs of Moominpappa” and the maps of Moominvalley. Jansson combined each letter with a character, and the V mug features The Fuddler.",
    "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#bc75435d",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "shopIds": [
+    15153600495993
+   ]
   },
   {
    "id": "m124",
@@ -1578,7 +1653,10 @@
    "ongoing": true,
    "description": "On the other side of the alphabet mugs, there are character illustrations with origins in Jansson’s Moomin stories. The characters on the E mug’s other side, Mr Brisk and Moomintroll, are based on the comic Moomin’s Winter Follies.",
    "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#bc75435d",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "shopIds": [
+    15153600528761
+   ]
   },
   {
    "id": "m125",
@@ -1589,7 +1667,10 @@
    "ongoing": true,
    "description": "The ABC mugs H and M came for sale in January 2023. On the back side, the H mug with a turquoise background shows a scene that is based on Jansson’s comic “Moomin and Family Life” where bad language with tiny legs crawl out of a box that the Moomins discover floating in the sea.",
    "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#bc75435d",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "shopIds": [
+    15153600692601
+   ]
   },
   {
    "id": "m126",
@@ -1600,7 +1681,10 @@
    "ongoing": true,
    "description": "The alphabet on the ABC collection’s mugs is based on the initials and lettering that Jansson hand-drew for the book “The Memoirs of Moominpappa” and the maps of Moominvalley. Jansson combined each letter with a character or two – M with Thingumy and Bob. Why exactly these combinations is not known.",
    "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#bc75435d",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "shopIds": [
+    15153600594297
+   ]
   },
   {
    "id": "m127",
@@ -1624,6 +1708,9 @@
    "source": "moomin.com mug guide",
    "namesNo": [
     "Mummipappa grå"
+   ],
+   "shopIds": [
+    15153600823673
    ]
   },
   {
@@ -1638,6 +1725,9 @@
    "source": "moomin.com mug guide",
    "namesNo": [
     "Hemulen gul"
+   ],
+   "shopIds": [
+    15153601380729
    ]
   },
   {
@@ -1679,6 +1769,9 @@
    "source": "moomin.com mug guide",
    "namesNo": [
     "Fred"
+   ],
+   "shopIds": [
+    15153617109369
    ]
   },
   {
@@ -1726,7 +1819,10 @@
    "series": "Alphabet",
    "description": "The Moomin Alphabet collection encourages people to come up with various letter combinations to create new and meaningful words. The illustrations are based on Tove Jansson’s hand-drawn initials and lettering from Moomin stories and maps. The collection is supplemented with new alphabet mugs every year",
    "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "shopIds": [
+    15153614553465
+   ]
   },
   {
    "id": "m137",
@@ -1738,7 +1834,10 @@
    "series": "Alphabet",
    "description": "The Moomin Alphabet collection encourages people to come up with various letter combinations to create new and meaningful words. The illustrations are based on Tove Jansson’s hand-drawn initials and lettering from Moomin stories and maps. The collection is supplemented with new alphabet mugs every year",
    "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "shopIds": [
+    15153614324089
+   ]
   },
   {
    "id": "m138",
@@ -1750,7 +1849,10 @@
    "series": "Alphabet",
    "description": "The Moomin Alphabet collection encourages people to come up with various letter combinations to create new and meaningful words. The illustrations are based on Tove Jansson’s hand-drawn initials and lettering from Moomin stories and maps. The collection is supplemented with new alphabet mugs every year",
    "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "shopIds": [
+    15153614717305
+   ]
   },
   {
    "id": "m139",
@@ -1762,7 +1864,10 @@
    "series": "Alphabet",
    "description": "The Moomin Alphabet collection encourages people to come up with various letter combinations to create new and meaningful words. The illustrations are based on Tove Jansson’s hand-drawn initials and lettering from Moomin stories and maps. The collection is supplemented with new alphabet mugs every year",
    "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "shopIds": [
+    15153614619001
+   ]
   },
   {
    "id": "m140",
@@ -1774,7 +1879,10 @@
    "series": "Alphabet",
    "description": "The Moomin Alphabet collection encourages people to come up with various letter combinations to create new and meaningful words. The illustrations are based on Tove Jansson’s hand-drawn initials and lettering from Moomin stories and maps. The collection is supplemented with new alphabet mugs every year",
    "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "shopIds": [
+    15153616159097
+   ]
   },
   {
    "id": "m141",
@@ -1786,7 +1894,10 @@
    "series": "Alphabet",
    "description": "The Moomin Alphabet collection encourages people to come up with various letter combinations to create new and meaningful words. The illustrations are based on Tove Jansson’s hand-drawn initials and lettering from Moomin stories and maps. The collection is supplemented with new alphabet mugs every year",
    "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "shopIds": [
+    15153616060793
+   ]
   },
   {
    "id": "m142",
@@ -1798,7 +1909,10 @@
    "series": "Alphabet",
    "description": "The Moomin Alphabet collection encourages people to come up with various letter combinations to create new and meaningful words. The illustrations are based on Tove Jansson’s hand-drawn initials and lettering from Moomin stories and maps. The collection is supplemented with new alphabet mugs every year",
    "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "shopIds": [
+    15153616126329
+   ]
   },
   {
    "id": "m143",
@@ -1810,7 +1924,10 @@
    "series": "Alphabet",
    "description": "The Moomin Alphabet collection encourages people to come up with various letter combinations to create new and meaningful words. The illustrations are based on Tove Jansson’s hand-drawn initials and lettering from Moomin stories and maps. The collection is supplemented with new alphabet mugs every year",
    "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "shopIds": [
+    15153616191865
+   ]
   },
   {
    "id": "m144",
@@ -1836,6 +1953,9 @@
    "source": "moomin.com mug guide",
    "namesNo": [
     "Sniff blå"
+   ],
+   "shopIds": [
+    15153616945529
    ]
   },
   {
@@ -1851,7 +1971,11 @@
    "moreUrl": "https://www.moomin.com/en/blog/sniff-muskrat-classics/#85b199b0",
    "source": "moomin.com mug guide",
    "namesNo": [
-    "Bisamrotta"
+    "Bisamrotta",
+    "Bisamrotta beige"
+   ],
+   "shopIds": [
+    15153616355705
    ]
   },
   {
@@ -1940,7 +2064,10 @@
    "series": "Alphabet",
    "description": "The Moomin Alphabet collection encourages people to come up with various letter combinations to create new and meaningful words. The illustrations are based on Tove Jansson’s hand-drawn initials and lettering from Moomin stories and maps. The C mug came for sale in November 2024.",
    "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "shopIds": [
+    15153626612089
+   ]
   },
   {
    "id": "m155",
@@ -1952,7 +2079,10 @@
    "series": "Alphabet",
    "description": "The Moomin Alphabet collection encourages people to come up with various letter combinations to create new and meaningful words. The illustrations are based on Tove Jansson’s hand-drawn initials and lettering from Moomin stories and maps. The J mug came for sale in November 2024.",
    "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "shopIds": [
+    15153626775929
+   ]
   },
   {
    "id": "m156",
@@ -1964,7 +2094,10 @@
    "series": "Alphabet",
    "description": "The Moomin Alphabet collection encourages people to come up with various letter combinations to create new and meaningful words. The illustrations are based on Tove Jansson’s hand-drawn initials and lettering from Moomin stories and maps. The K mug came for sale in November 2024.",
    "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "shopIds": [
+    15153626841465
+   ]
   },
   {
    "id": "m157",
@@ -1976,7 +2109,10 @@
    "series": "Alphabet",
    "description": "The Moomin Alphabet collection encourages people to come up with various letter combinations to create new and meaningful words. The illustrations are based on Tove Jansson’s hand-drawn initials and lettering from Moomin stories and maps. The P mug came for sale in November 2024.",
    "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "shopIds": [
+    15153626710393
+   ]
   },
   {
    "id": "m158",
@@ -1988,7 +2124,10 @@
    "series": "Alphabet",
    "description": "The Moomin Alphabet collection encourages people to come up with various letter combinations to create new and meaningful words. The illustrations are based on Tove Jansson’s hand-drawn initials and lettering from Moomin stories and maps. The T mug came for sale in November 2024.",
    "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "shopIds": [
+    15153626808697
+   ]
   },
   {
    "id": "m159",
@@ -2000,7 +2139,10 @@
    "series": "Alphabet",
    "description": "The Moomin Alphabet collection encourages people to come up with various letter combinations to create new and meaningful words. The illustrations are based on Tove Jansson’s hand-drawn initials and lettering from Moomin stories and maps. The W mug came for sale in November 2024.",
    "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "shopIds": [
+    15153626907001
+   ]
   },
   {
    "id": "m160",
@@ -2026,6 +2168,9 @@
    "source": "moomin.com mug guide",
    "namesNo": [
     "Venner for alltid"
+   ],
+   "shopIds": [
+    15309086949753
    ]
   },
   {
@@ -2042,6 +2187,9 @@
    "source": "moomin.com mug guide",
    "namesNo": [
     "Familietid"
+   ],
+   "shopIds": [
+    15309088784761
    ]
   },
   {
@@ -2063,7 +2211,10 @@
    "series": "Alphabet",
    "description": "The Moomin Alphabet collection encourages people to come up with various letter combinations to create new and meaningful words. The illustrations are based on Tove Jansson’s hand-drawn initials and lettering from Moomin stories and maps. On the B mug, Moomintroll chases away the Hattifatteners who are bothering the gathering of Snorkmaiden, Primadonna and Mymble’s Ladies Only club.",
    "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "shopIds": [
+    15153637163385
+   ]
   },
   {
    "id": "m165",
@@ -2074,7 +2225,10 @@
    "ongoing": true,
    "description": "The B, G, Q, U, X, and Z mugs came for sale in March 2025. The G mug features the Hobgoblin, who has granted Thingumy and Bob a wish in hopes that they’d give him the King’s Ruby. The duo is clever to wish for an identical ruby for Hobgoblin.",
    "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "shopIds": [
+    15153637228921
+   ]
   },
   {
    "id": "m166",
@@ -2086,7 +2240,10 @@
    "motifSource": "Moomin Valley Turns Jungle (1956)",
    "description": "The scenes illustrated on the turn side of the alphabet mugs originate in various Moomin stories. The Q mug is based on the comic Moomin Valley Turns Jungle (1956).",
    "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "shopIds": [
+    15153637359993
+   ]
   },
   {
    "id": "m167",
@@ -2097,7 +2254,10 @@
    "ongoing": true,
    "description": "On the U mug, Moomintroll has rescued Primadonna and her horse from a flood. He develops a crush on the leading lady of the circus, but soon realises his true feelings for Snorkmaiden.",
    "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "shopIds": [
+    15153637491065
+   ]
   },
   {
    "id": "m168",
@@ -2109,7 +2269,10 @@
    "motifSource": "Moominmamma’s Maid (1956)",
    "description": "The X mug features Misable, who has become frustrated by a small mistake she made while picking apples for the Moomin family. As usual, Moominmamma is there to help. The illustration is from the comic Moominmamma’s Maid (1956).",
    "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "shopIds": [
+    15153638211961
+   ]
   },
   {
    "id": "m169",
@@ -2121,7 +2284,10 @@
    "series": "Alphabet",
    "description": "The Moomin Alphabet collection encourages people to come up with various letter combinations to create new and meaningful words. On the light blue Z mug, a little Martian with a strange machine has crashed in Moominvalley, which causes all kinds of unlikely events.",
    "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "shopIds": [
+    15153638244729
+   ]
   },
   {
    "id": "m170",
@@ -2133,7 +2299,10 @@
    "series": "Alphabet",
    "description": "The Moomin Alphabet collection encourages people to come up with various letter combinations to create new and meaningful words. The Ä mug is inspired by Tove Jansson’s comic Moomin Builds a House, where Mymble’s mother visits the Moomin family along with Mymble, Little My, and her other 34 children.",
    "moreUrl": "https://www.moomin.com/en/blog/alphabet-moomin-mugs/#85b199b0",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "shopIds": [
+    15387442446713
+   ]
   },
   {
    "id": "m171",
@@ -2230,6 +2399,10 @@
    "namesNo": [
     "Kjærlighet 30 år",
     "Kjærlighet rosa 30 år"
+   ],
+   "shopIds": [
+    15309076693369,
+    15309077348729
    ]
   },
   {
@@ -2246,6 +2419,9 @@
    "source": "moomin.com mug guide",
    "namesNo": [
     "Kjærester"
+   ],
+   "shopIds": [
+    15309079380345
    ]
   },
   {
@@ -2262,6 +2438,9 @@
    "source": "moomin.com mug guide",
    "namesNo": [
     "Omtanke"
+   ],
+   "shopIds": [
+    15309089735033
    ]
   },
   {
@@ -2286,6 +2465,9 @@
    "source": "moomin.com mug guide",
    "namesNo": [
     "Ferieklar"
+   ],
+   "shopIds": [
+    15428426826105
    ]
   },
   {
@@ -2297,7 +2479,10 @@
    "ongoing": true,
    "description": "The Summer Dance collection was launched exclusively in Sweden, starting a new “Destination series” that will introduce country-specific collections. The items vary from tableware and serveware to tablecloths and festive accessories with Moomintroll, Snorkmaiden, and other characters dancing under the sun.",
    "moreUrl": "https://www.moomin.com/en/blog/moomin-arabia-sweden-exclusive/#1aded35a",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "shopIds": [
+    15428429447545
+   ]
   },
   {
    "id": "m184",
@@ -2311,7 +2496,10 @@
    "series": "Rebel Club",
    "description": "The mug is part of a new Rebel Club series that offers new perspectives on the familiar characters with humorous and cheeky storytelling strongly based on Moomin comics. This mug depicts Moominpappa starting his own club in the comic Club Life in Moomin Valley (1957).",
    "moreUrl": "https://www.moomin.com/en/blog/moomin-arabia-sweden-exclusive/#1aded35a",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "shopIds": [
+    15493017502073
+   ]
   },
   {
    "id": "m185",
@@ -2324,7 +2512,10 @@
    "series": "Rebel Club",
    "description": "The mug is part of a new Rebel Club series that offers new perspectives on the familiar characters with humorous and cheeky storytelling strongly based on Moomin comics. This mug dives into confusion and chaos between Moomintroll and Snorkmaiden in the comic Moomin Falls in Love ( 1956).",
    "moreUrl": "https://www.moomin.com/en/blog/moomin-arabia-sweden-exclusive/#1aded35a",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "shopIds": [
+    15493017698681
+   ]
   },
   {
    "id": "m186",
@@ -2337,7 +2528,10 @@
    "series": "Rebel Club",
    "description": "The mug is part of a new Rebel Club series that offers new perspectives on the familiar characters with humorous and cheeky storytelling strongly based on Moomin comics. This mug shows a bunch of Hattifatteners climbing in through Moominhouse windows, demanding cocktails, in the comic Moomin and the Brigands (1954–55).",
    "moreUrl": "https://www.moomin.com/en/blog/moomin-arabia-sweden-exclusive/#1aded35a",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "shopIds": [
+    15493017665913
+   ]
   },
   {
    "id": "m187",
@@ -2351,7 +2545,10 @@
    "series": "Rebel Club",
    "description": "The mug is part of a new Rebel Club series that offers new perspectives on the familiar characters with humorous and cheeky storytelling strongly based on Moomin comics. This mug depicts Snorkmaiden’s new ambitious lifestyle, working as a secretary, in the comic The Conscientious Moomins (1958).",
    "moreUrl": "https://www.moomin.com/en/blog/moomin-arabia-sweden-exclusive/#1aded35a",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "shopIds": [
+    15493017534841
+   ]
   },
   {
    "id": "m188",
@@ -2379,6 +2576,45 @@
    "source": "moomin.com mug guide",
    "namesNo": [
     "Kjærlighetsgave"
+   ],
+   "shopIds": [
+    15428317118841
+   ]
+  },
+  {
+   "id": "m190",
+   "name": "Winternight glow",
+   "nameFi": "Talviyön hehku",
+   "category": "Kopp",
+   "year": 2026,
+   "ongoing": true,
+   "motifSource": "Moominland Midwinter; Tove Jansson's gouache for a French edition (1972)",
+   "description": "In the Moominland Midwinter book, Moomintroll experiences the wonders and whims of winter for the first time and meets Too-ticky, Little My, and the Groke. The mug is faithful to Tove Jansson's original, which she painted for a French edition of the book. A collaboration with the Moomin Museum in Finland.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mug-0-3l-winternight-glow",
+   "source": "moominarabia.com",
+   "shopIds": [
+    15493014782329
+   ],
+   "namesNo": [
+    "Vinternattsglød"
+   ]
+  },
+  {
+   "id": "m191",
+   "name": "Love beige 0.4l",
+   "category": "Kopp",
+   "addedFromShop": [
+    15493021761913
+   ],
+   "description": "The all‑time favourite Moomin mug seen in beige for the very first time! Even though the two sweethearts, Snorkmaiden and Moomintroll, sometimes have crushes on others, their adventures always end well. The mug’s illustration has adorned the mug since the 1990s. Bigger 0,4L size.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-mug-0-4l-love-beige",
+   "source": "moominarabia.com",
+   "shopIds": [
+    15493021761913
+   ],
+   "nameFi": "Rakkaus beige",
+   "namesNo": [
+    "Kjærlighet beige"
    ]
   },
   {
@@ -2390,7 +2626,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Festlige stunder"
-   ]
+   ],
+   "shopIds": [
+    15153640014201
+   ],
+   "nameFi": "Juhlan Aika"
   },
   {
    "id": "p002",
@@ -2398,7 +2638,11 @@
    "category": "Tallerken",
    "description": "The harmonious blue and white collection is an ode to Tove Jansson’s life and work. The design is inspired by the soft, tactile forms of the rocky island of Klovharun, where Tove spent her summers. The illustrations are inspired by wreaths designed by the artist herself, celebrating the flora of the island.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-dining-plate-25cm-haru",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15153627529593
+   ],
+   "nameFi": "Haru"
   },
   {
    "id": "p003",
@@ -2409,8 +2653,13 @@
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-snufkin-green",
    "source": "moominarabia.com",
    "namesNo": [
-    "Snusmumriken"
-   ]
+    "Snusmumriken",
+    "Snusmumrikken"
+   ],
+   "shopIds": [
+    15153605968249
+   ],
+   "nameFi": "Nuuskamuikkunen vihreä"
   },
   {
    "id": "p004",
@@ -2430,7 +2679,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Sniff blå"
-   ]
+   ],
+   "shopIds": [
+    15153617043833
+   ],
+   "nameFi": "Nipsu sininen"
   },
   {
    "id": "p006",
@@ -2442,7 +2695,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Lille My i engen"
-   ]
+   ],
+   "shopIds": [
+    15153613832569
+   ],
+   "nameFi": "Pikku Myy niityllä"
   },
   {
    "id": "p007",
@@ -2453,7 +2710,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Tro mot opprinnelsen"
-   ]
+   ],
+   "shopIds": [
+    15153608687993
+   ],
+   "nameFi": "Alkuperää kunnioittaen"
   },
   {
    "id": "p008",
@@ -2465,7 +2726,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Snorkfrøken lilla"
-   ]
+   ],
+   "shopIds": [
+    15153612685689
+   ],
+   "nameFi": "Niiskuneiti liila"
   },
   {
    "id": "p009",
@@ -2473,7 +2738,10 @@
    "category": "Tallerken",
    "description": "The harmonious blue and white collection is an ode to Tove Jansson’s life and work. The design is inspired by the soft, tactile forms of the rocky island of Klovharun, where Tove spent her summers. The illustrations are inspired by wreaths designed by the artist herself, celebrating the flora of the island.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-12cm-haru",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15153627857273
+   ]
   },
   {
    "id": "p010",
@@ -2485,7 +2753,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Mummimamma Marmelade"
-   ]
+   ],
+   "shopIds": [
+    15153613177209
+   ],
+   "nameFi": "Muumimamma marmeladi"
   },
   {
    "id": "p011",
@@ -2514,6 +2786,9 @@
    ],
    "namesNo": [
     "Kjærlighet rosa 30 år"
+   ],
+   "shopIds": [
+    15309078692217
    ]
   },
   {
@@ -2526,7 +2801,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Mummipappa grå"
-   ]
+   ],
+   "shopIds": [
+    15153601118585
+   ],
+   "nameFi": "Muumipappa harmaa"
   },
   {
    "id": "p014",
@@ -2537,7 +2816,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "klar"
-   ]
+   ],
+   "shopIds": [
+    15153617666425
+   ],
+   "nameFi": "Kirkas"
   },
   {
    "id": "p015",
@@ -2548,7 +2831,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Bisamrotta beige"
-   ]
+   ],
+   "shopIds": [
+    15153616912761
+   ],
+   "nameFi": "Piisamirotta beige"
   },
   {
    "id": "p016",
@@ -2560,7 +2847,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Mummitrollet grønn"
-   ]
+   ],
+   "shopIds": [
+    15153609998713
+   ],
+   "nameFi": "Muumipeikko nurmenvihreä"
   },
   {
    "id": "p017",
@@ -2571,8 +2862,13 @@
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-thingumy-and-bob-green",
    "source": "moominarabia.com",
    "namesNo": [
-    "Tufsla & Vifsla"
-   ]
+    "Tufsla & Vifsla",
+    "Tufsla & Vifsla grønn"
+   ],
+   "shopIds": [
+    15153609605497
+   ],
+   "nameFi": "Tiuhti ja Viuhti viheä"
   },
   {
    "id": "p018",
@@ -2583,7 +2879,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "furugrønn"
-   ]
+   ],
+   "shopIds": [
+    15153617961337
+   ],
+   "nameFi": "Havunvihreä"
   },
   {
    "id": "p019",
@@ -2600,6 +2900,9 @@
    ],
    "namesNo": [
     "Familietid"
+   ],
+   "shopIds": [
+    15309089341817
    ]
   },
   {
@@ -2612,7 +2915,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Ninni"
-   ]
+   ],
+   "shopIds": [
+    15153610064249
+   ],
+   "nameFi": "Ninni puuteri"
   },
   {
    "id": "p021",
@@ -2620,7 +2927,11 @@
    "category": "Tallerken",
    "description": "Explore the stunning embossed glassware collection inspired by Tove Jansson’s novel “Finn Family Moomintroll”. Each piece is decorated with beautiful textures that capture the magic of mystical forest while the Moomins are playing hide and seek. Made in Finland.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-155mm-aqua-blue",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15153638670713
+   ],
+   "nameFi": "Vedensininen"
   },
   {
    "id": "p022",
@@ -2631,8 +2942,13 @@
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-fillyfjonk-grey",
    "source": "moominarabia.com",
    "namesNo": [
-    "Filifjonka"
-   ]
+    "Filifjonka",
+    "Filifjonka grå"
+   ],
+   "shopIds": [
+    15153613308281
+   ],
+   "nameFi": "Vilijonkka harmaa"
   },
   {
    "id": "p023",
@@ -2643,8 +2959,13 @@
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-hobgoblin-purple",
    "source": "moominarabia.com",
    "namesNo": [
-    "Trollmannen"
-   ]
+    "Trollmannen",
+    "Trollmannen lilla"
+   ],
+   "shopIds": [
+    15153608950137
+   ],
+   "nameFi": "Taikuri liila"
   },
   {
    "id": "p024",
@@ -2652,7 +2973,11 @@
    "category": "Tallerken",
    "description": "Moomintroll and Snorkmaiden decide to go and find out why everyone is leaving the Moominvalley. Soon they find out that the reason for the sudden escape is a comet that is anticipated to hit the ground any day now. The Moomin family heads towards a cave to stay safe. The Moomin Arabia Adventure Move collection includes different tableware items, each with a different lovely illustration from the story. The Adventure Move plate features Snorkmaiden and Hattifatteners.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-adventure-move",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15153590993273
+   ],
+   "nameFi": "Seikkailu Muutto"
   },
   {
    "id": "p025",
@@ -2664,7 +2989,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Hemulen gul"
-   ]
+   ],
+   "shopIds": [
+    15153602756985
+   ],
+   "nameFi": "Hemuli keltainen"
   },
   {
    "id": "p026",
@@ -2676,7 +3005,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Stamfaren"
-   ]
+   ],
+   "shopIds": [
+    15153594499449
+   ],
+   "nameFi": "Esi-isä musta"
   },
   {
    "id": "p027",
@@ -2687,7 +3020,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Stinky i aksjon"
-   ]
+   ],
+   "shopIds": [
+    15153613865337
+   ],
+   "nameFi": "Haisuli vauhdissa"
   },
   {
    "id": "p028",
@@ -2698,8 +3035,13 @@
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-tooticky-violet",
    "source": "moominarabia.com",
    "namesNo": [
-    "Tooticki"
-   ]
+    "Tooticki",
+    "Tootikki"
+   ],
+   "shopIds": [
+    15153607868793
+   ],
+   "nameFi": "Tuutikki violetti"
   },
   {
    "id": "p029",
@@ -2710,7 +3052,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Misa gul"
-   ]
+   ],
+   "shopIds": [
+    15153612751225
+   ],
+   "nameFi": "Miisa keltainen"
   },
   {
    "id": "b001",
@@ -2718,7 +3064,10 @@
    "category": "Bolle",
    "description": "The harmonious blue and white collection is an ode to Tove Jansson’s life and work. The design is inspired by the soft, tactile forms of the rocky island of Klovharun, where Tove spent her summers. The illustrations are inspired by wreaths designed by the artist herself, celebrating the flora of the island.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-pasta-bowl-21cm-haru",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15153627562361
+   ]
   },
   {
    "id": "b002",
@@ -2726,7 +3075,10 @@
    "category": "Bolle",
    "description": "The harmonious blue and white collection is an ode to Tove Jansson’s life and work. The design is inspired by the soft, tactile forms of the rocky island of Klovharun, where Tove spent her summers. The illustrations are inspired by wreaths designed by the artist herself, celebrating the flora of the island.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-12cm-haru",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15153627660665
+   ]
   },
   {
    "id": "b003",
@@ -2737,8 +3089,13 @@
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-snufkin-green",
    "source": "moominarabia.com",
    "namesNo": [
-    "Snusmumriken"
-   ]
+    "Snusmumriken",
+    "Snusmumrikken"
+   ],
+   "shopIds": [
+    15153605411193
+   ],
+   "nameFi": "Nuuskamuikkunen vihreä"
   },
   {
    "id": "b004",
@@ -2746,7 +3103,14 @@
    "category": "Bolle",
    "description": "This playful Moomin bowl is crafted from recirculated ceramics, giving a new life to internal factory waste.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-120mm-moomintroll-recirculated-ceramics",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15153664950649
+   ],
+   "nameFi": "Muumipeikko uudelleenhyödynnetty keramiikka",
+   "namesNo": [
+    "Mummitrollet resirkulert"
+   ]
   },
   {
    "id": "b005",
@@ -2757,7 +3121,12 @@
    "source": "moominarabia.com",
    "namesNo": [
     "klar"
-   ]
+   ],
+   "shopIds": [
+    15153617633657,
+    15493018648953
+   ],
+   "nameFi": "Kirkas"
   },
   {
    "id": "b006",
@@ -2768,7 +3137,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Kjærlighetsgave"
-   ]
+   ],
+   "shopIds": [
+    15428317184377
+   ],
+   "nameFi": "Lahjana Rakkaus"
   },
   {
    "id": "b007",
@@ -2780,7 +3153,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Lille My i engen"
-   ]
+   ],
+   "shopIds": [
+    15153613767033
+   ],
+   "nameFi": "Pikku Myy niityllä"
   },
   {
    "id": "b008",
@@ -2791,7 +3168,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Omtanke"
-   ]
+   ],
+   "shopIds": [
+    15309090849145
+   ],
+   "nameFi": "Hellyys"
   },
   {
    "id": "b009",
@@ -2799,7 +3180,11 @@
    "category": "Bolle",
    "description": "Explore the stunning embossed glassware collection inspired by Tove Jansson’s novel “Finn Family Moomintroll”. Each piece is decorated with beautiful textures that capture the magic of mystical forest while the Moomins are playing hide and seek. Made in Finland.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-35cl-aqua-blue",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15153638539641
+   ],
+   "nameFi": "Vedensininen"
   },
   {
    "id": "b010",
@@ -2810,7 +3195,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Sniff blå"
-   ]
+   ],
+   "shopIds": [
+    15153616978297
+   ],
+   "nameFi": "Nipsu sininen"
   },
   {
    "id": "b011",
@@ -2818,7 +3207,14 @@
    "category": "Bolle",
    "description": "Snorkmaiden is sweet and sensitive, sometimes a little vain and flirtatious snork who enjoys being the centre of attention. In the Snorkmaiden Lila bowl from the Moomin Classics Collection, she has bought her first-ever lipstick and bikini and is trying them on. However, she rejects them both after realising they are not for her after all.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-snorkmaiden-lila",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15153612620153
+   ],
+   "nameFi": "Niiskuneiti liila",
+   "namesNo": [
+    "Snorkfrøken lilla"
+   ]
   },
   {
    "id": "b012",
@@ -2829,7 +3225,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Kjærester"
-   ]
+   ],
+   "shopIds": [
+    15309079576953
+   ],
+   "nameFi": "Sydänkäpyset"
   },
   {
    "id": "b013",
@@ -2840,7 +3240,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Tro mot opprinnelsen"
-   ]
+   ],
+   "shopIds": [
+    15153608622457
+   ],
+   "nameFi": "Alkuperää kunnioittaen"
   },
   {
    "id": "b014",
@@ -2849,7 +3253,14 @@
    "series": "Moomin Classics",
    "description": "Moominmamma is the pillar of Moominvalley and the heart of Moominhouse – a gentle and imaginative mother figure who doesn’t let little things get to her. Moominmamma knows the right thing to do at all times and is always ready to give advice and comfort. But she also knows how to enjoy life and has a knack for making time for herself. In the Moominmamma Marmalade bowl from the Moomin Classics collection, she's in a rocking chair, enjoying a cup of coffee.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-moominmamma-marmelade",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15153613144441
+   ],
+   "nameFi": "Muumimamma marmeladi",
+   "namesNo": [
+    "Mummimamma marmelade"
+   ]
   },
   {
    "id": "b015",
@@ -2857,7 +3268,11 @@
    "category": "Bolle",
    "description": "Moomintroll and Snorkmaiden decide to go and find out why everyone is leaving the Moominvalley. Soon they find out that the reason for the sudden escape is a comet that is anticipated to hit the ground any day now. The Moomin family heads towards a cave to stay safe. The Moomin Arabia Adventure Move collection includes different tableware items, each with a different lovely illustration from this story. The Adventure Move bowl features Moomintroll, Little My, Stinky, Sniff, Mrs Fillyjonk and other Moominvalley residents.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-adventure-move",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15153519231353
+   ],
+   "nameFi": "Seikkailu Muutto"
   },
   {
    "id": "b016",
@@ -2868,8 +3283,13 @@
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-mymbles-mother",
    "source": "moominarabia.com",
    "namesNo": [
-    "Mymlens mor"
-   ]
+    "Mymlens mor",
+    "Mymlens mamma"
+   ],
+   "shopIds": [
+    15153605017977
+   ],
+   "nameFi": "Mymmelin äiti"
   },
   {
    "id": "b017",
@@ -2880,7 +3300,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Venner for alltid"
-   ]
+   ],
+   "shopIds": [
+    15309087080825
+   ],
+   "nameFi": "Sydänystävät"
   },
   {
    "id": "b018",
@@ -2891,7 +3315,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "furugrønn"
-   ]
+   ],
+   "shopIds": [
+    15153617731961
+   ],
+   "nameFi": "Havunvihreä"
   },
   {
    "id": "b019",
@@ -2903,7 +3331,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Hemulen gul"
-   ]
+   ],
+   "shopIds": [
+    15153602593145
+   ],
+   "nameFi": "Hemuli keltainen"
   },
   {
    "id": "b020",
@@ -2915,7 +3347,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Mummipappa grå"
-   ]
+   ],
+   "shopIds": [
+    15153598955897
+   ],
+   "nameFi": "Muumipappa harmaa"
   },
   {
    "id": "b021",
@@ -2926,8 +3362,13 @@
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-thingumy-and-bob-green",
    "source": "moominarabia.com",
    "namesNo": [
-    "Tufsla & Vifsla"
-   ]
+    "Tufsla & Vifsla",
+    "Tufsla & Vifsla grønn"
+   ],
+   "shopIds": [
+    15153609539961
+   ],
+   "nameFi": "Tiuhti ja Viuhti vihreä"
   },
   {
    "id": "b022",
@@ -2938,7 +3379,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Hufsa"
-   ]
+   ],
+   "shopIds": [
+    15153604624761
+   ],
+   "nameFi": "Mörkö"
   },
   {
    "id": "b023",
@@ -2949,7 +3394,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Bisamrotta beige"
-   ]
+   ],
+   "shopIds": [
+    15153616421241
+   ],
+   "nameFi": "Piisamirotta beige"
   },
   {
    "id": "b024",
@@ -2960,8 +3409,13 @@
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-tooticky-violet",
    "source": "moominarabia.com",
    "namesNo": [
-    "Tooticki"
-   ]
+    "Tooticki",
+    "Tootikki"
+   ],
+   "shopIds": [
+    15153607377273
+   ],
+   "nameFi": "Tuutikki violetti"
   },
   {
    "id": "b025",
@@ -2973,7 +3427,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Stinky i aksjon"
-   ]
+   ],
+   "shopIds": [
+    15153613799801
+   ],
+   "nameFi": "Haisuli vauhdissa"
   },
   {
    "id": "b026",
@@ -2983,8 +3441,13 @@
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-hattifatteners",
    "source": "moominarabia.com",
    "namesNo": [
-    "Hattifnatt"
-   ]
+    "Hattifnatt",
+    "Hattifnattene"
+   ],
+   "shopIds": [
+    15153603182969
+   ],
+   "nameFi": "Hattivatit"
   },
   {
    "id": "b027",
@@ -2993,7 +3456,14 @@
    "series": "Moomin Classics",
    "description": "Moomintroll is happy and curious. He wants to find out about new things and always helps others. On the grass-green Moominroll bowl from the Moomin Classics collection, Moomintroll has once again found something new to wonder about. It's a tiny Martian that has landed in Moominvalley.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-moomintroll-grass-green",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15153609900409
+   ],
+   "nameFi": "Muumipeikko nurmenvihreä",
+   "namesNo": [
+    "Mummitrollet grønn"
+   ]
   },
   {
    "id": "b028",
@@ -3004,8 +3474,13 @@
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-hobgoblin-purple",
    "source": "moominarabia.com",
    "namesNo": [
-    "Trollmannen"
-   ]
+    "Trollmannen",
+    "Trollmannen lilla"
+   ],
+   "shopIds": [
+    15153608917369
+   ],
+   "nameFi": "Taikuri liila"
   },
   {
    "id": "b029",
@@ -3017,7 +3492,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Stamfaren"
-   ]
+   ],
+   "shopIds": [
+    15153594466681
+   ],
+   "nameFi": "Esi-isä musta"
   },
   {
    "id": "b030",
@@ -3028,7 +3507,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Kjærlighet beige"
-   ]
+   ],
+   "shopIds": [
+    15493021827449
+   ],
+   "nameFi": "Rakkaus beige"
   },
   {
    "id": "b031",
@@ -3039,7 +3522,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Mymlen"
-   ]
+   ],
+   "shopIds": [
+    15153604755833
+   ],
+   "nameFi": "Mymmeli"
   },
   {
    "id": "b032",
@@ -3049,8 +3536,13 @@
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-fillyfjonk-grey",
    "source": "moominarabia.com",
    "namesNo": [
-    "Filifjonka"
-   ]
+    "Filifjonka",
+    "Filifjonka grå"
+   ],
+   "shopIds": [
+    15153613242745
+   ],
+   "nameFi": "Vilijonkka harmaa"
   },
   {
    "id": "b033",
@@ -3058,7 +3550,14 @@
    "category": "Bolle",
    "description": "Misabel is Moominmamma's maid who tends to be suspicious and quite dramatic, and she shares secrets and trouble with her dog, Sorry-oo. In the Misabel Yellow bowl from the Moomin Classics Collection, Misabel is doing the dishes and washing the carpets. Misabel likes to do her work in her way and gets easily offended if her ways are questioned.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-misabel-yellow",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15153612652921
+   ],
+   "nameFi": "Miisa keltainen",
+   "namesNo": [
+    "Misa gul"
+   ]
   },
   {
    "id": "b034",
@@ -3066,7 +3565,14 @@
    "category": "Bolle",
    "description": "The harmonious collection is an ode to Tove Jansson’s life and work. The design is inspired by the soft, tactile forms of the rocky island of Klovharun, where Tove spent her summers. The illustrations are inspired by wreaths designed by the artist herself, celebrating the flora of the island. Now in green!",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-12cm-haru-green",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15493009375609
+   ],
+   "nameFi": "Haru vihreä",
+   "namesNo": [
+    "Haru grønn"
+   ]
   },
   {
    "id": "b035",
@@ -3077,7 +3583,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Familietid"
-   ]
+   ],
+   "shopIds": [
+    15309089112441
+   ],
+   "nameFi": "Perheen Parissa"
   },
   {
    "id": "b036",
@@ -3089,7 +3599,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Ninni"
-   ]
+   ],
+   "shopIds": [
+    15153609965945
+   ],
+   "nameFi": "Ninni puuteri"
   },
   {
    "id": "n001",
@@ -3107,6 +3621,9 @@
    "yearEnd": 2026,
    "namesNo": [
     "Bisamrotta"
+   ],
+   "shopIds": [
+    15428315939193
    ]
   },
   {
@@ -3122,7 +3639,10 @@
    ],
    "year": 2026,
    "ongoing": false,
-   "yearEnd": 2026
+   "yearEnd": 2026,
+   "shopIds": [
+    15428315906425
+   ]
   },
   {
    "id": "n003",
@@ -3137,6 +3657,9 @@
    "yearEnd": 2026,
    "namesNo": [
     "Haru Mummitrollet"
+   ],
+   "shopIds": [
+    15387442119033
    ]
   },
   {
@@ -3148,7 +3671,11 @@
    "source": "moominarabia.com",
    "nameFi": "Sydänkäpyset",
    "namesNo": [
-    "Kjærester lilla"
+    "Kjærester lilla",
+    "Kjærester"
+   ],
+   "shopIds": [
+    15309080396153
    ]
   },
   {
@@ -3164,7 +3691,13 @@
    ],
    "year": 2024,
    "ongoing": false,
-   "yearEnd": 2026
+   "yearEnd": 2026,
+   "shopIds": [
+    15153628184953
+   ],
+   "namesNo": [
+    "Kjærlighet"
+   ]
   },
   {
    "id": "n006",
@@ -3179,6 +3712,9 @@
    "yearEnd": 2026,
    "namesNo": [
     "Mummipappa grå"
+   ],
+   "shopIds": [
+    15309061194105
    ]
   },
   {
@@ -3194,6 +3730,9 @@
    "yearEnd": 2026,
    "namesNo": [
     "Snorkfrøken lilla"
+   ],
+   "shopIds": [
+    15309061489017
    ]
   },
   {
@@ -3209,6 +3748,9 @@
    "yearEnd": 2026,
    "namesNo": [
     "Haru Snorkfrøken"
+   ],
+   "shopIds": [
+    15428316791161
    ]
   },
   {
@@ -3224,6 +3766,9 @@
    "yearEnd": 2026,
    "namesNo": [
     "Mummitrollet grønn"
+   ],
+   "shopIds": [
+    15309061849465
    ]
   },
   {
@@ -3235,7 +3780,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Venner for alltid"
-   ]
+   ],
+   "shopIds": [
+    15153645224313
+   ],
+   "nameFi": "Sydänystävät"
   },
   {
    "id": "n011",
@@ -3244,7 +3793,13 @@
    "description": "The 12-millilitre mugs are mini-sized reproductions of the beloved Moomin mugs. The minimug features Snorkmaiden and Moomintroll hugging each other. The two like to play and spend time together, but their relationship is also romantic.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-minimug-love-blue",
    "source": "moominarabia.com",
-   "nameFi": "Rakkaus, Sininen"
+   "nameFi": "Rakkaus, Sininen",
+   "shopIds": [
+    15153628283257
+   ],
+   "namesNo": [
+    "Kjærlighet blå"
+   ]
   },
   {
    "id": "n012",
@@ -3262,6 +3817,9 @@
    "yearEnd": 2026,
    "namesNo": [
     "Mummimamma marmelade"
+   ],
+   "shopIds": [
+    15309060866425
    ]
   },
   {
@@ -3277,6 +3835,9 @@
    "yearEnd": 2026,
    "namesNo": [
     "Ferieklar"
+   ],
+   "shopIds": [
+    15428426989945
    ]
   },
   {
@@ -3292,6 +3853,9 @@
    "yearEnd": 2026,
    "namesNo": [
     "Lille My i engen"
+   ],
+   "shopIds": [
+    15309063061881
    ]
   },
   {
@@ -3307,6 +3871,9 @@
    "yearEnd": 2026,
    "namesNo": [
     "Familietid"
+   ],
+   "shopIds": [
+    15309060473209
    ]
   },
   {
@@ -3322,6 +3889,9 @@
    "yearEnd": 2026,
    "namesNo": [
     "Kjærlighetsgave"
+   ],
+   "shopIds": [
+    15428317151609
    ]
   },
   {
@@ -3333,7 +3903,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Kjærlighetsgave"
-   ]
+   ],
+   "shopIds": [
+    15428317217145
+   ],
+   "nameFi": "Lahjana Rakkaus"
   },
   {
    "id": "p031",
@@ -3341,7 +3915,14 @@
    "category": "Tallerken",
    "description": "In the Moominland Midwinter book, Moomintroll experiences the wonders for the first time. The miniplate set is a great gift idea for a Moomin collector. A collaboration with the Moomin Museum located in Tampere, Finland.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-w-night-glw-2pc",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15416952947065
+   ],
+   "nameFi": "Talviyön hehku",
+   "namesNo": [
+    "Vinternattsglød"
+   ]
   },
   {
    "id": "p032",
@@ -3349,7 +3930,14 @@
    "category": "Tallerken",
    "description": "The Little My plate brings a touch of whimsy to living room decor and to serving coffee table snacks. This small, peppery little mymble has lent her form to factory waste. Crafted partly of recirculated ceramic powder, the plate has a natural beige tone that fits most interiors and colour palettes.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-16cm-little-my-recirculated",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15493018550649
+   ],
+   "nameFi": "Pikku Myy uudelleenhyödynnetty keramiikka",
+   "namesNo": [
+    "Lille My resirkulert keramikk"
+   ]
   },
   {
    "id": "p033",
@@ -3361,6 +3949,9 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Mummidagen 2026"
+   ],
+   "shopIds": [
+    15493014323577
    ]
   },
   {
@@ -3373,6 +3964,9 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Mummidagen 2024"
+   ],
+   "shopIds": [
+    15493014290809
    ]
   },
   {
@@ -3385,6 +3979,9 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Mummidagen 2021"
+   ],
+   "shopIds": [
+    15493014225273
    ]
   },
   {
@@ -3397,6 +3994,9 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Mummidagen 2018"
+   ],
+   "shopIds": [
+    15493014192505
    ]
   },
   {
@@ -3408,7 +4008,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Venner for alltid"
-   ]
+   ],
+   "shopIds": [
+    15309087211897
+   ],
+   "nameFi": "Sydänystävät"
   },
   {
    "id": "p038",
@@ -3424,7 +4028,10 @@
    "category": "Tallerken",
    "description": "Moomintroll joins the scouts to impress a girl scout called Tuttle. Eventually, he wins her over. Snorkmaiden tries to change Tuttle’s mind. Moomintroll realizes he has made a mistake, he apologizes and gets back with Snorkmaiden. Until the next adventure, they dance away in the sunny meadow.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-summer-dance",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15428429545849
+   ]
   },
   {
    "id": "p040",
@@ -3435,7 +4042,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Ferieklar"
-   ]
+   ],
+   "shopIds": [
+    15428426957177
+   ],
+   "nameFi": "Lomakuumetta"
   },
   {
    "id": "p041",
@@ -3443,7 +4054,14 @@
    "category": "Tallerken",
    "description": "This playful plate, shaped like our friend Moomintroll, is crafted from recirculated ceramics, giving a new life to internal factory waste.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-180mm-moomintroll-recirculated-ceramics",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15153665147257
+   ],
+   "nameFi": "Muumipeikko, uudelleenhyödynnetty keramiikka",
+   "namesNo": [
+    "Mummitrollet resirkulert"
+   ]
   },
   {
    "id": "p042",
@@ -3454,7 +4072,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Kjærester"
-   ]
+   ],
+   "shopIds": [
+    15309079806329
+   ],
+   "nameFi": "Sydänkäpyset"
   },
   {
    "id": "p043",
@@ -3465,7 +4087,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Omtanke"
-   ]
+   ],
+   "shopIds": [
+    15309089833337
+   ],
+   "nameFi": "Hellyys"
   },
   {
    "id": "p044",
@@ -4578,7 +5204,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Familietid"
-   ]
+   ],
+   "shopIds": [
+    15309089243513
+   ],
+   "nameFi": "Perheen Parissa"
   },
   {
    "id": "p100",
@@ -4624,7 +5254,14 @@
    "category": "Bolle",
    "ongoing": true,
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-dipping-bowl-haru-green",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15493009408377
+   ],
+   "nameFi": "Haru vihreä",
+   "namesNo": [
+    "Haru grønn"
+   ]
   },
   {
    "id": "b095",
@@ -4635,7 +5272,14 @@
    "category": "Bolle",
    "ongoing": true,
    "moreUrl": "https://www.moominarabia.com/products/moomin-serving-bowl-140mm-aqua-blue",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15493018714489
+   ],
+   "nameFi": "Lumottu metsä vedensininen",
+   "namesNo": [
+    "Mystisk skog aqua"
+   ]
   },
   {
    "id": "b096",
@@ -4646,7 +5290,14 @@
    "category": "Bolle",
    "ongoing": true,
    "moreUrl": "https://www.moominarabia.com/products/moomin-serving-bowl-140mm-pine-green",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15493018681721
+   ],
+   "nameFi": "Lumottu metsä havunvihreä",
+   "namesNo": [
+    "Mystisk skog furugrønn"
+   ]
   },
   {
    "id": "b097",
@@ -4657,7 +5308,10 @@
    "category": "Bolle",
    "ongoing": true,
    "moreUrl": "https://www.moominarabia.com/products/moomin-serving-bowl-23cm-summer-dance",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15428429709689
+   ]
   },
   {
    "id": "b098",
@@ -4668,7 +5322,14 @@
    "category": "Bolle",
    "ongoing": true,
    "moreUrl": "https://www.moominarabia.com/products/moomin-serving-bowl-12cm-haru-the-groke",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15387439563129
+   ],
+   "nameFi": "Haru Mörkö",
+   "namesNo": [
+    "Haru Hufsa"
+   ]
   },
   {
    "id": "b099",
@@ -4679,7 +5340,10 @@
    "category": "Bolle",
    "ongoing": true,
    "moreUrl": "https://www.moominarabia.com/products/moomin-serving-bowl-28cm-haru",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15387439006073
+   ]
   },
   {
    "id": "b100",
@@ -4693,7 +5357,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Venner for alltid"
-   ]
+   ],
+   "shopIds": [
+    15309087637881
+   ],
+   "nameFi": "Sydänystävät"
   },
   {
    "id": "b101",
@@ -4701,7 +5369,10 @@
    "category": "Bolle",
    "ongoing": true,
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-dipping-bowl-haru",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15153627726201
+   ]
   },
   {
    "id": "b102",
@@ -4715,6 +5386,23 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Tro mot opprinnelsen"
+   ],
+   "shopIds": [
+    15153608819065
+   ]
+  },
+  {
+   "id": "b103",
+   "name": "Summer dance",
+   "category": "Bolle",
+   "addedFromShop": [
+    15428429611385
+   ],
+   "description": "Moomintroll joins the scouts to impress a girl scout called Tuttle. Eventually, he wins her over. Snorkmaiden tries to change Tuttle’s mind. Moomintroll realizes he has made a mistake, he apologizes and gets back with Snorkmaiden. Until the next adventure, they dance away in the sunny meadow.",
+   "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-summer-dance",
+   "source": "moominarabia.com",
+   "shopIds": [
+    15428429611385
    ]
   },
   {
@@ -4870,7 +5558,10 @@
    "category": "Kanne",
    "ongoing": true,
    "moreUrl": "https://www.moominarabia.com/products/moomin-pitcher-1l-summer-dance",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15428429644153
+   ]
   },
   {
    "id": "k013",
@@ -4884,7 +5575,11 @@
    "source": "moominarabia.com",
    "namesNo": [
     "Venner for alltid"
-   ]
+   ],
+   "shopIds": [
+    15309087768953
+   ],
+   "nameFi": "Sydänystävät"
   },
   {
    "id": "k014",
@@ -4901,6 +5596,9 @@
    "source": "moominarabia.com + finmug.fi",
    "namesNo": [
     "Stamfaren"
+   ],
+   "shopIds": [
+    15153594761593
    ]
   },
   {
@@ -4918,6 +5616,9 @@
    "source": "moominarabia.com + finmug.fi",
    "namesNo": [
     "Badehuset"
+   ],
+   "shopIds": [
+    15153612915065
    ]
   },
   {
@@ -4933,7 +5634,11 @@
    "moreUrl": "https://www.moominarabia.com/products/moomin-pitcher-0-35l-moment-of-twilight",
    "source": "moominarabia.com + finmug.fi",
    "namesNo": [
-    "Skumring"
+    "Skumring",
+    "Skumringsstund"
+   ],
+   "shopIds": [
+    15153612882297
    ]
   },
   {
@@ -4949,7 +5654,11 @@
    "moreUrl": "https://www.moominarabia.com/products/moomin-pitcher-0-35l-afternoon-in-parlor",
    "source": "moominarabia.com + finmug.fi",
    "namesNo": [
-    "I stuen"
+    "I stuen",
+    "Ettermiddag i stuen"
+   ],
+   "shopIds": [
+    15153609703801
    ]
   },
   {
@@ -4967,6 +5676,9 @@
    "source": "moominarabia.com + finmug.fi",
    "namesNo": [
     "Mummihuset"
+   ],
+   "shopIds": [
+    15153609671033
    ]
   },
   {
@@ -4984,6 +5696,9 @@
    "source": "moominarabia.com + finmug.fi",
    "namesNo": [
     "Mummi flytter"
+   ],
+   "shopIds": [
+    15153591026041
    ]
   },
   {
@@ -5221,7 +5936,10 @@
    "yearEnd": 2026,
    "ongoing": false,
    "moreUrl": "https://finmug.fi/en/products/mini-moomin-mug-summer-dance",
-   "source": "finmug.fi"
+   "source": "finmug.fi",
+   "shopIds": [
+    15428429513081
+   ]
   },
   {
    "id": "n019",
@@ -5350,7 +6068,11 @@
    "moreUrl": "https://finmug.fi/en/products/mini-moomin-mug-loving-care",
    "source": "finmug.fi",
    "namesNo": [
-    "Omtanke grønn"
+    "Omtanke grønn",
+    "Omtanke"
+   ],
+   "shopIds": [
+    15309091373433
    ]
   },
   {
@@ -5376,7 +6098,14 @@
    "category": "Tallerken",
    "ongoing": true,
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-12cm-haru-green",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15493009441145
+   ],
+   "nameFi": "Haru vihreä",
+   "namesNo": [
+    "Haru grønn"
+   ]
   },
   {
    "id": "p104",
@@ -5387,7 +6116,11 @@
    "category": "Tallerken",
    "ongoing": true,
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-12cm-haru-hemulen",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15387440513401
+   ],
+   "nameFi": "Haru Hemuli"
   },
   {
    "id": "p105",
@@ -5398,7 +6131,13 @@
    "category": "Tallerken",
    "ongoing": true,
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-12cm-haru-2pc",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15387441725817
+   ],
+   "namesNo": [
+    "Haru 2-pk"
+   ]
   },
   {
    "id": "p106",
@@ -5410,7 +6149,10 @@
    "series": "Alphabet",
    "ongoing": true,
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-a",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15153653383545
+   ]
   },
   {
    "id": "p107",
@@ -5422,7 +6164,10 @@
    "series": "Alphabet",
    "ongoing": true,
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-k",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15153653318009
+   ]
   },
   {
    "id": "p108",
@@ -5434,7 +6179,10 @@
    "series": "Alphabet",
    "ongoing": true,
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-n",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15153653285241
+   ]
   },
   {
    "id": "p109",
@@ -5446,7 +6194,10 @@
    "series": "Alphabet",
    "ongoing": true,
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-o",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15153652793721
+   ]
   },
   {
    "id": "p110",
@@ -5458,7 +6209,10 @@
    "series": "Alphabet",
    "ongoing": true,
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-l",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15153652597113
+   ]
   },
   {
    "id": "p111",
@@ -5470,7 +6224,10 @@
    "series": "Alphabet",
    "ongoing": true,
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-y",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15309046153593
+   ]
   },
   {
    "id": "p112",
@@ -5482,7 +6239,10 @@
    "series": "Alphabet",
    "ongoing": true,
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-t",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15309045956985
+   ]
   },
   {
    "id": "p113",
@@ -5494,7 +6254,10 @@
    "series": "Alphabet",
    "ongoing": true,
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-s",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15309045662073
+   ]
   },
   {
    "id": "p114",
@@ -5506,7 +6269,10 @@
    "series": "Alphabet",
    "ongoing": true,
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-r",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15309045334393
+   ]
   },
   {
    "id": "p115",
@@ -5518,7 +6284,10 @@
    "series": "Alphabet",
    "ongoing": true,
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-m",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15309042811257
+   ]
   },
   {
    "id": "p116",
@@ -5530,7 +6299,10 @@
    "series": "Alphabet",
    "ongoing": true,
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-v",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15309042745721
+   ]
   },
   {
    "id": "p117",
@@ -5542,7 +6314,10 @@
    "series": "Alphabet",
    "ongoing": true,
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-e",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15309042581881
+   ]
   },
   {
    "id": "p118",
@@ -5554,7 +6329,10 @@
    "series": "Alphabet",
    "ongoing": true,
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-h",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "shopIds": [
+    15309042516345
+   ]
   },
   {
    "id": "p119",
@@ -5695,5 +6473,497 @@
    "finnQuery": "porsgrund mummi lyslykt",
    "source": "Porsgrund (press releases, retailers)"
   }
+ ],
+ "knownShopIds": [
+  15153591091577,
+  15153591189881,
+  15153591255417,
+  15153591550329,
+  15153591615865,
+  15153591681401,
+  15153591746937,
+  15153591812473,
+  15153592533369,
+  15153593418105,
+  15153594106233,
+  15153594335609,
+  15153594368377,
+  15153594925433,
+  15153595023737,
+  15153595154809,
+  15153595220345,
+  15153595253113,
+  15153595974009,
+  15153598660985,
+  15153605181817,
+  15153608032633,
+  15153608720761,
+  15153608786297,
+  15153612783993,
+  15153613341049,
+  15153614193017,
+  15153614782841,
+  15153615044985,
+  15153615110521,
+  15153616290169,
+  15153617240441,
+  15153617338745,
+  15153617928569,
+  15153617994105,
+  15153618026873,
+  15153618059641,
+  15153618223481,
+  15153618256249,
+  15153618354553,
+  15153618387321,
+  15153618452857,
+  15153618551161,
+  15153618682233,
+  15153618747769,
+  15153621467513,
+  15153621533049,
+  15153622385017,
+  15153623368057,
+  15153624646009,
+  15153624711545,
+  15153627595129,
+  15153627627897,
+  15153627890041,
+  15153627922809,
+  15153629036921,
+  15153629397369,
+  15153629659513,
+  15153629725049,
+  15153633067385,
+  15153633984889,
+  15153634083193,
+  15153634148729,
+  15153634967929,
+  15153635033465,
+  15153635099001,
+  15153635197305,
+  15153635230073,
+  15153635361145,
+  15153635426681,
+  15153635459449,
+  15153635492217,
+  15153635524985,
+  15153638277497,
+  15153638408569,
+  15153639555449,
+  15153640112505,
+  15153640964473,
+  15153641095545,
+  15153641259385,
+  15153641292153,
+  15153645355385,
+  15153645388153,
+  15153645420921,
+  15153646371193,
+  15153646666105,
+  15153646829945,
+  15153647026553,
+  15153647878521,
+  15153648402809,
+  15153649582457,
+  15153651089785,
+  15153651384697,
+  15153651417465,
+  15153653416313,
+  15153653514617,
+  15153660297593,
+  15153660625273,
+  15153661051257,
+  15153661149561,
+  15153661313401,
+  15153661510009,
+  15153661968761,
+  15153662099833,
+  15153662198137,
+  15153662263673,
+  15153662329209,
+  15153662361977,
+  15153662394745,
+  15153662525817,
+  15153662886265,
+  15153662951801,
+  15153663017337,
+  15153663082873,
+  15153664426361,
+  15153664491897,
+  15153664590201,
+  15153664622969,
+  15153664688505,
+  15153665245561,
+  15153665311097,
+  15153665442169,
+  15309006045561,
+  15309006242169,
+  15309006569849,
+  15309006799225,
+  15309007061369,
+  15309007323513,
+  15309007618425,
+  15309007913337,
+  15309009518969,
+  15309009715577,
+  15309009944953,
+  15309010207097,
+  15309010403705,
+  15309010698617,
+  15309010960761,
+  15309011222905,
+  15309012500857,
+  15309012599161,
+  15309012828537,
+  15309013025145,
+  15309013188985,
+  15309013418361,
+  15309013549433,
+  15309013778809,
+  15309015712121,
+  15309017776505,
+  15309018169721,
+  15309019218297,
+  15309019677049,
+  15309020266873,
+  15309020922233,
+  15309021577593,
+  15309025378681,
+  15309025837433,
+  15309026132345,
+  15309026460025,
+  15309026820473,
+  15309027279225,
+  15309027836281,
+  15309028229497,
+  15309030818169,
+  15309031047545,
+  15309031407993,
+  15309031768441,
+  15309032292729,
+  15309032685945,
+  15309033243001,
+  15309033931129,
+  15309036814713,
+  15309037044089,
+  15309037240697,
+  15309037502841,
+  15309037797753,
+  15309037961593,
+  15309038256505,
+  15309038616953,
+  15309039894905,
+  15309040025977,
+  15309040222585,
+  15309040419193,
+  15309040583033,
+  15309040812409,
+  15309041041785,
+  15309047267705,
+  15309048480121,
+  15309048545657,
+  15309048742265,
+  15309048840569,
+  15309049069945,
+  15309049168249,
+  15309049266553,
+  15309049397625,
+  15309050708345,
+  15309050806649,
+  15309050970489,
+  15309051036025,
+  15309051199865,
+  15309051265401,
+  15309052019065,
+  15309052150137,
+  15309052313977,
+  15309052412281,
+  15309052608889,
+  15309053198713,
+  15309055426937,
+  15309055820153,
+  15309056442745,
+  15309056606585,
+  15309063389561,
+  15309065191801,
+  15309065322873,
+  15309065552249,
+  15309067059577,
+  15309067256185,
+  15309067452793,
+  15309067714937,
+  15309068075385,
+  15309079085433,
+  15309079183737,
+  15309080494457,
+  15309080592761,
+  15309080789369,
+  15309081018745,
+  15309081805177,
+  15309081969017,
+  15309082132857,
+  15309082329465,
+  15309082493305,
+  15309082657145,
+  15309082886521,
+  15309083050361,
+  15309084066169,
+  15309084262777,
+  15309084459385,
+  15309085704569,
+  15309085802873,
+  15309085901177,
+  15309086065017,
+  15309086163321,
+  15309086327161,
+  15309086884217,
+  15309087474041,
+  15309091930489,
+  15309092422009,
+  15387437957497,
+  15387438252409,
+  15387438580089,
+  15387439956345,
+  15387441922425,
+  15387442807161,
+  15387443233145,
+  15416567071097,
+  15420363735417,
+  15420366061945,
+  15427929604473,
+  15427932619129,
+  15427970072953,
+  15427972071801,
+  15428315840889,
+  15428315873657,
+  15428316004729,
+  15428316037497,
+  15428316070265,
+  15428316463481,
+  15428316496249,
+  15428316594553,
+  15428316627321,
+  15428316660089,
+  15428316692857,
+  15428317249913,
+  15428317282681,
+  15428317315449,
+  15428317446521,
+  15428317479289,
+  15428317512057,
+  15428317544825,
+  15428317577593,
+  15428317610361,
+  15428317643129,
+  15428317675897,
+  15428317938041,
+  15428317970809,
+  15428318036345,
+  15428318069113,
+  15428318134649,
+  15428318396793,
+  15428318462329,
+  15428318495097,
+  15428318724473,
+  15428318757241,
+  15428318822777,
+  15428318888313,
+  15428318921081,
+  15428318953849,
+  15428319019385,
+  15428319084921,
+  15428427022713,
+  15428427055481,
+  15428427088249,
+  15428427219321,
+  15428428169593,
+  15428428202361,
+  15428428235129,
+  15428428333433,
+  15428428366201,
+  15428428497273,
+  15428428595577,
+  15428429676921,
+  15428429775225,
+  15428430299513,
+  15428430397817,
+  15428430430585,
+  15428430463353,
+  15428430561657,
+  15428430659961,
+  15428430758265,
+  15458846671225,
+  15458847883641,
+  15458848473465,
+  15458850341241,
+  15458851094905,
+  15458851586425,
+  15458852077945,
+  15458852536697,
+  15458852995449,
+  15458853454201,
+  15458853978489,
+  15458854994297,
+  15458855780729,
+  15458856403321,
+  15458857189753,
+  15458857648505,
+  15458857779577,
+  15458858107257,
+  15458858303865,
+  15458858664313,
+  15458858762617,
+  15458858860921,
+  15458858926457,
+  15458859155833,
+  15458859286905,
+  15458859614585,
+  15473723474297,
+  15473724031353,
+  15473724391801,
+  15473724719481,
+  15473724981625,
+  15473725440377,
+  15473725800825,
+  15473726161273,
+  15473726521721,
+  15493009277305,
+  15493009310073,
+  15493009342841,
+  15493014356345,
+  15493014421881,
+  15493014552953,
+  15493014684025,
+  15493014716793,
+  15493014749561,
+  15493014815097,
+  15493014847865,
+  15493014880633,
+  15493015011705,
+  15493015044473,
+  15493015077241,
+  15493015110009,
+  15493015208313,
+  15493015241081,
+  15493015273849,
+  15493015339385,
+  15493015503225,
+  15493015535993,
+  15493015568761,
+  15493015601529,
+  15493015634297,
+  15493015667065,
+  15493015699833,
+  15493015732601,
+  15493016060281,
+  15493016158585,
+  15493016256889,
+  15493016387961,
+  15493016519033,
+  15493016650105,
+  15493016781177,
+  15493016945017,
+  15493017108857,
+  15493017141625,
+  15493017174393,
+  15493017207161,
+  15493017239929,
+  15493017272697,
+  15493017305465,
+  15493017338233,
+  15493017436537,
+  15493017895289,
+  15493017928057,
+  15493017993593,
+  15493018026361,
+  15493018157433,
+  15493018190201,
+  15493018255737,
+  15493018288505,
+  15493018321273,
+  15493018354041,
+  15493018386809,
+  15493018452345,
+  15493018583417,
+  15493018616185,
+  15493018747257,
+  15493018812793,
+  15493018911097,
+  15493018943865,
+  15493018976633,
+  15493019009401,
+  15493019042169,
+  15493019074937,
+  15493019107705,
+  15493019140473,
+  15493019206009,
+  15493019238777,
+  15493019271545,
+  15493019304313,
+  15493019337081,
+  15493019369849,
+  15493019402617,
+  15493019500921,
+  15493019631993,
+  15493019697529,
+  15493019730297,
+  15493019763065,
+  15493019828601,
+  15493019861369,
+  15493019926905,
+  15493019959673,
+  15493020189049,
+  15493020221817,
+  15493020287353,
+  15493020352889,
+  15493020385657,
+  15493020451193,
+  15493020516729,
+  15493020549497,
+  15493020778873,
+  15493020811641,
+  15493020877177,
+  15493020909945,
+  15493020942713,
+  15493021008249,
+  15493021041017,
+  15493021106553,
+  15493021237625,
+  15493021303161,
+  15493021335929,
+  15493021368697,
+  15493021401465,
+  15493021434233,
+  15493021467001,
+  15493021499769,
+  15493021565305,
+  15493021598073,
+  15493021630841,
+  15493021663609,
+  15493021696377,
+  15493021729145,
+  15493021892985,
+  15493021925753,
+  15493021958521,
+  15493021991289,
+  15493022024057,
+  15493022056825,
+  15493022122361,
+  15493022286201,
+  15493022318969,
+  15493022384505,
+  15493022482809,
+  15493022613881,
+  15493022646649,
+  15493022679417,
+  15493022744953,
+  15493022810489,
+  15493022843257,
+  15493022876025,
+  15493022908793,
+  15493022941561,
+  15493023138169,
+  15493023170937
  ]
 }

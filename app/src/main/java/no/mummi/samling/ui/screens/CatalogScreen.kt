@@ -39,6 +39,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import no.mummi.samling.R
 import no.mummi.samling.data.CatalogEntry
 import no.mummi.samling.data.Category
+import no.mummi.samling.data.isNew
 import no.mummi.samling.data.yearsText
 import no.mummi.samling.ui.CatalogViewModel
 import no.mummi.samling.ui.MummiViewModelFactory
@@ -60,11 +61,19 @@ fun CatalogScreen(onOpen: (String) -> Unit) {
     Column(Modifier.fillMaxSize().focusRequester(screenFocus).focusable()) {
         SearchField(query, { vm.query.value = it }, stringResource(R.string.catalog_search), Modifier.align(Alignment.CenterHorizontally))
         val kind by vm.kind.collectAsState()
+        val newOnly by vm.newOnly.collectAsState()
+        val hasNew by vm.hasNew.collectAsState()
         androidx.compose.foundation.lazy.LazyRow(
             contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp),
             horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
         ) {
-            item { androidx.compose.material3.FilterChip(kind == null, { vm.kind.value = null }, { Text(stringResource(R.string.filter_alle)) }) }
+            item {
+                androidx.compose.material3.FilterChip(kind == null && !newOnly, { vm.kind.value = null; vm.newOnly.value = false }, { Text(stringResource(R.string.filter_alle)) })
+            }
+            // what the weekly shop check added; only there when it found something
+            if (hasNew) item {
+                androidx.compose.material3.FilterChip(newOnly, { vm.newOnly.value = !newOnly }, { Text(stringResource(R.string.catalog_filter_new)) })
+            }
             items(listOf(Category.Kopp, Category.MiniKopp, Category.Bolle, Category.Tallerken, Category.Kanne, Category.Sett, Category.Annet)) { c ->
                 androidx.compose.material3.FilterChip(
                     selected = kind == c,
@@ -122,7 +131,9 @@ private fun CatalogRow(
             }
         },
         headlineContent = { Text(entry.name) },
-        supportingContent = listOfNotNull(entry.yearsText(), entry.series).takeIf { it.isNotEmpty() }
+        supportingContent = listOfNotNull(
+            if (entry.isNew) stringResource(R.string.catalog_new_label) else null, entry.yearsText(), entry.series,
+        ).takeIf { it.isNotEmpty() }
             ?.let { parts -> { Text(parts.joinToString(" · ")) } },
         trailingContent = {
             androidx.compose.foundation.layout.Row {
