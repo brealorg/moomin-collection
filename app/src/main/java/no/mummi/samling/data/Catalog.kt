@@ -32,6 +32,8 @@ data class CatalogEntry(
     val localImage: String? = null,
     /** Who made it when it is not Arabia (e.g. "Porsgrund"); null = Arabia, like most of the catalog. */
     val maker: String? = null,
+    /** What Norwegian shops call it ("Ferieklar" for Holiday Rush); used for search and name matching. */
+    val namesNo: List<String> = emptyList(),
 )
 
 /** The maker to name in searches and prompts: the entry's own, else Arabia. */
@@ -61,7 +63,7 @@ fun Catalog.matchByName(name: String, category: Category? = null): CatalogEntry?
     val wanted = nameKey(name).ifEmpty { return null }
     return entries.filter { e ->
         (category == null || e.category == category) &&
-            (listOf(e.name) + listOfNotNull(e.nameFi) + e.otherNames).any { nameKey(it) == wanted }
+            (listOf(e.name) + listOfNotNull(e.nameFi) + e.namesNo + e.otherNames).any { nameKey(it) == wanted }
     }.singleOrNull()
 }
 
@@ -96,6 +98,23 @@ class Catalog(private val bundled: List<CatalogEntry>, private val imageIds: Set
     fun imageUri(id: String): String? =
         if (id in imageIds) "file:///android_asset/catalog-img/$id.jpg"
         else customEntries.value.firstOrNull { it.id == id }?.localImage
+
+    /**
+     * The bundled entries' names (English, Finnish, Norwegian, other names) grouped by the English name, so a plate
+     * or mini mug with the mug's motif ("Holiday rush") is also found by the mug's Norwegian or Finnish name.
+     */
+    private val motifNames: Map<String, Set<String>> by lazy {
+        bundled.groupBy { Search.key(it.name) }
+            .mapValues { (_, list) -> list.flatMapTo(LinkedHashSet()) { listOfNotNull(it.nameFi) + it.namesNo + it.otherNames } }
+    }
+
+    /** Everything a search may match for [e]: its names in every language, the motif's other names, series and maker. */
+    fun searchTexts(e: CatalogEntry): List<String> =
+        listOfNotNull(e.name, e.nameFi, e.series, e.maker) + e.namesNo + e.otherNames +
+            (if (e.custom) emptySet() else motifNames[Search.key(e.name)].orEmpty())
+
+    /** True when [query] is blank or matches [e] (see [searchTexts]). */
+    fun matches(e: CatalogEntry, query: String): Boolean = Search.matches(query, searchTexts(e))
 
     fun find(id: String?): CatalogEntry? = id?.let { wanted ->
         if (wanted.startsWith("u-")) customEntries.value.firstOrNull { it.id == wanted }
@@ -139,6 +158,7 @@ class Catalog(private val bundled: List<CatalogEntry>, private val imageIds: Set
                     nameFi = str("nameFi"),
                     finnQuery = str("finnQuery"),
                     maker = str("maker"),
+                    namesNo = o.optJSONArray("namesNo")?.let { a -> (0 until a.length()).map { a.getString(it) } }.orEmpty(),
                 )
             }, images, JSONObject(text).optInt("version", 1))
         }.getOrDefault(Catalog(emptyList()))

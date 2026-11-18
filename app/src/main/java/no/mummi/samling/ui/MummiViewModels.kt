@@ -26,6 +26,7 @@ import no.mummi.samling.work.PriceQueue
 import no.mummi.samling.ai.RecognitionException
 import no.mummi.samling.ai.Recognizer
 import no.mummi.samling.data.Catalog
+import no.mummi.samling.data.Search
 import no.mummi.samling.data.matchByName
 import no.mummi.samling.data.CatalogEntry
 import no.mummi.samling.data.ProgressGroup
@@ -92,7 +93,10 @@ class CollectionViewModel(
      */
     val items: StateFlow<List<CollectionRow>?> =
         combine(repo.collection(), query, filter) { all, q, f ->
-            fun matches(vararg texts: String?) = q.isBlank() || texts.filterNotNull().any { it.contains(q.trim(), ignoreCase = true) }
+            // the item's own words plus every name of the catalog entries it (or a piece in it) is linked to,
+            // so "Ferieklar" or "Lomakuumetta" finds the Holiday Rush mug
+            fun catalogTexts(vararg ids: String?) = ids.flatMap { id -> catalog.find(id)?.let(catalog::searchTexts).orEmpty() }
+            fun matches(vararg texts: String?) = Search.matches(q, texts.asIterable())
             val kind: Category? = when (f) {
                 CollectionFilter.Kopper -> Category.Kopp
                 CollectionFilter.Mini -> Category.MiniKopp
@@ -112,11 +116,12 @@ class CollectionViewModel(
                 val parts = item.setParts()
                 buildList {
                     // a set is also found by the names of the pieces in it
-                    if (own && matches(item.name, item.series, item.designer, *parts.map { it.name }.toTypedArray())) {
+                    if (own && matches(item.name, item.series, item.designer, *parts.map { it.name }.toTypedArray(),
+                            *catalogTexts(item.catalogId, *parts.map { it.catalogId }.toTypedArray()).toTypedArray())) {
                         add(CollectionRow(item, pieces = parts.size.takeIf { it > 1 }))
                     }
                     if (kind != null) parts.forEachIndexed { i, part ->
-                        if (part.kindIn(catalog) == kind && matches(part.name, item.name)) {
+                        if (part.kindIn(catalog) == kind && matches(part.name, item.name, *catalogTexts(part.catalogId, item.catalogId).toTypedArray())) {
                             add(
                                 CollectionRow(
                                     // the piece's own catalog picture; a piece without one shows the set's picture (own photo or the box)
@@ -599,8 +604,8 @@ class CatalogViewModel(private val repo: CollectionRepository, val catalog: Cata
     val entries: StateFlow<List<CatalogEntry>> = combine(query, kind, catalog.custom) { q, k, _ ->
             catalog.entries.filter { e ->
                 (k == null || e.category == k) &&
-                    // the maker and series are searchable too, so "porsgrund" finds that whole line
-                    (q.isBlank() || listOfNotNull(e.name, e.nameFi, e.series, e.maker).plus(e.otherNames).any { it.contains(q.trim(), ignoreCase = true) })
+                    // names in every language, the maker and the series, so "porsgrund" finds that whole line
+                    catalog.matches(e, q)
             }
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), catalog.entries)

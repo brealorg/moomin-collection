@@ -1,6 +1,6 @@
 {
- "version": 6,
- "note": "Facts only (name, other names, years). Source: moomin.com mug guide; numbering is not official. Plates, bowls and mini mugs: moominarabia.com shop. Discontinued plates and bowls: finmug.fi. Pitchers, serving bowls and other discontinued plates: moominarabia.com and finmug.fi. Boxed mini mug sets: finmug.fi. More mini mugs and their Finnish names: finmug.fi. Mini plates (ABC, Haru) and small plates: moominarabia.com and finmug.fi. Porsgrund's Moomin Christmas balls and lanterns: by hand from press releases.",
+ "version": 7,
+ "note": "Facts only (name, other names, years). Source: moomin.com mug guide; numbering is not official. Plates, bowls and mini mugs: moominarabia.com shop. Discontinued plates and bowls: finmug.fi. Pitchers, serving bowls and other discontinued plates: moominarabia.com and finmug.fi. Boxed mini mug sets: finmug.fi. More mini mugs and their Finnish names: finmug.fi. Mini plates (ABC, Haru) and small plates: moominarabia.com and finmug.fi. Porsgrund's Moomin Christmas balls and lanterns: by hand from press releases. Norwegian names (namesNo): Norwegian retailers' product titles (tools/add_norwegian_names.py).",
  "items": [
   {
    "id": "m001",
@@ -122,7 +122,10 @@
    "designer": "Tove Slotte",
    "description": "The ninth Moomin mug, Drawing, was launched five years after the previous ones. Mug designer Tove Slotte chose the illustrations from two of Tove Jansson’s comics and one which she had created together with her brother, Lars Jansson.",
    "moreUrl": "https://www.moomin.com/en/blog/the-most-popular-moomin-mug-ever-the-history-behind-the-moomin-mugs-by-arabia-part-3/#bc75435d",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Tegning"
+   ]
   },
   {
    "id": "m010",
@@ -135,7 +138,10 @@
    "motifSource": "#04 Moomin’s Desert Island (1955)",
    "description": "One of the most sought-after Moomin mugs is the light blue Peace mug from 1996. Tove Slotte chose the illustrations for the mug from Tove Jansson’s comic #04 Moomin’s Desert Island (1955) and from a postcard Tove Jansson designed for Amnesty International’s Finnish section in 1982.",
    "moreUrl": "https://www.moomin.com/en/blog/the-most-popular-moomin-mug-ever-the-history-behind-the-moomin-mugs-by-arabia-part-3/#bc75435d",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Fred"
+   ]
   },
   {
    "id": "m011",
@@ -146,7 +152,10 @@
    "yearEnd": 2002,
    "description": "Moomin mug Office is one of the most eventful Moomin mugs ever designed. Tove Slotte has chosen the illustrations from several of Tove and Lars Jansson’s comics.",
    "moreUrl": "https://www.moomin.com/en/blog/the-most-popular-moomin-mug-ever-the-history-behind-the-moomin-mugs-by-arabia-part-3/#bc75435d",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Kontor"
+   ]
   },
   {
    "id": "m012",
@@ -159,7 +168,10 @@
    "motifSource": "#11 Moomin and the Martians (1957)",
    "description": "The popular Love mug is the only Moomin mug from the 1990s that is still in production. It features one of the most beloved Moomin illustrations of all time, the hugging Moomintroll and Snorkmaiden from Tove Jansson’s comic #11 Moomin and the Martians (1957).",
    "moreUrl": "https://www.moomin.com/en/blog/the-most-popular-moomin-mug-ever-the-history-behind-the-moomin-mugs-by-arabia-part-3/#bc75435d",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Kjærlighet"
+   ]
   },
   {
    "id": "m013",
@@ -321,7 +333,10 @@
    "year": 2004,
    "description": "By the time Moominvalley is carpeted in snow after Autumn, the Moomins are already in a deep sleep. This is the reason why the Moomins (usually) don’t celebrate Christmas either. The illustrations of the mug are inspired by a variety of Moomin stories, and the Christmas tree is from UNICEF’s postcard from 1971, Wonder of Christmas.",
    "moreUrl": "https://www.moomin.com/en/blog/rare-illustrations-from-the-moomin-songbook-history-of-moomin-mugs-by-arabia-part-7/#75d7bc99",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Jul"
+   ]
   },
   {
    "id": "m027",
@@ -344,7 +359,10 @@
    "motifSource": "Moominpappa at Sea (1965); Moominland Midwinter (1957)",
    "description": "A very popular Moomin mug still in production, the Groke , came to market already in 2005. The back side illustration is chosen from Tove Jansson’s novel Moominpappa at Sea (1965) and the recognizable image of the Groke from the front is from Tove Jansson’s novel Moominland Midwinter (1957).",
    "moreUrl": "https://www.moomin.com/en/blog/rare-illustrations-from-the-moomin-songbook-history-of-moomin-mugs-by-arabia-part-7/#75d7bc99",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Hufsa"
+   ]
   },
   {
    "id": "m029",
@@ -367,7 +385,10 @@
    "yearEnd": 2017,
    "description": "Thingumy and Bob are inseparable and almost always walk around hand-in-hand. The artwork in the back of the green Moomin mug is Tove Slotte’s own interpretation of the two from behind, modelling Jansson’s original illustration. Thingumy and Bob mug was sold between 2005-2017 until it was replaced with the new design in 2018.",
    "moreUrl": "https://www.moomin.com/en/blog/the-seasonal-moomin-mugs-started-a-new-era-the-history-of-moomin-mugs-by-arabia-part-8/#75d7bc99",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Tufsla vifsla"
+   ]
   },
   {
    "id": "m031",
@@ -380,7 +401,10 @@
    "motifSource": "Moominland Midwinter (1957); #20 Moomin Under Sail (1959)",
    "description": "Too-Ticky stands out from the rest of the Moominvalley crowd, as she doesn’t hibernate. She spends the winter in the Moomin family’s bathhouse making herself as comfortable as possible. The illustrations are based on Tove Jansson’s novel Moominland Midwinter (1957), and Tove and Lars Jansson comic #20 Moomin Under Sail (1959).",
    "moreUrl": "https://www.moomin.com/en/blog/the-seasonal-moomin-mugs-started-a-new-era-the-history-of-moomin-mugs-by-arabia-part-8/#75d7bc99",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Tooticki"
+   ]
   },
   {
    "id": "m032",
@@ -403,7 +427,10 @@
    "season": "Vinter",
    "description": "The very first Moomin seasonal winter mug, Winternight , is a collection of different Tove Jansson’s original illustrations. Both the summer and winter Moomin mugs from 2006 are very coveted among Moomin mug collectors. The mugs also started a new era with seasonal product stickers, which have since 2006 been included in all summer and winter mugs.",
    "moreUrl": "https://www.moomin.com/en/blog/the-seasonal-moomin-mugs-started-a-new-era-the-history-of-moomin-mugs-by-arabia-part-8/#75d7bc99",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Vinternatt"
+   ]
   },
   {
    "id": "m034",
@@ -417,7 +444,10 @@
    "designer": "Tove Slotte",
    "description": "Arabia’s orange Moomin mug, which is still in production, showcases the mysterious Hattifatteners. The illustrations are from Tove Jansson’s first picture book The book about Moomin, Mymble and Little My (1952). For Arabia’s Moomin mug designer Tove Slotte, the mug is one of her favourites due to the colour and the layout.",
    "moreUrl": "https://www.moomin.com/en/blog/seasonal-moomin-mugs-also-feature-rarer-characters-history-of-moomin-mugs-by-arabia-part-9/#75d7bc99",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Hattifnattene"
+   ]
   },
   {
    "id": "m035",
@@ -442,7 +472,10 @@
    "designer": "Tove Slotte",
    "description": "Almost all the characters presented on the seasonal winter mug Snow Lantern are from Tove Jansson’s novel Moominland Midwinter (1957). Only Little My in the foreground is mug designer Tove Slotte’s own version of the beloved character.",
    "moreUrl": "https://www.moomin.com/en/blog/seasonal-moomin-mugs-also-feature-rarer-characters-history-of-moomin-mugs-by-arabia-part-9/#75d7bc99",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Snølykt"
+   ]
   },
   {
    "id": "m037",
@@ -467,7 +500,10 @@
    "motifSource": "#8 Moomin begins a new life (1956); Moominsummer Madness (1954)",
    "description": "The loveable Mymble mug was launched already in 2008 and added to Arabia’s Moomin mug collection. Tove Slotte, the mug designer of Arabia, chose the illustrations for the mug from Tove Jansson’s comic #8 Moomin begins a new life (1956) and novel Moominsummer Madness (1954).",
    "moreUrl": "https://www.moomin.com/en/blog/looking-for-the-right-tone-for-the-mymble-mug-history-of-moomin-mugs-by-arabia-part-10/#75d7bc99",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Mymlen"
+   ]
   },
   {
    "id": "m039",
@@ -502,7 +538,10 @@
    "designer": "Tove Slotte",
    "description": "In the winter of 2008, Arabia presented the seasonal mug Bonfire that was sold only for a limited time, just like the other seasonal products. All of the illustrations on the mug are from Tove Jansson’s comic #5 Moomin’s Winter Follies (1955), carefully chosen by the mug designer Tove Slotte.",
    "moreUrl": "https://www.moomin.com/en/blog/looking-for-the-right-tone-for-the-mymble-mug-history-of-moomin-mugs-by-arabia-part-10/#75d7bc99",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Vinterbål"
+   ]
   },
   {
    "id": "m042",
@@ -513,7 +552,11 @@
    "yearEnd": 2020,
    "description": "One of the Hemulens, Inspector, was chosen for the character Moomin mug by Arabia in 2009. Based on the original drawings of Tove Jansson, Tove Slotte created a green mug with the illustrations chosen from the comics #21 Fuddler’s Courtship (1959) and #16 Conscientous Moomin (1958).",
    "moreUrl": "https://www.moomin.com/en/blog/how-does-the-inspector-differ-from-the-other-character-mugs-the-history-of-moomin-mugs-by-arabia-part-11/#75d7bc99",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Politikonstabel",
+    "Politimesteren"
+   ]
   },
   {
    "id": "m043",
@@ -602,7 +645,10 @@
    "yearEnd": 2019,
    "description": "Both illustrations of Sniff’s mother, Fuzzy, are from the novel Moominpappa’s Memoirs. Fuzzy is Muddler’s wife and is, like her husband, a little careless and absent-minded. Fuzze and Muddler were so keen to get married that they were actually wed before their wedding ceremony even started. The Fuzzy mug was sold between 2011-2019.",
    "moreUrl": "https://www.moomin.com/en/blog/sought-after-jubilee-mug-the-history-of-moomin-mugs-by-arabia-part-13/#75d7bc99",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Sausedyret"
+   ]
   },
   {
    "id": "m051",
@@ -651,7 +697,11 @@
    "ongoing": true,
    "description": "Little My’s, Mymble’s and Snufkin’s mother, Mymble older is also known as Mymble’s mother. She is roundish and very happy and besides the three children mentioned, she has 34 other children we meet in the book Moominpappa’s Memoirs. Mymble’s Mother Moomin mug was introduced to us in 2012 and has so far maintained its place in continuous production.",
    "moreUrl": "https://www.moomin.com/en/blog/moomin-mug-illustration-from-rarely-seen-christmas-letter-by-tove-jansson-history-of-moomin-mugs-by-arabia-part-14/#75d7bc99",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Mymlens mamma",
+    "Mymlens mor"
+   ]
   },
   {
    "id": "m055",
@@ -727,7 +777,10 @@
    "ongoing": true,
    "description": "In 2013, Arabia’s Adventure series continued with a new product line called Adventure Move . The illustrations in the Moomin mug number 61 are originally from a comic co-written by Tove and Lars Jansson, #17 Moomin and the Comet (1958).",
    "moreUrl": "https://www.moomin.com/en/blog/even-the-smallest-details-of-the-moomin-mugs-can-be-found-in-janssons-original-artworks-the-history-of-moomin-mugs-by-arabia-part-15/#75d7bc99",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Mummi flytter"
+   ]
   },
   {
    "id": "m062",
@@ -784,7 +837,10 @@
    "designer": "Tove Slotte",
    "description": "The third Moomin summer mug with a yellow and light blue background is called Sailing with Nibling and Tooticky. Ceramic designer Tove Slotte picked the original illustration from Tove and Lars Jansson’s comic #20 Moomin under Sail (1959).",
    "moreUrl": "https://www.moomin.com/en/blog/how-does-the-sketches-and-moominhouse-moomin-mug-in-production-differ-from-each-other-the-history-of-moomin-mugs-by-arabia-part-17/#75d7bc99",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Seiltur"
+   ]
   },
   {
    "id": "m067",
@@ -808,7 +864,10 @@
    "ongoing": true,
    "description": "In honour of the 70th anniversary of the Moomins in the year 2015, Arabia launched a Moomin mug with a much-wanted decoration of a Moominhouse. Although the mug is an anniversary mug, it is part of the permanent Moomin mug collection by Arabia.",
    "moreUrl": "https://www.moomin.com/en/blog/inspiration-moominhouse-mug/#75d7bc99",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Mummihuset"
+   ]
   },
   {
    "id": "m069",
@@ -829,7 +888,11 @@
    "ongoing": true,
    "description": "The previous Snufkin and Little My mugs were discontinued in December 2014 and the new versions were released already at the beginning of the next year. The green Snufkin mug is still in production, and the original artwork can be found in comic #1 Moomin and the Brigands (1954–55).",
    "moreUrl": "https://www.moomin.com/en/blog/which-version-of-the-hibernation-mug-do-you-like-the-most-the-history-of-moomin-mugs-by-arabia-part-18/#75d7bc99",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Snusmumriken",
+    "Snusmumrikken"
+   ]
   },
   {
    "id": "m071",
@@ -887,7 +950,10 @@
    "designer": "Tove Slotte",
    "description": "After the blue Too-ticky mug was taken out of production, Arabia launched a violet Too-ticky mug. For this mug, designer Tove Slotte used illustrations from the book Moominland Midwinter (1957). Too-ticky and the Ancestor were the first characters whose names were imprinted on the bottom of their character mugs before the renewal in 2016.",
    "moreUrl": "https://www.moomin.com/en/blog/this-detail-distinguishes-the-new-character-mugs-from-the-old-ones-the-history-of-moomin-mugs-by-arabia-part-19/#75d7bc99",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Tooticki"
+   ]
   },
   {
    "id": "m076",
@@ -899,7 +965,10 @@
    "ongoing": true,
    "description": "For many years, collectors wished for a character mug with the Moomin family’s Ancestor. Ancestor was already introduced in The Moomins and the Great Flood (1945), but Tove Slotte chose the illustrations for the mug from Moominland Midwinter (1957). The black Ancestor mug also has its name imprinted on it.",
    "moreUrl": "https://www.moomin.com/en/blog/this-detail-distinguishes-the-new-character-mugs-from-the-old-ones-the-history-of-moomin-mugs-by-arabia-part-19/#75d7bc99",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Stamfaren"
+   ]
   },
   {
    "id": "m077",
@@ -955,7 +1024,10 @@
    "motifSource": "Moominpappa at Sea (1965)",
    "description": "In the autumn of 2017 Arabia launched a set of Moomin dishes called True to its Origins . The illustration on the mug is from Tove Jansson’s beloved novel Moominpappa at Sea (1965). The mug is almost completely black and white, creating an intense and timeless feeling.",
    "moreUrl": "https://www.moomin.com/en/blog/the-first-moomin-art-mug-displays-tove-janssons-art-in-a-new-form-the-history-of-moomin-mugs-by-arabia-part-20/#75d7bc99",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Tro mot opprinnelsen"
+   ]
   },
   {
    "id": "m082",
@@ -979,7 +1051,11 @@
    "ongoing": true,
    "description": "The second mug featuring the inseparable pair, Thingumy and Bob, has a new style compared to the older character mugs. Traditionally, the character mugs have displayed Moominvalley’s well-known characters on a monochrome background, but this mug has a livelier background, resembling the backgrounds of the seasonal mugs.",
    "moreUrl": "https://www.moomin.com/en/blog/the-character-mugs-new-style-the-history-of-moomin-mugs-by-arabia-part-21/#bc75435d",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Tufsla vifsla",
+    "Tufsla og Vifsla"
+   ]
   },
   {
    "id": "m084",
@@ -991,7 +1067,10 @@
    "ongoing": true,
    "description": "Even though the Hobgoblin is a figure mentioned in only one of Tove Jansson’s books, Finn Family Moomintroll (1948), many Moomin mug collectors wished for a mug with the character. The Hobgoblin mug came for sale finally in February 2018.",
    "moreUrl": "https://www.moomin.com/en/blog/the-character-mugs-new-style-the-history-of-moomin-mugs-by-arabia-part-21/#bc75435d",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Trollmannen"
+   ]
   },
   {
    "id": "m085",
@@ -1013,7 +1092,10 @@
    "yearEnd": 2019,
    "description": "The illustration on the beautiful Moomin mug Friendship captures the moment when two lonely and careful creatures, Toffle and Miffle, meet in a meadow under the moonlight. The mug was only sold in Finland until May 2019. The series also includes a serving bowl, a jar, a pitcher, a platter and a serving plate.",
    "moreUrl": "https://www.moomin.com/en/blog/the-exclusive-moomin-mug-that-everyone-wanted-the-history-of-moomin-mugs-by-arabia-part-22/#bc75435d",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Vennskap"
+   ]
   },
   {
    "id": "m087",
@@ -1023,7 +1105,10 @@
    "year": 2018,
    "description": "The Moomin’s Day mug was sold only for one day in Finland and on Moomin.com. The landscape on the exquisitely beautiful Moomin mug was originally from the Associates Newspapers’ 1955 sales brochure. The newspaper published Tove Jansson’s series, and the motif represents the island that Tove bought together with her brother Lars in Pellinki, Finland.",
    "moreUrl": "https://www.moomin.com/en/blog/the-exclusive-moomin-mug-that-everyone-wanted-the-history-of-moomin-mugs-by-arabia-part-22/#bc75435d",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Mummidagen"
+   ]
   },
   {
    "id": "m088",
@@ -1044,7 +1129,10 @@
    "ongoing": true,
    "description": "The green Moomintroll mug replaced the turquoise mug that had been in production 2013-2018. The UN Convention on the Rights of the Child turned 30 years old in 2019 and therefore one euro from each Moomintroll mug sold that year was donated to local activities for Save the Children in all countries where the mugs were sold.",
    "moreUrl": "https://www.moomin.com/en/blog/the-exclusive-moomin-mug-for-a-japanese-theme-park-the-history-of-moomin-mugs-by-arabia-part-23/",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Mummitrollet grønn"
+   ]
   },
   {
    "id": "m090",
@@ -1056,7 +1144,10 @@
    "ongoing": true,
    "description": "Ninny is a character from the short story The Invisible Child, part of the collection Tales from Moominvalley by Tove Jansson, first published in 1962. She got her own character mug in 2019. Similarly to the Moomintroll mug, one euro from each sold Ninny mug was donated to Save the Children in 2019.",
    "moreUrl": "https://www.moomin.com/en/blog/the-exclusive-moomin-mug-for-a-japanese-theme-park-the-history-of-moomin-mugs-by-arabia-part-23/",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Ninni"
+   ]
   },
   {
    "id": "m091",
@@ -1087,7 +1178,10 @@
    "year": 2019,
    "description": "Tove and Lars Jansson’s original Moomin stories were reintroduced in Gutsy Animations’ animation series Moominvalley in 2019. Four mugs with concept illustrations from the first season came for sale in the same year, Last Dragon being one of them.",
    "moreUrl": "https://www.moomin.com/en/blog/the-moominvalley-mugs-the-history-of-moomin-mugs-by-arabia-part-24/#bc75435d",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Den siste dragen"
+   ]
   },
   {
    "id": "m094",
@@ -1097,7 +1191,10 @@
    "year": 2019,
    "description": "The first set of Moominvalley mugs, including Night of the Groke , was in production until the end of 2019. The concept illustrations were not directly suitable for the ceramic surface of the mug. The process required a lot of expertise, considering both colour and material, and preparation. After rasterizing the animation images, a high fire technique was used, guaranteeing high quality.",
    "moreUrl": "https://www.moomin.com/en/blog/the-moominvalley-mugs-the-history-of-moomin-mugs-by-arabia-part-24/#bc75435d",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Hufsas natt"
+   ]
   },
   {
    "id": "m095",
@@ -1117,7 +1214,10 @@
    "year": 2019,
    "description": "The illustration for the Midwinter mug is from the TV series Moominvalley. The Moominvalley mugs are named after the episode from which the concept illustration is. For example, the Midwinter mug’s illustration is from the episode Midwinter Ancestor.",
    "moreUrl": "https://www.moomin.com/en/blog/the-moominvalley-mugs-the-history-of-moomin-mugs-by-arabia-part-24/#bc75435d",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Trollvinter"
+   ]
   },
   {
    "id": "m097",
@@ -1129,7 +1229,10 @@
    "ongoing": true,
    "description": "Arabia’s True to its Origins tableware was launched in 2017 and expanded in 2019 with the new mug Sleep Well . The mug is decorated withTove Jansson’s original illustration from Moominpappa at Sea (1965).",
    "moreUrl": "https://www.moomin.com/en/blog/the-new-misabel-character-mug-the-history-of-moomin-mugs-by-arabia-part-25/#bc75435d",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Sov godt"
+   ]
   },
   {
    "id": "m098",
@@ -1150,7 +1253,10 @@
    "ongoing": true,
    "description": "The lilac Snorkmaiden mug is the third character mug featuring Snorkmaiden. The illustration is from Tove Jansson’s comic strip #3 Moomin on the Riviera from 1955.",
    "moreUrl": "https://www.moomin.com/en/blog/the-new-misabel-character-mug-the-history-of-moomin-mugs-by-arabia-part-25/#bc75435d",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Snorkfrøken lilla"
+   ]
   },
   {
    "id": "m100",
@@ -1162,7 +1268,10 @@
    "ongoing": true,
    "description": "Misabel, Moominmamma’s maid, got her own mug in 2020. The mug also features Misabel’s dog Pimple. The illustrations are from Tove Jansson’s series #6 Moominmamma’s Maid (1956)",
    "moreUrl": "https://www.moomin.com/en/blog/the-new-misabel-character-mug-the-history-of-moomin-mugs-by-arabia-part-25/#bc75435d",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Misa gul"
+   ]
   },
   {
    "id": "m101",
@@ -1182,7 +1291,10 @@
    "year": 2020,
    "description": "The first Moomin mugs with concept illustrations from the animation series Moominvalley were published in 2019, and the series continued with two new mugs in 2020. The illustrations for the new mugs were from the second season of the series.",
    "moreUrl": "https://www.moomin.com/en/blog/moomin-mug-summer-winter-2020/#bc75435d",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Snusmumriken og ildånden"
+   ]
   },
   {
    "id": "m103",
@@ -1192,7 +1304,10 @@
    "year": 2020,
    "description": "The illustrations of the mug Moominmamma’s Mural are concept illustrations from the animation series Moominvalley. The mug was produced until the end of 2020.",
    "moreUrl": "https://www.moomin.com/en/blog/moomin-mug-summer-winter-2020/#bc75435d",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Mummimamma lengter"
+   ]
   },
   {
    "id": "m104",
@@ -1202,7 +1317,10 @@
    "year": 2020,
    "description": "Snow Blizzard is the winter mug from 2020. The illustration is based on an image from Moominland Midwinter (1957), created with the scratchboard technique. By scratching, Tove Jansson could create the feeling of an icy, cutting wind and snow blizzard – the mysterious forces of the winter.",
    "moreUrl": "https://www.moomin.com/en/blog/moomin-mug-summer-winter-2020/#bc75435d",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Snøstorm"
+   ]
   },
   {
    "id": "m105",
@@ -1213,7 +1331,10 @@
    "ongoing": true,
    "description": "The marmalade-coloured Moominmamma mug is the third Moomin by Arabia mug featuring the beloved Moominmamma. In the illustration of the mug, Moominmamma is tending to her vegetable patch with her maid Misabel and enjoying a nice cup of coffee.",
    "moreUrl": "https://www.moomin.com/en/blog/new-moomin-mugs-by-arabia/#bc75435d",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Mummimamma marmelade"
+   ]
   },
   {
    "id": "m106",
@@ -1224,7 +1345,10 @@
    "ongoing": true,
    "description": "The production of the first Fillyjonk Moomin mug ended in 2013 and in contrast to many other characters, Fillyjonk did not immediately receive a new mug in the character mug series. However, in 2021, the new light blue mug was finally released.",
    "moreUrl": "https://www.moomin.com/en/blog/new-moomin-mugs-by-arabia/#bc75435d",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Filifjonka grå"
+   ]
   },
   {
    "id": "m107",
@@ -1235,7 +1359,10 @@
    "motifSource": "Moomin on the Riviera by Tove Jansson (1955)",
    "description": "The mug for summer 2021, titled Together , is based on the comic book Moomin on the Riviera by Tove Jansson (1955). The illustrations depict Moominpappa spending his days playing solitaire, Moominmamma making crepes and Snorkmaiden immersed in her book.",
    "moreUrl": "https://www.moomin.com/en/blog/moomin-mug-summer-2021/#bc75435d",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Sammen"
+   ]
   },
   {
    "id": "m108",
@@ -1245,7 +1372,10 @@
    "year": 2021,
    "description": "The limited-edition mug was released on August 9th, 2021 to celebrate Moomin’s Day. The illustrations on the mug originate from Tove Jansson’s book Moominland Midwinter from 1957 and the book of songs, Visor från Mumindalen from 1993.",
    "moreUrl": "https://www.moomin.com/en/blog/moomins-day-mug-2021/#bc75435d",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Mummidagen"
+   ]
   },
   {
    "id": "m109",
@@ -1266,7 +1396,10 @@
    "ongoing": true,
    "description": "The popular Moomin mugs are known throughout the world in the 0.3-litre size. People have requested a bigger size for the mugs, and in autumn 2021, Arabia introduced two of the oldest Moomin mugs, Yellow and Blue, in a new size of 0.4 litres.",
    "moreUrl": "https://www.moomin.com/en/blog/big-moomin-mugs/#bc75435d",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "gul"
+   ]
   },
   {
    "id": "m111",
@@ -1278,7 +1411,10 @@
    "designer": "Tove Slotte",
    "description": "Mugs Blue and Yellow in the size of 0.4l were first only sold in K-Citymarkets in Finland. When designing the original Yellow and Blue mugs, mug designer Tove Slotte removed speech bubbles from comic strips and arranged the black-and-white illustrations on a coloured background. For the new mugs, she has rearranged the original design to fit the bigger mug size.",
    "moreUrl": "https://www.moomin.com/en/blog/big-moomin-mugs/#bc75435d",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "blå"
+   ]
   },
   {
    "id": "m112",
@@ -1301,7 +1437,10 @@
    "motifSource": "Moomin Begins a New Life (1956); Club Life in Moominvalley (1957)",
    "description": "Stinky in Action is the second Stinky character mug in Moomin by Arabia’s collection. The illustrations of the mug are based on two different comic strip stories: Moomin Begins a New Life and Club Life in Moominvalley, originally published in 1956 and 1957",
    "moreUrl": "https://www.moomin.com/en/blog/moomin-mug-little-my-stinky/#bc75435d",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Stinky i aksjon"
+   ]
   },
   {
    "id": "m114",
@@ -1312,7 +1451,10 @@
    "ongoing": true,
    "description": "Little My remains one of the most popular Moominvalley characters of all time and Little My and Meadow is her fourth time starring in the main role of Arabia’s character sets. The illustrations of the mug are based on Tove and Lars Jansson’s comic strip story Moomin and the Comet, which was published in English in 1958.",
    "moreUrl": "https://www.moomin.com/en/blog/moomin-mug-little-my-stinky/#bc75435d",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Lille My i engen"
+   ]
   },
   {
    "id": "m115",
@@ -1322,7 +1464,10 @@
    "year": 2022,
    "description": "The Moomin by Arabia seasonal mug for summer 2022, Fishing , continues the story of the Moomins’ summer adventure by depicting one of their favourite hobbies, fishing. The style of the illustrations in the Fishing mug is similar to those in the five previous summer mugs, especially Evening Swim (2019) and Together (2021).",
    "moreUrl": "https://www.moomin.com/en/blog/moomin-mug-fishing/#bc75435d",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Fiske"
+   ]
   },
   {
    "id": "m116",
@@ -1333,7 +1478,10 @@
    "ongoing": true,
    "description": "The second set of 0.4 litre Moomin mugs was published in spring 2022. The mugs Green and Rose are only sold in S Group’s stores in Finland until September 2022.",
    "moreUrl": "https://www.moomin.com/en/blog/big-moomin-mugs-green-rose/",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "grønn"
+   ]
   },
   {
    "id": "m117",
@@ -1344,7 +1492,10 @@
    "ongoing": true,
    "description": "Mug Rose is one of the few mugs that have been published in the size of 0.4 litres. The illustrations on the mug are based on the comic Moomin Falls in Love from 1956.",
    "moreUrl": "https://www.moomin.com/en/blog/big-moomin-mugs-green-rose/",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "rosa"
+   ]
   },
   {
    "id": "m118",
@@ -1374,7 +1525,10 @@
    "year": 2022,
    "description": "The illustrations of the Winter Wonders mug are based on the story from Tove Jansson’s Moomin’s Winter Follies comic from 1955 where the Moomin family skips their annual hibernation tradition. Mr Brisk is rarely seen in the Moomin by Arabia collections: the character last appeared in the ’Skiing competition’ mug launched in 2010.",
    "moreUrl": "https://www.moomin.com/en/blog/winter-moomin-mug-2022/",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Vinterens under"
+   ]
   },
   {
    "id": "m121",
@@ -1461,7 +1615,10 @@
    "ongoing": true,
    "description": "The third Moominpappa character mug was released in 2023. The illustrations are based on Tove Jansson’s comic Moomin winter from 1959 and are arranged on a charmingly subtle grey background colour with muted yellow in the details.",
    "moreUrl": "https://www.moomin.com/en/blog/new-moomin-mugs-2023/",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Mummipappa grå"
+   ]
   },
   {
    "id": "m129",
@@ -1472,7 +1629,10 @@
    "ongoing": true,
    "description": "Hemulen returned to Moomin by Arabia’s Classics Collection after 10 years in 2023. The illustrations are based on Jansson’s novel ‘Finn Family Moomintroll’, originally published in 1948.",
    "moreUrl": "https://www.moomin.com/en/blog/new-moomin-mugs-2023/",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Hemulen gul"
+   ]
   },
   {
    "id": "m130",
@@ -1482,7 +1642,10 @@
    "year": 2023,
    "description": "The summer seasonal set 2023, Garden Party, is full of unexpected encounters and the magic of friendship. The illustrations are based on Jansson’s comic Moomin Valley Turns Jungle from 1956.",
    "moreUrl": "https://www.moomin.com/en/blog/moomin-mug-summer-2023/#1aded35a",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Hagefest"
+   ]
   },
   {
    "id": "m131",
@@ -1493,7 +1656,10 @@
    "year": 2023,
    "ongoing": true,
    "description": "The classic Love illustration on a pink background has been delighting Moomin mug fans since it was released in the smaller 0.3-liter size in 1996. This longest-running Moomin mug was launched in a larger size in the summer of 2023.",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Kjærlighet"
+   ]
   },
   {
    "id": "m132",
@@ -1504,7 +1670,10 @@
    "year": 2023,
    "ongoing": true,
    "description": "The illustration on the Peace mug is very meaningful. Moominmamma, the children, and the birds are from a postcard that Tove Jansson drew as a commissioned work for the human rights organisation Amnesty International in 1982. The larger size of the mug was launched in the summer of 2023, along with another classic, Love .",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Fred"
+   ]
   },
   {
    "id": "m133",
@@ -1525,7 +1694,10 @@
    "motifSource": "Exploits of Moominpappa (1960)",
    "description": "This mug celebrates the 100th anniversary of the Finnish airline, Finnair. The adventurous mug Journey shows an enchanting scene of young Moominpappa and his entourage’s journey to the King’s 100th birthday celebration from the novel Exploits of Moominpappa (1960).",
    "moreUrl": "https://www.moomin.com/en/blog/journey-mug-finnair/#0e8d36e1",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "På reise"
+   ]
   },
   {
    "id": "m135",
@@ -1655,7 +1827,10 @@
    "series": "Classics",
    "description": "Sniff is a familiar face in the Classics collection, and this year’s dish set is the third one. The illustration is based on Tove Jansson’s all-time first comic, Moomin and the Brigands (1954–55) in which Sniff invents an elixir of youth that he starts selling in Moominvalley.",
    "moreUrl": "https://www.moomin.com/en/blog/sniff-muskrat-classics/#85b199b0",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Sniff blå"
+   ]
   },
   {
    "id": "m146",
@@ -1668,7 +1843,10 @@
    "series": "Classics",
    "description": "The solemn philosopher Muskrat is a brand-new character in the Classics collection and all Moomin Arabia tableware. The Muskrat appears only in Tove Jansson’s novels Finn Family Moomintroll (1948) and Comet in Moominland (1946), never later, and in none of the comics.",
    "moreUrl": "https://www.moomin.com/en/blog/sniff-muskrat-classics/#85b199b0",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Bisamrotta"
+   ]
   },
   {
    "id": "m147",
@@ -1678,7 +1856,10 @@
    "year": 2024,
    "description": "The 2024 Moomin Summer Seasonals collection, ‘Berry Season’, preserves the summer’s harvest and memories. The illustration is adapted by Moomin Arabia’s in-house design team from two of Tove Jansson’s comic strips, Moominmamma’s Maid (1956) and The Conscientious Moomin (1958).",
    "moreUrl": "https://www.moomin.com/en/blog/moomin-arabia-summer-2024/#85b199b0",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Bærsesong"
+   ]
   },
   {
    "id": "m148",
@@ -1688,7 +1869,10 @@
    "year": 2024,
    "description": "Snufkin’s spring letter is a promise of his return to Moominvalley after his wintry wanderings. The 2024 Moomin’s Day mug depicts this eagerly anticipated moment in fresh colours. It’s the third Moomin’s Day mug that features an illustration of a particular season in Moominvalley.",
    "moreUrl": "https://www.moomin.com/en/blog/2024-moomins-day-mug/#85b199b0",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Mummidagen"
+   ]
   },
   {
    "id": "m149",
@@ -1833,7 +2017,10 @@
    "motifSource": "The Conscientious Moomin (1958)",
    "description": "The Friends Forever mug depicts the special bond between Moomintroll, Snufkin, and Little My. The illustrations are inspired by the comic The Conscientious Moomin (1958), in which the Moomins try to live thoughtfully but ultimately discover that the true joy in life comes from doing what makes you happy and enjoying precious moments with friends and family.",
    "moreUrl": "https://www.moomin.com/en/blog/moomin-arabia-classics-2025/#deaebe45",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Venner for alltid"
+   ]
   },
   {
    "id": "m162",
@@ -1846,7 +2033,10 @@
    "motifSource": "Moomin and Family Life (1955)",
    "description": "The Family Time & Friends Forever collection was released in January 2025. The illustration of the Moomin family’s happy reunion in front of the Moominhouse is based on the comic Moomin and Family Life (1955).",
    "moreUrl": "https://www.moomin.com/en/blog/moomin-arabia-classics-2025/#deaebe45",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Familietid"
+   ]
   },
   {
    "id": "m163",
@@ -1958,7 +2148,10 @@
    "designer": "Parvati Pillai",
    "description": "The illustrations for the summer seasonal mug 2025 are designed by Parvati Pillai , who based them on Tove Jansson and her brother Lars Jansson’s comic Fuddler’s Courtship from 1959.",
    "moreUrl": "https://www.moomin.com/en/blog/moomin-mug-beach-day/#deaebe45",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Stranddag"
+   ]
   },
   {
    "id": "m173",
@@ -1988,7 +2181,10 @@
    "year": 2025,
    "description": "The 2025 winter seasonal mug is the fourth and final one featuring the Moomins’ winter sports theme. The mug’s pastel tones with pink, red, and yellow accents match the previous years’ winter ceramics. The seasonals are exclusively available from the Moomin Arabia and Moomin channels for the first time.",
    "moreUrl": "https://www.moomin.com/en/blog/moomin-mugs-winter-2025/#deaebe45",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Isbading"
+   ]
   },
   {
    "id": "m176",
@@ -1999,7 +2195,10 @@
    "yearEnd": 2026,
    "description": "Parvati Pillai from Moomin Arabia’s in-house team adapted Tove Jansson’s original illustration from Finn Family Moomintroll to the Festive Moments mug. The mug is available from October 2025 until March 2026.",
    "moreUrl": "https://www.moomin.com/en/blog/moomin-mugs-winter-2025/#deaebe45",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Festlige stunder"
+   ]
   },
   {
    "id": "m177",
@@ -2021,7 +2220,11 @@
    "ongoing": true,
    "description": "Love is an all-time favourite mug that’s been in production since the 1990s. In 2026, Moomin Arabia dedicated the mug’s anniversary year to love with a vast collection of Love items, including the iconic mug with new exclusive details.",
    "moreUrl": "https://www.moomin.com/en/blog/love-moomin-mug/#1aded35a",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Kjærlighet 30 år",
+    "Kjærlighet rosa 30 år"
+   ]
   },
   {
    "id": "m179",
@@ -2034,7 +2237,10 @@
    "series": "Classics",
    "description": "One of two novelty designs in the Classics collection, depicting the many ways love manifests itself. The mug is part of the iconic Love mug’s 30th anniversary celebration. The illustration depicts a lovers’ quarrel and reconciliation between Moomintroll and Snorkmaiden.",
    "moreUrl": "https://www.moomin.com/en/blog/new-moomin-mugs-2026/#1aded35a",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Kjærester"
+   ]
   },
   {
    "id": "m180",
@@ -2047,7 +2253,10 @@
    "series": "Classics",
    "description": "One of two novelty designs in the Classics collection, depicting the many ways love manifests itself. The mug is part of the iconic Love mug’s 30th anniversary celebration. The illustration highlights Moominmamma’s gentle nature.",
    "moreUrl": "https://www.moomin.com/en/blog/new-moomin-mugs-2026/#1aded35a",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Omtanke"
+   ]
   },
   {
    "id": "m181",
@@ -2068,7 +2277,10 @@
    "ongoing": true,
    "description": "Holiday Rush opens the first chapter of a new five-part Riviera summer mug series. The collection comes with an exciting selection of summer travel essentials. For the first time, the plate features a special decorative detail.",
    "moreUrl": "https://www.moomin.com/en/blog/moomin-2026-summer-collection/#1aded35a",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Ferieklar"
+   ]
   },
   {
    "id": "m183",
@@ -2143,7 +2355,10 @@
    "year": 2026,
    "description": "Glowing in autumn colours, this mug completes the Moomin’s Day mug series showcasing different seasons in Moominvalley. The collection is a tribute to Tove Slotte, who made a distinguished career as a Moomin mug illustrator. This will be remembered as her last design.",
    "moreUrl": "https://www.moomin.com/en/blog/2026-moomins-day-mug/#1aded35a",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Mummidagen"
+   ]
   },
   {
    "id": "m189",
@@ -2155,7 +2370,10 @@
    "ongoing": true,
    "description": "A joyful grand finale for Moomin Arabia’s Love 30 anniversary year, the Gift of Love collection is meant for magical shared moments and activities around the home. It marks the 2026 seasonal collection and replaces the traditional winter seasonal collection to celebrate love.",
    "moreUrl": "https://www.moomin.com/en/blog/gift-of-love-moomin-mug/#1aded35a",
-   "source": "moomin.com mug guide"
+   "source": "moomin.com mug guide",
+   "namesNo": [
+    "Kjærlighetsgave"
+   ]
   },
   {
    "id": "p001",
@@ -2163,7 +2381,10 @@
    "category": "Tallerken",
    "description": "Celebrate the Moomin 80 anniversary in a Moominous way with fireworks and pancakes! The Moomin 80 Festive Moments collection celebrates togetherness and friendship. Let’s celebrate the joy of being together and show gratitude to friends wherever they may be!",
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-festive-moments",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Festlige stunder"
+   ]
   },
   {
    "id": "p002",
@@ -2180,7 +2401,10 @@
    "series": "Moomin Classics",
    "description": "Snufkin is a gentle and carefree vagabond who enjoys simple things in life and comes and goes as he pleases, fishing and playing his harmonica. In the green Snufkin plate from the Moomin Classics collection, Snufkin stands confidently wearing his trademark green wide-brimmed hat.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-snufkin-green",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Snusmumriken"
+   ]
   },
   {
    "id": "p004",
@@ -2197,7 +2421,10 @@
    "category": "Tallerken",
    "description": "Sniff is almost as a younger sibling to Moomintroll, having been adopted by the Moomin family at an early age. He is good-natured and eager to join in any mission, but his taste for adventure is not often matched by his bravery… He dreams of finding riches and being famous - and loves all things sparkly and shiny.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-sniff-blue",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Sniff blå"
+   ]
   },
   {
    "id": "p006",
@@ -2206,7 +2433,10 @@
    "series": "Moomin Classics",
    "description": "Little My is brave and fearless. In the Little My and Meadow plate from the Moomin Classics collection, Little My marvels at the big new star shining in the sky – a comet that is about to hit Moominvalley. Little My seems not to be too worried about it. You might even say that she enjoys the potential catastrophe approaching.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-little-my-and-meadow",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Lille My i engen"
+   ]
   },
   {
    "id": "p007",
@@ -2214,7 +2444,10 @@
    "category": "Tallerken",
    "description": "The Moomin Arabia True to Its Origins is a collection of dishes, each with a different illustration. In the backstory, the Moomin decide it is time for a change, and Moominpappa takes the family to live on an island with a deserted lighthouse. The True to Its Origins plate shows Moomintroll and Moominpappa on a row boat, fishing. The dishes in black and white illustrations with subtle yellow, orange, and light blue highlights look timeless beside any of Arabia's classic Moomin dishes.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-true-to-its-origins",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Tro mot opprinnelsen"
+   ]
   },
   {
    "id": "p008",
@@ -2223,7 +2456,10 @@
    "series": "Moomin Classics",
    "description": "Snorkmaiden enjoys being the centre of attention. She charms and loves to be charmed. She is feminine and a little vain but plucky and resourceful. In Snorkmaiden Lila plate from the Moomin Classics collection, she has decided to try on a bikini, but she finds her reflection in the mirror unflattering.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-snorkmaiden-lila",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Snorkfrøken lilla"
+   ]
   },
   {
    "id": "p009",
@@ -2240,7 +2476,10 @@
    "series": "Moomin Classics",
    "description": "The Moominmamma Marmalade plate from the Moomin Classics collection features the gentle and imaginative mother figure in a rocking chair, enjoying a cup of coffee. Moominmamma knows the right thing to do at all times and is always ready to give advice and comfort. But she also knows how to enjoy life.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-moominmamma-marmelade",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Mummimamma Marmelade"
+   ]
   },
   {
    "id": "p011",
@@ -2249,7 +2488,10 @@
    "year": 2024,
    "description": "Collector’s plates 2024. In the Bonfire illustration from 2008, Moomintroll and Snorkmaiden are cuddling to keep each other warm in the cold, wintry night - a torch lighting up beside them. In Sailing from 2014, the Moomins are spending a cozy summer day on the boat together with a Nibling and Too-Ticky.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-bonfire-sailing-2set",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Vinterbål & Seiltur"
+   ]
   },
   {
    "id": "p012",
@@ -2263,6 +2505,9 @@
    "ongoing": true,
    "otherNames": [
     "Small Moomin plate: Love, 15cm (2026-)"
+   ],
+   "namesNo": [
+    "Kjærlighet rosa 30 år"
    ]
   },
   {
@@ -2272,7 +2517,10 @@
    "series": "Moomin Classics",
    "description": "Often longing for adventures and telling stories about the courageous travels of his youth, Moominpappa is also a dedicated family moomin who always does his best to take care of his duties. In the Moominpappa Grey Moomin plate from the Moomin Classics collection, Moominpappa prepares the Moominhouse for the winter and the family's hibernation.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-moominpappa-grey",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Mummipappa grå"
+   ]
   },
   {
    "id": "p014",
@@ -2280,7 +2528,10 @@
    "category": "Tallerken",
    "description": "Explore the stunning embossed glassware collection inspired by Tove Jansson’s novel “Finn Family Moomintroll”. Each piece is decorated with beautiful textures that capture the magic of mystical forest while the Moomins are playing hide and seek.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-155mm-clear",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "klar"
+   ]
   },
   {
    "id": "p015",
@@ -2288,7 +2539,10 @@
    "category": "Tallerken",
    "description": "The Muskrat is a philosopher who reads dark, philosophical books and shares his pessimistic views with others. The Muskrat likes to spend time in the Moomin family’s hammock, reading his favourite book. The worst thing he knows is to lose his dignity, which unfortunately happens all too often in the Moominhouse.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-muskrat-beige",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Bisamrotta beige"
+   ]
   },
   {
    "id": "p016",
@@ -2297,7 +2551,10 @@
    "series": "Moomin Classics",
    "description": "Moomintroll is a happy fellow and endlessly curious. He is everyone's friend and loves adventures. On the Moomintroll Grass-green plate from the Moomin Classics collection, he has once again found something new to wonder about. It's one of the tiny Martians that have landed in Moominvalley.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-moomintroll-grassgreen",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Mummitrollet grønn"
+   ]
   },
   {
    "id": "p017",
@@ -2306,7 +2563,10 @@
    "series": "Moomin Classics",
    "description": "Thingumy and Bob arrive in the Moominhouse carrying a mysterious suitcase. At first, the Moomins have difficulty understanding what they are saying because the tiny duo has developed their own language. Eventually, Thingumy and Bob decide to reveal the contents of their suitcase. On this green Thingumy and Bob plate from the Moomin Classics collection, we see that it’s a huge gem. In fact, it’s the King’s Ruby, the one both Hobgoblin and the Groke are after.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-thingumy-and-bob-green",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Tufsla & Vifsla"
+   ]
   },
   {
    "id": "p018",
@@ -2314,7 +2574,10 @@
    "category": "Tallerken",
    "description": "Explore the stunning embossed glassware collection inspired by Tove Jansson’s novel “Finn Family Moomintroll”. Each piece is decorated with beautiful textures that capture the magic of mystical forest while the Moomins are playing hide and seek.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-155mm-pine-green",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "furugrønn"
+   ]
   },
   {
    "id": "p019",
@@ -2328,6 +2591,9 @@
    "ongoing": true,
    "otherNames": [
     "Small Moomin plate: Family Time, 15cm (2025-)"
+   ],
+   "namesNo": [
+    "Familietid"
    ]
   },
   {
@@ -2337,7 +2603,10 @@
    "series": "Moomin Classics",
    "description": "Ninny, the invisible child, became unnoticeable due to mistreatment. When she was taken to the Moomin family, the Moomins welcome her with open arms, and their love and caring ways restore Ninny's confidence and, with it, her visibility. In Ninny Powder plate from the Moomin Classics collection, Ninny is gradually becoming visible again with her tiny paws and legs already showing.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-ninny-powder",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Ninni"
+   ]
   },
   {
    "id": "p021",
@@ -2354,7 +2623,10 @@
    "series": "Moomin Classics",
    "description": "Mrs Filyjonk loves keeping things clean and in order. If the status quo is shaken, she becomes frustrated or even panics. In the Fillyjonk Grey plate from the Moomin Classics collection, Mrs Fillyjonk is happy doing what she’s best at – taking care of her house chores.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-fillyfjonk-grey",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Filifjonka"
+   ]
   },
   {
    "id": "p023",
@@ -2363,7 +2635,10 @@
    "series": "Moomin Classics",
    "description": "Hobgoblin is a mysterious man with magical powers. He lives at the world's edge in a house without windows or doors. As we see in the Hobgoblin plate from the Moomin Classics collection, he rides a black panther through the skies. His mission is to find the world’s largest and most beautiful ruby, the King’s Ruby.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-hobgoblin-purple",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Trollmannen"
+   ]
   },
   {
    "id": "p024",
@@ -2380,7 +2655,10 @@
    "series": "Moomin Classics",
    "description": "The Hemulen belongs to a species of hemulen, a group of tall, long-snouted creatures. The Hemulen we see in the Hemulen Yellow plate from the Moomin Classics collection is a naturalist collecting plants and planning to put together the finest herbarium in the world. To him, there’s no such plant that wouldn’t awaken a collector’s sense in him. While travelling to the Hattifattener’s island, he has once again found astonishingly rare collectibles.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-hemulen-yellow",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Hemulen gul"
+   ]
   },
   {
    "id": "p026",
@@ -2389,7 +2667,10 @@
    "series": "Moomin Classics",
    "description": "The Ancestor is an enchanting little hairball who lives behind a tile stove in the Moominhouse. He only moves in the nighttime and never speaks. Resembling the Moomins, he truly is their ancestor, the last of its kind. On the Ancestor Black plate from the Moomin Classics collection, we see him on his secretive nocturnal activities – moving things in the Moominhouse to new spots.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-ancestor-black",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Stamfaren"
+   ]
   },
   {
    "id": "p027",
@@ -2397,7 +2678,10 @@
    "category": "Tallerken",
    "description": "Stinky is the crook of Moominvalley, and likes to boast about his achievements. Luckily he always gets caught and is not always all mischievous. In the brown Stinky in Action plate from the Moomin Classics Collection, a playful dog has stolen Moominmamma’s handbag. Stinky catches the dog by the tail, and Moominmamma gets her handbag back because, according to Stinky, there's never any money in it.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-stinky-in-action",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Stinky i aksjon"
+   ]
   },
   {
    "id": "p028",
@@ -2406,7 +2690,10 @@
    "series": "Moomin Classics",
    "description": "On the violet Tooticky plate from the Moomin Classics collection, we see the Moomin family's dear friend, Too-ticky, playing her positive organ. Unlike the Moomins, she does not hibernate but spends her winters in the Moomins' bathhouse by the sea. Too-ticky is very helpful by nature and often helps the Moomins by repairing and keeping things in order.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-tooticky-violet",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Tooticki"
+   ]
   },
   {
    "id": "p029",
@@ -2414,7 +2701,10 @@
    "category": "Tallerken",
    "description": "Misabel is Moominmamma’s maid. Misabel is very dutiful and wants to do her work as she best sees it. If her ways are questioned, she immediately gets offended, and drama follows. She shares secrets and trouble with her dog, Sorry-oo. In the yellow Misabel plate, she’s doing the dishes and washing the carpets with a worried look on her face – or is that just a bad mood?",
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-misabel-yellow",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Misa gul"
+   ]
   },
   {
    "id": "b001",
@@ -2439,7 +2729,10 @@
    "series": "Moomin Classics",
    "description": "The harmonica-playing Snufkin is a gentle and carefree vagabond who loves to fish. His best friend is Moomintroll, and Little My is his half-sister. Snufkin wears a green wide-brimmed hat and goes his own way. In the green Snufkin bowl from the Moomin Classics collection, Snufkin stands confidently wearing his trademark clothes and with a pipe between his lips. He has just given advice to Moomintroll and Sniff on how to spend their money.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-snufkin-green",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Snusmumriken"
+   ]
   },
   {
    "id": "b004",
@@ -2455,7 +2748,10 @@
    "category": "Bolle",
    "description": "Explore the stunning embossed glassware collection inspired by Tove Jansson’s novel “Finn Family Moomintroll”. Each piece is decorated with beautiful textures that capture the magic of mystical forest while the Moomins are playing hide and seek.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-35cl-clear",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "klar"
+   ]
   },
   {
    "id": "b006",
@@ -2463,7 +2759,10 @@
    "category": "Bolle",
    "description": "The Moomins have never needed an excuse to celebrate! Any day is a reason enough to pop open a bottle, dance on the table, or bake a cake. Perfect for any season and occasion, this festive collection is a joyful tribute to love – where every moment is a gift to cherish. What would you love to celebrate today?",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-gift-of-love",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Kjærlighetsgave"
+   ]
   },
   {
    "id": "b007",
@@ -2472,7 +2771,10 @@
    "series": "Moomin Classics",
    "description": "Little My is brave and fearless, which can be great qualities. In the Little My and Meadow bowl from the Moomin Classics collection, Little My is lying in a flower meadow and marvels at the big new star shining in the sky – a comet that is threatening to hit Moominvalley. Does she even seem to enjoy the potential catastrophe approaching?",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-little-my-and-meadow",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Lille My i engen"
+   ]
   },
   {
    "id": "b008",
@@ -2480,7 +2782,10 @@
    "category": "Bolle",
    "description": "The Loving Care bowl's illustration embodies the spirit of the Moomin family where love and care are extended to all beings in Moominvalley. The illustration shows a heart-warming adventure where a picnic turns into a daring rescue as the Moomins save shipwrecked travelers.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-loving-care",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Omtanke"
+   ]
   },
   {
    "id": "b009",
@@ -2496,7 +2801,10 @@
    "category": "Bolle",
    "description": "Sniff is almost as a younger sibling to Moomintroll, having been adopted by the Moomin family at an early age. He is good-natured and eager to join in any mission, but his taste for adventure is not often matched by his bravery… He dreams of finding riches and being famous - and loves all things sparkly and shiny.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-sniff-blue",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Sniff blå"
+   ]
   },
   {
    "id": "b011",
@@ -2512,7 +2820,10 @@
    "category": "Bolle",
    "description": "The Sweetheart bowl's illustration captures the fun and endearing relationship between the playmates and sweethearts Moomintroll and Snorkmaiden. They remind us that while we may not be perfect, we are always better together!",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-sweethearts",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Kjærester"
+   ]
   },
   {
    "id": "b013",
@@ -2520,7 +2831,10 @@
    "category": "Bolle",
    "description": "The Moomin Arabia True to Its Origins is a collection of dishes, each with a different illustration. In the backstory, the Moomin decide it is time for a change, and Moominpappa takes the family to live on an island with a deserted lighthouse. The True to its origins bowl features a forest with large treetrunks showing. From afar, we see two characters, Snufkin and The Hemulen. The dishes in black and white illustrations with subtle yellow, orange, and light blue highlights look timeless beside any of Arabia's classic Moomin dishes.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-true-to-its-origins",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Tro mot opprinnelsen"
+   ]
   },
   {
    "id": "b014",
@@ -2546,7 +2860,10 @@
    "series": "Moomin Classics",
    "description": "The older Mymble is the mother of the younger Mymble, Little My, Snufkin and their numerous siblings. In the Mymble’s Mother bowl from the Moomin Classics collection, we see a cheerful and warm mother figure surrounded by her children. Little My is standing among them too.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-mymbles-mother",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Mymlens mor"
+   ]
   },
   {
    "id": "b017",
@@ -2554,7 +2871,10 @@
    "category": "Bolle",
    "description": "The Friends Forever ceramics capture the unconventional friendship of Snufkin, Moomintroll, and Little My. Snufkin is a wise philosopher, Moomintroll a kind and caring friend, and Little My a fiery, independent fellow with a sharp tongue! They all share the readiness to embark on adventures with friends.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-friends-forever",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Venner for alltid"
+   ]
   },
   {
    "id": "b018",
@@ -2562,7 +2882,10 @@
    "category": "Bolle",
    "description": "Explore the stunning embossed glassware collection inspired by Tove Jansson’s novel “Finn Family Moomintroll”. Each piece is decorated with beautiful textures that capture the magic of mystical forest while the Moomins are playing hide and seek.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-35cl-pine-green",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "furugrønn"
+   ]
   },
   {
    "id": "b019",
@@ -2571,7 +2894,10 @@
    "series": "Moomin Classics",
    "description": "In the Moomin stories, there is not just one Hemulen but many. They all belong to the hemulen species – a group of tall, long-snouted creatures usually passionate about some particular thing or hobby. The Hemulen we see in the Hemulen Yellow bowl from the Moomin Classics collection is a naturalist and a passionate plant collector. To him, there's no such plant that wouldn't awaken his collector's sense. In the bowl's back story, The Hemulen has travelled to the Hattifattener’s island and found, once again, astonishingly rare collectibles. The illustration on the other side of the bowl features The Hemulen holding a dry branch that he will use to build a bonfire to dry his dress that got soaked in the rain.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-hemulen-yellow",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Hemulen gul"
+   ]
   },
   {
    "id": "b020",
@@ -2580,7 +2906,10 @@
    "series": "Moomin Classics",
    "description": "Moomipappa is known to be an adventurous type, and he often tells stories about the courageous travels of his youth. But he is also a dedicated family moomin who always does everything for his family and takes care of his duties. In the Moominpappa Grey Moomin bowl from the Moomin Classics collection, Moominpappa prepares the Moominhouse for the winter and the family's hibernation.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-moominpappa-grey",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Mummipappa grå"
+   ]
   },
   {
    "id": "b021",
@@ -2589,7 +2918,10 @@
    "series": "Moomin Classics",
    "description": "Thingumy and Bob are two small creatures who hide the big King’s Ruby in their suitcase. They have developed a language of their own, which is hard for others to understand. Hiding the ruby, they escape to Moominvalley where Moominmamma welcomes them with open arms. On the green Thingumy and Bob bowl from the Moomin Classics collection, Thingumy and Bob have decided to reveal the glowing contents of their suitcase to Moomintroll.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-thingumy-and-bob-green",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Tufsla & Vifsla"
+   ]
   },
   {
    "id": "b022",
@@ -2597,7 +2929,10 @@
    "category": "Bolle",
    "description": "The blue bowl from the Moomin Classics Collection features The Groke, the misunderstood creature condemned to loneliness by her all-pervading coldness. Seeking warmth, she first puts out a blazing bonfire by sitting on it. The next target is Moomintroll's oil lamp, but she only has to approach it, and it's out.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-the-groke",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Hufsa"
+   ]
   },
   {
    "id": "b023",
@@ -2605,7 +2940,10 @@
    "category": "Bolle",
    "description": "The Muskrat is a philosopher who reads dark, philosophical books and shares his pessimistic views with others. The Muskrat likes to spend time in the Moomin family’s hammock, reading his favourite book. The worst thing he knows is to lose his dignity, which unfortunately happens all too often in the Moominhouse.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-muskrat-beige",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Bisamrotta beige"
+   ]
   },
   {
    "id": "b024",
@@ -2614,7 +2952,10 @@
    "series": "Moomin Classics",
    "description": "The Moomin family's dear friend is a wise thinker who helps the Moomins keep things in order. Unlike the Moomins, Too-Ticky does not hibernate. Instead, she spends her winters at the Bath House. When spring comes, she wakes up Moominvalley with her positive organ. On the violet Tooticky bowl from the Moomin Classics collection, we see Too-ticky playing her instrument in honour of spring – the whole Moomin family has woken up from their hibernation.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-tooticky-violet",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Tooticki"
+   ]
   },
   {
    "id": "b025",
@@ -2623,7 +2964,10 @@
    "series": "Moomin Classics",
    "description": "In the brown Stinky in Action bowl from the Moomin Classics collection, Stinky manages to get Moominmamma's bag back from a playful dog. Even though Stinky is a crook and likes to boast about his mischievous achievements, he is not all bad. This time he is \"an honest thief\", because, according to him, there's never any money in Moominmamma's bag.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-stinky-in-action",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Stinky i aksjon"
+   ]
   },
   {
    "id": "b026",
@@ -2631,7 +2975,10 @@
    "category": "Bolle",
    "description": "The orange Hattivatteners bowl from the Moomin Classics Collection features a herd of these mysterious creatures. Three of them are sitting on chairs enjoying coffee. But don't be fooled that they'd usually be this calm and approachable. These electric creatures roam in large numbers, rarely stopping and are charged by thunderstorms.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-hattifatteners",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Hattifnatt"
+   ]
   },
   {
    "id": "b027",
@@ -2649,7 +2996,10 @@
    "series": "Moomin Classics",
    "description": "In the Hobgoblin Purple bowl from the Moomin Classics collection, the mysterious Hobgoblin rides his black panther through the skies with his cape fluttering. His passion is collecting gems, both big and small. But there is a particular ruby he hasn’t found, the biggest and most beautiful of them all – the King’s Ruby.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-hobgoblin-purple",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Trollmannen"
+   ]
   },
   {
    "id": "b029",
@@ -2658,7 +3008,10 @@
    "series": "Moomin Classics",
    "description": "The enchanting and mystical Ancestor of the Moomins is a small and hairy creature who lives behind a tile stove in the Moominhouse parlour. He only moves in the nighttime and never speaks. When in the story \"Moominland Midwinter\", Moomintroll wakes up in the middle of hibernation, and no one else but the secretive Ancestor is awake in the Moominhouse. One night the Ancestor redecorates the entire Moominhouse by moving things to new spots and turning paintings upside down. In the black Ancestor bowl from the Moomin Classics collection, this tiny creature is on his secretive activities.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-ancestor-black",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Stamfaren"
+   ]
   },
   {
    "id": "b030",
@@ -2666,7 +3019,10 @@
    "category": "Bolle",
    "description": "The Love bowl in beige features a heartwarming illustration of Snorkmaiden and Moomintroll hugging. The two like to play and spend time together, but their relationship is also romantic.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-love-beige",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Kjærlighet beige"
+   ]
   },
   {
    "id": "b031",
@@ -2674,7 +3030,10 @@
    "category": "Bolle",
    "description": "Mymble dreams about finding the love of her life. Often, when there's a new visitor in Moominvalley, she easily gets infatuated – especially to strong characters, whether it's an athlete, police inspector or a profet. In the Mymble bowl from the Moomin Classics Collection, we see Mymble as quite the charmer, dressed in a ballet outfit. Mymble usually tighs her hair up in a bun, but on the backside of the mug, she has let her hair fall freely.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-mymble",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Mymlen"
+   ]
   },
   {
    "id": "b032",
@@ -2682,7 +3041,10 @@
    "category": "Bolle",
    "description": "Mrs Fillyjonk loves things to be clean and orderly. She cleans her house neurotically and is at her best when organising a major cleanup. In the backstory of the Fillyjonk Grey bowl from the Moomin Classics Collection, a psychiatrist manages to \"cure\" Mrs Fillyjonk’s cleaning complex, but not for long. Moominmamma tricks Mrs Fillyjonk to expect visitors, which restores Mrs Fillyjonk's love of cleaning.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-fillyfjonk-grey",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Filifjonka"
+   ]
   },
   {
    "id": "b033",
@@ -2706,7 +3068,10 @@
    "category": "Bolle",
    "description": "The Moomin family cherishes their time together, finding joy in each other's presence- even in quiet moments. The collection is a testimony to what it means to be a family.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-family-time",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Familietid"
+   ]
   },
   {
    "id": "b036",
@@ -2715,7 +3080,10 @@
    "series": "Moomin Classics",
    "description": "Ninny, the invisible child, was ill-treated at a very young age and became unnoticeable. The caretaker took Ninny to Too-ticky who, in turn, took the little girl to the Moomin family. The Moomins welcome Ninny with open arms, and with their love and some time, Ninny’s self-confidence is restored, and she becomes visible again. On the powder-coloured Ninny bowl from the Moomin Classics collection, we can already see Ninny’s tiny paws and legs.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-bowl-15cm-ninny-powder",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Ninni"
+   ]
   },
   {
    "id": "n001",
@@ -2730,7 +3098,10 @@
    ],
    "year": 2026,
    "ongoing": false,
-   "yearEnd": 2026
+   "yearEnd": 2026,
+   "namesNo": [
+    "Bisamrotta"
+   ]
   },
   {
    "id": "n002",
@@ -2757,7 +3128,10 @@
    "nameFi": "Haru, Muumipeikko",
    "year": 2026,
    "ongoing": false,
-   "yearEnd": 2026
+   "yearEnd": 2026,
+   "namesNo": [
+    "Haru Mummitrollet"
+   ]
   },
   {
    "id": "n004",
@@ -2766,7 +3140,10 @@
    "description": "The 12-millilitre mugs are mini-sized reproductions of the beloved Moomin mugs. The Sweetheart collection captures the fun and endearing relationship between Moomintroll and Snorkmaiden.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-mug-sweethearts",
    "source": "moominarabia.com",
-   "nameFi": "Sydänkäpyset"
+   "nameFi": "Sydänkäpyset",
+   "namesNo": [
+    "Kjærester lilla"
+   ]
   },
   {
    "id": "n005",
@@ -2793,7 +3170,10 @@
    "nameFi": "Muumipappa, Harmaa",
    "year": 2026,
    "ongoing": false,
-   "yearEnd": 2026
+   "yearEnd": 2026,
+   "namesNo": [
+    "Mummipappa grå"
+   ]
   },
   {
    "id": "n007",
@@ -2805,7 +3185,10 @@
    "nameFi": "Niiskuneiti, Liila",
    "year": 2026,
    "ongoing": false,
-   "yearEnd": 2026
+   "yearEnd": 2026,
+   "namesNo": [
+    "Snorkfrøken lilla"
+   ]
   },
   {
    "id": "n008",
@@ -2817,7 +3200,10 @@
    "nameFi": "Haru, Niiskuneiti",
    "year": 2026,
    "ongoing": false,
-   "yearEnd": 2026
+   "yearEnd": 2026,
+   "namesNo": [
+    "Haru Snorkfrøken"
+   ]
   },
   {
    "id": "n009",
@@ -2829,7 +3215,10 @@
    "nameFi": "Muumipeikko, Nurmenvihreä",
    "year": 2026,
    "ongoing": false,
-   "yearEnd": 2026
+   "yearEnd": 2026,
+   "namesNo": [
+    "Mummitrollet grønn"
+   ]
   },
   {
    "id": "n010",
@@ -2837,7 +3226,10 @@
    "category": "MiniKopp",
    "description": "The Moomin 80 collection celebrates the values that connect us to the Moomin stories – love, friendship, and acceptance. The collection honors the adventurous trio of Snufkin, Moomintroll, and Little My. Moomin Arabia mini mug, Friends Forever",
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-mug-friends-forever",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Venner for alltid"
+   ]
   },
   {
    "id": "n011",
@@ -2861,7 +3253,10 @@
    ],
    "year": 2026,
    "ongoing": false,
-   "yearEnd": 2026
+   "yearEnd": 2026,
+   "namesNo": [
+    "Mummimamma marmelade"
+   ]
   },
   {
    "id": "n013",
@@ -2873,7 +3268,10 @@
    "nameFi": "Lomakuumetta",
    "year": 2026,
    "ongoing": false,
-   "yearEnd": 2026
+   "yearEnd": 2026,
+   "namesNo": [
+    "Ferieklar"
+   ]
   },
   {
    "id": "n014",
@@ -2885,7 +3283,10 @@
    "nameFi": "Pikku Myy niityllä, Valkoinen",
    "year": 2026,
    "ongoing": false,
-   "yearEnd": 2026
+   "yearEnd": 2026,
+   "namesNo": [
+    "Lille My i engen"
+   ]
   },
   {
    "id": "n015",
@@ -2897,7 +3298,10 @@
    "nameFi": "Perheen parissa",
    "year": 2026,
    "ongoing": false,
-   "yearEnd": 2026
+   "yearEnd": 2026,
+   "namesNo": [
+    "Familietid"
+   ]
   },
   {
    "id": "n016",
@@ -2909,7 +3313,10 @@
    "nameFi": "Lahjana Rakkaus",
    "year": 2026,
    "ongoing": false,
-   "yearEnd": 2026
+   "yearEnd": 2026,
+   "namesNo": [
+    "Kjærlighetsgave"
+   ]
   },
   {
    "id": "p030",
@@ -2917,7 +3324,10 @@
    "category": "Tallerken",
    "description": "The Moomins have never needed an excuse to celebrate! Any day is a reason enough to pop open a bottle, dance on the table, or bake a cake. Perfect for any season and occasion, this festive collection is a joyful tribute to love – where every moment is a gift to cherish. What would you love to celebrate today?",
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-gift-of-love",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Kjærlighetsgave"
+   ]
   },
   {
    "id": "p031",
@@ -2942,7 +3352,10 @@
    "year": 2026,
    "description": "Autumn is receding, and the Moomins are preparing for hibernation. The family needs a lot of hay to sleep in and pine needles to fill up their stomachs before the long rest. The mini plate matches the Moomin's Day 2026 mini mug. Available for a limited time. Add them to your collection!",
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-moomins-day-2026",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Mummidagen 2026"
+   ]
   },
   {
    "id": "p034",
@@ -2951,7 +3364,10 @@
    "year": 2024,
    "description": "Moomintroll and Snorkmaiden have woken up from hibernation and are playing by a stream. On the first day of spring, Snufkin returns to Moominvalley. The mini plate matches the Moomin's Day 2024 mini mug. Add it to your collection! Available for a limited time.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-moomins-day-2024",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Mummidagen 2024"
+   ]
   },
   {
    "id": "p035",
@@ -2960,7 +3376,10 @@
    "year": 2021,
    "description": "Snufkin is returning to Moominvalley from his long travels after winter. Moomintroll and Moominmamma sit on a bridge railing waiting for him. The mini plate matches the Moomin's Day 2021 mini mug. Add it to your collection! Available for a limited time. Add them to your collection!",
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-moomins-day-2021",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Mummidagen 2021"
+   ]
   },
   {
    "id": "p036",
@@ -2969,7 +3388,10 @@
    "year": 2018,
    "description": "Moomintroll has snuggled up in his mother’s arms, pressing his snout against hers. On the rock, they can enjoy a moment of peace, marvelling at the sunset. The mini plate matches the Moomin's Day 2018 mini mug. Available for a limited time. Add them to your collection! Available for a limited time.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-mini-plate-10-5cm-moomins-day-2018",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Mummidagen 2018"
+   ]
   },
   {
    "id": "p037",
@@ -2977,7 +3399,10 @@
    "category": "Tallerken",
    "description": "The Friends Forever ceramics capture the unconventional friendship of Snufkin, Moomintroll, and Little My. Snufkin is a wise philosopher, Moomintroll a kind and caring friend, and Little My a fiery, independent fellow with a sharp tongue! They all share the readiness to embark on adventures with friends.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-friends-forever",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Venner for alltid"
+   ]
   },
   {
    "id": "p038",
@@ -3001,7 +3426,10 @@
    "category": "Tallerken",
    "description": "This summer, we're heading on a holiday escapade, so don’t forget to pack your travel essentials! The Moomins are getting ready for yet another adventure! Before they set off, the Moominhouse is a whirlwind of activity as everyone is packing.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-holiday-rush",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Ferieklar"
+   ]
   },
   {
    "id": "p041",
@@ -3017,7 +3445,10 @@
    "category": "Tallerken",
    "description": "The Sweetheart plate's illustration captures the fun and endearing relationship between the playmates and sweethearts Moomintroll and Snorkmaiden. They remind us that while we may not be perfect, we are always better together!",
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-sweethearts",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Kjærester"
+   ]
   },
   {
    "id": "p043",
@@ -3025,7 +3456,10 @@
    "category": "Tallerken",
    "description": "The Loving Care plate's illustration embodies the spirit of the Moomin family where love and care are extended to all beings in Moominvalley. The illustration shows a heart-warming adventure where a picnic turns into a daring rescue as the Moomins save shipwrecked travelers.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-loving-care",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Omtanke"
+   ]
   },
   {
    "id": "p044",
@@ -3034,7 +3468,10 @@
    "year": 2025,
    "description": "Join the Moomins at the beach for a picnic with the Arabia Moomin Beach Day Seasonal Plate. Here, Moominmamma prepares the picnic, and when Snorkmaiden invites Moomintroll for a dip in the water, he's too busy digging for shells and buttons. Offshore comes Muddler, who decides to join the party. Adapted from author Tove Jansson's original comic strip \"Hosulin kosinta\" from 1959, the plate is illuminated with pastel hues of turquoise, purple and more to bring out the soft and sunny shades of summertime. The limited-edition 2025 seasonal plate is crafted from durable vitro-porcelain, which is microwave, freezer, and dishwasher safe for everyday indulgence.",
    "moreUrl": "https://finnstyle.com/products/arabia-moomin-beach-day-plate-seasonal-2025",
-   "source": "finnstyle.com"
+   "source": "finnstyle.com",
+   "namesNo": [
+    "Stranddag"
+   ]
   },
   {
    "id": "p045",
@@ -3733,7 +4170,10 @@
    "yearEnd": 2024,
    "ongoing": false,
    "moreUrl": "https://finmug.fi/en/products/moomin-plate-berry-season",
-   "source": "finmug.fi (discontinued)"
+   "source": "finmug.fi (discontinued)",
+   "namesNo": [
+    "Bærsesong"
+   ]
   },
   {
    "id": "p091",
@@ -3753,7 +4193,10 @@
    "yearEnd": 2022,
    "ongoing": false,
    "moreUrl": "https://finmug.fi/en/products/muumilautanen-kalassa-202",
-   "source": "finmug.fi (discontinued)"
+   "source": "finmug.fi (discontinued)",
+   "namesNo": [
+    "Fiske"
+   ]
   },
   {
    "id": "p093",
@@ -3813,7 +4256,10 @@
    "yearEnd": 2025,
    "ongoing": false,
    "moreUrl": "https://finmug.fi/en/products/moomin-bowl-ice-swimming",
-   "source": "finmug.fi (discontinued)"
+   "source": "finmug.fi (discontinued)",
+   "namesNo": [
+    "Isbading"
+   ]
   },
   {
    "id": "b062",
@@ -4123,7 +4569,10 @@
    "category": "Tallerken",
    "description": "The Moomin family cherishes their time together, finding joy in each other's presence—even in quiet moments. The collection is a testimony to what it means to be a family.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-plate-19cm-family-time",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Familietid"
+   ]
   },
   {
    "id": "p100",
@@ -4131,7 +4580,10 @@
    "category": "Tallerken",
    "description": "The Love 30 serving plate showcases a sweet encounter between the sweethearts, Moomintroll and Snorkmaiden. The two like to play and spend time together, but their relationship is also romantic.",
    "moreUrl": "https://www.moominarabia.com/products/moomin-serving-plate-30cm-love-30",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Kjærlighet rosa 30 år"
+   ]
   },
   {
    "id": "p101",
@@ -4232,7 +4684,10 @@
    "category": "Bolle",
    "ongoing": true,
    "moreUrl": "https://www.moominarabia.com/products/moomin-serving-bowl-23cm-friends-forever",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Venner for alltid"
+   ]
   },
   {
    "id": "b101",
@@ -4251,7 +4706,10 @@
    "category": "Bolle",
    "ongoing": true,
    "moreUrl": "https://www.moominarabia.com/products/moomin-serving-bowl-23-cm-true-to-its-origins",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Tro mot opprinnelsen"
+   ]
   },
   {
    "id": "k001",
@@ -4417,7 +4875,10 @@
    "category": "Kanne",
    "ongoing": true,
    "moreUrl": "https://www.moominarabia.com/products/moomin-pitcher-1l-friends-forever",
-   "source": "moominarabia.com"
+   "source": "moominarabia.com",
+   "namesNo": [
+    "Venner for alltid"
+   ]
   },
   {
    "id": "k014",
@@ -4431,7 +4892,10 @@
    "year": 2016,
    "ongoing": true,
    "moreUrl": "https://www.moominarabia.com/products/moomin-pitcher-1l-ancestor",
-   "source": "moominarabia.com + finmug.fi"
+   "source": "moominarabia.com + finmug.fi",
+   "namesNo": [
+    "Stamfaren"
+   ]
   },
   {
    "id": "k015",
@@ -4445,7 +4909,10 @@
    "year": 2020,
    "ongoing": true,
    "moreUrl": "https://www.moominarabia.com/products/moomin-pitcher-1l-bath-house",
-   "source": "moominarabia.com + finmug.fi"
+   "source": "moominarabia.com + finmug.fi",
+   "namesNo": [
+    "Badehuset"
+   ]
   },
   {
    "id": "k016",
@@ -4458,7 +4925,10 @@
    "year": 2020,
    "ongoing": true,
    "moreUrl": "https://www.moominarabia.com/products/moomin-pitcher-0-35l-moment-of-twilight",
-   "source": "moominarabia.com + finmug.fi"
+   "source": "moominarabia.com + finmug.fi",
+   "namesNo": [
+    "Skumring"
+   ]
   },
   {
    "id": "k017",
@@ -4471,7 +4941,10 @@
    "year": 2018,
    "ongoing": true,
    "moreUrl": "https://www.moominarabia.com/products/moomin-pitcher-0-35l-afternoon-in-parlor",
-   "source": "moominarabia.com + finmug.fi"
+   "source": "moominarabia.com + finmug.fi",
+   "namesNo": [
+    "I stuen"
+   ]
   },
   {
    "id": "k018",
@@ -4485,7 +4958,10 @@
    "year": 2018,
    "ongoing": true,
    "moreUrl": "https://www.moominarabia.com/products/moomin-pitcher-1l-moominhouse",
-   "source": "moominarabia.com + finmug.fi"
+   "source": "moominarabia.com + finmug.fi",
+   "namesNo": [
+    "Mummihuset"
+   ]
   },
   {
    "id": "k019",
@@ -4499,7 +4975,10 @@
    "year": 2013,
    "ongoing": true,
    "moreUrl": "https://www.moominarabia.com/products/moomin-pitcher-adventure-move-1l",
-   "source": "moominarabia.com + finmug.fi"
+   "source": "moominarabia.com + finmug.fi",
+   "namesNo": [
+    "Mummi flytter"
+   ]
   },
   {
    "id": "p102",
@@ -4521,7 +5000,10 @@
    "yearEnd": 2026,
    "ongoing": false,
    "moreUrl": "https://finmug.fi/en/products/moomin-mini-mugs-moomin-s-day",
-   "source": "finmug.fi"
+   "source": "finmug.fi",
+   "namesNo": [
+    "Mummidagen"
+   ]
   },
   {
    "id": "s002",
@@ -4747,7 +5229,10 @@
    "yearEnd": 2026,
    "ongoing": false,
    "moreUrl": "https://finmug.fi/en/products/mini-moomin-mug-snufkin-green",
-   "source": "finmug.fi"
+   "source": "finmug.fi",
+   "namesNo": [
+    "Snusmumrikken grønn"
+   ]
   },
   {
    "id": "n020",
@@ -4761,7 +5246,10 @@
    "yearEnd": 2026,
    "ongoing": false,
    "moreUrl": "https://finmug.fi/en/products/mini-moomin-mug-love-yellow",
-   "source": "finmug.fi"
+   "source": "finmug.fi",
+   "namesNo": [
+    "Kjærlighet gul"
+   ]
   },
   {
    "id": "n021",
@@ -4775,7 +5263,10 @@
    "yearEnd": 2026,
    "ongoing": false,
    "moreUrl": "https://finmug.fi/en/products/mini-moomin-mug-love-green",
-   "source": "finmug.fi"
+   "source": "finmug.fi",
+   "namesNo": [
+    "Kjærlighet grønn"
+   ]
   },
   {
    "id": "n022",
@@ -4789,7 +5280,10 @@
    "yearEnd": 2026,
    "ongoing": false,
    "moreUrl": "https://finmug.fi/en/products/mini-moomin-mug-love-violet",
-   "source": "finmug.fi"
+   "source": "finmug.fi",
+   "namesNo": [
+    "Kjærlighet lilla"
+   ]
   },
   {
    "id": "n023",
@@ -4803,7 +5297,10 @@
    "yearEnd": 2026,
    "ongoing": false,
    "moreUrl": "https://finmug.fi/en/products/mini-moomin-mug-love-indigo",
-   "source": "finmug.fi"
+   "source": "finmug.fi",
+   "namesNo": [
+    "Kjærlighet indigo"
+   ]
   },
   {
    "id": "n024",
@@ -4817,7 +5314,10 @@
    "yearEnd": 2026,
    "ongoing": false,
    "moreUrl": "https://finmug.fi/en/products/mini-moomin-mug-love-red",
-   "source": "finmug.fi"
+   "source": "finmug.fi",
+   "namesNo": [
+    "Kjærlighet rød"
+   ]
   },
   {
    "id": "n025",
@@ -4831,7 +5331,10 @@
    "yearEnd": 2026,
    "ongoing": false,
    "moreUrl": "https://finmug.fi/en/products/mini-moomin-mug-love-orange",
-   "source": "finmug.fi"
+   "source": "finmug.fi",
+   "namesNo": [
+    "Kjærlighet oransje"
+   ]
   },
   {
    "id": "n026",
@@ -4839,7 +5342,10 @@
    "nameFi": "Hellyys",
    "category": "MiniKopp",
    "moreUrl": "https://finmug.fi/en/products/mini-moomin-mug-loving-care",
-   "source": "finmug.fi"
+   "source": "finmug.fi",
+   "namesNo": [
+    "Omtanke grønn"
+   ]
   },
   {
    "id": "n027",
@@ -5069,7 +5575,10 @@
    "year": 2025,
    "ongoing": true,
    "moreUrl": "https://finmug.fi/en/products/small-moomin-plate-friends-forever-15cm-2025",
-   "source": "finmug.fi"
+   "source": "finmug.fi",
+   "namesNo": [
+    "Venner for alltid"
+   ]
   },
   {
    "id": "p121",

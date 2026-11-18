@@ -476,9 +476,7 @@ internal fun CatalogPickerSheet(catalog: no.mummi.samling.data.Catalog, onPick: 
             var q by remember { mutableStateOf("") }
             SearchField(q, { q = it }, stringResource(R.string.catalog_search), Modifier.padding(bottom = 8.dp))
             val list = remember(q) {
-                catalog.entries.filter { e ->
-                    q.isBlank() || e.name.contains(q.trim(), ignoreCase = true) || e.otherNames.any { it.contains(q.trim(), ignoreCase = true) }
-                }
+                catalog.entries.filter { e -> catalog.matches(e, q) }
             }
             LazyColumn(contentPadding = WindowInsets.navigationBars.asPaddingValues()) {
                 items(list, key = { it.id }) { e ->
