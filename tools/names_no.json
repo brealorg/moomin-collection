@@ -854,5 +854,15 @@
   "m085 Going on Vacation / m092 Evening Swim / m101 Relaxing": "cg.no product titles of 22 cl glasses: \"På Ferie\", \"Kveldsbad\", \"Hvilestund\" (same summer series as Fiske/Hagefest/Sammen glasses) - names likely the motif names, but only seen on glasses, not checked against motifs (cg.no rate-limited).",
   "75 år mugs": "kitchn sells 2020 \"75 år\" versions (Hattifnattene, Hufsa, Lille My, Mummitroll, Stinky, Trollmannen) - no matching separate catalog entries.",
   "Kjærlighet beige 40 cl": "kitchn \"Mummikopp 40 cl Kjærlighet beige\" - no 0.4 l beige Love mug in catalog (only bowl b030)."
+ },
+ "m092": {
+  "no": "Kveldsbad",
+  "source": "https://www.kitchn.no/borddekking/glass/vannglass/moominiittala-mummi-glass-22-cl-kveldsbad/",
+  "note": "glass with the mug's motif: Desert Island comic, summer collection 2019"
+ },
+ "m101": {
+  "no": "Hvilestund",
+  "source": "https://www.tilbords.no/inspirasjon/nyheter/hvilestund/",
+  "note": "'Hvilestund er årets sommerkrus'; algae bloom/Baltic Sea theme = Relaxing 2020"
  }
 }
