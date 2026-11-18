@@ -81,6 +81,9 @@ fun MummiApp() {
     val extraTitle = when (route) {
         Routes.SUGGEST -> R.string.title_suggest
         Routes.SETTINGS -> R.string.title_settings
+        Routes.SETTINGS_PAGE -> backStackEntry?.arguments?.getString("page")
+            ?.let { name -> no.mummi.samling.ui.screens.SettingsPage.entries.firstOrNull { it.name == name }?.title }
+            ?: R.string.title_settings
         Routes.TRASH -> R.string.title_trash
         Routes.REVIEW_TYPES -> R.string.title_review_types
         else -> null
@@ -323,7 +326,13 @@ fun MummiApp() {
                 )
             }
             composable(Routes.SETTINGS) {
-                SettingsScreen(
+                SettingsScreen(onOpenPage = { navController.navigate(Routes.settingsPage(it.name)) })
+            }
+            composable(Routes.SETTINGS_PAGE, arguments = listOf(navArgument("page") { type = NavType.StringType })) { entry ->
+                val page = no.mummi.samling.ui.screens.SettingsPage.entries.firstOrNull { it.name == entry.arguments?.getString("page") }
+                    ?: no.mummi.samling.ui.screens.SettingsPage.Sharing
+                no.mummi.samling.ui.screens.SettingsPageScreen(
+                    page = page,
                     onOpenTrash = { navController.navigate(Routes.TRASH) },
                     onOpenReviewTypes = { navController.navigate(Routes.REVIEW_TYPES) },
                 )

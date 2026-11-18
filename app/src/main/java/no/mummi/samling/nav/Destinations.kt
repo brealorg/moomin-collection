@@ -16,6 +16,8 @@ object Routes {
     const val NEW = "ny?motif={motif}&motifBack={motifBack}&bottom={bottom}&catalog={catalog}&name={name}&type={type}&sticker={sticker}&hangTag={hangTag}&sealed={sealed}&parts={parts}"
     const val SUGGEST = "forslag/{photo}?second={second}&bottom={bottom}&item={item}"
     const val SETTINGS = "innstillinger"
+    const val SETTINGS_PAGE = "innstillinger/{page}"
+    fun settingsPage(page: String) = "innstillinger/$page"
     const val TRASH = "slettet"
     const val REVIEW_TYPES = "gjennomgang-type"
     const val CATALOG_DETAIL = "katalog/{id}"

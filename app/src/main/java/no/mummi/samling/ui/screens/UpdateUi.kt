@@ -51,11 +51,11 @@ private fun UpdateState.Reason.message(): Int = when (this) {
 
 /** The update controls in Settings. */
 @Composable
-fun UpdateSection(updates: UpdateManager) {
+fun UpdateSection(updates: UpdateManager, first: Boolean = false) {
     val state by updates.state.collectAsState()
     val context = LocalContext.current
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        SectionHeader(stringResource(R.string.update_title))
+        SectionHeader(stringResource(R.string.update_title), divider = !first)
         when (val s = state) {
             UpdateState.NotConfigured -> Text(stringResource(R.string.update_not_configured), style = MaterialTheme.typography.bodyMedium)
             UpdateState.Idle -> OutlinedButton(onClick = { updates.check() }) { Text(stringResource(R.string.update_check)) }

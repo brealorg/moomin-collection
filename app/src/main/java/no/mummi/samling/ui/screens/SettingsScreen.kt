@@ -1,5 +1,12 @@
 package no.mummi.samling.ui.screens
 
+import androidx.compose.foundation.clickable
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.Backup
+import androidx.compose.material.icons.rounded.Group
+import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -71,28 +78,247 @@ import no.mummi.samling.data.ListPictures
 import no.mummi.samling.ui.MummiViewModelFactory
 import no.mummi.samling.ui.SettingsViewModel
 
-@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
-@Composable
-fun SettingsScreen(onOpenTrash: () -> Unit, onOpenReviewTypes: () -> Unit) {
-    val vm: SettingsViewModel = viewModel(factory = MummiViewModelFactory)
-    val hasKey by vm.settings.hasKey.collectAsState()
-    val hasOwnKey by vm.settings.hasOwnKey.collectAsState()
-    val model by vm.settings.model.collectAsState()
-    val keyHint by vm.settings.keyHint.collectAsState()
-    val language by vm.settings.language.collectAsState()
-    val userName by vm.settings.userName.collectAsState()
-    val listPictures by vm.settings.listPictures.collectAsState()
-    val colors by vm.settings.colors.collectAsState()
-    val appearance by vm.settings.appearance.collectAsState()
-    var key by remember { mutableStateOf("") }
-    var editing by remember { mutableStateOf(false) }
-    val context = LocalContext.current
+/** The pages of Settings, each a row on the first page (Android's own Settings work the same way). */
+enum class SettingsPage(@androidx.annotation.StringRes val title: Int, val icon: androidx.compose.ui.graphics.vector.ImageVector) {
+    Sharing(R.string.settings_page_sharing, Icons.Rounded.Group),
+    Appearance(R.string.settings_page_appearance, Icons.Rounded.Palette),
+    Backup(R.string.settings_page_backup, Icons.Rounded.Backup),
+    Catalog(R.string.settings_page_catalog, Icons.AutoMirrored.Rounded.MenuBook),
+    Ai(R.string.settings_page_ai, Icons.Rounded.AutoAwesome),
+}
 
+/** The first page: one row per [SettingsPage], with a line saying what is set there now; app updates at the bottom. */
+@Composable
+fun SettingsScreen(onOpenPage: (SettingsPage) -> Unit) {
+    val vm: SettingsViewModel = viewModel(factory = MummiViewModelFactory)
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+        SettingsPage.entries.forEach { page ->
+            ListItem(
+                modifier = Modifier.clickable { onOpenPage(page) },
+                leadingContent = { Icon(page.icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
+                headlineContent = { Text(stringResource(page.title)) },
+                supportingContent = { Text(pageSummary(vm, page), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
+            )
+        }
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            UpdateSection(vm.updates)
+            VersionLine()
+        }
+    }
+}
+
+@Composable
+private fun pageSummary(vm: SettingsViewModel, page: SettingsPage): String {
+    val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
+    fun date(ms: Long) = java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM, locale).format(java.util.Date(ms))
+    return when (page) {
+        SettingsPage.Sharing -> {
+            val state by vm.sharing.state.collectAsState()
+            val name by vm.settings.userName.collectAsState()
+            listOfNotNull(
+                name?.takeIf { it.isNotBlank() },
+                stringResource(
+                    when (state) {
+                        is SharingState.Active -> R.string.settings_sum_shared
+                        SharingState.NotAvailable -> R.string.settings_sum_sharing_unavailable
+                        else -> R.string.settings_sum_not_shared
+                    }
+                ),
+            ).joinToString(" · ")
+        }
+        SettingsPage.Appearance -> {
+            val colors by vm.settings.colors.collectAsState()
+            val appearance by vm.settings.appearance.collectAsState()
+            val language by vm.settings.language.collectAsState()
+            listOf(stringResource(colors.label()), stringResource(appearance.label()), stringResource(language.label())).joinToString(" · ")
+        }
+        SettingsPage.Backup -> {
+            val auto by vm.auto.collectAsState()
+            when {
+                auto.folderName == null -> stringResource(R.string.settings_sum_backup_off)
+                auto.failed -> stringResource(R.string.auto_backup_failed)
+                auto.lastOkAt > 0 -> stringResource(R.string.settings_sum_backup_last, date(auto.lastOkAt))
+                else -> stringResource(R.string.auto_backup_none_yet)
+            }
+        }
+        SettingsPage.Catalog -> {
+            val state by vm.catalogUpdate.collectAsState()
+            if (state.lastCheck > 0) stringResource(R.string.settings_sum_catalog_checked, date(state.lastCheck))
+            else stringResource(R.string.settings_sum_catalog_never)
+        }
+        SettingsPage.Ai -> {
+            val model by vm.settings.model.collectAsState()
+            val tick by vm.settings.budgetTick.collectAsState()
+            val used = remember(tick) { vm.settings.budget.used }
+            stringResource(model.label()) + " · " + stringResource(R.string.settings_limit_used, used)
+        }
+    }
+}
+
+/** One page of Settings. */
+@Composable
+fun SettingsPageScreen(page: SettingsPage, onOpenTrash: () -> Unit, onOpenReviewTypes: () -> Unit) {
+    val vm: SettingsViewModel = viewModel(factory = MummiViewModelFactory)
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        SectionHeader(stringResource(R.string.settings_key_title), divider = false)
+        when (page) {
+            SettingsPage.Sharing -> {
+                NameSection(vm)
+                SharingSection(vm)
+            }
+            SettingsPage.Appearance -> AppearanceSections(vm)
+            SettingsPage.Backup -> {
+                BackupSection(vm, first = true)
+                NavRow(R.string.settings_trash, R.string.settings_trash_hint, onOpenTrash)
+            }
+            SettingsPage.Catalog -> {
+                CatalogUpdateSection(vm, first = true)
+                HorizontalDivider()
+                NavRow(R.string.settings_review_types, R.string.settings_review_types_hint, onOpenReviewTypes)
+            }
+            SettingsPage.Ai -> {
+                ModelSection(vm)
+                LimitSection(vm)
+                ApiKeySection(vm)
+            }
+        }
+    }
+}
+
+/** A row that opens another screen. */
+@Composable
+private fun NavRow(title: Int, hint: Int, onClick: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 56.dp).selectable(selected = false, role = Role.Button, onClick = onClick),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(title), style = MaterialTheme.typography.bodyLarge)
+            Text(stringResource(hint), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null)
+    }
+}
+
+@Composable
+private fun NameSection(vm: SettingsViewModel) {
+    val userName by vm.settings.userName.collectAsState()
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        SectionHeader(stringResource(R.string.settings_name_title), divider = false)
+        Text(stringResource(R.string.settings_name_help), style = MaterialTheme.typography.bodyMedium)
+        OutlinedTextField(
+            value = userName.orEmpty(),
+            onValueChange = { vm.settings.setUserName(it) },
+            label = { Text(stringResource(R.string.settings_name_label)) },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth(),
+        )
+
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
+@Composable
+private fun AppearanceSections(vm: SettingsViewModel) {
+    val language by vm.settings.language.collectAsState()
+    val listPictures by vm.settings.listPictures.collectAsState()
+    val colors by vm.settings.colors.collectAsState()
+    val appearance by vm.settings.appearance.collectAsState()
+    val context = LocalContext.current
+        SectionHeader(stringResource(R.string.settings_colors_title), divider = false)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            AppColors.entries.forEach { c ->
+                FilterChip(
+                    selected = colors == c,
+                    onClick = { vm.settings.setColors(c) },
+                    label = { Text(stringResource(c.label())) },
+                    leadingIcon = c.swatch()?.let { color ->
+                        { Box(Modifier.size(16.dp).background(color, CircleShape)) }
+                    },
+                )
+            }
+        }
+        SectionHeader(stringResource(R.string.settings_appearance_title))
+        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+            Appearance.entries.forEachIndexed { i, a ->
+                SegmentedButton(
+                    selected = appearance == a,
+                    onClick = { vm.settings.setAppearance(a) },
+                    shape = SegmentedButtonDefaults.itemShape(i, Appearance.entries.size),
+                ) { Text(stringResource(a.label())) }
+            }
+        }
+
+        SectionHeader(stringResource(R.string.settings_language_title))
+        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+            AppLanguage.entries.forEachIndexed { i, lang ->
+                SegmentedButton(
+                    selected = language == lang,
+                    onClick = {
+                        if (language != lang) {
+                            vm.settings.setLanguage(lang)
+                            (context as? Activity)?.recreate()   // reload strings in the new language
+                        }
+                    },
+                    shape = SegmentedButtonDefaults.itemShape(i, AppLanguage.entries.size),
+                ) { Text(stringResource(lang.label())) }
+            }
+        }
+
+        SectionHeader(stringResource(R.string.settings_pictures_title))
+        Text(stringResource(R.string.settings_pictures_help), style = MaterialTheme.typography.bodyMedium)
+        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+            ListPictures.entries.forEachIndexed { i, p ->
+                SegmentedButton(
+                    selected = listPictures == p,
+                    onClick = { vm.settings.setListPictures(p) },
+                    shape = SegmentedButtonDefaults.itemShape(i, ListPictures.entries.size),
+                ) { Text(stringResource(if (p == ListPictures.Own) R.string.pictures_own else R.string.pictures_catalog)) }
+            }
+        }
+
+}
+
+@Composable
+private fun ModelSection(vm: SettingsViewModel) {
+    val model by vm.settings.model.collectAsState()
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        SectionHeader(stringResource(R.string.settings_model_title), divider = false)
+        Text(stringResource(R.string.settings_model_help), style = MaterialTheme.typography.bodyMedium)
+        Column(Modifier.selectableGroup()) {
+            AiModel.entries.forEach { m ->
+                ListItem(
+                    modifier = Modifier.selectable(selected = model == m, role = Role.RadioButton) { vm.settings.setModel(m) },
+                    leadingContent = { RadioButton(selected = model == m, onClick = null) },
+                    headlineContent = { Text(stringResource(m.label())) },
+                    supportingContent = { Text(stringResource(m.hint())) },
+                )
+            }
+        }
+        val rec by vm.recognition.collectAsState()
+        if (rec.total > 0) {
+            Text(
+                stringResource(R.string.recognition_stats, rec.first, rec.total, rec.other, rec.none),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+/** The Claude API key: the app has one built in, so this is only for using your own. */
+@Composable
+private fun ApiKeySection(vm: SettingsViewModel) {
+    val hasKey by vm.settings.hasKey.collectAsState()
+    val hasOwnKey by vm.settings.hasOwnKey.collectAsState()
+    val keyHint by vm.settings.keyHint.collectAsState()
+    var key by remember { mutableStateOf("") }
+    var editing by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        SectionHeader(stringResource(R.string.settings_key_title))
         Text(stringResource(R.string.settings_key_help), style = MaterialTheme.typography.bodyMedium)
 
         if (!hasOwnKey && vm.settings.hasBuiltInKey && !editing) {
@@ -181,135 +407,14 @@ fun SettingsScreen(onOpenTrash: () -> Unit, onOpenReviewTypes: () -> Unit) {
             }
         }
 
-        SharingSection(vm)
-
-        BackupSection(vm)
-
-        Row(
-            Modifier.fillMaxWidth().heightIn(min = 56.dp).selectable(selected = false, role = Role.Button, onClick = onOpenTrash),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.settings_trash), style = MaterialTheme.typography.bodyLarge)
-                Text(
-                    stringResource(R.string.settings_trash_hint),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null)
-        }
-
-        Row(
-            Modifier.fillMaxWidth().heightIn(min = 56.dp).selectable(selected = false, role = Role.Button, onClick = onOpenReviewTypes),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.settings_review_types), style = MaterialTheme.typography.bodyLarge)
-                Text(
-                    stringResource(R.string.settings_review_types_hint),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null)
-        }
-
-        SectionHeader(stringResource(R.string.settings_colors_title))
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            AppColors.entries.forEach { c ->
-                FilterChip(
-                    selected = colors == c,
-                    onClick = { vm.settings.setColors(c) },
-                    label = { Text(stringResource(c.label())) },
-                    leadingIcon = c.swatch()?.let { color ->
-                        { Box(Modifier.size(16.dp).background(color, CircleShape)) }
-                    },
-                )
-            }
-        }
-        SectionHeader(stringResource(R.string.settings_appearance_title))
-        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-            Appearance.entries.forEachIndexed { i, a ->
-                SegmentedButton(
-                    selected = appearance == a,
-                    onClick = { vm.settings.setAppearance(a) },
-                    shape = SegmentedButtonDefaults.itemShape(i, Appearance.entries.size),
-                ) { Text(stringResource(a.label())) }
-            }
-        }
-
-        SectionHeader(stringResource(R.string.settings_name_title))
-        Text(stringResource(R.string.settings_name_help), style = MaterialTheme.typography.bodyMedium)
-        OutlinedTextField(
-            value = userName.orEmpty(),
-            onValueChange = { vm.settings.setUserName(it) },
-            label = { Text(stringResource(R.string.settings_name_label)) },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth(),
-        )
-
-        SectionHeader(stringResource(R.string.settings_pictures_title))
-        Text(stringResource(R.string.settings_pictures_help), style = MaterialTheme.typography.bodyMedium)
-        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-            ListPictures.entries.forEachIndexed { i, p ->
-                SegmentedButton(
-                    selected = listPictures == p,
-                    onClick = { vm.settings.setListPictures(p) },
-                    shape = SegmentedButtonDefaults.itemShape(i, ListPictures.entries.size),
-                ) { Text(stringResource(if (p == ListPictures.Own) R.string.pictures_own else R.string.pictures_catalog)) }
-            }
-        }
-
-        SectionHeader(stringResource(R.string.settings_language_title))
-        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-            AppLanguage.entries.forEachIndexed { i, lang ->
-                SegmentedButton(
-                    selected = language == lang,
-                    onClick = {
-                        if (language != lang) {
-                            vm.settings.setLanguage(lang)
-                            (context as? Activity)?.recreate()   // reload strings in the new language
-                        }
-                    },
-                    shape = SegmentedButtonDefaults.itemShape(i, AppLanguage.entries.size),
-                ) { Text(stringResource(lang.label())) }
-            }
-        }
-
-        LimitSection(vm)
-
-        SectionHeader(stringResource(R.string.settings_model_title))
-        Text(stringResource(R.string.settings_model_help), style = MaterialTheme.typography.bodyMedium)
-        Column(Modifier.selectableGroup()) {
-            AiModel.entries.forEach { m ->
-                ListItem(
-                    modifier = Modifier.selectable(selected = model == m, role = Role.RadioButton) { vm.settings.setModel(m) },
-                    leadingContent = { RadioButton(selected = model == m, onClick = null) },
-                    headlineContent = { Text(stringResource(m.label())) },
-                    supportingContent = { Text(stringResource(m.hint())) },
-                )
-            }
-        }
-        val rec by vm.recognition.collectAsState()
-        if (rec.total > 0) {
-            Text(
-                stringResource(R.string.recognition_stats, rec.first, rec.total, rec.other, rec.none),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        CatalogUpdateSection(vm)
-        UpdateSection(vm.updates)
-        VersionLine()
     }
 }
 
 /** The weekly look at Moomin Arabia's shop: when it last ran, what it found, and a button to look now. */
 @Composable
-private fun CatalogUpdateSection(vm: no.mummi.samling.ui.SettingsViewModel) {
+private fun CatalogUpdateSection(vm: no.mummi.samling.ui.SettingsViewModel, first: Boolean = false) {
     val state by vm.catalogUpdate.collectAsState()
-    SectionHeader(stringResource(R.string.catalog_updates_title))
+    SectionHeader(stringResource(R.string.catalog_updates_title), divider = !first)
     Text(stringResource(R.string.catalog_updates_help), style = MaterialTheme.typography.bodyMedium)
     when {
         state.checking -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -374,7 +479,7 @@ private fun AiModel.label(): Int = when (this) {
 }
 
 @Composable
-private fun BackupSection(vm: SettingsViewModel) {
+private fun BackupSection(vm: SettingsViewModel, first: Boolean = false) {
     val context = LocalContext.current
     val resources = androidx.compose.ui.platform.LocalResources.current
     val busy by vm.busy.collectAsState()
@@ -408,7 +513,7 @@ private fun BackupSection(vm: SettingsViewModel) {
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        SectionHeader(stringResource(R.string.backup_title))
+        SectionHeader(stringResource(R.string.backup_title), divider = !first)
         Text(stringResource(R.string.backup_help), style = MaterialTheme.typography.bodyMedium)
         Button(onClick = { exportZip.launch("moomin-collection-$stamp.zip") }, enabled = !busy) {
             Text(stringResource(R.string.backup_export))
@@ -495,16 +600,20 @@ private fun LimitSection(vm: SettingsViewModel) {
 }
 
 @Composable
-private fun VersionLine() {
+private fun versionText(): String {
     val context = LocalContext.current
-    val text = remember {
+    return remember {
         runCatching {
             val info = context.packageManager.getPackageInfo(context.packageName, 0)
             val code = if (android.os.Build.VERSION.SDK_INT >= 28) info.longVersionCode else @Suppress("DEPRECATION") info.versionCode.toLong()
             "${info.versionName} ($code)"
         }.getOrDefault("?")
     }
-    Text(stringResource(R.string.settings_version, text), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+@Composable
+private fun VersionLine() {
+    Text(stringResource(R.string.settings_version, versionText()), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 @Composable
