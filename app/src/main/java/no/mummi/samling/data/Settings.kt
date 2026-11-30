@@ -33,6 +33,9 @@ enum class ListPictures { Own, Catalog }
 /** How the collection is laid out on the front page. */
 enum class ViewMode { Grid, List, Gallery }
 
+/** Order of the Collection list: name A–Z, newest added first, or oldest year first. */
+enum class CollectionSort { Name, RecentlyAdded, Year }
+
 /**
  * [bundledKey] is a key shipped inside the app (assets/api-key.txt, not in the repository). The user's own
  * key, if saved, takes precedence; without either, AI features report "no key".
@@ -107,6 +110,12 @@ class Settings(context: Context, private val secrets: SecretStore, private val b
         prefs.edit().putString("view_mode", mode.name).apply()
         _viewMode.value = mode
     }
+
+    private val _collectionSort = MutableStateFlow(
+        runCatching { CollectionSort.valueOf(prefs.getString("collection_sort", null) ?: "") }.getOrDefault(CollectionSort.Name)
+    )
+    val collectionSort: StateFlow<CollectionSort> = _collectionSort
+    fun setCollectionSort(sort: CollectionSort) { prefs.edit().putString("collection_sort", sort.name).apply(); _collectionSort.value = sort }
 
     private val _userName = MutableStateFlow(prefs.getString("user_name", null)?.takeIf { it.isNotBlank() })
     /** The person using this phone; stamped on items they add so a shared collection shows who added what. */

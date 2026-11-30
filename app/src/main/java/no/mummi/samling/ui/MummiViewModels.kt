@@ -36,6 +36,7 @@ import no.mummi.samling.data.buildGroups
 import no.mummi.samling.data.MarketChange
 import no.mummi.samling.data.marketChange
 import no.mummi.samling.data.Settings
+import no.mummi.samling.data.CollectionSort
 import no.mummi.samling.R
 import no.mummi.samling.data.Category
 import no.mummi.samling.data.yearsText
@@ -54,7 +55,7 @@ import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.CreationExtras.Key
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
 
-enum class CollectionFilter { Alle, Kopper, Mini, Boller, Tallerkener, Kanner, Sett, Sesong, Annet }
+enum class CollectionFilter { Alle, Kopper, Mini, Boller, Tallerkener, Kanner, Sett, Sesong, Annet, IkkeKoblet }
 
 class CollectionViewModel(
     repo: CollectionRepository,
@@ -93,7 +94,7 @@ class CollectionViewModel(
      * row, so the four mini mugs of a set appear among the mini mugs; "All" and "Sets" keep the set as one row.
      */
     val items: StateFlow<List<CollectionRow>?> =
-        combine(repo.collection(), query, filter) { all, q, f ->
+        combine(repo.collection(), query, filter, settings.collectionSort) { all, q, f, sort ->
             // the item's own words plus every name of the catalog entries it (or a piece in it) is linked to,
             // so "Ferieklar" or "Lomakuumetta" finds the Holiday Rush mug
             fun catalogTexts(vararg ids: String?) = ids.flatMap { id -> catalog.find(id)?.let(catalog::searchTexts).orEmpty() }
@@ -112,6 +113,7 @@ class CollectionViewModel(
                     CollectionFilter.Alle -> true
                     CollectionFilter.Sesong -> item.season != null
                     CollectionFilter.Sett -> item.category == Category.Sett
+                    CollectionFilter.IkkeKoblet -> isUnmatched(item)
                     else -> item.category == kind
                 }
                 val parts = item.setParts()
@@ -134,8 +136,29 @@ class CollectionViewModel(
                         }
                     }
                 }
+            }.let { rows ->
+                // the list comes from the database sorted by name; sortedBy keeps that order among equal keys
+                when (sort) {
+                    CollectionSort.Name -> rows
+                    CollectionSort.RecentlyAdded -> rows.sortedByDescending { it.item.createdAt }
+                    // oldest first; items without a known year go last
+                    CollectionSort.Year -> rows.sortedBy { firstYear(it.item) ?: Int.MAX_VALUE }
+                }
             }
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    /** The first year the item was made: the catalog's start year when linked, else the year the user entered. */
+    private fun firstYear(item: CollectionItem): Int? = catalog.find(item.catalogId)?.year ?: item.year
+
+    /**
+     * Not linked to anything in the catalog, so it has no catalog picture or facts. A set counts as matched when it
+     * is linked itself or every piece in it is.
+     */
+    private fun isUnmatched(item: CollectionItem): Boolean {
+        if (catalog.find(item.catalogId) != null) return false
+        val parts = item.setParts()
+        return parts.isEmpty() || parts.any { catalog.find(it.catalogId) == null }
+    }
 }
 
 /**

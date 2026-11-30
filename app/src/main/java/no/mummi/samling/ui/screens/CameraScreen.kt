@@ -34,6 +34,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.FlipCameraAndroid
 import androidx.compose.material.icons.rounded.PhotoLibrary
+import androidx.compose.material.icons.rounded.Check
+import android.media.MediaActionSound
+import android.view.HapticFeedbackConstants
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.material3.Button
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.mutableStateMapOf
@@ -119,6 +124,9 @@ private fun CameraContent(
     val taken = remember { mutableStateMapOf<PhotoKind, String>() }
     var lens by remember { mutableIntStateOf(CameraSelector.LENS_FACING_BACK) }
     var busy by remember { mutableStateOf(false) }
+    val view = LocalView.current
+    val shutter = remember { MediaActionSound().apply { load(MediaActionSound.SHUTTER_CLICK) } }
+    DisposableEffect(shutter) { onDispose { shutter.release() } }
     var surfaceRequest by remember { mutableStateOf<SurfaceRequest?>(null) }
     val preview = remember { Preview.Builder().build().apply { setSurfaceProvider { surfaceRequest = it } } }
     val imageCapture = remember {
@@ -169,6 +177,11 @@ private fun CameraContent(
     fun capture() {
         if (busy) return
         busy = true
+        // the phone's own shutter click and a short tick, so it is clear the photo was taken
+        shutter.play(MediaActionSound.SHUTTER_CLICK)
+        view.performHapticFeedback(
+            if (android.os.Build.VERSION.SDK_INT >= 30) HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.KEYBOARD_TAP
+        )
         val tmp = File.createTempFile("capture", ".jpg", context.cacheDir)
         imageCapture.takePicture(
             ImageCapture.OutputFileOptions.Builder(tmp).build(),
@@ -226,6 +239,10 @@ private fun CameraContent(
                     selected = kind == k,
                     onClick = { kind = k },
                     shape = SegmentedButtonDefaults.itemShape(index, PhotoKind.entries.size),
+                    // The check mark means "photo taken", not "selected": the side being taken shows only by its colour.
+                    icon = {
+                        if (guided && k in taken) Icon(Icons.Rounded.Check, contentDescription = null, Modifier.size(SegmentedButtonDefaults.IconSize))
+                    },
                 ) {
                     Text(
                         stringResource(
@@ -234,7 +251,7 @@ private fun CameraContent(
                                 PhotoKind.MotifBack -> R.string.kind_motif_back
                                 PhotoKind.Bottom -> R.string.kind_bottom
                             }
-                        ) + if (guided && k in taken) " ✓" else "",
+                        ),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )

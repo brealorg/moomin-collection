@@ -59,6 +59,18 @@
     <string name="filter_boller">Bowls</string>
     <string name="filter_sesong">Seasonal</string>
     <string name="filter_annet">Other</string>
+    <string name="filter_unmatched">Not matched</string>
+    <plurals name="collection_count">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+    <string name="sort_label">Sort</string>
+    <string name="sort_name">Name A–Z</string>
+    <string name="sort_recent">Recently added</string>
+    <string name="sort_year">Year</string>
+    <string name="collection_added">Added %1$s</string>
+    <string name="empty_all_matched">Everything is matched</string>
+    <string name="empty_all_matched_hint">Every item is linked to the catalog.</string>
     <string name="filter_kanner">Jugs</string>
     <string name="filter_sett">Sets</string>
     <string name="empty_collection">Your collection is empty</string>

@@ -59,6 +59,18 @@
     <string name="filter_boller">Boller</string>
     <string name="filter_sesong">Sesong</string>
     <string name="filter_annet">Annet</string>
+    <string name="filter_unmatched">Ikke koblet</string>
+    <plurals name="collection_count">
+        <item quantity="one">%1$d ting</item>
+        <item quantity="other">%1$d ting</item>
+    </plurals>
+    <string name="sort_label">Sorter</string>
+    <string name="sort_name">Navn A–Å</string>
+    <string name="sort_recent">Nylig lagt til</string>
+    <string name="sort_year">År</string>
+    <string name="collection_added">Lagt til %1$s</string>
+    <string name="empty_all_matched">Alt er koblet</string>
+    <string name="empty_all_matched_hint">Alle tingene er koblet til katalogen.</string>
     <string name="filter_kanner">Kanner</string>
     <string name="filter_sett">Sett</string>
     <string name="empty_collection">Samlingen er tom</string>
