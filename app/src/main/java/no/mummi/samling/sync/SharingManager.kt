@@ -121,7 +121,8 @@ class SharingManager(
                 val s = CoroutineScope(SupervisorJob() + Dispatchers.Default + handler)
                 engineScope = s
                 val e = SyncEngine(
-                    store, photoDir, FirestoreRemote(db, id), s, PrefsSyncedPhotos(id),
+                    store, photoDir, FirestoreRemote(db, id), s, PrefsSyncedIds("synced_photos_$id"),
+                    syncedPoints = PrefsSyncedIds("synced_points_$id"),
                     onRemoteActivity = { _lastActivity.value = System.currentTimeMillis() },
                     onStopped = { t ->
                         Log.w(TAG, "Sharing stopped", t)
@@ -149,12 +150,13 @@ class SharingManager(
             APP_NAME,
         )
 
-    /** Photos already in the shared copy, kept per shared collection so they are uploaded once. */
-    private inner class PrefsSyncedPhotos(id: String) : SyncedPhotos {
-        private val key = "synced_photos_$id"
+    /** Photos or price estimates already in the shared copy, kept per shared collection so they are sent once. */
+    private inner class PrefsSyncedIds(private val key: String) : SyncedIds {
         override fun contains(name: String) = prefs.getStringSet(key, emptySet())!!.contains(name)
-        override fun add(name: String) {
-            synchronized(this) { prefs.edit().putStringSet(key, prefs.getStringSet(key, emptySet())!! + name).apply() }
+        override fun add(name: String) = addAll(listOf(name))
+        override fun addAll(names: Collection<String>) {
+            if (names.isEmpty()) return
+            synchronized(this) { prefs.edit().putStringSet(key, prefs.getStringSet(key, emptySet())!! + names).apply() }
         }
     }
 

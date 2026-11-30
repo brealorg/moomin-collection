@@ -40,6 +40,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.foundation.background
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -133,7 +135,8 @@ private fun Content(item: CollectionItem, vm: DetailViewModel, onRecognize: (Col
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             item.addedBy?.let { who ->
-                val date = remember(item.createdAt) { java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM).format(java.util.Date(item.createdAt)) }
+                val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
+                val date = remember(item.createdAt, locale) { java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM, locale).format(java.util.Date(item.createdAt)) }
                 Text(
                     stringResource(R.string.added_by, who, date),
                     style = MaterialTheme.typography.bodyMedium,
@@ -234,13 +237,15 @@ private data class PhotoSlide(val name: String?, val catalogUri: String?, val la
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun PhotoCarousel(item: CollectionItem, catalogImage: String?) {
-    // Own photos first; the bundled catalog picture comes last as a reference.
-    val photos = listOfNotNull(
+    // The bundled catalog picture comes first or last, following the "Pictures" setting; own photos are always there.
+    val pictures by (LocalContext.current.applicationContext as no.mummi.samling.MummiApplication).settings.listPictures.collectAsState()
+    val own = listOfNotNull(
         item.motifPhotoPath?.let { it to R.string.photo_motif },
         item.motifBackPhotoPath?.let { it to R.string.photo_motif_back },
         item.bottomPhotoPath?.let { it to R.string.photo_bottom },
-    ).map { (name, label) -> PhotoSlide(name, null, label) } +
-        listOfNotNull(catalogImage?.let { PhotoSlide(null, it, R.string.photo_catalog) })
+    ).map { (name, label) -> PhotoSlide(name, null, label) }
+    val reference = listOfNotNull(catalogImage?.let { PhotoSlide(null, it, R.string.photo_catalog) })
+    val photos = if (pictures == no.mummi.samling.data.ListPictures.Catalog) reference + own else own + reference
     if (photos.isEmpty()) return
     var viewing by remember { mutableStateOf<Int?>(null) }
     viewing?.let { start ->
@@ -254,12 +259,15 @@ private fun PhotoCarousel(item: CollectionItem, catalogImage: String?) {
         modifier = Modifier.fillMaxWidth().height(280.dp).padding(bottom = 16.dp),
     ) { index ->
         val slide = photos[index]
-        AsyncImage(
-            model = slide.catalogUri ?: rememberPhotoFile(slide.name),
-            contentDescription = stringResource(slide.label),
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize().maskClip(MaterialTheme.shapes.extraLarge).clickable { viewing = index },
-        )
+        val shape = Modifier.fillMaxSize().maskClip(MaterialTheme.shapes.extraLarge).clickable { viewing = index }
+        if (slide.catalogUri != null) {
+            // Product shots on white: shown whole, so the handle is not cut off.
+            androidx.compose.foundation.layout.Box(shape.background(androidx.compose.ui.graphics.Color.White)) {
+                AsyncImage(slide.catalogUri, stringResource(slide.label), Modifier.fillMaxSize().padding(12.dp), contentScale = ContentScale.Fit)
+            }
+        } else {
+            AsyncImage(rememberPhotoFile(slide.name), stringResource(slide.label), shape, contentScale = ContentScale.Crop)
+        }
     }
 }
 

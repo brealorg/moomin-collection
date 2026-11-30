@@ -33,7 +33,7 @@ fun LineChart(points: List<Pair<Long, Long>>, description: String, modifier: Mod
     val line = MaterialTheme.colorScheme.primary
     val grid = MaterialTheme.colorScheme.outlineVariant
     val nf = NumberFormat.getIntegerInstance()
-    val df = DateFormat.getDateInstance(DateFormat.SHORT)
+    val df = DateFormat.getDateInstance(DateFormat.SHORT, androidx.compose.ui.platform.LocalConfiguration.current.locales[0])
     val minV = points.minOf { it.second }; val maxV = points.maxOf { it.second }
     val minT = points.first().first; val maxT = points.last().first
 

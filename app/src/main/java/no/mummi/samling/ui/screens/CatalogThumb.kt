@@ -11,6 +11,11 @@ import androidx.compose.material.icons.rounded.Coffee
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.LocalContext
+import no.mummi.samling.MummiApplication
+import no.mummi.samling.data.ListPictures
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -25,13 +30,14 @@ import no.mummi.samling.ui.rememberPhotoFile
 val ThumbSize: Dp = 72.dp
 
 /**
- * Picture for a catalog entry: the user's own photo if they have the item, otherwise the bundled
- * catalog picture, otherwise a cup icon.
+ * Picture for a catalog entry: with "Catalog pictures" (the default) the bundled catalog picture, and the user's own
+ * photo only where there is none; with "My photos" the own photo first. Otherwise a cup icon.
  */
 @Composable
 fun CatalogThumb(catalog: Catalog, catalogId: String?, ownPhoto: String?, size: Dp = ThumbSize, modifier: Modifier = Modifier) {
-    val own = rememberPhotoFile(ownPhoto)
     val bundled = catalogId?.let(catalog::imageUri)
+    val pictures by (LocalContext.current.applicationContext as MummiApplication).settings.listPictures.collectAsState()
+    val own = rememberPhotoFile(ownPhoto).takeUnless { pictures == ListPictures.Catalog && bundled != null }
     val model: Any? = own ?: bundled
     Box(
         modifier.size(size).clip(MaterialTheme.shapes.medium)

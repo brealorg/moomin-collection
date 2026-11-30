@@ -39,5 +39,6 @@ Faste regler for alt arbeid i dette prosjektet. Les også `SPEC.md` før du gjø
   Eieren har bestemt (2026-11-09) at katalogdata og bilder gjerne kan hentes automatisk fra nettsteder.
 - Korte beskrivelser og lenker fra moomin.com-guiden kan vises på katalogsiden (samme vilkår: privat bruk,
   ikke til distribusjon).
-- Bildene i samlingen er brukerens egne foto, og de vises alltid foran katalogbildene.
+- Bildene i samlingen er brukerens egne foto. I listene vises katalogbildet der det finnes (eierens valg, 2026-11-30);
+  innstillingen «Bilder i samlingen» kan sette egne foto først. Detaljsiden viser alltid begge.
 - Fakta om koppene (navn, år, designer, stempel) er greit å bruke i katalogen.

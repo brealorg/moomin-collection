@@ -28,6 +28,7 @@ private class FakeCloud {
     val points = LinkedHashMap<String, PricePoint>()
     val photos = HashMap<String, ByteArray>()
     var refusedWrites = 0
+    var pointPushes = 0
     private val listeners = mutableListOf<(RemoteEvent) -> Unit>()
 
     fun remote() = object : SyncRemote {
@@ -51,6 +52,7 @@ private class FakeCloud {
             listeners.toList().forEach { it(RemoteEvent.ItemChanged(item)) }
         }
         override fun push(point: PricePoint) {
+            pointPushes++
             if (points.putIfAbsent(point.id, point) == null) listeners.toList().forEach { it(RemoteEvent.PointAdded(point)) }
         }
         override fun uploadPhoto(name: String, bytes: ByteArray) { photos.putIfAbsent(name, bytes) }
@@ -68,7 +70,7 @@ private class MapStore : BackupStore {
     override suspend fun save(point: PricePoint) { points[point.id] = point }
 }
 
-private class MemorySynced : SyncedPhotos {
+private class MemorySynced : SyncedIds {
     private val names = HashSet<String>()
     override fun contains(name: String) = name in names
     override fun add(name: String) { names += name }
@@ -158,5 +160,18 @@ class SyncEngineTest {
         b.engine.start()
         assertNotNull(b.store.items["i1"]); assertNull(File(b.dir, "missing.jpg").takeIf { it.exists() })
         assertTrue(a.store.items.isEmpty())
+    }
+
+    @Test fun priceEstimatesAreSentOnceNotAtEveryStart() {
+        val cloud = FakeCloud()
+        val store = MapStore(); val dir = tmp.newFolder("c"); val sent = MemorySynced()
+        runBlocking { store.save(PricePoint("mine", "i1", 5, 100, 200, "Sold", "High", null, "[]")) }
+        cloud.points["theirs"] = PricePoint("theirs", "i1", 6, 110, 210, "Sold", "High", null, "[]")
+        fun startOnce() = SyncEngine(store, dir, cloud.remote(), CoroutineScope(Dispatchers.Unconfined + Job()).also { scopes += it }, MemorySynced(), syncedPoints = sent).start()
+        startOnce()
+        assertEquals(1, cloud.pointPushes)          // only our own estimate; the one that came from the cloud is not sent back
+        startOnce(); startOnce()                    // the app starting again later
+        assertEquals(1, cloud.pointPushes)
+        assertEquals(setOf("mine", "theirs"), cloud.points.keys)
     }
 }

@@ -140,7 +140,7 @@ fun MarketEstimateSection(item: CollectionItem, vm: DetailViewModel) {
                         listOf(
                             stringResource(e.basis.label()),
                             stringResource(e.confidence.label()),
-                            stringResource(R.string.market_checked, DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(e.checkedAt))),
+                            stringResource(R.string.market_checked, DateFormat.getDateInstance(DateFormat.MEDIUM, androidx.compose.ui.platform.LocalConfiguration.current.locales[0]).format(Date(e.checkedAt))),
                         ).joinToString(" · "),
                         style = MaterialTheme.typography.labelLarge,
                     )
@@ -208,7 +208,7 @@ private fun PriceConfidence.label(): Int = when (this) {
 @Composable
 private fun PriceHistory(points: List<PricePoint>) {
     val nf = NumberFormat.getIntegerInstance()
-    val df = DateFormat.getDateInstance(DateFormat.MEDIUM)
+    val df = DateFormat.getDateInstance(DateFormat.MEDIUM, androidx.compose.ui.platform.LocalConfiguration.current.locales[0])
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(stringResource(R.string.market_history), style = MaterialTheme.typography.titleSmall)
         val series = points.mapNotNull { p -> PriceEstimate.fromPoint(p).midNok?.let { p.checkedAt to it.toLong() } }

@@ -40,10 +40,18 @@ object NoSync : SyncHooks {
     override fun pointAdded(point: PricePoint) = Unit
 }
 
-/** Remembers which photos are already in the shared copy, so they are uploaded once. */
-interface SyncedPhotos {
+/** Remembers which photos (or price estimates) are already in the shared copy, so they are sent once. */
+interface SyncedIds {
     fun contains(name: String): Boolean
     fun add(name: String)
+    fun addAll(names: Collection<String>) = names.forEach(::add)
+}
+
+/** Kept only while the app runs: fine for tests, and the fallback when nothing is stored. */
+class MemorySyncedIds : SyncedIds {
+    private val ids = java.util.Collections.synchronizedSet(HashSet<String>())
+    override fun contains(name: String) = name in ids
+    override fun add(name: String) { ids.add(name) }
 }
 
 /**
@@ -62,7 +70,12 @@ class SyncEngine(
     private val photoDir: File,
     private val remote: SyncRemote,
     private val scope: CoroutineScope,
-    private val synced: SyncedPhotos,
+    private val synced: SyncedIds,
+    /**
+     * Price estimates already in the shared copy. They never change once written (the rules refuse an overwrite),
+     * so sending them again at every start only produces refused writes.
+     */
+    private val syncedPoints: SyncedIds = MemorySyncedIds(),
     /** Called whenever something arrives from the shared copy (for the "last update" line). */
     private val onRemoteActivity: () -> Unit = {},
     /** The shared copy stopped answering (the listener ended with an error); sharing is not working any more. */
@@ -104,11 +117,14 @@ class SyncEngine(
 
     override fun pointAdded(point: PricePoint) {
         remote.push(point)
+        syncedPoints.add(point.id)
     }
 
     private suspend fun pushEverything() {
         store.items().forEach { pushItem(it) }
-        store.points().forEach { remote.push(it) }
+        val unsent = store.points().filterNot { syncedPoints.contains(it.id) }
+        unsent.forEach { remote.push(it) }
+        syncedPoints.addAll(unsent.map { it.id })
     }
 
     private fun pushItem(item: CollectionItem) {
@@ -124,7 +140,10 @@ class SyncEngine(
     private suspend fun apply(event: RemoteEvent) {
         when (event) {
             // an empty point is removed locally at start; the listener must not bring it back every time
-            is RemoteEvent.PointAdded -> if (event.point.lowNok != null || event.point.highNok != null) store.save(event.point)
+            is RemoteEvent.PointAdded -> {
+                syncedPoints.add(event.point.id)
+                if (event.point.lowNok != null || event.point.highNok != null) store.save(event.point)
+            }
             is RemoteEvent.ItemChanged -> {
                 val incoming = event.item
                 val local = store.item(incoming.id)

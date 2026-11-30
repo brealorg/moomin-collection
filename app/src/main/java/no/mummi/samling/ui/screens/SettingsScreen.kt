@@ -67,6 +67,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -536,7 +537,7 @@ private fun BackupSection(vm: SettingsViewModel, first: Boolean = false) {
         if (auto.folderName == null) {
             Button(onClick = { pickFolder.launch(null) }) { Text(stringResource(R.string.auto_backup_choose)) }
         } else {
-            val date = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT)
+            val date = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT, androidx.compose.ui.platform.LocalConfiguration.current.locales[0])
             Text(stringResource(R.string.auto_backup_folder, auto.folderName!!), style = MaterialTheme.typography.bodyMedium)
             Text(
                 when {
@@ -625,6 +626,8 @@ private fun SharingSection(vm: SettingsViewModel) {
     var code by remember { mutableStateOf("") }
     var codeError by remember { mutableStateOf(false) }
     var scanError by remember { mutableStateOf(false) }
+    var scanUnavailable by remember { mutableStateOf(false) }
+    val codeFocus = remember { androidx.compose.ui.focus.FocusRequester() }
     var confirmStop by remember { mutableStateOf(false) }
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -636,14 +639,22 @@ private fun SharingSection(vm: SettingsViewModel) {
                 Text(stringResource(R.string.sharing_help), style = MaterialTheme.typography.bodyMedium)
                 Button(onClick = { vm.sharing.create() }) { Text(stringResource(R.string.sharing_start)) }
                 OutlinedButton(onClick = {
-                    scanError = false
+                    scanError = false; scanUnavailable = false
                     val options = com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions.Builder()
                         .setBarcodeFormats(com.google.mlkit.vision.barcode.common.Barcode.FORMAT_QR_CODE)
                         .build()
                     com.google.mlkit.vision.codescanner.GmsBarcodeScanning.getClient(context, options).startScan()
                         .addOnSuccessListener { b -> scanError = !vm.sharing.join(b.rawValue.orEmpty()) }
+                        // The scanner runs in Google Play services: without its camera permission (or without Play
+                        // services) it fails. Point to the code field instead of leaving a dead end.
+                        .addOnFailureListener { e ->
+                            android.util.Log.w("Sharing", "QR scanner failed", e)
+                            scanUnavailable = true
+                            runCatching { codeFocus.requestFocus() }
+                        }
                 }) { Text(stringResource(R.string.sharing_scan)) }
                 if (scanError) Text(stringResource(R.string.sharing_scan_invalid), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                if (scanUnavailable) Text(stringResource(R.string.sharing_scan_unavailable), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
                 OutlinedTextField(
                     value = code,
                     onValueChange = { code = it; codeError = false },
@@ -651,7 +662,7 @@ private fun SharingSection(vm: SettingsViewModel) {
                     isError = codeError,
                     supportingText = if (codeError) ({ Text(stringResource(R.string.sharing_code_invalid)) }) else null,
                     singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().focusRequester(codeFocus),
                 )
                 OutlinedButton(onClick = { codeError = !vm.sharing.join(code) }, enabled = code.isNotBlank()) {
                     Text(stringResource(R.string.sharing_join))
@@ -685,7 +696,7 @@ private fun SharingSection(vm: SettingsViewModel) {
                 Text(
                     if (lastActivity > 0) stringResource(
                         R.string.sharing_last_update,
-                        java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT).format(java.util.Date(lastActivity)),
+                        java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT, androidx.compose.ui.platform.LocalConfiguration.current.locales[0]).format(java.util.Date(lastActivity)),
                     ) else stringResource(R.string.sharing_waiting),
                     style = MaterialTheme.typography.labelSmall,
                 )

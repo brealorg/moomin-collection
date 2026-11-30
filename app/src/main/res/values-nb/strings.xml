@@ -292,7 +292,8 @@
     <string name="name_prompt_title">Hvem er du?</string>
     <string name="name_prompt_skip">Ikke nå</string>
     <string name="settings_pictures_title">Bilder i samlingen</string>
-    <string name="settings_pictures_help">Hva samlingen og ønskelisten viser. Detaljsiden viser alltid dine egne bilder også.</string>
+    <string name="settings_pictures_help">Hva listene viser. Detaljsiden har alltid dine egne bilder også.</string>
+    <string name="sharing_scan_unavailable">Skanneren fikk ikke bruke kameraet. Skriv inn koden i stedet.</string>
     <string name="pictures_own">Mine bilder</string>
     <string name="pictures_catalog">Katalogbilder</string>
     <string name="settings_name_label">Navn</string>

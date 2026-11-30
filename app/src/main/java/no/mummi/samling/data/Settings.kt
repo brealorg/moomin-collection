@@ -96,7 +96,7 @@ class Settings(context: Context, private val secrets: SecretStore, private val b
     fun setAppearance(a: Appearance) { prefs.edit().putString("appearance", a.name).apply(); _appearance.value = a }
 
     private val _listPictures = MutableStateFlow(
-        runCatching { ListPictures.valueOf(prefs.getString("list_pictures", null) ?: "") }.getOrDefault(ListPictures.Own)
+        runCatching { ListPictures.valueOf(prefs.getString("list_pictures", null) ?: "") }.getOrDefault(ListPictures.Catalog)
     )
     val listPictures: StateFlow<ListPictures> = _listPictures
     fun setListPictures(p: ListPictures) { prefs.edit().putString("list_pictures", p.name).apply(); _listPictures.value = p }

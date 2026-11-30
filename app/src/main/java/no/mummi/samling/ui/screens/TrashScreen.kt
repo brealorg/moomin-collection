@@ -30,7 +30,7 @@ fun TrashScreen() {
         EmptyState(Icons.Rounded.DeleteOutline, stringResource(R.string.trash_empty), stringResource(R.string.trash_empty_hint))
         return
     }
-    val date = DateFormat.getDateInstance(DateFormat.MEDIUM)
+    val date = DateFormat.getDateInstance(DateFormat.MEDIUM, androidx.compose.ui.platform.LocalConfiguration.current.locales[0])
     LazyColumn(Modifier.fillMaxSize()) {
         items(list, key = { it.id }) { item ->
             ListItem(

@@ -292,7 +292,8 @@
     <string name="name_prompt_title">Who are you?</string>
     <string name="name_prompt_skip">Not now</string>
     <string name="settings_pictures_title">Pictures in the collection</string>
-    <string name="settings_pictures_help">What the collection and wishlist lists show. The detail page always shows your own photos too.</string>
+    <string name="settings_pictures_help">What the lists show. The detail page always has your own photos too.</string>
+    <string name="sharing_scan_unavailable">The scanner could not use the camera. Type the code instead.</string>
     <string name="pictures_own">My photos</string>
     <string name="pictures_catalog">Catalog pictures</string>
     <string name="settings_name_label">Name</string>
