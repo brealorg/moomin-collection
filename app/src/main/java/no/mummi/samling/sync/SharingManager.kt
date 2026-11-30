@@ -12,6 +12,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 import no.mummi.samling.data.BackupStore
@@ -74,6 +75,8 @@ class SharingManager(
     }
 
     fun leave() {
+        // also a connect still under way (e.g. waiting for the network): it must not switch sharing back on later
+        connectJob?.cancel(); connectJob = null
         engineScope?.cancel(); engineScope = null; engine = null
         repo.sync = NoSyncHooksHolder.none
         prefs.edit().remove(KEY_HOUSEHOLD).apply()
@@ -93,11 +96,15 @@ class SharingManager(
     /** Sends everything again, e.g. after a backup was restored. */
     fun resync() { engine?.resyncAll() }
 
+    /** The connect in progress; only one at a time, and [leave] cancels it. */
+    private var connectJob: kotlinx.coroutines.Job? = null
+
     private fun connect(id: String) {
         val cfg = config ?: return
-        engineScope?.cancel()
+        connectJob?.cancel()
+        engineScope?.cancel(); engineScope = null; engine = null
         _state.value = SharingState.Connecting(id)
-        scope.launch {
+        connectJob = scope.launch {
             try {
                 val app = firebaseApp(cfg)
                 val db = FirebaseFirestore.getInstance(app)
@@ -108,14 +115,26 @@ class SharingManager(
                 }
                 if (auth.currentUser == null) auth.signInAnonymously().await()
 
-                val s = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+                ensureActive() // cancelled while signing in: do not start
+                // an unexpected error in a sync job is logged instead of crashing the app (and again at every start)
+                val handler = kotlinx.coroutines.CoroutineExceptionHandler { _, t -> Log.w(TAG, "Sync job failed", t) }
+                val s = CoroutineScope(SupervisorJob() + Dispatchers.Default + handler)
                 engineScope = s
-                val e = SyncEngine(store, photoDir, FirestoreRemote(db, id), s, PrefsSyncedPhotos(id)) { _lastActivity.value = System.currentTimeMillis() }
+                val e = SyncEngine(
+                    store, photoDir, FirestoreRemote(db, id), s, PrefsSyncedPhotos(id),
+                    onRemoteActivity = { _lastActivity.value = System.currentTimeMillis() },
+                    onStopped = { t ->
+                        Log.w(TAG, "Sharing stopped", t)
+                        if (engineScope === s) _state.value = SharingState.Failed(id, t.message ?: "unknown error")
+                    },
+                )
                 engine = e
                 repo.sync = e
                 prefs.edit().putString(KEY_HOUSEHOLD, id).apply()
                 e.start()
                 _state.value = SharingState.Active(id)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.w(TAG, "Could not start sharing", e)
                 _state.value = SharingState.Failed(id, e.message ?: "unknown error")

@@ -40,5 +40,7 @@ import no.mummi.samling.data.Season
         RecognitionException.Kind.Limit -> R.string.error_limit
         RecognitionException.Kind.Network -> R.string.error_network
         RecognitionException.Kind.Refused -> R.string.error_refused
+        RecognitionException.Kind.Busy -> R.string.error_busy
+        RecognitionException.Kind.Incomplete -> R.string.error_incomplete
         RecognitionException.Kind.Other -> R.string.error_other
     }

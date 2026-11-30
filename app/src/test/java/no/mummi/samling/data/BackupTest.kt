@@ -55,6 +55,14 @@ class BackupTest {
         assertEquals(deleted, itemFromJson(deleted.toJson()))
     }
 
+    @Test fun aPhotoNameThatIsAPathIsDropped() {
+        // a broken or crafted backup (or shared copy) must not point at other files in the app's folder
+        val bad = full.copy(motifPhotoPath = "../databases/mummi.db", motifBackPhotoPath = "..", bottomPhotoPath = "sub/c.jpg")
+        val back = itemFromJson(bad.toJson())
+        assertEquals(null, back.motifPhotoPath); assertEquals(null, back.motifBackPhotoPath); assertEquals(null, back.bottomPhotoPath)
+        assertEquals("a.jpg", itemFromJson(full.toJson()).motifPhotoPath)
+    }
+
     @Test fun exportThenImportRestoresItemsPointsAndPhotos() = runBlocking {
         val photos = tmp.newFolder("photos").apply { listOf("a.jpg", "b.jpg", "c.jpg").forEach { File(this, it).writeText("img-$it") } }
         val source = FakeStore().apply { save(full); save(point) }

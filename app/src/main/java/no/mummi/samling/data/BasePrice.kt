@@ -27,6 +27,8 @@ data class BasePrice(
 ) {
     /** A found price is reused for a month; "nothing found" is tried again after a week. */
     fun isFresh(now: Long): Boolean {
+        // "nothing found" by an older version of the search may well be found now
+        if (lowNok == null && highNok == null && checkedAt < no.mummi.samling.ai.PriceSearch.since) return false
         val maxAge = if (lowNok == null && highNok == null) 7 * DAY else 30 * DAY
         return now - checkedAt in 0 until maxAge
     }

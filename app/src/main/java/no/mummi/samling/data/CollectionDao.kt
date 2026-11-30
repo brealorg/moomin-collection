@@ -34,7 +34,7 @@ interface CollectionDao {
     @Upsert
     suspend fun upsert(item: CollectionItem)
 
-    @Query("UPDATE items SET deletedAt = :now, updatedAt = :now WHERE id = :id")
+    @Query("UPDATE items SET deletedAt = :now, updatedAt = MAX(:now, updatedAt + 1) WHERE id = :id")
     suspend fun softDelete(id: String, now: Long)
 
     /** Deleted items, newest first: the "recently deleted" list. */
@@ -42,6 +42,6 @@ interface CollectionDao {
     fun observeDeleted(): Flow<List<CollectionItem>>
 
     /** Brings a soft-deleted item back; the new updatedAt makes the restore win when it syncs. */
-    @Query("UPDATE items SET deletedAt = NULL, updatedAt = :now WHERE id = :id")
+    @Query("UPDATE items SET deletedAt = NULL, updatedAt = MAX(:now, updatedAt + 1) WHERE id = :id")
     suspend fun restore(id: String, now: Long)
 }

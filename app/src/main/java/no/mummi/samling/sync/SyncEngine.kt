@@ -10,8 +10,9 @@ import java.io.File
 
 /** A change that arrived from the shared collection. */
 sealed interface RemoteEvent {
-    data class ItemChanged(val item: CollectionItem) : RemoteEvent
-    data class PointAdded(val point: PricePoint) : RemoteEvent
+    /** [fromThisPhone]: the echo of a write made here, not yet confirmed by the server (not news from the other phone). */
+    data class ItemChanged(val item: CollectionItem, val fromThisPhone: Boolean = false) : RemoteEvent
+    data class PointAdded(val point: PricePoint, val fromThisPhone: Boolean = false) : RemoteEvent
 }
 
 /** The shared copy (Firestore in the app, an in-memory fake in tests). Never knows about Room. */
@@ -64,10 +65,27 @@ class SyncEngine(
     private val synced: SyncedPhotos,
     /** Called whenever something arrives from the shared copy (for the "last update" line). */
     private val onRemoteActivity: () -> Unit = {},
+    /** The shared copy stopped answering (the listener ended with an error); sharing is not working any more. */
+    private val onStopped: (Throwable) -> Unit = {},
 ) : SyncHooks {
 
     fun start() {
-        scope.launch { remote.events().collect { apply(it); onRemoteActivity() } }
+        scope.launch {
+            try {
+                remote.events().collect { event ->
+                    // one bad change (a full disk, a broken photo) must not stop the rest or crash the app
+                    try { apply(event) } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) {
+                        android.util.Log.w("SyncEngine", "Could not apply a change", e)
+                    }
+                    val fromHere = (event as? RemoteEvent.ItemChanged)?.fromThisPhone ?: (event as RemoteEvent.PointAdded).fromThisPhone
+                    if (!fromHere) onRemoteActivity()
+                }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                onStopped(e)
+            }
+        }
         resyncAll()
     }
 
@@ -105,7 +123,8 @@ class SyncEngine(
 
     private suspend fun apply(event: RemoteEvent) {
         when (event) {
-            is RemoteEvent.PointAdded -> store.save(event.point)
+            // an empty point is removed locally at start; the listener must not bring it back every time
+            is RemoteEvent.PointAdded -> if (event.point.lowNok != null || event.point.highNok != null) store.save(event.point)
             is RemoteEvent.ItemChanged -> {
                 val incoming = event.item
                 val local = store.item(incoming.id)
@@ -126,7 +145,12 @@ class SyncEngine(
         listOfNotNull(item.motifPhotoPath, item.motifBackPhotoPath, item.bottomPhotoPath).forEach { name ->
             val file = File(photoDir, name)
             if (!file.exists()) {
-                remote.downloadPhoto(name)?.let { bytes -> file.writeBytes(bytes); synced.add(name) }
+                remote.downloadPhoto(name)?.let { bytes ->
+                    // via a temp file: a download cut off halfway must not leave a broken photo that is never fetched again
+                    val part = File(photoDir, "$name.part")
+                    part.writeBytes(bytes)
+                    if (part.renameTo(file)) synced.add(name) else part.delete()
+                }
             } else synced.add(name)
         }
     }

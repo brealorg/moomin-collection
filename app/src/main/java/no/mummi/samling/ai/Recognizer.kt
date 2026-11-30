@@ -56,7 +56,16 @@ data class SeenTags(
 )
 
 class RecognitionException(val kind: Kind, message: String) : Exception(message) {
-    enum class Kind { NoKey, Refused, Network, Auth, Limit, Other }
+    /**
+     * [Busy]: the service is overloaded or rate limited (429, 5xx); worth trying again in a little while.
+     * [Incomplete]: the answer was cut off or never finished (out of space, search still running, not in the format asked for).
+     */
+    enum class Kind { NoKey, Refused, Network, Auth, Limit, Busy, Incomplete, Other }
+
+    companion object {
+        /** Overloaded or rate limited: the request was not handled, so it is not a real lookup. */
+        fun isBusy(e: com.anthropic.errors.AnthropicServiceException) = e.statusCode() == 429 || e.statusCode() >= 500
+    }
 }
 
 /**
@@ -159,7 +168,8 @@ class Recognizer(
             try {
                 val params = MessageCreateParams.builder()
                     .model(settings.model.value.id)
-                    .maxTokens(2048L)
+                    // thinking counts against this too; a set with many pieces needs room
+                    .maxTokens(8000L)
                     .systemOfTextBlockParams(
                         listOf(
                             TextBlockParam.builder().text(system)
@@ -195,6 +205,9 @@ class Recognizer(
                 if (response.stopReason().orElse(null) == StopReason.REFUSAL) {
                     throw RecognitionException(RecognitionException.Kind.Refused, "Refused")
                 }
+                if (response.stopReason().orElse(null) == StopReason.MAX_TOKENS) {
+                    throw RecognitionException(RecognitionException.Kind.Incomplete, "Cut off (max_tokens)")
+                }
                 val text = response.content().mapNotNull { it.text().getOrNull()?.text() }.joinToString("")
                 JSONObject(text)
             } catch (e: RecognitionException) {
@@ -202,7 +215,15 @@ class Recognizer(
             } catch (e: com.anthropic.errors.UnauthorizedException) {
                 android.util.Log.w("Recognizer", "Unauthorized", e)
                 throw RecognitionException(RecognitionException.Kind.Auth, e.message ?: "auth")
+            } catch (e: com.anthropic.errors.AnthropicServiceException) {
+                if (!RecognitionException.isBusy(e)) {
+                    android.util.Log.w("Recognizer", "Recognition failed", e)
+                    throw RecognitionException(RecognitionException.Kind.Other, e.message ?: "error")
+                }
+                settings.budget.refund() // nothing was answered, so it does not count
+                throw RecognitionException(RecognitionException.Kind.Busy, e.message ?: "busy")
             } catch (e: com.anthropic.errors.AnthropicIoException) {
+                settings.budget.refund()
                 throw RecognitionException(RecognitionException.Kind.Network, e.message ?: "network")
             } catch (e: Exception) {
                 android.util.Log.w("Recognizer", "Recognition failed", e)

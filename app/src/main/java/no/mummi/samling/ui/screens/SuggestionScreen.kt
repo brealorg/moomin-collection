@@ -74,7 +74,9 @@ fun SuggestionScreen(
             results[EditViewModel.KEY_MOTIF_BACK_RESULT] = null
         }
     }
-    val confirm = { candidate: Candidate? ->
+    val confirm = confirm@{ candidate: Candidate? ->
+        // a second tap would open a second form with the same photo files
+        if (vm.isHandedOver) return@confirm
         val result = (vm.state.value as? RecognitionViewModel.State.Done)?.result
         val list = result?.candidates.orEmpty()
         vm.recordOutcome(candidate?.let { c -> list.indexOf(c).takeIf { it >= 0 } })
@@ -171,7 +173,8 @@ fun SuggestionScreen(
                 }
                 TextButton(onClick = { confirm(null) }) { Text(stringResource(if (vm.forItem != null) R.string.suggest_keep_unlinked else R.string.suggest_add_myself)) }
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
-                    OutlinedButton(onClick = onRetake, modifier = Modifier.weight(1f)) {
+                    // Re-reading an item already in the collection uses its saved photos; new photos are taken in Edit.
+                    if (vm.forItem == null) OutlinedButton(onClick = onRetake, modifier = Modifier.weight(1f)) {
                         Text(stringResource(R.string.action_new_photo))
                     }
                     Button(

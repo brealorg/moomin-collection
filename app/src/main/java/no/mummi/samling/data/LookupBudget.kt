@@ -34,5 +34,12 @@ class LookupBudget(private val storage: BudgetStorage, private val now: () -> Lo
         return true
     }
 
+    /** Gives one lookup back: the request never got an answer (no network, service overloaded). */
+    @Synchronized
+    fun refund() {
+        val u = used
+        if (u > 0) storage.putInt("lookups_${month()}", u - 1)
+    }
+
     companion object { const val DEFAULT_LIMIT = 100 }
 }

@@ -174,7 +174,7 @@ private fun MarketValueCard(vm: OverviewViewModel, s: OverviewState) {
                 color = MaterialTheme.colorScheme.primary,
             )
             Text(
-                stringResource(R.string.overview_market_basis, s.estimatedCount, s.itemCount),
+                stringResource(R.string.overview_market_basis, s.estimatedCount, s.ownedCount),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -187,8 +187,8 @@ private fun MarketValueCard(vm: OverviewViewModel, s: OverviewState) {
             s.marketChange?.let { c ->
                 val sign = if (c.deltaNok >= 0) "+" else "–"
                 Text(
-                    stringResource(
-                        R.string.overview_market_change, c.items,
+                    pluralStringResource(
+                        R.plurals.overview_market_change, c.items, c.items,
                         "$sign${nf.format(kotlin.math.abs(c.deltaNok))}", "%.1f".format(kotlin.math.abs(c.percent)),
                     ),
                     style = MaterialTheme.typography.bodyMedium,
@@ -197,7 +197,7 @@ private fun MarketValueCard(vm: OverviewViewModel, s: OverviewState) {
 
             when {
                 pending > 0 -> {
-                    Text(stringResource(R.string.bulk_pending, pending))
+                    Text(pluralStringResource(R.plurals.bulk_pending, pending, pending))
                     LinearProgressIndicator(Modifier.fillMaxWidth())
                     Text(
                         stringResource(R.string.market_background_hint),
@@ -220,7 +220,7 @@ private fun MarketValueCard(vm: OverviewViewModel, s: OverviewState) {
             if (pending == 0) {
                 val failed = s.missingEstimateIds.mapNotNull { outcomes[it]?.error }
                 failed.firstOrNull()?.let { kind ->
-                    Text(stringResource(R.string.bulk_failed, failed.size, stringResource(kind.message)), color = MaterialTheme.colorScheme.error)
+                    Text(pluralStringResource(R.plurals.bulk_failed, failed.size, failed.size, stringResource(kind.message)), color = MaterialTheme.colorScheme.error)
                 }
                 if (notFound.isNotEmpty()) {
                     Text(
@@ -236,7 +236,7 @@ private fun MarketValueCard(vm: OverviewViewModel, s: OverviewState) {
     if (confirm) {
         AlertDialog(
             onDismissRequest = { confirm = false },
-            title = { Text(stringResource(R.string.bulk_confirm_title, toTry.size)) },
+            title = { Text(pluralStringResource(R.plurals.bulk_confirm_title, toTry.size, toTry.size)) },
             text = { Text(stringResource(R.string.bulk_confirm_text)) },
             confirmButton = {
                 TextButton(onClick = { confirm = false; askForNotifications { vm.estimateAll(toTry) } }) {

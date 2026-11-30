@@ -39,6 +39,8 @@ data class SheetEntry(
     val ownPhoto: String?,
     val lowNok: Int?,
     val highNok: Int?,
+    /** The price is today's new price in shops (the item is still sold new), not a used price. */
+    val retail: Boolean = false,
 )
 
 /**
@@ -60,6 +62,7 @@ class WishSheet(private val res: Resources, private val catalog: Catalog, privat
                 name = w.name, details = details(w.category, w.catalogId, w.year),
                 nameFi = catalog.find(w.catalogId)?.nameFi?.takeIf { !it.equals(w.name, ignoreCase = true) },
                 catalogId = w.catalogId, ownPhoto = null, lowNok = p?.lowNok, highNok = p?.highNok,
+                retail = p?.basis == no.mummi.samling.ai.PriceBasis.Retail.name,
             )
         }
         if (!includeOwned) return wishEntries to emptyList()
@@ -153,8 +156,9 @@ class WishSheet(private val res: Resources, private val catalog: Catalog, privat
 
     private fun priceText(e: SheetEntry, nf: NumberFormat): String? = when {
         e.lowNok != null && e.highNok != null && e.lowNok != e.highNok ->
-            res.getString(R.string.wish_sheet_price, nf.format(e.lowNok), nf.format(e.highNok))
-        (e.lowNok ?: e.highNok) != null -> res.getString(R.string.wish_sheet_price_single, nf.format(e.lowNok ?: e.highNok))
+            res.getString(if (e.retail) R.string.wish_sheet_price_retail else R.string.wish_sheet_price, nf.format(e.lowNok), nf.format(e.highNok))
+        (e.lowNok ?: e.highNok) != null ->
+            res.getString(if (e.retail) R.string.wish_sheet_price_retail_single else R.string.wish_sheet_price_single, nf.format(e.lowNok ?: e.highNok))
         else -> null
     }
 

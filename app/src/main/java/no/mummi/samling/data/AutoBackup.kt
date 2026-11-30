@@ -67,7 +67,13 @@ class AutoBackup(private val context: Context, private val backup: Backup) {
             val parent = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
             val name = "mummisamling-" + SimpleDateFormat("yyyy-MM-dd-HHmmss", Locale.US).format(Date(now)) + ".zip"
             val file = DocumentsContract.createDocument(resolver, parent, "application/zip", name) ?: error("no file")
-            resolver.openOutputStream(file)?.use { backup.exportZip(it) } ?: error("cannot write")
+            try {
+                resolver.openOutputStream(file)?.use { backup.exportZip(it) } ?: error("cannot write")
+            } catch (e: Throwable) {
+                // a half-written zip must not stay: it would count as one of the backups kept and push a good one out
+                runCatching { DocumentsContract.deleteDocument(resolver, file) }
+                throw e
+            }
             prune(tree, parent)
         }.isSuccess
         prefs.edit().putBoolean(KEY_FAILED, !ok).apply { if (ok) putLong(KEY_LAST_OK, now) }.apply()

@@ -70,7 +70,7 @@ class UpdateManager(
         val manifest = manifestAsset?.let { UpdateManifest.parse(http.getText(it.url, binary(c))) }
         val info = manifest?.let { ReleaseParser.toInfo(release, it) }
         when {
-            info == null -> UpdateState.Failed(UpdateState.Reason.BadRelease, "The release has no update.json or apk")
+            info == null -> UpdateState.Failed(UpdateState.Reason.BadRelease)
             isNewer(info.versionCode, installedVersionCode) -> UpdateState.Available(info)
             else -> UpdateState.UpToDate
         }
@@ -81,6 +81,11 @@ class UpdateManager(
             else -> UpdateState.Failed(UpdateState.Reason.Network, e.message)
         }
     } catch (e: IOException) {
+        UpdateState.Failed(UpdateState.Reason.Network, e.message)
+    } catch (e: kotlinx.coroutines.CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        // anything unexpected must not crash the app or leave the state on Checking for good
         UpdateState.Failed(UpdateState.Reason.Network, e.message)
     }
 
@@ -100,14 +105,29 @@ class UpdateManager(
             }
             if (sha256(dest) != info.sha256.lowercase()) {
                 dest.delete()
-                UpdateState.Failed(UpdateState.Reason.Checksum, "The downloaded file does not match the published checksum")
+                UpdateState.Failed(UpdateState.Reason.Checksum)
             } else UpdateState.Ready(info, dest)
         } catch (e: HttpException) {
             dest.delete()
             UpdateState.Failed(if (e.code == 401 || e.code == 403) UpdateState.Reason.Unauthorized else UpdateState.Reason.Network, e.message)
         } catch (e: IOException) {
             dest.delete(); UpdateState.Failed(UpdateState.Reason.Network, e.message)
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            dest.delete(); throw e
+        } catch (e: Exception) {
+            dest.delete(); UpdateState.Failed(UpdateState.Reason.Network, e.message)
         }
+    }
+
+    /**
+     * The downloaded file is gone (Android may clear the cache before it is installed): back to "update available",
+     * so it can be downloaded again. Returns true when that happened.
+     */
+    fun downloadGone(): Boolean {
+        val s = _state.value as? UpdateState.Ready ?: return false
+        if (s.file.isFile) return false
+        _state.value = UpdateState.Available(s.info)
+        return true
     }
 
     /** Back to the "update available" step, e.g. after a failed install attempt. */

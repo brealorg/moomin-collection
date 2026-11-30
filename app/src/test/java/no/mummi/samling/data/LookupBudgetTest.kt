@@ -40,6 +40,16 @@ class LookupBudgetTest {
         assertEquals(500, b.used)
     }
 
+    @Test fun aRefundGivesOneLookupBackButNeverGoesBelowZero() {
+        val b = LookupBudget(MapStorage()) { millis(2026, 11, 30) }
+        b.limit = 1
+        assertTrue(b.tryUse()); assertFalse(b.tryUse())
+        b.refund()  // the service was overloaded: that lookup did not count
+        assertEquals(0, b.used); assertTrue(b.tryUse())
+        b.refund(); b.refund()
+        assertEquals(0, b.used)
+    }
+
     @Test fun defaultLimitIsOneHundred() {
         assertEquals(100, LookupBudget(MapStorage()).limit)
     }

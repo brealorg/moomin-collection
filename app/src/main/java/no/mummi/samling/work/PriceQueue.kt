@@ -46,7 +46,8 @@ data class PriceOutcome(val error: RecognitionException.Kind?, val detail: Strin
     val noData: Boolean get() = error == null
 
     /** A search found nothing less than a day ago: asking again now would only give the same answer. */
-    fun recentNoData(now: Long = System.currentTimeMillis()): Boolean = noData && now - at in 0 until RETRY_AFTER_MS
+    fun recentNoData(now: Long = System.currentTimeMillis()): Boolean =
+        noData && at >= no.mummi.samling.ai.PriceSearch.since && now - at in 0 until RETRY_AFTER_MS
 
     companion object { const val RETRY_AFTER_MS = 24L * 60 * 60 * 1000 }
 }
@@ -103,7 +104,10 @@ class PriceQueue(private val context: Context) {
 
     private class Job(val tag: String, val data: androidx.work.Data, val itemId: String?)
 
-    private suspend fun enqueueJobs(jobs: List<Job>, delayMs: Long) = withContext(Dispatchers.IO) {
+    /** One enqueue at a time: two at once (the automatic check and a tap) could both see an item as not queued. */
+    private val enqueueLock = Mutex()
+
+    private suspend fun enqueueJobs(jobs: List<Job>, delayMs: Long) = enqueueLock.withLock { withContext(Dispatchers.IO) {
         val waiting = wm.getWorkInfosByTag(TAG).get().filter { !it.state.isFinished }
         val queued = waiting.flatMap { it.tags }.toSet()
         val laneLoad = IntArray(LANES) { lane -> waiting.count { laneTag(lane) in it.tags } }
@@ -120,9 +124,10 @@ class PriceQueue(private val context: Context) {
                 .addTag(TAG).addTag(job.tag).addTag(laneTag(lane))
                 .build()
             // Jobs never end as failed (errors are recorded instead), so a chain keeps going after a bad item.
-            wm.enqueueUniqueWork("price-lane-$lane", ExistingWorkPolicy.APPEND_OR_REPLACE, request)
+            // .result.get(): wait until it is stored, so the next enqueue sees it as queued
+            wm.enqueueUniqueWork("price-lane-$lane", ExistingWorkPolicy.APPEND_OR_REPLACE, request).result.get()
         }
-    }
+    } }
 
     fun cancelAll() { wm.cancelAllWorkByTag(TAG) }
 

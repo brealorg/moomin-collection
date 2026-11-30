@@ -93,6 +93,8 @@ class CatalogUpdates(private val context: Context, private val catalog: Catalog)
     suspend fun check(notify: Boolean): List<CatalogEntry> = lock.withLock {
         mutableState.value = mutableState.value.copy(checking = true)
         val result = runCatching { withContext(Dispatchers.IO) { checkShop() } }
+        // stopped by the system: not a failed check, and nothing is recorded
+        result.exceptionOrNull()?.let { if (it is kotlinx.coroutines.CancellationException) { mutableState.value = mutableState.value.copy(checking = false); throw it } }
         val now = System.currentTimeMillis()
         val added = result.getOrNull().orEmpty()
         val error = result.exceptionOrNull()?.let { e ->
@@ -124,7 +126,10 @@ class CatalogUpdates(private val context: Context, private val catalog: Catalog)
         prefs.edit().putStringSet("seen", (seen + found.known).map { it.toString() }.toSet()).apply()
         if (added.isNotEmpty()) {
             val all = catalog.fetched.value + added
-            file.writeText(JSONArray(all.map(::toJson)).toString())
+            // via a temp file: an interrupted write must not leave a broken file that loses every shop entry
+            val tmp = java.io.File(file.path + ".tmp")
+            tmp.writeText(JSONArray(all.map(::toJson)).toString())
+            if (!tmp.renameTo(file)) { tmp.delete(); error("could not save the shop entries") }
             catalog.setFetched(all)
             android.util.Log.i(TAG, "Added ${added.size} from the shop: ${added.joinToString { it.name }}")
         }

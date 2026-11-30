@@ -82,13 +82,22 @@ class MummiApplication : Application() {
             .mapNotNull { w -> catalog.find(w.catalogId)?.takeIf { !it.custom && w.category != no.mummi.samling.data.Category.Sett }?.let { it.id to w.category } }
             .filter { (catalogId, category) ->
                 val stored = db.basePriceDao().get(catalogId, category.name)
-                stored == null || (!onlyMissing && !stored.isFresh(now))
+                stored == null || (!onlyMissing && !stored.isFresh(now)) ||
+                    // "nothing found" by an older search is tried again
+                    (stored.lowNok == null && stored.highNok == null && stored.checkedAt < no.mummi.samling.ai.PriceSearch.since)
             }
         if (keys.isNotEmpty()) priceQueue.enqueueBases(keys)
     }
 
     override fun onCreate() {
         super.onCreate()
+        // the first start with a new price search: "nothing found" from the old one is tried again
+        getSharedPreferences("price_search", MODE_PRIVATE).let { p ->
+            if (p.getInt("version", 0) < no.mummi.samling.ai.PriceSearch.VERSION) {
+                p.edit().putInt("version", no.mummi.samling.ai.PriceSearch.VERSION).putLong("since", System.currentTimeMillis()).apply()
+            }
+            no.mummi.samling.ai.PriceSearch.since = p.getLong("since", 0L)
+        }
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
             override fun onActivityStarted(activity: android.app.Activity) { startedActivities++ }
             override fun onActivityStopped(activity: android.app.Activity) { startedActivities-- }

@@ -132,6 +132,12 @@ fun EditItemScreen(
         }
     }
 
+    val context = androidx.compose.ui.platform.LocalContext.current
+    LaunchedEffect(vm) {
+        for (u in vm.photoFailed) android.widget.Toast.makeText(context, R.string.photo_import_failed, android.widget.Toast.LENGTH_LONG).show()
+    }
+    val saving by vm.saving.collectAsState()
+
     val duplicate by vm.duplicateOf.collectAsState()
     duplicate?.let { name ->
         AlertDialog(
@@ -157,7 +163,7 @@ fun EditItemScreen(
                     }
                 },
                 actions = {
-                    TextButton(onClick = { vm.save(onBack) }, enabled = form?.name?.isNotBlank() == true) {
+                    TextButton(onClick = { vm.save(onBack) }, enabled = form?.name?.isNotBlank() == true && !saving) {
                         Text(stringResource(if (vm.isNew) R.string.action_add else R.string.action_save))
                     }
                 },

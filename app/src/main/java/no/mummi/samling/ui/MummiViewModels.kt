@@ -349,22 +349,36 @@ class EditViewModel(
     }
 
 
-    fun readStamp() = viewModelScope.launch {
-        val photo = draft.value?.bottomPhoto ?: return@launch
-        if (stampBusy.value || !settings.hasKey.value) return@launch
-        stampBusy.value = true
-        stampError.value = null
-        try {
-            val reading = recognizer.readStamp(photo)
-            update { it.copy(stampInfo = reading.toJson()) }
-        } catch (e: RecognitionException) {
-            stampError.value = e.kind
-        } finally {
-            stampBusy.value = false
+    /** The stamp reading in progress; a new bottom photo cancels it, so an old reading never lands on a new photo. */
+    private var stampJob: kotlinx.coroutines.Job? = null
+
+    fun readStamp() {
+        val photo = draft.value?.bottomPhoto ?: return
+        if (!settings.hasKey.value) return
+        if (stampBusy.value && stampJob?.isActive == true) return
+        stampJob = viewModelScope.launch {
+            stampBusy.value = true
+            stampError.value = null
+            try {
+                val reading = recognizer.readStamp(photo)
+                // only if the bottom photo is still the one that was read
+                update { if (it.bottomPhoto == photo) it.copy(stampInfo = reading.toJson()) else it }
+            } catch (e: RecognitionException) {
+                if (draft.value?.bottomPhoto == photo) stampError.value = e.kind
+            } finally {
+                if (stampJob == coroutineContext[kotlinx.coroutines.Job]) stampBusy.value = false
+            }
         }
     }
 
-    fun setPhoto(kind: PhotoKind, name: String?) = update {
+    fun setPhoto(kind: PhotoKind, name: String?) {
+        if (kind == PhotoKind.Bottom && name != draft.value?.bottomPhoto) {
+            stampJob?.cancel(); stampJob = null; stampBusy.value = false; stampError.value = null
+        }
+        setPhotoInDraft(kind, name)
+    }
+
+    private fun setPhotoInDraft(kind: PhotoKind, name: String?) = update {
         val (old, baseOld) = when (kind) {
             PhotoKind.Motif -> it.motifPhoto to it.base.motifPhotoPath
             PhotoKind.MotifBack -> it.motifBackPhoto to it.base.motifBackPhotoPath
@@ -379,8 +393,14 @@ class EditViewModel(
         }
     }
 
+    /** Fires once when a picked picture could not be opened or decoded; the screen shows a message. */
+    val photoFailed = kotlinx.coroutines.channels.Channel<Unit>(kotlinx.coroutines.channels.Channel.CONFLATED)
+
     fun importPhoto(kind: PhotoKind, uri: Uri) = viewModelScope.launch {
-        setPhotoAndRead(kind, photos.import(uri))
+        // a cloud photo that cannot be opened, or a format the phone cannot decode
+        runCatching { photos.import(uri) }
+            .onSuccess { setPhotoAndRead(kind, it) }
+            .onFailure { if (it is kotlinx.coroutines.CancellationException) throw it; photoFailed.trySend(Unit) }
     }
 
     /** Sets a photo; a new bottom photo is read automatically (when an API key is saved). */
@@ -392,14 +412,25 @@ class EditViewModel(
     /** Set when a new item is the same catalog mug as one already in the collection; the screen asks first. */
     val duplicateOf = MutableStateFlow<String?>(null)
 
-    fun save(onDone: () -> Unit, allowDuplicate: Boolean = false) = viewModelScope.launch {
-        val form = draft.value ?: return@launch
+    /** True while a save runs: a second tap on Save is ignored (it would close two screens). */
+    val saving = MutableStateFlow(false)
+
+    fun save(onDone: () -> Unit, allowDuplicate: Boolean = false) {
+        if (saving.value || saved) return
+        saving.value = true
+        viewModelScope.launch {
+            try { doSave(onDone, allowDuplicate) } finally { saving.value = false }
+        }
+    }
+
+    private suspend fun doSave(onDone: () -> Unit, allowDuplicate: Boolean) {
+        val form = draft.value ?: return
         val item = form.toItem()
         if (isNew && !allowDuplicate && item.status == Status.Samling) {
             val catalogId = item.catalogId ?: catalog.matchByName(item.name, item.category)?.id
             if (catalogId != null && repo.ownedCopies(catalogId, item.category).isNotEmpty()) {
                 duplicateOf.value = item.name
-                return@launch
+                return
             }
         }
         repo.save(item)
@@ -481,6 +512,7 @@ class RecognitionViewModel(
 
     /** The photos now belong to the new item; do not delete them. */
     fun handOver() { handedOver = true }
+    val isHandedOver: Boolean get() = handedOver
 
     override fun onCleared() {
         if (!handedOver && forItem == null) {
@@ -522,7 +554,8 @@ class SettingsViewModel(
     private fun run(block: suspend () -> BackupResult) {
         if (busy.value) return
         busy.value = true
-        viewModelScope.launch {
+        // zipping every photo and copying through the file picker's provider must not block the screen
+        viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
             result.value = try { block() } catch (e: Exception) {
                 BackupResult.Failed((e as? no.mummi.samling.data.BackupException)?.message)
             } finally { busy.value = false }
@@ -562,6 +595,8 @@ data class OverviewState(
     /** Sum of the latest web-search estimate (midpoint) of each item that has one. Separate from the user's own value. */
     val marketValueNok: Long,
     val estimatedCount: Int,
+    /** Items in the collection, a set counted once (as [estimatedCount] counts them). */
+    val ownedCount: Int,
     /** Collection items that still have no estimate. */
     val missingEstimateIds: List<String>,
     /** id -> name of the items in [missingEstimateIds], to say which ones found no price. */
@@ -587,12 +622,13 @@ class OverviewViewModel(
                 owned.sumOf { set -> set.setParts().count { it.kindIn(catalog) == Category.Kopp } },
             totalValueNok = owned.sumOf { (it.ownValueNok ?: 0).toLong() },
             // Only mugs count towards the series and decades: a bowl or plate is not the mug it is based on.
-            groups = buildGroups(catalog, owned.filter { it.category == Category.Kopp }.mapNotNull { it.catalogId }.toSet() + owned.flatMap { it.setCatalogIds() }),
+            groups = buildGroups(catalog, owned.filter { it.category == Category.Kopp }.mapNotNull { it.catalogId }.toSet() + owned.flatMap { it.setCatalogIds(catalog) }),
             wishIds = wished.mapNotNull { it.catalogId }.toSet(),
             ownPhotos = owned.filter { it.category == Category.Kopp }
                 .mapNotNull { i -> i.catalogId?.let { c -> i.motifPhotoPath?.let { c to it } } }.toMap(),
             marketValueNok = mids.values.sumOf { it.toLong() },
             estimatedCount = mids.size,
+            ownedCount = owned.size,
             missingEstimateIds = owned.filter { it.id !in latest }.map { it.id },
             missingNames = owned.filter { it.id !in latest }.associate { it.id to it.name },
             marketChange = marketChange(points.filter { it.itemId in ownedIds }),
@@ -616,7 +652,7 @@ class CatalogViewModel(private val repo: CollectionRepository, val catalog: Cata
     // Owned = an item of the same kind as the catalog entry (a plate that only borrows a mug's illustration does not count).
     private fun ownsEntry(i: CollectionItem) = i.catalogId != null && catalog.find(i.catalogId)?.category == i.category
     val ownedIds: StateFlow<Set<String>> = repo.collection()
-        .map { list -> list.filter(::ownsEntry).mapNotNull { it.catalogId }.toSet() + list.flatMap { it.setCatalogIds() } }
+        .map { list -> list.filter(::ownsEntry).mapNotNull { it.catalogId }.toSet() + list.flatMap { it.setCatalogIds(catalog) } }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
     val wishIds: StateFlow<Set<String>> = repo.wishlist()
         .map { list -> list.mapNotNull { it.catalogId }.toSet() }
@@ -642,7 +678,12 @@ class CatalogViewModel(private val repo: CollectionRepository, val catalog: Cata
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), catalog.entries)
 
     fun toggleWish(entry: CatalogEntry) { viewModelScope.launch { repo.toggleWish(entry) } }
-    fun addToCollection(entry: CatalogEntry) { viewModelScope.launch { repo.addFromCatalog(entry, Status.Samling) } }
+    /** Entries being added right now: a quick second tap on + (before the row shows it as owned) is ignored. */
+    private val adding = mutableSetOf<String>()
+    fun addToCollection(entry: CatalogEntry) {
+        if (!adding.add(entry.id)) return
+        viewModelScope.launch { try { repo.addFromCatalog(entry, Status.Samling) } finally { adding.remove(entry.id) } }
+    }
 }
 
 class CatalogDetailViewModel(
@@ -656,7 +697,7 @@ class CatalogDetailViewModel(
     val ownedItem: StateFlow<CollectionItem?> = repo.collection()
         .map { list ->
             list.firstOrNull { it.catalogId == entry?.id && it.category == entry?.category }
-                ?: list.firstOrNull { entry != null && entry.id in it.setCatalogIds() } // inside a set
+                ?: list.firstOrNull { entry != null && entry.id in it.setCatalogIds(catalog) } // inside a set
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
     val wished: StateFlow<Boolean> = repo.wishlist()
@@ -738,12 +779,18 @@ class ReviewTypesViewModel(private val repo: CollectionRepository, val catalog: 
 
     /** Sets the type (also "keep as it is") and moves on. */
     fun choose(item: CollectionItem, category: Category) {
+        // a double tap would skip the next item
+        if (choosing) return
+        choosing = true
         viewModelScope.launch {
-            if (category != item.category) repo.setCategory(item.id, category)
-            settings.markTypeReviewed(item.id)
-            index.value++
+            try {
+                if (category != item.category) repo.setCategory(item.id, category)
+                settings.markTypeReviewed(item.id)
+                index.value++
+            } finally { choosing = false }
         }
     }
+    private var choosing = false
 
     /** Wrong match: point the item at another mug (null removes the link). Stays on the same item. */
     fun relink(item: CollectionItem, entry: CatalogEntry?) {

@@ -191,7 +191,7 @@ fun SettingsPageScreen(page: SettingsPage, onOpenTrash: () -> Unit, onOpenReview
 @Composable
 private fun NavRow(title: Int, hint: Int, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 56.dp).selectable(selected = false, role = Role.Button, onClick = onClick),
+        Modifier.fillMaxWidth().heightIn(min = 56.dp).clickable(role = Role.Button, onClick = onClick),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {

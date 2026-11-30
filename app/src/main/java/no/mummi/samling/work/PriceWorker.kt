@@ -33,10 +33,10 @@ class PriceWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
                 null
             }
         } catch (e: RecognitionException) {
-            if (e.kind == RecognitionException.Kind.Network && runAttemptCount < MAX_NETWORK_RETRIES) return Result.retry()
+            if ((e.kind == RecognitionException.Kind.Network || e.kind == RecognitionException.Kind.Busy) && runAttemptCount < MAX_NETWORK_RETRIES) return Result.retry()
             PriceOutcome(
                 error = e.kind,
-                detail = e.message?.takeIf { e.kind == RecognitionException.Kind.Other || e.kind == RecognitionException.Kind.Refused },
+                detail = e.message?.takeIf { e.kind == RecognitionException.Kind.Other }, // known kinds have a translated message
             )
         }
         queue.finished(itemId, id, outcome, counted = true)
@@ -51,7 +51,7 @@ class PriceWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
             try {
                 app.priceLookup.base(entry, category, refresh = true)
             } catch (e: RecognitionException) {
-                if (e.kind == RecognitionException.Kind.Network && runAttemptCount < MAX_NETWORK_RETRIES) return Result.retry()
+                if ((e.kind == RecognitionException.Kind.Network || e.kind == RecognitionException.Kind.Busy) && runAttemptCount < MAX_NETWORK_RETRIES) return Result.retry()
                 android.util.Log.w("PriceWorker", "Price guide for $catalogId failed: ${e.kind}")
             }
         }

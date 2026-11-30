@@ -194,6 +194,7 @@ private fun PriceBasis.label(): Int = when (this) {
     PriceBasis.Sold -> R.string.market_basis_sold
     PriceBasis.Asking -> R.string.market_basis_asking
     PriceBasis.Mixed -> R.string.market_basis_mixed
+    PriceBasis.Retail -> R.string.market_basis_retail
     PriceBasis.Unknown -> R.string.market_basis_unknown
 }
 
@@ -218,8 +219,9 @@ private fun PriceHistory(points: List<PricePoint>) {
                 Text(df.format(Date(p.checkedAt)), style = MaterialTheme.typography.bodyMedium)
                 Text(
                     when {
-                        e.lowNok != null && e.highNok != null && e.lowNok != e.highNok -> "NOK ${nf.format(e.lowNok)} – ${nf.format(e.highNok)}"
-                        e.midNok != null -> "NOK ${nf.format(e.midNok)}"
+                        e.lowNok != null && e.highNok != null && e.lowNok != e.highNok ->
+                            stringResource(R.string.nok_range, nf.format(e.lowNok), nf.format(e.highNok))
+                        e.midNok != null -> stringResource(R.string.nok_amount, nf.format(e.midNok))
                         else -> "–"
                     },
                     style = MaterialTheme.typography.bodyMedium,

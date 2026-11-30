@@ -36,8 +36,12 @@ object SetParts {
 }
 
 /** Catalog ids of the things in this set (empty for anything that is not a set). */
-fun CollectionItem.setCatalogIds(): Set<String> =
-    if (category == Category.Sett) SetParts.decode(setContents).mapNotNull { it.catalogId }.toSet() else emptySet()
+fun CollectionItem.setCatalogIds(catalog: Catalog? = null): Set<String> =
+    if (category == Category.Sett) SetParts.decode(setContents)
+        // with a catalog: only pieces of the entry's own kind (four mini mugs linked to a mug's motif do not own the mug)
+        .filter { part -> catalog == null || part.kindIn(catalog) == catalog.find(part.catalogId)?.category }
+        .mapNotNull { it.catalogId }.toSet()
+    else emptySet()
 
 /** The parts of a set (empty for anything else). */
 fun CollectionItem.setParts(): List<SetPart> = if (category == Category.Sett) SetParts.decode(setContents) else emptyList()

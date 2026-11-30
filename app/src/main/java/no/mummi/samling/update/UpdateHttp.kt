@@ -56,8 +56,12 @@ class GitHubHttp : UpdateHttp {
             when (val code = c.responseCode) {
                 in 200..299 -> return c
                 301, 302, 303, 307, 308 -> {
-                    url = c.getHeaderField("Location") ?: throw HttpException(code, "redirect without Location")
-                    sendHeaders = headers.filterKeys { !it.equals("Authorization", ignoreCase = true) } // only the first host gets the token
+                    val location = c.getHeaderField("Location") ?: throw HttpException(code, "redirect without Location")
+                    val next = URL(URL(url), location) // a relative Location is resolved against the current address
+                    if (next.protocol != "https") throw HttpException(code, "redirect to a non-https address")
+                    // the token only goes to the host it was meant for (GitHub's API); a moved repo on the same host keeps it
+                    if (next.host != URL(url).host) sendHeaders = headers.filterKeys { !it.equals("Authorization", ignoreCase = true) }
+                    url = next.toString()
                     c.disconnect()
                 }
                 else -> { val msg = c.errorStream?.bufferedReader()?.readText().orEmpty().take(200); c.disconnect(); throw HttpException(code, "HTTP $code $msg") }

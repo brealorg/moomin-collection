@@ -31,16 +31,23 @@ class CollectionRepository(
 
     suspend fun get(id: String): CollectionItem? = dao.get(id)?.withCatalog(catalog)
 
+    /**
+     * The updatedAt for a change: now, but always later than the version it replaces. A phone whose clock runs a little
+     * behind would otherwise stamp an edit as older than the shared copy, and the edit would be refused and lost.
+     */
+    private fun nextStamp(previous: Long?): Long = maxOf(System.currentTimeMillis(), (previous ?: 0L) + 1)
+
     suspend fun save(item: CollectionItem) {
         // Link to the catalog when the name matches exactly, so facts fill in automatically.
         val linked = if (item.catalogId == null) {
             catalog.matchByName(item.name, item.category)?.let { item.copy(catalogId = it.id) } ?: item
         } else item
         // Only a brand-new row gets the name: editing someone else's item must not take it over.
-        val isNew = dao.getRaw(linked.id) == null
+        val existing = dao.getRaw(linked.id)
+        val isNew = existing == null
         val stamped = linked.copy(
             addedBy = if (isNew && linked.addedBy == null) userName() else linked.addedBy,
-            updatedAt = System.currentTimeMillis(),
+            updatedAt = nextStamp(existing?.updatedAt),
         )
         dao.upsert(stamped)
         sync.itemChanged(stamped.id)
@@ -77,7 +84,7 @@ class CollectionRepository(
 
     /** Changes only the type; the rest of the stored row (not the catalog-filled copy) is kept as it is. */
     suspend fun setCategory(id: String, category: Category) {
-        dao.getRaw(id)?.let { dao.upsert(it.copy(category = category, updatedAt = System.currentTimeMillis())); sync.itemChanged(id) }
+        dao.getRaw(id)?.let { dao.upsert(it.copy(category = category, updatedAt = nextStamp(it.updatedAt))); sync.itemChanged(id) }
     }
 
     /**
@@ -92,7 +99,7 @@ class CollectionRepository(
             catalogId = entry.id, name = entry.name, series = entry.series, year = entry.year,
             season = entry.season, designer = entry.designer, motifSource = entry.motifSource,
         )
-        dao.upsert(updated.copy(updatedAt = System.currentTimeMillis()))
+        dao.upsert(updated.copy(updatedAt = nextStamp(updated.updatedAt)))
         sync.itemChanged(id)
     }
 
@@ -107,7 +114,7 @@ class CollectionRepository(
             // Typed wishes were always stored as mugs, so for a wish any type counts (and the type follows the entry).
             val entry = (if (raw.status == Status.Onske) catalog.matchByName(raw.name) else catalog.matchByName(raw.name, raw.category))
                 ?.takeIf { !it.custom } ?: return@forEach
-            dao.upsert(raw.copy(catalogId = entry.id, category = entry.category, updatedAt = System.currentTimeMillis()))
+            dao.upsert(raw.copy(catalogId = entry.id, category = entry.category, updatedAt = nextStamp(raw.updatedAt)))
             sync.itemChanged(raw.id)
             linked++
         }
@@ -120,13 +127,13 @@ class CollectionRepository(
     /** "Add to catalog": the item becomes catalog entry "u-<id>" (so later scans of the same thing can match it) and links to it. */
     suspend fun addToCatalog(id: String) {
         val raw = dao.getRaw(id) ?: return
-        dao.upsert(raw.copy(inCatalog = true, catalogId = "u-$id", updatedAt = System.currentTimeMillis()))
+        dao.upsert(raw.copy(inCatalog = true, catalogId = "u-$id", updatedAt = nextStamp(raw.updatedAt)))
         sync.itemChanged(id)
     }
 
     suspend fun removeFromCatalog(id: String) {
         val raw = dao.getRaw(id) ?: return
-        dao.upsert(raw.copy(inCatalog = false, catalogId = raw.catalogId?.takeIf { it != "u-$id" }, updatedAt = System.currentTimeMillis()))
+        dao.upsert(raw.copy(inCatalog = false, catalogId = raw.catalogId?.takeIf { it != "u-$id" }, updatedAt = nextStamp(raw.updatedAt)))
         sync.itemChanged(id)
     }
 
@@ -146,13 +153,13 @@ class CollectionRepository(
             setContents = raw.setContents ?: SetParts.encode(parts),
         )
         if (updated == raw) return
-        dao.upsert(updated.copy(updatedAt = System.currentTimeMillis()))
+        dao.upsert(updated.copy(updatedAt = nextStamp(updated.updatedAt)))
         sync.itemChanged(id)
     }
 
     /** "I have it now": moves a wishlist item to the collection. */
     suspend fun markOwned(id: String) {
-        dao.get(id)?.let { dao.upsert(it.copy(status = Status.Samling, updatedAt = System.currentTimeMillis())); sync.itemChanged(id) }
+        dao.get(id)?.let { dao.upsert(it.copy(status = Status.Samling, updatedAt = nextStamp(it.updatedAt))); sync.itemChanged(id) }
         onAddedToCollection(id)
     }
 
@@ -181,7 +188,7 @@ class CollectionRepository(
         dao.getByCatalog(catalogId, Status.Samling).filter { it.category == category } +
             // a set that holds it counts too (only when the catalog entry is that kind of thing)
             (if (catalog.find(catalogId)?.category == category)
-                dao.getAll().filter { it.deletedAt == null && it.status == Status.Samling && catalogId in it.setCatalogIds() }
+                dao.getAll().filter { it.deletedAt == null && it.status == Status.Samling && catalogId in it.setCatalogIds(catalog) }
             else emptyList())
 
     /** Everything that was deleted, newest first, so a mistake can be undone. */

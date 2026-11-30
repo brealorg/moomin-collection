@@ -193,6 +193,12 @@ private fun JSONObject.int(k: String): Int? = if (isNull(k) || !has(k)) null els
 private fun JSONObject.lng(k: String): Long? = if (isNull(k) || !has(k)) null else getLong(k)
 private inline fun <reified E : Enum<E>> JSONObject.enum(k: String): E? = str(k)?.let { n -> enumValues<E>().firstOrNull { it.name == n } }
 
+/**
+ * A photo file name from a backup or the shared copy: a plain name in the photo folder, or null. A path such as
+ * "../databases/mummi.db" would otherwise let a broken or crafted file read (and upload) other app files.
+ */
+private fun JSONObject.photoName(key: String): String? = str(key)?.takeIf { Regex("^[A-Za-z0-9._-]+$").matches(it) && it != "." && it != ".." }
+
 fun itemFromJson(o: JSONObject) = CollectionItem(
     id = o.getString("id"), catalogId = o.str("catalogId"), name = o.getString("name"),
     category = o.enum<Category>("category") ?: Category.Annet, series = o.str("series"), year = o.int("year"),
@@ -201,8 +207,8 @@ fun itemFromJson(o: JSONObject) = CollectionItem(
     originalBox = o.optBoolean("originalBox"), originalSticker = o.optBoolean("originalSticker"), hangTag = o.optBoolean("hangTag"),
     sealed = o.optBoolean("sealed"), setContents = o.str("setContents"),
     purchasePriceNok = o.int("purchasePriceNok"), ownValueNok = o.int("ownValueNok"),
-    note = o.str("note"), motifPhotoPath = o.str("motifPhotoPath"), motifBackPhotoPath = o.str("motifBackPhotoPath"),
-    bottomPhotoPath = o.str("bottomPhotoPath"), stampInfo = o.str("stampInfo"),
+    note = o.str("note"), motifPhotoPath = o.photoName("motifPhotoPath"), motifBackPhotoPath = o.photoName("motifBackPhotoPath"),
+    bottomPhotoPath = o.photoName("bottomPhotoPath"), stampInfo = o.str("stampInfo"),
     addedBy = o.str("addedBy"), inCatalog = o.optBoolean("inCatalog"), createdAt = o.getLong("createdAt"), updatedAt = o.getLong("updatedAt"), deletedAt = o.lng("deletedAt"),
 )
 

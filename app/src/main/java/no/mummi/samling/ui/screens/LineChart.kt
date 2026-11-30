@@ -38,7 +38,7 @@ fun LineChart(points: List<Pair<Long, Long>>, description: String, modifier: Mod
     val minT = points.first().first; val maxT = points.last().first
 
     Column(modifier.fillMaxWidth().semantics { contentDescription = description }, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text("NOK ${nf.format(maxV)}", style = MaterialTheme.typography.labelSmall)
+        Text(androidx.compose.ui.res.stringResource(no.mummi.samling.R.string.nok_amount, nf.format(maxV)), style = MaterialTheme.typography.labelSmall)
         Canvas(Modifier.fillMaxWidth().height(height)) {
             val pad = 8.dp.toPx()
             val w = size.width - 2 * pad; val h = size.height - 2 * pad
@@ -52,7 +52,7 @@ fun LineChart(points: List<Pair<Long, Long>>, description: String, modifier: Mod
             drawPath(path, line, style = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round))
             points.forEach { (t, v) -> drawCircle(line, radius = 4.dp.toPx(), center = Offset(x(t), y(v))) }
         }
-        Text("NOK ${nf.format(minV)}", style = MaterialTheme.typography.labelSmall)
+        Text(androidx.compose.ui.res.stringResource(no.mummi.samling.R.string.nok_amount, nf.format(minV)), style = MaterialTheme.typography.labelSmall)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Text(df.format(Date(minT)), style = MaterialTheme.typography.labelSmall)
             Text(df.format(Date(maxT)), style = MaterialTheme.typography.labelSmall)

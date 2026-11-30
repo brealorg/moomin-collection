@@ -56,6 +56,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -119,10 +120,11 @@ private fun CameraContent(
     val scope = rememberCoroutineScope()
     val store = (context.applicationContext as MummiApplication).photoStore
 
-    var kind by remember { mutableStateOf(initialKind) }
+    // Saveable, so turning the phone (to shoot the bottom) does not start the run over.
+    var kind by rememberSaveable { mutableStateOf(initialKind) }
     // Guided mode: one run through Side 1 -> Side 2 -> Bottom, then on to the suggestion step.
-    val taken = remember { mutableStateMapOf<PhotoKind, String>() }
-    var lens by remember { mutableIntStateOf(CameraSelector.LENS_FACING_BACK) }
+    val taken = rememberSaveable(saver = TakenSaver) { mutableStateMapOf<PhotoKind, String>() }
+    var lens by rememberSaveable { mutableIntStateOf(CameraSelector.LENS_FACING_BACK) }
     var busy by remember { mutableStateOf(false) }
     val view = LocalView.current
     val shutter = remember { MediaActionSound().apply { load(MediaActionSound.SHUTTER_CLICK) } }
@@ -298,6 +300,16 @@ private fun CameraContent(
         }
     }
 }
+
+/** The photos taken so far in a guided run, kept across a rotation as "Kind=file" strings. */
+private val TakenSaver = androidx.compose.runtime.saveable.listSaver<androidx.compose.runtime.snapshots.SnapshotStateMap<PhotoKind, String>, String>(
+    save = { map -> map.map { (k, v) -> "${k.name}=$v" } },
+    restore = { list ->
+        mutableStateMapOf<PhotoKind, String>().apply {
+            list.forEach { e -> val (k, v) = e.split("=", limit = 2); PhotoKind.entries.firstOrNull { it.name == k }?.let { put(it, v) } }
+        }
+    },
+)
 
 /** Dashed rounded frame to aim at. */
 @Composable

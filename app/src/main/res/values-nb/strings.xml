@@ -141,6 +141,7 @@
     <string name="camera_skip">Hopp over</string>
     <string name="camera_done">Ferdig</string>
     <string name="camera_error">Kunne ikke ta bilde</string>
+    <string name="photo_import_failed">Kunne ikke åpne det bildet. Prøv et annet, eller ta et bilde.</string>
     <string name="camera_flip">Bytt kamera</string>
     <string name="photo_motif">Side 1</string>
     <string name="photo_motif_back">Side 2</string>
@@ -199,6 +200,8 @@
     <string name="error_no_key">Du må legge inn en API-nøkkel i innstillingene for at appen skal kjenne igjen ting.</string>
     <string name="error_auth">API-nøkkelen ble avvist. Sjekk at den er riktig i innstillingene.</string>
     <string name="error_network">Fikk ikke kontakt med tjenesten. Sjekk nettforbindelsen og prøv igjen.</string>
+    <string name="error_busy">Tjenesten er opptatt akkurat nå. Prøv igjen om noen minutter.</string>
+    <string name="error_incomplete">Svaret ble avbrutt eller ikke ferdig. Prøv igjen.</string>
     <string name="error_refused">Tjenesten ville ikke svare på dette bildet.</string>
     <string name="error_other">Noe gikk galt under gjenkjenningen. Prøv igjen.</string>
     <string name="settings_key_title">API-nøkkel</string>
@@ -311,10 +314,13 @@
     <string name="market_working">Sjekker priser …</string>
     <string name="market_range">≈ NOK %1$s – %2$s</string>
     <string name="market_single">≈ NOK %1$s</string>
+    <string name="nok_amount">%1$s kr</string>
+    <string name="nok_range">%1$s–%2$s kr</string>
     <string name="market_none">Fant ikke nok data</string>
     <string name="market_basis_sold">Basert på solgte annonser</string>
     <string name="market_basis_asking">Basert på utropspriser</string>
     <string name="market_basis_mixed">Solgte priser og utropspriser</string>
+    <string name="market_basis_retail">Basert på ny pris i butikk</string>
     <string name="market_basis_unknown">Uklart grunnlag</string>
     <string name="market_conf_low">lav sikkerhet</string>
     <string name="market_conf_medium">middels sikkerhet</string>
@@ -327,10 +333,16 @@
     <string name="overview_market_value">Anslått markedsverdi</string>
     <string name="overview_market_basis">Basert på anslag for %1$d av %2$d ting. Atskilt fra verdien du selv har satt.</string>
     <string name="bulk_estimate_all">Hent anslag for ting som mangler (%1$d)</string>
-    <string name="bulk_confirm_title">Estimere %1$d ting?</string>
+    <plurals name="bulk_confirm_title">
+        <item quantity="one">Estimere %1$d ting?</item>
+        <item quantity="other">Estimere %1$d ting?</item>
+    </plurals>
     <string name="bulk_confirm_text">Prisene sjekkes i bakgrunnen, tre om gangen, også når appen er lukket. Kopper fra katalogen deler ett nettsøk per kopp og justeres så for hver enkelt, så de går raskere. Du får et varsel når alt er ferdig.</string>
     <string name="bulk_start">Start</string>
-    <string name="overview_market_change">Siden forrige oppslag: %2$s NOK (%3$s %%) for %1$d ting som er slått opp mer enn én gang.</string>
+    <plurals name="overview_market_change">
+        <item quantity="one">Siden forrige oppslag: %2$s NOK (%3$s %%) for %1$d ting som er slått opp mer enn én gang.</item>
+        <item quantity="other">Siden forrige oppslag: %2$s NOK (%3$s %%) for %1$d ting som er slått opp mer enn én gang.</item>
+    </plurals>
     <string name="market_chart_description">Diagram over %1$d prisanslag over tid</string>
     <string name="action_ok">OK</string>
     <string name="backup_title">Backup</string>
@@ -340,9 +352,9 @@
     <string name="backup_csv">Eksporter regneark (CSV)</string>
     <string name="backup_done_title">Ferdig</string>
     <string name="backup_failed_title">Det fungerte ikke</string>
-    <string name="backup_exported">Lagret %1$d ting og %2$d bilder.</string>
+    <string name="backup_exported">Sikkerhetskopi lagret. Ting: %1$d · Bilder: %2$d</string>
     <string name="backup_csv_done">Regnearket er lagret.</string>
-    <string name="backup_restored">Gjenopprettet: %1$d lagt til, %2$d oppdatert, %3$d var allerede oppdatert. %4$d bilder kopiert.</string>
+    <string name="backup_restored">Gjenopprettet. Lagt til: %1$d · Oppdatert: %2$d · Allerede oppdatert: %3$d · Bilder kopiert: %4$d</string>
     <string name="backup_failed_text">Filen kunne ikke leses eller lagres. Sjekk at det er en sikkerhetskopi laget av denne appen.</string>
     <string name="csv_status">Status</string>
     <string name="csv_estimate_low">Anslag lavt (NOK)</string>
@@ -437,10 +449,16 @@
     <string name="update_err_checksum">Den nedlastede filen var skadet og ble kastet. Prøv igjen.</string>
     <string name="market_queued">Prissjekk i kø</string>
     <string name="market_background_hint">Kjører i bakgrunnen, også når appen er lukket.</string>
-    <string name="bulk_pending">%1$d prissjekker igjen</string>
+    <plurals name="bulk_pending">
+        <item quantity="one">%1$d prissjekk igjen</item>
+        <item quantity="other">%1$d prissjekker igjen</item>
+    </plurals>
     <string name="bulk_stop">Stopp</string>
     <string name="collection_row_price">≈ %1$s kr</string>
-    <string name="bulk_failed">%1$d ting kunne ikke sjekkes: %2$s</string>
+    <plurals name="bulk_failed">
+        <item quantity="one">%1$d ting kunne ikke sjekkes: %2$s</item>
+        <item quantity="other">%1$d ting kunne ikke sjekkes: %2$s</item>
+    </plurals>
     <plurals name="bulk_not_found">
         <item quantity="one">%1$d ting fikk ingen pris på nettet siste døgn: %2$s. Knappen prøver igjen i morgen; siden til tingen sier hva søket fant.</item>
         <item quantity="other">%1$d ting fikk ingen pris på nettet siste døgn: %2$s. Knappen prøver dem igjen i morgen; siden til hver ting sier hva søket fant.</item>
@@ -454,6 +472,8 @@
     <string name="wish_sheet_subtitle">Laget %1$s. Prisene er en grov pekepinn på hva en brukt selges for.</string>
     <string name="wish_sheet_price">Brukt: ca. %1$s–%2$s kr</string>
     <string name="wish_sheet_price_single">Brukt: ca. %1$s kr</string>
+    <string name="wish_sheet_price_retail">I butikk: ca. %1$s–%2$s kr</string>
+    <string name="wish_sheet_price_retail_single">I butikk: ca. %1$s kr</string>
     <string name="wish_sheet_fi">Finsk: %1$s</string>
     <string name="wish_sheet_owned">Finnes allerede i samlingen – ikke kjøp disse</string>
     <string name="wish_sheet_footer">Mummisamlingen · side %1$d · Bilder: Moomin Characters / Arabia, kun til privat bruk</string>

@@ -131,15 +131,20 @@ fun CollectionScreen(onOpenItem: (String) -> Unit, onAdd: () -> Unit) {
         ) {
         when {
             list == null -> Unit
-            list.isEmpty() && query.isBlank() && filter == CollectionFilter.IkkeKoblet ->
-                EmptyState(Icons.Rounded.Check, stringResource(R.string.empty_all_matched), stringResource(R.string.empty_all_matched_hint))
-            list.isEmpty() && (query.isNotBlank() || filter != CollectionFilter.Alle) ->
-                EmptyState(Icons.Rounded.SearchOff, stringResource(R.string.empty_no_matches), stringResource(R.string.empty_no_matches_hint))
-            list.isEmpty() -> EmptyState(
-                Icons.Rounded.LocalCafe, stringResource(R.string.empty_collection), stringResource(R.string.empty_collection_hint),
-            ) {
-                androidx.compose.material3.FilledTonalButton(onClick = onAdd, modifier = Modifier.padding(top = 8.dp)) {
-                    Text(stringResource(R.string.action_add_manually))
+            // empty states sit in a scrollable list so pull to refresh also works on an empty collection
+            list.isEmpty() -> PullableEmpty {
+                when {
+                    query.isBlank() && filter == CollectionFilter.IkkeKoblet ->
+                        EmptyState(Icons.Rounded.Check, stringResource(R.string.empty_all_matched), stringResource(R.string.empty_all_matched_hint))
+                    query.isNotBlank() || filter != CollectionFilter.Alle ->
+                        EmptyState(Icons.Rounded.SearchOff, stringResource(R.string.empty_no_matches), stringResource(R.string.empty_no_matches_hint))
+                    else -> EmptyState(
+                        Icons.Rounded.LocalCafe, stringResource(R.string.empty_collection), stringResource(R.string.empty_collection_hint),
+                    ) {
+                        androidx.compose.material3.FilledTonalButton(onClick = onAdd, modifier = Modifier.padding(top = 8.dp)) {
+                            Text(stringResource(R.string.action_add_manually))
+                        }
+                    }
                 }
             }
             else -> when (viewMode) {
@@ -274,6 +279,12 @@ private fun CollectionFilter.label(): Int = when (this) {
     CollectionFilter.Sesong -> R.string.filter_sesong
     CollectionFilter.Annet -> R.string.filter_annet
     CollectionFilter.IkkeKoblet -> R.string.filter_unmatched
+}
+
+/** An empty state that fills the screen inside a scrollable list, so the pull to refresh around it can be pulled. */
+@Composable
+private fun PullableEmpty(content: @Composable () -> Unit) {
+    LazyColumn(Modifier.fillMaxSize()) { item { Box(Modifier.fillParentMaxSize()) { content() } } }
 }
 
 /** "28 items" on the left, the sort menu on the right. */

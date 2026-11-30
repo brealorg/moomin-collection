@@ -37,7 +37,11 @@ private fun install(activity: android.content.Context, file: java.io.File) {
         UpdateInstaller.Result.Started -> Unit
         UpdateInstaller.Result.NeedsPermission -> Toast.makeText(activity, R.string.update_allow_install, Toast.LENGTH_LONG).show()
         UpdateInstaller.Result.WrongSignature -> Toast.makeText(activity, R.string.update_wrong_signature, Toast.LENGTH_LONG).show()
-        UpdateInstaller.Result.Unreadable -> Toast.makeText(activity, R.string.update_unreadable, Toast.LENGTH_LONG).show()
+        UpdateInstaller.Result.Unreadable -> {
+            // the file was cleared from the cache: offer the download again instead of failing on every tap
+            val app = activity.applicationContext as no.mummi.samling.MummiApplication
+            if (!app.updates.downloadGone()) Toast.makeText(activity, R.string.update_unreadable, Toast.LENGTH_LONG).show()
+        }
     }
 }
 

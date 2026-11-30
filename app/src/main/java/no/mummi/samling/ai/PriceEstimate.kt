@@ -3,7 +3,19 @@ package no.mummi.samling.ai
 import org.json.JSONArray
 import org.json.JSONObject
 
-enum class PriceBasis { Sold, Asking, Mixed, Unknown }
+/** [Retail]: still sold new and too few second-hand sales, so the range is built on today's shop price. */
+enum class PriceBasis { Sold, Asking, Mixed, Retail, Unknown }
+
+/**
+ * Which version of the price search this phone runs. Raise [VERSION] when the search changes in a way that can find
+ * prices it could not before (2: the right maker for non-Arabia items, shop prices for items still sold new).
+ * [since] is when this phone started using the current version (set at app start); a "nothing found" from before
+ * then came from an older search and is tried again. Per phone, so a phone that updates later is not cut short.
+ */
+object PriceSearch {
+    const val VERSION = 2
+    @Volatile var since: Long = 0L
+}
 enum class PriceConfidence { Low, Medium, High }
 
 data class PriceSource(val title: String, val url: String)
@@ -98,7 +110,7 @@ data class PriceEstimate(
             PriceEstimate(
                 lowNok = low, highNok = high,
                 basis = when (o.optString("basis").lowercase()) {
-                    "sold" -> PriceBasis.Sold; "asking" -> PriceBasis.Asking; "mixed" -> PriceBasis.Mixed; else -> PriceBasis.Unknown
+                    "sold" -> PriceBasis.Sold; "asking" -> PriceBasis.Asking; "mixed" -> PriceBasis.Mixed; "retail" -> PriceBasis.Retail; else -> PriceBasis.Unknown
                 },
                 confidence = when (o.optString("confidence").lowercase()) {
                     "high" -> PriceConfidence.High; "medium" -> PriceConfidence.Medium; else -> PriceConfidence.Low

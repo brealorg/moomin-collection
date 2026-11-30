@@ -13,7 +13,11 @@ class BasePriceTest {
     private val day = 24L * 60 * 60 * 1000
     private val found = PriceEstimate(300, 500, PriceBasis.Sold, PriceConfidence.Medium, "eBay sold", listOf(PriceSource("eBay", "https://ebay.com/x")), 0L)
         .toBase("m-1", "Kopp")
-    private val nothing = found.copy(lowNok = null, highNok = null)
+    /** When this phone started using the current price search. */
+    private val t0 = 1_000L * day
+
+    @org.junit.Before fun searchVersionStartedAtT0() { no.mummi.samling.ai.PriceSearch.since = t0 }
+    private val nothing = found.copy(lowNok = null, highNok = null, checkedAt = t0)
 
     @Test fun aFoundPriceLastsAMonth() {
         assertTrue(found.isFresh(29 * day))
@@ -21,8 +25,13 @@ class BasePriceTest {
     }
 
     @Test fun nothingFoundIsTriedAgainAfterAWeek() {
-        assertTrue(nothing.isFresh(6 * day))
-        assertFalse(nothing.isFresh(8 * day))
+        assertTrue(nothing.isFresh(t0 + 6 * day))
+        assertFalse(nothing.isFresh(t0 + 8 * day))
+    }
+
+    @Test fun nothingFoundBeforeTheSearchChangedIsTriedAgain() {
+        assertFalse(nothing.copy(checkedAt = t0 - day).isFresh(t0))
+        assertTrue(found.copy(checkedAt = t0 - day).isFresh(t0))  // a found price is kept
     }
 
     @Test fun aClockSetBackDoesNotCountAsFresh() {

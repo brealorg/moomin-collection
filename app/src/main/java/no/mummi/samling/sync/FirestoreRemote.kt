@@ -8,6 +8,7 @@ import com.google.firebase.firestore.DocumentChange
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.buffer
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.tasks.await
 import no.mummi.samling.data.CollectionItem
@@ -28,23 +29,25 @@ class FirestoreRemote(private val db: FirebaseFirestore, private val householdId
 
     override fun events(): Flow<RemoteEvent> = callbackFlow {
         val items = col("items").addSnapshotListener { snap, error ->
-            if (error != null) { Log.w(TAG, "items listener", error); return@addSnapshotListener }
+            // Firestore ends a listener after an error: end the flow too, so the app can say sharing stopped
+            if (error != null) { Log.w(TAG, "items listener", error); close(error); return@addSnapshotListener }
             snap?.documentChanges?.filter { it.type != DocumentChange.Type.REMOVED }?.forEach { change ->
                 runCatching { itemFromJson(JSONObject(change.document.data)) }
-                    .onSuccess { trySend(RemoteEvent.ItemChanged(it)) }
+                    .onSuccess { trySend(RemoteEvent.ItemChanged(it, fromThisPhone = change.document.metadata.hasPendingWrites())) }
                     .onFailure { Log.w(TAG, "bad item document ${change.document.id}", it) }
             }
         }
         val points = col("pricePoints").addSnapshotListener { snap, error ->
-            if (error != null) { Log.w(TAG, "points listener", error); return@addSnapshotListener }
+            if (error != null) { Log.w(TAG, "points listener", error); close(error); return@addSnapshotListener }
             snap?.documentChanges?.filter { it.type == DocumentChange.Type.ADDED }?.forEach { change ->
                 runCatching { pointFromJson(JSONObject(change.document.data)) }
-                    .onSuccess { trySend(RemoteEvent.PointAdded(it)) }
+                    .onSuccess { trySend(RemoteEvent.PointAdded(it, fromThisPhone = change.document.metadata.hasPendingWrites())) }
                     .onFailure { Log.w(TAG, "bad point document ${change.document.id}", it) }
             }
         }
         awaitClose { items.remove(); points.remove() }
-    }
+        // Unlimited: joining delivers every document in one go, far more than the default 64; none may be dropped.
+    }.buffer(kotlinx.coroutines.channels.Channel.UNLIMITED)
 
     /** One small read from the server (not the local cache): fails when the phone is offline. */
     override suspend fun reachable(): Boolean = runCatching {
