@@ -7,7 +7,7 @@ En app for å holde oversikt over Mummi-koppene dine. Dette er en testversjon, o
 2. Åpne filen på telefonen. Android spør om du vil tillate installasjon fra denne kilden (f.eks. Chrome eller Filer): svar **Tillat** og gå tilbake, så starter installasjonen. Play Protect kan skanne appen og advare om en ukjent app: vent til skanningen er ferdig, og velg **Installer likevel**. Appen er laget privat til deg, så den er ikke i Play Store.
 3. Krever Android 8 eller nyere. Appen heter **Moomin Collection** og har et blått ikon med en kopp og et hjerte.
 4. Du trenger ingen konto, verken Google eller GitHub.
-5. Sjekksum (hvis du vil verifisere filen): `01c694d199ef09256efecf7bc72eebadd21d1d3bb9eb27764c9dafe2c5b47563`
+5. Sjekksum (hvis du vil verifisere filen): `31cb74cb34e78c7026e94713274f6a2738899e9e0bb255f144858d2e872db4ba`
 
 ## 1b. Oppdateringer
 Etter første installasjon oppdaterer appen seg selv:
